@@ -1,0 +1,17 @@
+# Repo bàn giao Lab -> máy công ty. Chỉ chứa gói đề xuất đã chốt (.md) và nguyên mẫu HTML đã nghiệm thu Đạt.
+.DS_Store
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.heic
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.docx
+*.zip
+*_NHAP*
+screenshots/
+_cu/

@@ -1,0 +1,86 @@
+#!/bin/bash
+# Hook quét trước commit — kho bàn giao OneID Lab.
+# Chặn: loại file cấm, file nháp, định danh thật, URL ngoài *.example, email thật, ảnh nhúng, khoá/token.
+# Danh sách chặn bổ sung (tuỳ chọn, NGOÀI kho): ~/.oneid-ban-giao-chan.txt — mỗi dòng một mẫu regex.
+# Chạy tay: .githooks/pre-commit
+
+LOI=0
+CANH_BAO=0
+bao_loi()   { echo "  [CHẶN]  $1"; LOI=1; }
+canh_bao()  { echo "  [LƯU Ý] $1"; CANH_BAO=1; }
+
+FILES=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$FILES" ] && exit 0
+
+echo "Quét bàn giao: $(echo "$FILES" | wc -l | tr -d ' ') file"
+
+CHAN_THEM="$HOME/.oneid-ban-giao-chan.txt"
+CO_NOI_DUNG=0
+
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+
+  # 1. Loại file và đường dẫn cấm
+  case "$f" in
+    *.jpg|*.jpeg|*.png|*.gif|*.webp|*.heic|*.xlsx|*.xls|*.csv|*.pdf|*.docx|*.zip)
+      bao_loi "$f: loại file không được bàn giao"; continue ;;
+    *_NHAP*|*screenshots/*|*_cu/*|*TRANG-THAI*|*NHAT-KY*|*HANDOFF*)
+      bao_loi "$f: file nháp / nội bộ Lab"; continue ;;
+    *.md|*.html|.gitignore|.githooks/*|.keep|*/.keep) ;;
+    *) bao_loi "$f: chỉ nhận .md và .html"; continue ;;
+  esac
+  case "$f" in .keep|*/.keep) continue ;; .githooks/*|.gitignore|README.md|MANIFEST.md) ;; *) CO_NOI_DUNG=1 ;; esac
+  [ "$f" = ".githooks/pre-commit" ] && continue   # bản thân hook chứa các mẫu chặn
+
+  # 2. Kích thước
+  SIZE=$(git cat-file -s ":$f")
+  [ "$SIZE" -gt 5242880 ] && bao_loi "$f: lớn hơn 5 MB"
+
+  NOI_DUNG=$(git show ":$f")
+
+  # 3. Định danh thật
+  M=$(echo "$NOI_DUNG" | grep -oE "ONEID-[0-9]+" | grep -v "ONEID-0000" | sort -u | tr '\n' ' ')
+  [ -n "$M" ] && bao_loi "$f: số Jira thật: $M"
+
+  echo "$NOI_DUNG" | grep -qi "superapp" && bao_loi "$f: có chữ 'superapp'"
+
+  M=$(echo "$NOI_DUNG" | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" | grep -viE "@([a-z0-9-]+\.)*example(\.|$)" | sort -u | tr '\n' ' ')
+  [ -n "$M" ] && bao_loi "$f: email: $M"
+
+  # 4. URL: chỉ cho phép host *.example; Google Fonts chỉ cảnh báo
+  URLS=$(echo "$NOI_DUNG" | grep -oE "https?://[A-Za-z0-9.-]+" | sed -E 's#https?://##' | sort -u)
+  FONT=0
+  for h in $URLS; do
+    case "$h" in
+      *.example|example) ;;
+      fonts.googleapis.com|fonts.gstatic.com) FONT=1 ;;
+      *) bao_loi "$f: URL ngoài *.example: $h" ;;
+    esac
+  done
+  [ "$FONT" = "1" ] && canh_bao "$f: gọi Google Fonts (mở offline vẫn chạy, chỉ đổi font)"
+
+  # 5. Ảnh nhúng, khoá, token
+  echo "$NOI_DUNG" | grep -q "data:image" && bao_loi "$f: có ảnh nhúng data:image"
+  echo "$NOI_DUNG" | grep -qE "BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|eyJ[A-Za-z0-9_-]{15,}\.eyJ" && bao_loi "$f: nghi có khoá hoặc token"
+
+  # 6. Danh sách chặn bổ sung (ngoài kho)
+  if [ -f "$CHAN_THEM" ]; then
+    while IFS= read -r p; do
+      case "$p" in ""|\#*) continue ;; esac
+      echo "$NOI_DUNG" | grep -qiE "$p" && bao_loi "$f: khớp danh sách chặn bổ sung (mẫu dòng: $(grep -n -F -x -- "$p" "$CHAN_THEM" | cut -d: -f1))"
+    done < "$CHAN_THEM"
+  fi
+done <<< "$FILES"
+
+# 7. Có file nội dung thì phải cập nhật MANIFEST
+if [ "$CO_NOI_DUNG" = "1" ] && ! echo "$FILES" | grep -qx "MANIFEST.md"; then
+  bao_loi "Có file bàn giao mới nhưng MANIFEST.md chưa được cập nhật"
+fi
+
+if [ "$LOI" = "1" ]; then
+  echo "Commit bị chặn. Sửa ở bản gốc trong Lab, chép lại, rồi commit lại."
+  exit 1
+fi
+[ "$CANH_BAO" = "1" ] && echo "Có lưu ý, commit vẫn được phép."
+echo "Quét xong: sạch."
+exit 0
