@@ -27,7 +27,7 @@ svg.i{width:16px;height:16px;flex:none;vertical-align:-3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Proto bar */
-.proto{position:sticky;top:0;z-index:50;background:#1F2937;color:#E5E7EB;padding:6px 12px;display:flex;flex-direction:column;gap:5px}
+.proto{position:sticky;top:0;z-index:50;background:#1F2937;color:#E5E7EB;padding:6px 12px;display:flex;flex-direction:column;gap:5px;min-height:40px;justify-content:center}
 .proto .line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .proto .tag{background:#FBBF24;color:#1F2937;font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px;margin-right:4px}
 .proto .grp{font-size:11px;font-weight:700;color:#9CA3AF;letter-spacing:.04em;margin:0 2px 0 6px}
@@ -381,6 +381,28 @@ table.q td.nw{white-space:nowrap}
 .pill.err{display:inline-flex;margin-top:0;font-size:12px}
 /* Thanh nguyên mẫu luôn bấm được khi hộp đang mở (màn C13 cần nút giả lập): lớp phủ bắt đầu dưới thanh */
 .proto{z-index:110}
+/* Lần sửa 01/12 — thanh điều khiển một hàng */
+.proto .line{flex-wrap:nowrap;gap:6px;min-width:0}
+.proto button:disabled{opacity:.4;cursor:not-allowed}
+.proto button:focus-visible{outline:none;box-shadow:0 0 0 2px #FBBF24}
+.psel{position:relative;display:inline-flex;align-items:center;flex:0 1 auto;min-width:120px;max-width:460px;height:26px;padding:0 24px 0 8px;border:1px solid #6B7280;border-radius:4px;background:#111827;color:#F9FAFB;font-size:12px;font-weight:600;cursor:pointer}
+.psel::after{content:"";position:absolute;right:9px;top:8px;width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.psel-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;font-size:13px}
+.psel:focus-within{box-shadow:0 0 0 2px #FBBF24}
+.pvars{display:inline-flex;gap:3px;flex:none}
+.pvars button{min-width:24px;padding:2px 6px}
+.pnav{display:inline-flex;gap:3px;flex:none}
+.pnav button{font-size:14px;line-height:1;padding:3px 8px}
+.pright{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none}
+.psim{position:relative}
+#simBtn.on{background:#FBBF24;color:#1F2937;border-color:#FBBF24;font-weight:700}
+.psim-m{position:absolute;right:0;top:calc(100% + 6px);z-index:140;background:#1F2937;border:1px solid #4B5563;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.psim-m[hidden]{display:none}
+.psim-m label{margin:0}
+.psim-m button{align-self:flex-start}
+.psim-n{font-size:11px;color:#9CA3AF}
+.proto .psel,.proto .psim-m label{margin-left:0}
 .scrim{top:var(--proto-h)}
 .modal{max-height:calc(100vh - var(--proto-h) - 48px)}   /* sửa lỗi v3: .err (dòng báo lỗi) đè lên huy hiệu */
 
@@ -431,12 +453,8 @@ table.lt td.c-desc{min-width:120px}
 </head>
 <body>
 
-<div class="proto" role="navigation" aria-label="Chuyển màn nguyên mẫu">
-  <div class="line" id="protoA"></div>
-  <div class="line" id="protoB"></div>
-  <div class="line" id="protoC"></div>
-  <div class="line" id="protoD"></div>
-  <div class="line" id="protoV"></div>
+<div class="proto" role="navigation" aria-label="Điều khiển nguyên mẫu">
+  <div class="line" id="protoBar"></div>
 </div>
 
 <div class="shell">
@@ -776,24 +794,34 @@ function runPreset(id, v){
 /* =========================================================
    Render: proto bar, crumb
    ========================================================= */
+/* Thanh điều khiển nguyên mẫu — một hàng (Lần sửa 01/12). Chỉ là công cụ của nguyên mẫu, không phải giao diện sản phẩm */
+const PROTO_GROUPS=[['A','PRD-A'],['B','PRD-B'],['C','PRD-C'],['D','PRD-E1']];
+const presetOrder = () => Object.keys(PRESETS);
 function renderProto(){
-  const btns = g => Object.entries(PRESETS).filter(([,p])=>p.g===g).map(([id,p])=>`<button data-act="preset" data-id="${id}" title="${esc(p.t)}" aria-current="${S.preset===id}">${id}</button>`).join('');
-  document.getElementById('protoA').innerHTML = `<span class="tag">Nguyên mẫu MVP v5</span><span class="grp">PRD-A</span>${btns('A')}
-    <span style="margin-left:auto;display:flex;gap:12px;align-items:center"><button data-act="run-start" title="Tự đi từng bước trọn vòng đời tenant">Chạy trọn luồng</button>
-    <label style="margin:0"><input type="checkbox" id="ecmpDown" ${S.ecmpDown?'checked':''}> Giả lập ECMP không phản hồi</label>
-    <label style="margin:0"><input type="checkbox" id="cartFail" ${S.cartFail?'checked':''}> Giả lập lưu giỏ lỗi</label></span>`;
-  document.getElementById('protoB').innerHTML = `<span class="grp" style="margin-left:126px">PRD-B</span>${btns('B')}`;
-  document.getElementById('protoC').innerHTML = `<span class="grp" style="margin-left:126px">PRD-C</span>${btns('C')}`;
-  document.getElementById('protoD').innerHTML = `<span class="grp" style="margin-left:126px">PRD-E1</span>${btns('D')}`;
-  const p=PRESETS[S.preset];
-  let h=`<span class="desc"><b>${S.preset}</b> · ${esc(p.t)}${S.preset==='M2'&&M2HINT[S.variant]?` · <i>${esc(M2HINT[S.variant])}</i>`:''}</span>`;
-  if(S.preset==='C13') h+=`<span class="sep"></span><button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>`;
-  if(p.vars) h+=`<span class="sep"></span>`+p.vars.map(([k,t])=>`<button data-act="variant" data-v="${k}" aria-current="${S.variant===k}">${t}</button>`).join('');
-  h+=`<span class="sep"></span><button data-act="preset" data-id="${S.preset}" data-v="${S.variant||''}" title="Đặt lại dữ liệu của màn này">Đặt lại</button><button data-act="clear-saved" title="Xoá trạng thái nguyên mẫu đã lưu trong trình duyệt">Xoá dữ liệu lưu</button><span class="desc" style="opacity:.75">Trạng thái và giỏ lưu trong trình duyệt (chỉ cho nguyên mẫu)</span>`;
-  document.getElementById('protoV').innerHTML=h;
+  const p=PRESETS[S.preset], order=presetOrder(), idx=order.indexOf(S.preset);
+  const vLabel = p.vars ? (p.vars.find(v=>v[0]===S.variant)||p.vars[0])[1] : '';
+  const shown = `${S.preset} · ${p.t}${vLabel?` · ${vLabel}`:''}${S.preset==='M2'&&M2HINT[S.variant]?` · ${M2HINT[S.variant]}`:''}`;
+  const opts = PROTO_GROUPS.map(([g,l])=>`<optgroup label="${l}">${Object.entries(PRESETS).filter(([,x])=>x.g===g).map(([id,x])=>`<option value="${id}" ${id===S.preset?'selected':''}>${id} · ${esc(x.t)}</option>`).join('')}</optgroup>`).join('');
+  const vars = p.vars ? `<span class="pvars" role="group" aria-label="Biến thể">${p.vars.map(([k,t])=>`<button data-act="variant" data-v="${k}" aria-current="${S.variant===k}" title="${esc(t)}" aria-label="${esc(t)}">${k}</button>`).join('')}</span>` : '';
+  const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
+  const simOn = S.ecmpDown || S.cartFail;
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v5</span>
+    <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
+    ${vars}
+    <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
+    ${race}
+    <button data-act="preset" data-id="${S.preset}" data-v="${S.variant||''}" title="Đặt lại dữ liệu của màn này">Đặt lại</button>
+    <span class="pright"><button data-act="run-start" title="Tự đi từng bước trọn vòng đời tenant">Chạy trọn luồng</button>
+      <span class="psim"><button id="simBtn" class="${simOn?'on':''}" data-act="sim-toggle" aria-haspopup="true" aria-expanded="${!!S.simOpen}" aria-controls="simMenu">Giả lập ▾</button>
+      <div class="psim-m" id="simMenu" ${S.simOpen?'':'hidden'}>
+        <label><input type="checkbox" id="ecmpDown" ${S.ecmpDown?'checked':''}> Giả lập ECMP không phản hồi</label>
+        <label><input type="checkbox" id="cartFail" ${S.cartFail?'checked':''}> Giả lập lưu giỏ lỗi</label>
+        <button data-act="clear-saved" title="Xoá trạng thái nguyên mẫu đã lưu trong trình duyệt">Xoá dữ liệu lưu</button>
+        <div class="psim-n">Trạng thái và giỏ lưu trong trình duyệt (chỉ cho nguyên mẫu)</div></div></span></span>`;
   document.documentElement.style.setProperty('--proto-h', document.querySelector('.proto').offsetHeight+'px');
   const n = pendingFor(S.user).length;   // PRD-C Quy tắc 3: số dòng tab Chờ duyệt của người đang chọn
-  const cr=document.getElementById('cntReq'); cr.textContent = n; cr.classList.toggle('has', n>0); cr.hidden = n===0;   // bằng 0 thì không hiện số (PRD-C 10.1.4) cr.setAttribute('aria-label', `${n} đề nghị chờ duyệt`);
+  const cr=document.getElementById('cntReq'); cr.textContent = n; cr.classList.toggle('has', n>0); cr.hidden = n===0;   // bằng 0 thì không hiện số (PRD-C 10.1.4)
+  cr.setAttribute('aria-label', `${n} đề nghị chờ duyệt`);
 }
 function setCrumb(parts){
   document.getElementById('crumb').innerHTML = parts.map((p,i)=> i<parts.length-1
@@ -1703,6 +1731,7 @@ function leaveTenantTo(fn){
    ========================================================= */
 document.addEventListener('click', e=>{
   const t=e.target.closest('[data-act]');
+  if(S.simOpen && !e.target.closest('.psim')){ S.simOpen=false; renderProto(); }
   if(S.menuOpen && !e.target.closest('.rmenu') && !(t && t.dataset.act==='lm-toggle')){ S.menuOpen=null; if(S.screen==='M1' && !(t && t.dataset.act && t.dataset.act.startsWith('lm-'))) rerenderKeepScroll(); }
   if(!t) return;
   const boundCode = S.bound ? S.bound.t.code : null;
@@ -1782,6 +1811,8 @@ document.addEventListener('click', e=>{
     case 'q-retry': S.qErr=false; render(); break;
     case 'q-source': openSource(t.dataset.id); break;
     case 'race': raceBinh(); break;
+    case 'proto-step': { const o=presetOrder(), i=o.indexOf(S.preset)+Number(t.dataset.d); if(i>=0 && i<o.length){ runPreset(o[i]); const b=document.querySelector(`[data-act=proto-step][data-d="${t.dataset.d}"]`); if(b && !b.disabled) b.focus(); else document.getElementById('protoSel').focus(); } break; }
+    case 'sim-toggle': S.simOpen=!S.simOpen; renderProto(); if(S.simOpen){ const c=document.getElementById('ecmpDown'); if(c) c.focus(); } else document.getElementById('simBtn').focus(); break;
     case 'notice-close': S.notices[Number(t.dataset.i)].done=true; rerenderKeepScroll(); break;
     case 'clear-saved': try{ localStorage.removeItem(STORE_KEY); }catch(err){} runPreset('M1'); toast('Đã xoá dữ liệu nguyên mẫu lưu trong trình duyệt.'); break;
     case 'run-start': runStart(); break;
@@ -1811,8 +1842,9 @@ document.addEventListener('change', e=>{
   const t=e.target;
   if(t.name==='ftype'){ S.F.type=t.value; S.open=S.open.filter(id=>id!=='s4'||t.value==='link'); rerenderKeepScroll(); document.getElementById('f-type-'+t.value).focus({preventScroll:true}); }  // giá trị ẩn được giữ (quyết định 30)
   if(t.name==='etype'){ document.querySelectorAll('input[name="etype"]').forEach(r=>r.closest('label').classList.toggle('on',r.checked)); }
-  if(t.id==='ecmpDown'){ S.ecmpDown=t.checked; saveState(); }
-  if(t.id==='cartFail'){ S.cartFail=t.checked; saveState(); }
+  if(t.id==='protoSel'){ runPreset(t.value); const s=document.getElementById('protoSel'); if(s) s.focus(); }
+  if(t.id==='ecmpDown'){ S.ecmpDown=t.checked; saveState(); document.getElementById('simBtn').classList.toggle('on', S.ecmpDown||S.cartFail); }
+  if(t.id==='cartFail'){ S.cartFail=t.checked; saveState(); document.getElementById('simBtn').classList.toggle('on', S.ecmpDown||S.cartFail); }
   if(t.id==='whoSel'){ const hadModal=!!document.getElementById('modalRoot').innerHTML, cm=curModal; S.user=t.value; closeModal(true); rerenderKeepScroll(); if(hadModal && cm && cm.startsWith('req:')) openReq(cm.slice(4)); }
   if(t.dataset && t.dataset.qf && t.dataset.qf!=='q' && t.isConnected){ const k=t.dataset.qf; S.qf[k]=t.value;   // ô Tìm lọc theo sự kiện input
     if(k==='grp' && S.qf.type && CARDS[S.qf.type].grp!==t.value) S.qf.type='';
@@ -1824,6 +1856,7 @@ document.addEventListener('change', e=>{
 document.addEventListener('keydown', e=>{
   const open=!!document.getElementById('modalRoot').innerHTML;
   if(e.key==='Escape' && open) closeModal();
+  if(e.key==='Escape' && S.simOpen){ S.simOpen=false; renderProto(); document.getElementById('simBtn').focus(); }
   if(e.key==='Escape' && !open && S.menuOpen){ const c=S.menuOpen; S.menuOpen=null; rerenderKeepScroll(); const b=document.querySelector(`[data-act=lm-toggle][data-code="${c}"]`); if(b) b.focus(); }
   if(e.key==='Enter' && e.target.tagName==='INPUT' && !['checkbox','radio'].includes(e.target.type)) e.preventDefault();
   if(e.key==='Tab' && open){
