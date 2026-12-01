@@ -5,3 +5,4 @@ Mỗi lần bàn giao một dòng. Tag git ghi cột cuối.
 | Ngày | Chủ đề | File | Phiên bản | Loại | Nguồn ở Lab | Nghiệm thu / chốt | Tag |
 |---|---|---|---|---|---|---|---|
 | 2026-11-30 | admin-portal-revamp | `prototype/2026-11-30_vong-doi-tenant_mvp_v3.html` | v3 (bản sửa 30/11 14:19) | Nguyên mẫu HTML | `admin-portal-revamp/04-ui-ux/` | Đạt 30/11/2026 (biên bản v3 mục 7–10); còn 3 điểm chờ anh quyết ở mục 10.3 | `bg-2026-11-30-admin-portal-revamp` |
+| 2026-12-01 | admin-portal-revamp | `prototype/2026-12-01_tenant-va-phe-duyet_mvp_v5.html` | v5 (bản sửa 01/12 12:25) | Nguyên mẫu HTML | `admin-portal-revamp/04-ui-ux/` | Đạt 01/12/2026 (biên bản v5 mục 2, 7); anh duyệt mục 1–6, mục 7 chờ duyệt. Gồm cả nội dung v4 (hàng chờ, hộp chung PRD-C lát 1) | `bg-2026-12-01-admin-portal-revamp` |
