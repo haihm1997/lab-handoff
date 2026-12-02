@@ -449,6 +449,31 @@ table.lt td.c-desc{min-width:120px}
 .rm-i:hover,.rm-i:focus-visible{background:var(--surface-2)}
 .rm-i.danger{color:var(--err)}
 .lsize{display:flex;align-items:center;gap:6px;color:var(--text-2)}
+/* Lần sửa 01/12 — dropdown cân đối: một kiểu chung cho mọi dropdown của màn sản phẩm (không áp cho .psel của thanh nguyên mẫu).
+   Chữ cách mép trái 12 px, mũi tên (chevron 10 × 6, vẽ bằng gradient) cách mép phải 12 px, chừa 32 px bên phải; cao 34 px (trong form 38 px). */
+:root{
+  /* Lần sửa 01/12 — mũi tên bằng CSS thuần (không ảnh nhúng): hai nét chéo 45°, dày 1,6 px, mỗi nét một ô 5 × 6, ghép thành chevron 10 × 6; màu theo currentColor */
+  --dd-chev:linear-gradient(45deg,transparent calc(50% - .446px),currentColor calc(50% - .446px),currentColor calc(50% + 1.154px),transparent calc(50% + 1.154px)),
+            linear-gradient(135deg,transparent calc(50% - 1.154px),currentColor calc(50% - 1.154px),currentColor calc(50% + .446px),transparent calc(50% + .446px));
+}
+.qbar select,.lsize select,.who select,select.inp{-webkit-appearance:none;appearance:none;height:34px;min-height:34px;padding:0 32px 0 12px;border:1px solid var(--border-strong);border-radius:var(--r);background-color:var(--surface);background-image:var(--dd-chev);background-repeat:no-repeat;background-size:5px 6px,5px 6px;background-position:right 17px center,right 12px center;font-size:13px;line-height:normal;color:var(--text);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.inp{height:38px;min-height:38px;width:100%}
+.qbar select:hover,.lsize select:hover,.who select:hover,select.inp:hover{background-color:var(--surface-2)}
+.qbar select:focus,.lsize select:focus,.who select:focus,select.inp:focus{outline:none;box-shadow:var(--focus);border-color:var(--accent)}
+.qbar select.on{border-color:var(--accent);color:var(--accent);font-weight:600;background-color:var(--accent-soft)}
+.qbar select option,.qbar select optgroup{color:var(--text);font-weight:400}
+select.inp.has-err{border-color:var(--err)}
+.ldd{padding:0 32px 0 12px}
+.ldd::after{right:12px;top:50%;width:10px;height:6px;margin-top:-3px;border:0;transform:none;
+  background-image:var(--dd-chev);background-repeat:no-repeat;background-size:5px 6px,5px 6px;background-position:left center,right center}
+/* Thanh lọc hàng chờ: ô đều nhau, cách nhau 12 px, nhãn thẳng mép trái với ô */
+.qbar{gap:12px}
+.qbar label{gap:4px}
+.qbar label>span{padding:0;line-height:16px}
+.qbar select{width:160px}
+.qbar select[data-qf="type"],.qbar select[data-qf="cfgGrp"]{width:auto;min-width:160px;max-width:260px}
+.qbar input{height:34px;padding:0 12px}
+.qbar .grow{min-width:200px}
 </style>
 </head>
 <body>
@@ -609,7 +634,7 @@ function fmt(key, v){
   if(key==='status') return v;
   if(d.k==='bool') return v?'Bật':'Tắt';
   if(d.k==='num') return `${v} ${d.unit}`;
-  if(d.k==='jwks'){ if(!v) return ''; try{ return `Đã nạp · 1 khoá (${JSON.parse(v).keys[0].kid})`; }catch(e){ return 'Sai khuôn'; } }
+  if(d.k==='jwks'){ if(!v) return ''; try{ return `Đã nạp · 1 khoá (${JSON.parse(v).keys[0].kid})`; }catch(e){ return 'Sai định dạng'; } }
   if(d.k==='form'){ const a=Object.entries(v||{}).filter(([,m])=>m!=='none').map(([n,m])=>`${n} (${m==='req'?'Bắt buộc':'Tuỳ chọn'})`); return a.length?a.join(', '):'Chưa có trường nào'; }
   if(v===''||v==null) return d.empty||'';
   return String(v);
@@ -686,9 +711,9 @@ function seedLogActive(){
   return [
     {at:'25/11/2026 16:45', ev:'Rút', by:'nam', items:[{label:'Hạn access token', old:'15 phút', new:'60 phút'}], reason:'Gửi nhầm giá trị, sẽ gửi lại sau khi đối tác xác nhận.'},
     {at:'25/11/2026 16:20', ev:'Gửi đề nghị', by:'nam', items:[{label:'Hạn access token', old:'15 phút', new:'60 phút'}], reason:'Đối tác đề nghị kéo dài phiên.'},
-    {at:'22/11/2026 09:15', ev:'Duyệt', by:'lan', items:[{label:'Trạng thái', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện, đối tác đã nghiệm thu.'},
+    {at:'22/11/2026 09:15', ev:'Phê duyệt', by:'lan', items:[{label:'Trạng thái', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện, đối tác đã nghiệm thu.'},
     {at:'21/11/2026 14:00', ev:'Gửi đề nghị', by:'nam', items:[{label:'Trạng thái', old:'Mới tạo', new:'Hoạt động'}], reason:'Đối tác đã nghiệm thu.'},
-    {at:'21/11/2026 10:30', ev:'Duyệt', by:'lan', items:launchLogItems(), reason:REASON_CREATE},
+    {at:'21/11/2026 10:30', ev:'Phê duyệt', by:'lan', items:launchLogItems(), reason:REASON_CREATE},
     {at:'20/11/2026 09:02', ev:'Gửi đề nghị', by:'nam', items:launchLogItems(), reason:REASON_CREATE},
     {at:'20/11/2026 09:00', ev:'Tạo tenant', by:'nam', items:[{label:'Mã tenant',old:'',new:'cafe-demo'},{label:'Tên hiển thị',old:'',new:'Cafe Demo'},{label:'Kiểu danh tính',old:'',new:'Liên kết tài khoản'}], reason:REASON_CREATE}
   ];
@@ -738,7 +763,7 @@ const PRESETS = {
         S.carts.nam=[ci('android','cafedemo://android-v3'), ci('type','oneid'), ci('idrsKey',KEY2)];
         // sau khi anh Nam thêm vào giỏ, đề nghị của chị Lan đổi Deeplink Android được duyệt
         S.T.cfg.android='cafedemo://android-v2';
-        S.log.unshift({at:'27/11/2026 09:50', ev:'Duyệt', by:'nam', items:[{label:'Deeplink Android', old:'cafedemo://android', new:'cafedemo://android-v2'}], reason:'Đối tác đổi scheme Android.', submitter:'lan'});
+        S.log.unshift({at:'27/11/2026 09:50', ev:'Phê duyệt', by:'nam', items:[{label:'Deeplink Android', old:'cafedemo://android', new:'cafedemo://android-v2'}], reason:'Đối tác đổi scheme Android.', submitter:'lan'});
         S.tab='launch'; }, after(){ openSubmit(); }},
   B5:{g:'B', t:'Có đề nghị đang mở, giỏ vẫn thêm được', run(){
         PRESETS.B1.run();
@@ -752,7 +777,7 @@ const PRESETS = {
          else if(v==='link'){ S.T=tenantBase('active'); S.T.cfg.nhanLienKet=true; S.T.authom=true; S.log=seedLogActive(); }
          else if(v==='oneid'){ S.T=tenantBase('active'); S.T.cfg.type='oneid'; S.T.cfg.idrsKey=''; S.T.cfg.term=''; S.T.authom=true; S.log=seedLogActive(); }
          else { S.T=tenantBase('off'); S.T.off={at:'26/11/2026 17:05', by:'lan', submitter:'nam', reason:'Đối tác tạm dừng dịch vụ để nâng cấp hạ tầng.'}; S.log=seedLogActive();
-                S.log.unshift({at:'26/11/2026 17:05', ev:'Duyệt', by:'lan', items:[{label:'Trạng thái', old:'Hoạt động', new:'Ngưng sử dụng'}], reason:'Đối tác tạm dừng dịch vụ để nâng cấp hạ tầng.'}); }
+                S.log.unshift({at:'26/11/2026 17:05', ev:'Phê duyệt', by:'lan', items:[{label:'Trạng thái', old:'Hoạt động', new:'Ngưng sử dụng'}], reason:'Đối tác tạm dừng dịch vụ để nâng cấp hạ tầng.'}); }
        }},
   B7:{g:'B', t:'Chip điều kiện ở đầu trang', run(){ PRESETS.B6.run('new'); S.tab='experience'; }},
   B8:{g:'B', t:'Chấm điểm IDRS và form thu thập qua giỏ', run(){
@@ -866,7 +891,7 @@ const MSG = {
   dupDl:'Deeplink này đang thuộc tenant khác.',
   ecmp:'Không tìm thấy mã này trên ECMP. Kiểm tra lại mã.',
   https:'Địa chỉ phải bắt đầu bằng https:// và có tên miền.',
-  idrs:'Sai khuôn: cần JSON có mảng "keys".'
+  idrs:'Khoá không đúng định dạng: cần JSON có mảng "keys".'
 };
 /* Câu tooltip dùng chung cho tiêu đề section (M2, PRD-A B11.16) và tiêu đề nhóm tab Khởi chạy & kết nối (PRD-B B11.16) */
 const TIP = {
@@ -901,7 +926,7 @@ function formRowStatus(k, f){
 }
 /* Dùng ở thẻ Tình trạng của trang tenant (giữ từ v2) */
 function notesHtml(){
-  return `<div class="ck-sec"><div class="ck-sec-h"><span>Lưu ý — không chặn kích hoạt</span></div>
+  return `<div class="ck-sec"><div class="ck-sec-h"><span>Lưu ý · Không cần để kích hoạt</span></div>
    <div class="ck-row static"><span class="t">Khoá HMAC<span class="note">Do DevOps đặt</span></span><span class="st neutral">${I.miss}Chưa nạp</span></div>
    <div class="ck-row static"><span class="t">Chứng chỉ mTLS<span class="note">Do DevOps đặt</span></span><span class="st neutral">${I.miss}Chưa nạp</span></div></div>`;
 }
@@ -918,10 +943,10 @@ function sxState(s){
 function errShort(k){
   const m=S.E[k], l=LBL[k];
   if(m===MSG.dupDl) return `${l} trùng với tenant khác`;
-  if(m===MSG.dupCode) return `${l} trùng với tenant đã có`;
+  if(m===MSG.dupCode) return `${l} trùng với tenant khác`;
   if(m===MSG.fmtCode || m===MSG.https) return `${l} sai định dạng`;
   if(m===MSG.ecmp) return `${l} không có trên ECMP`;
-  if(m===MSG.idrs) return `${l} sai khuôn`;
+  if(m===MSG.idrs) return `${l} sai định dạng`;
   if(/^Nhập /.test(m)) return `Thiếu ${l}`;
   return `${l}: ${m}`;
 }
@@ -940,7 +965,7 @@ function sxHeadInner(s){
   const st=sxState(s), open=sxOpen(s.id);
   const stH = {
     ok:`<span class="st ok">${I.ok}Đủ</span>`,
-    miss:`<span class="st neutral">${I.miss}Còn thiếu ${st.n} mục để ${s.id==='s1'?'tạo':'kích hoạt'}</span>`,
+    miss:`<span class="st neutral">${I.miss}Còn thiếu ${st.n} ${s.id==='s1'?'mục để tạo':'điều kiện để kích hoạt'}</span>`,
     err:`<span class="st bad">${I.bad}${st.n} lỗi</span>`,
     none:`<span class="st neutral">${I.none}Chưa nhập</span>`
   }[st.k];
@@ -979,11 +1004,11 @@ function sxBody(s){
   if(s.id==='s3') h = `
     <div class="row2">${fld({k:'ios',t:'Deeplink iOS',need:1,mono:1,help:'Cần ít nhất một deeplink.'})}${fld({k:'android',t:'Deeplink Android',need:1,mono:1})}</div>
     ${fld({k:'host',t:'Mã host',need:1,mono:1})}
-    ${fld({k:'jwks',t:'Địa chỉ JWKS',need:1,mono:1,ph:'https://',help:'Chính sách tích hợp tự sinh khi JWKS được duyệt.',btn:{act:'check-jwks',t:'Kiểm tra JWKS'},after:`<div id="jwksRes">${jwksResHtml()}</div>`})}
+    ${fld({k:'jwks',t:'Địa chỉ JWKS',need:1,mono:1,ph:'https://',help:'Chính sách tích hợp được tạo tự động khi JWKS được duyệt.',btn:{act:'check-jwks',t:'Kiểm tra JWKS'},after:`<div id="jwksRes">${jwksResHtml()}</div>`})}
     ${fld({k:'tp',t:'Mã touchpoint ECMP',need:1,mono:1,help:'Kiểm trên ECMP khi bấm Tạo tenant.'})}
     ${link?fld({k:'term',t:'Mã điều khoản ECMP',need:1,mono:1,help:'Kiểm trên ECMP khi bấm Tạo tenant.'}):''}
     <details class="opt"><summary>Tuỳ chọn ECMP</summary>${fld({k:'cSSO',t:'Consent SSO',mono:1})}${fld({k:'cApp',t:'Consent gộp — app',mono:1})}${fld({k:'cOneid',t:'Consent gộp — OneID',mono:1})}</details>
-    <div class="note-sx"><div class="note-sx-h">Lưu ý — không chặn kích hoạt</div>
+    <div class="note-sx"><div class="note-sx-h">Lưu ý · Không cần để kích hoạt</div>
       <div class="ln"><span>Khoá HMAC <span class="muted">· Do DevOps đặt</span></span><span class="st neutral">${I.miss}Chưa nạp</span></div>
       <div class="ln"><span>Chứng chỉ mTLS <span class="muted">· Do DevOps đặt</span></span><span class="st neutral">${I.miss}Chưa nạp</span></div></div>`;
   if(s.id==='s4') h = `
@@ -993,7 +1018,7 @@ function sxBody(s){
   const foot = s.id==='s1'
     ? `<div class="sx-f"><span></span><button type="button" class="btn accent-o" data-act="sx-next" data-sx="s1">Tiếp tục</button></div>`
     : last
-    ? `<div class="sx-f"><span class="muted small">Kiểm tra lại các section rồi bấm Tạo tenant</span><button type="button" class="btn" data-act="sx-close" data-sx="${s.id}">Thu gọn</button></div>`
+    ? `<div class="sx-f"><span class="muted small">Kiểm tra lại các phần rồi bấm Tạo tenant.</span><button type="button" class="btn" data-act="sx-close" data-sx="${s.id}">Thu gọn</button></div>`
     : `<div class="sx-f"><span></span><div class="btns"><button type="button" class="btn accent-o" data-act="sx-next" data-sx="${s.id}">Tiếp tục</button></div></div>`;
   return h + foot;
 }
@@ -1003,13 +1028,13 @@ function idtBlock(){
   return `<section class="idt" aria-labelledby="lbl-type"><div class="idt-h" id="lbl-type">Kiểu danh tính <span class="req" aria-label="bắt buộc">*</span></div>
     <div class="choice" role="radiogroup" aria-labelledby="lbl-type">
       <label class="${link?'on':''}"><input type="radio" name="ftype" value="link" id="f-type-link" ${link?'checked':''}><div><b>Liên kết tài khoản</b><span>Khách giữ tài khoản ở app và liên kết với OneID. Cần thêm: khoá hộp IDRS, mã điều khoản ECMP.</span></div></label>
-      <label class="${!link?'on':''}"><input type="radio" name="ftype" value="oneid" id="f-type-oneid" ${!link?'checked':''}><div><b>Dùng danh tính OneID</b><span>App dùng thẳng tài khoản OneID, không cần liên kết. Không có section Liên kết &amp; IDRS.</span></div></label>
+      <label class="${!link?'on':''}"><input type="radio" name="ftype" value="oneid" id="f-type-oneid" ${!link?'checked':''}><div><b>Dùng danh tính OneID</b><span>App dùng thẳng tài khoản OneID, không cần liên kết. Không có phần Liên kết &amp; IDRS.</span></div></label>
     </div></section>`;
 }
 function viewCreate(){
   if(!S.open) S.open=['s1'];
   return `<div class="content"><div class="cw">
-  <div class="cw-head"><div><h1>Tạo tenant</h1><div class="muted small">Nhập section Thông tin tổng quan để tạo. Các ô "Cần để kích hoạt" có thể bổ sung sau.</div></div>
+  <div class="cw-head"><div><h1>Tạo tenant</h1><div class="muted small">Nhập phần Thông tin tổng quan để tạo tenant. Các mục có nhãn "Cần để kích hoạt" có thể bổ sung sau.</div></div>
 </div>
   ${idtBlock()}
   ${sxVisible().map(s=>`<section class="sx ${sxOpen(s.id)?'open':''}" id="sx-${s.id}">
@@ -1017,11 +1042,11 @@ function viewCreate(){
     <div class="sx-b" id="sxb-${s.id}" role="region" aria-labelledby="sxh-${s.id}" ${sxOpen(s.id)?'':'hidden'}>${sxBody(s)}</div></section>`).join('')}
   </div></div>
   <div class="actionbar"><div class="ab-in"><span class="sum" id="sumLine">${sumLine()}</span>
-    <div class="btns"><button type="button" class="btn" data-act="to-list">Hủy</button><button type="button" class="btn primary" data-act="create">Tạo tenant</button></div></div></div>`;
+    <div class="btns"><button type="button" class="btn" data-act="to-list">Huỷ</button><button type="button" class="btn primary" data-act="create">Tạo tenant</button></div></div></div>`;
 }
 function sumLine(){
   const n=missingCount(S.F);
-  return n ? `Tenant sẽ ở trạng thái Mới tạo · Còn thiếu ${n} mục để kích hoạt`
+  return n ? `Tenant sẽ ở trạng thái Mới tạo · Còn thiếu ${n} điều kiện để kích hoạt`
            : 'Tenant sẽ ở trạng thái Mới tạo · Đã nhập đủ thông tin để gửi kích hoạt sau khi cấu hình được duyệt';
 }
 /* Cập nhật đầu section + thanh đáy mà không vẽ lại ô (giữ focus khi gõ) */
@@ -1360,7 +1385,7 @@ function tabHistory(){
      <td class="small">${esc(r.reason||'')}</td></tr>
      <tr class="log-d" id="logd-${idx}" ${open?'':'hidden'}><td></td><td colspan="4">${logTable(r.items)}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
-const evCls = e => ({'Duyệt':'active','Từ chối':'err','Trả lại':'err','Huỷ':'err','Rút':'off','Gửi đề nghị':'wait','Tạo tenant':'new'}[e]||'');
+const evCls = e => ({'Phê duyệt':'active','Từ chối':'err','Trả lại':'err','Huỷ':'err','Rút':'off','Gửi đề nghị':'wait','Tạo tenant':'new'}[e]||'');
 
 /* =========================================================
    Modals
@@ -1421,7 +1446,7 @@ function validateEdit(k, v){
   const d=F[k];
   if(d.k==='url' && v && !reHttps.test(v)) return 'Địa chỉ phải bắt đầu bằng https:// và có tên miền.';
   if(d.k==='num' && (isNaN(v)||v<d.min||v>d.max)) return `Nhập số từ ${d.min} đến ${d.max}.`;
-  if(d.k==='jwks' && v && !idrsValid(v)) return 'Sai khuôn: cần JSON có mảng "keys".';
+  if(d.k==='jwks' && v && !idrsValid(v)) return 'Khoá không đúng định dạng: cần JSON có mảng "keys".';
   if(d.req && !v) return `Nhập ${d.l.toLowerCase()}.`;
   return '';
 }
@@ -1442,7 +1467,7 @@ function applyEdit(secId){
   keys.forEach(k=>{ const v=readInput(k), e=validateEdit(k,v); vals[k]=v;
     document.getElementById('ee-'+k).innerHTML = e?`<div class="err">${I.bad}<span>${esc(e)}</span></div>`:''; if(e) bad=true; });
   if(bad) return;
-  if(S.cartFail){ document.getElementById('editErr').innerHTML=`<div class="banner err" role="alert">${I.bad}<div class="grow">Chưa thêm được vào thay đổi. Thử lại.</div></div>`; return; }
+  if(S.cartFail){ document.getElementById('editErr').innerHTML=`<div class="banner err" role="alert">${I.bad}<div class="grow">Chưa lưu được thay đổi này. Thử lại.</div></div>`; return; }
   const c=cart(); let changed=0;
   keys.forEach(k=>{
     const i=c.findIndex(x=>x.key===k), eff=S.T.cfg[k];
@@ -1451,7 +1476,7 @@ function applyEdit(secId){
     else { c.push({key:k, base:clone(eff), val:clone(vals[k])}); changed++; }
   });
   closeModal(true);
-  if(!changed){ toast('Chưa có thay đổi nào.'); return; }
+  if(!changed){ toast('Chưa có thay đổi nào để gửi.'); return; }
   rerenderKeepScroll();
 }
 
@@ -1471,7 +1496,7 @@ function openSubmit(){
        <tr class="drop sub"><td colspan="4"><div class="note-line" style="color:var(--text-2)">${I.info}Không cần với kiểu Dùng danh tính OneID. Dòng này sẽ không được gửi.</div></td></tr>`;
     // Quy tắc 6: Hiện tại có dòng phụ "Lúc thêm vào thay đổi"; câu B11.8 và hai nút dưới hàng
     if(q6(it)) return `<tr class="flag"><td>${F[k].l}</td><td>${show(k,S.T.cfg[k])}<span class="was">Lúc thêm vào thay đổi: ${show(k,it.base)}</span></td><td>${show(k,it.val)}</td><td class="act"></td></tr>
-       <tr class="flag sub"><td colspan="4"><div class="note-line">${I.bad}Giá trị đang hiệu lực đã đổi sau khi anh thêm vào thay đổi. Kiểm tra lại trước khi gửi.</div>
+       <tr class="flag sub"><td colspan="4"><div class="note-line">${I.bad}Giá trị đang hiệu lực đã đổi sau khi anh sửa trường này. Kiểm tra lại trước khi gửi.</div>
        <div style="display:flex;gap:8px;margin-top:6px"><button class="btn sm" data-act="keep" data-k="${k}">Giữ giá trị mới</button><button class="btn sm danger" data-act="drop" data-k="${k}">Bỏ</button></div></td></tr>`;
     return `<tr class="${err?'rowerr':''}"><td>${F[k].l}</td><td>${show(k,S.T.cfg[k])}</td><td>${show(k,it.val)}${err?`<div class="err">${I.bad}<span>${esc(err)}</span><button type="button" class="btn link sm" data-act="fix-err" data-k="${k}">Sửa</button></div>`:''}</td><td class="act"><button class="btn link sm" data-act="drop" data-k="${k}">Bỏ</button></td></tr>`;
   });
@@ -1482,7 +1507,7 @@ function openSubmit(){
     <div class="m-b">
       ${blk?`<div class="banner warn" role="note">${I.info}<div class="grow">${MSG_BLOCK} <button class="btn link sm" data-act="open-prop">Xem đề nghị</button></div></div>`:''}
       ${S.sub.nochange?`<div class="banner err" role="alert">${I.bad}<div class="grow">Đề nghị chưa có thay đổi nào so với cấu hình đang hiệu lực.</div></div>`:''}
-      ${S.sub.ecmp?`<div class="banner err" role="alert">${I.bad}<div class="grow">Chưa gửi được vì không kết nối được ECMP. Thay đổi vẫn còn trong giỏ. Thử gửi lại sau.</div></div>`:''}
+      ${S.sub.ecmp?`<div class="banner err" role="alert">${I.bad}<div class="grow">Chưa gửi được vì không kết nối được ECMP. Thay đổi vẫn được giữ lại. Thử gửi lại sau.</div></div>`:''}
       ${risk?`<div class="note-box"><span class="pill err">Rủi ro cao</span> Đề nghị có thay đổi tham số chấm điểm IDRS.</div>`:''}
       <div class="grp">${chgTable(groups.map(s=>({l:s.l, badge:s.risk?' <span class="pill err">Rủi ro cao</span>':'', fields:c.filter(it=>s.f.includes(it.key)).map(it=>F[it.key].l), rows:rows(s)})), true)}</div>
       ${reasonField('Lý do','send')}
@@ -1551,10 +1576,10 @@ function sendActivate(){
 
 /* ---- Ngưng sử dụng (lý do bắt buộc, tối đa 300) ---- */
 function openSuspend(){
-  if(S.SP){ toast('Đã có một đề nghị ngưng sử dụng được tạo trước đó. Vui lòng kiểm tra Yêu cầu phê duyệt.'); return; }
-  const intro = (S.P?`<div class="banner warn" role="note">${I.bad}<div>Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi ngưng sử dụng được duyệt.</div></div>`:'') + `<p class="small" style="margin-top:0">Khi được duyệt, khách không mở được Mini App ${esc(S.T.cfg.name)}.</p>`;
+  if(S.SP){ toast('Tenant đã có một đề nghị ngưng sử dụng chờ duyệt. Xem trong Yêu cầu phê duyệt.'); return; }
+  const intro = (S.P?`<div class="banner warn" role="note">${I.bad}<div>Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt.</div></div>`:'') + `<p class="small" style="margin-top:0">Khi được duyệt, khách không mở được Mini App ${esc(S.T.cfg.name)}.</p>`;
   openReason({title:'Ngưng sử dụng tenant '+esc(S.T.cfg.name), sub:'Đề nghị ngưng sử dụng cần một người khác duyệt.', intro, label:'Lý do ngưng sử dụng', confirm:'Gửi đề nghị ngưng sử dụng', danger:true, mode:'send',
-    onOk:r=>{ S.SP={by:S.user, at:NOW, due:DUE7, left:'còn 7 ngày', reason:r, prev:S.T.status}; S.log.unshift({at:NOW, ev:'Gửi đề nghị', by:S.user, items:[{label:'Trạng thái', old:STATUS_TXT[S.T.status], new:'Ngưng sử dụng'}], reason:r}); rerenderKeepScroll(); toast('Đã gửi đề nghị ngưng sử dụng. Đề nghị có hiệu lực sau khi được duyệt.'); }});
+    onOk:r=>{ S.SP={by:S.user, at:NOW, due:DUE7, left:'còn 7 ngày', reason:r, prev:S.T.status}; S.log.unshift({at:NOW, ev:'Gửi đề nghị', by:S.user, items:[{label:'Trạng thái', old:STATUS_TXT[S.T.status], new:'Ngưng sử dụng'}], reason:r}); rerenderKeepScroll(); toast('Đã gửi đề nghị ngưng sử dụng. Tenant chuyển sang Ngưng sử dụng sau khi được duyệt.'); }});
 }
 const STATUS_TXT={new:'Mới tạo', active:'Hoạt động', off:'Ngưng sử dụng'};
 
@@ -1575,7 +1600,7 @@ function suspBlock(){
 }
 function approveSuspendCore(){
   const sp=S.SP, prev=STATUS_TXT[S.T.status];
-  S.log.unshift({at:NOW, ev:'Duyệt', by:S.user, submitter:sp.by, items:[{label:'Trạng thái', old:prev, new:'Ngưng sử dụng'}], reason:sp.reason});
+  S.log.unshift({at:NOW, ev:'Phê duyệt', by:S.user, submitter:sp.by, items:[{label:'Trạng thái', old:prev, new:'Ngưng sử dụng'}], reason:sp.reason});
   S.T.status='off'; S.T.off={at:NOW, by:S.user, submitter:sp.by, reason:sp.reason};
   let cancelled=null;
   if(S.P){
@@ -1628,10 +1653,10 @@ function m2Step(parts, open){
 }
 const STEPS=[
   ['Anh Nam mở trang Tạo tenant: khối Kiểu danh tính chọn sẵn "Liên kết tài khoản", chỉ section Thông tin tổng quan mở', ()=>{ runPreset('M2','a'); }],
-  ['Nhập section 1 rồi bấm Tiếp tục: section 1 thu lại kèm dòng tóm tắt, section Khởi chạy Mini App mở', ()=>{ m2Step([M2D.s1], ['s2']); }],
+  ['Nhập xong section 1 rồi bấm Tiếp tục: section 1 thu lại kèm dòng tóm tắt, section Khởi chạy Mini App mở', ()=>{ m2Step([M2D.s1], ['s2']); }],
   ['Nhập địa chỉ Mini App, bấm Tiếp tục: section Kết nối kỹ thuật mở', ()=>{ m2Step([M2D.s1,M2D.s2], ['s3']); }],
   ['Nhập deeplink Android, mã host, JWKS, mã touchpoint; chưa có mã điều khoản vẫn bấm "Tiếp tục": section Liên kết & IDRS mở', ()=>{ m2Step([M2D.s1,M2D.s2,M2D.s3], ['s4']); S.jwksRes='ok'; rerenderKeepScroll(); }],
-  ['Chưa có khoá IDRS: bấm Thu gọn ở section Liên kết & IDRS, kiểm lại 4 dòng tóm tắt; thanh đáy còn thiếu 2 mục', ()=>{ m2Step([M2D.s1,M2D.s2,M2D.s3], []); }],
+  ['Chưa có khoá IDRS: bấm Thu gọn ở section Liên kết & IDRS, kiểm lại 4 dòng tóm tắt; thanh đáy còn thiếu 2 điều kiện', ()=>{ m2Step([M2D.s1,M2D.s2,M2D.s3], []); }],
   ['Bấm Tạo tenant: tenant Mới tạo, đề nghị gộp Cấu hình khởi chạy Chờ duyệt', ()=>{ if(S.screen!=='M2') m2Step([M2D.s1,M2D.s2,M2D.s3], []); doCreate(); }],
   ['Mở tab Khởi chạy & kết nối: thấy trạng thái từng nhóm, khớp chip', ()=>{ view('nam','launch'); }],
   ['Đổi sang chị Lan, mở đề nghị gộp', ()=>{ view('lan','overview'); openProposal(); }],
@@ -1651,7 +1676,7 @@ const STEPS=[
   ['Gửi đề nghị', ()=>{ ensure(openSubmit,'Bật nhận liên kết theo lịch mở với đối tác.'); sendCart(); }],
   ['Chị Lan mở đề nghị, bấm Trả lại, nhập lý do', ()=>{ view('lan','overview'); openProposal(); document.querySelector('[data-act=return]').click(); fillReason('Cần xác nhận ngày mở liên kết với đối tác trước khi bật.'); }],
   ['Xác nhận Trả lại: anh Nam thấy đề nghị Bị trả lại', ()=>{ if(!document.getElementById('mReason')){ openProposal(); document.querySelector('[data-act=return]').click(); fillReason('Cần xác nhận ngày mở liên kết với đối tác trước khi bật.'); } MH.ok(); }],
-  ['Anh Nam bấm "Mở lại để sửa": nội dung đề nghị về giỏ', ()=>{ if(!document.querySelector('[data-act=reopen]')) openProposal(); document.querySelector('[data-act=reopen]').click(); }],
+  ['Anh Nam bấm "Mở lại để sửa": nội dung đề nghị vào danh sách thay đổi chưa gửi', ()=>{ if(!document.querySelector('[data-act=reopen]')) openProposal(); document.querySelector('[data-act=reopen]').click(); }],
   ['Mở hộp gửi lại, nhập lý do', ()=>{ S.sub={reason:'',errs:{},ecmp:false}; openSubmit(); fillReason('Đối tác xác nhận mở liên kết từ 01/12/2026.'); }],
   ['Gửi lại: cùng đề nghị chuyển Chờ duyệt', ()=>{ ensure(openSubmit,'Đối tác xác nhận mở liên kết từ 01/12/2026.'); sendCart(); }],
   ['Chị Lan Phê duyệt: Nhận liên kết bật, chip biến mất', ()=>{ view('lan','overview'); approve(); }],
@@ -1910,28 +1935,28 @@ const uname2 = u => u==='sys' ? 'Hệ thống' : uname(u);
 /* Dữ liệu hàng chờ mẫu (đầu vào mục 2). q1 là đề nghị thật của Cafe Demo (S.P) khi có */
 const H = (ev, by, at, reason) => reason ? {ev, by, at, reason} : {ev, by, at};
 function seedQ(){ return [
-  {id:'q2', card:'activate', tgt:{name:'Shop Demo', code:'shop-demo'}, by:'nam', at:'25/11/2026 11:00', due:'02/12/2026 11:00', status:'pending', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đối tác đã nghiệm thu trên môi trường thử.', hist:[H('Gửi','nam','25/11/2026 11:00')]},
-  {id:'q3', card:'config', tgt:{name:'Book Demo', code:'book-demo'}, by:'lan', at:'01/12/2026 08:30', due:'08/12/2026 08:30', status:'pending', items:[{key:'android', old:'shopdemo://android', new:'shopdemo://android-v2'}], reason:'Đối tác đổi scheme Android.', hist:[H('Gửi','lan','01/12/2026 08:30')]},
-  {id:'q4', card:'content', tgt:{name:'Cafe Demo', code:'cafe-demo'}, by:'hoa', at:'29/11/2026 16:00', due:'06/12/2026 16:00', status:'pending', items:null, reason:'Phát hành bản nội dung tháng 12.', hist:[H('Gửi','hoa','29/11/2026 16:00')]},
-  {id:'q5', card:'suspend', tgt:{name:'Trà Demo', code:'tra-demo'}, by:'nam', at:'30/11/2026 14:00', due:'07/12/2026 14:00', status:'pending', items:null, prevTxt:'Hoạt động', reason:'Đối tác dừng hợp tác từ tháng 12.', hist:[H('Gửi','nam','30/11/2026 14:00')]},
-  {id:'q6', card:'config', tgt:{name:'Trà Demo', code:'tra-demo'}, by:'lan', at:'28/11/2026 10:00', due:'05/12/2026 10:00', status:'returned', items:[{key:'mini', old:'https://mini.trademo.example', new:'https://mini2.trademo.example'}], reason:'Đối tác chuyển Mini App sang tên miền mới.', ret:{by:'binh', at:'29/11/2026 09:00', reason:'Tên miền mới chưa được kiểm tra bảo mật.'}, hist:[H('Gửi','lan','28/11/2026 10:00'), H('Trả lại','binh','29/11/2026 09:00','Tên miền mới chưa được kiểm tra bảo mật.')]},
-  {id:'q7', card:'sys', tgt:{name:'Thông số hệ thống', code:''}, by:'binh', at:'30/11/2026 15:00', due:'07/12/2026 15:00', status:'pending', items:[{label:'Thời gian chờ xác thực', old:'60 giây', new:'90 giây', grp:'Thông số hệ thống'}], reason:'Giảm lỗi hết giờ khi mạng chậm.', hist:[H('Gửi','binh','30/11/2026 15:00')]},
-  {id:'q8', card:'config', tgt:{name:'Shop Demo', code:'shop-demo'}, by:'nam', at:'20/11/2026 09:00', due:'27/11/2026 09:00', status:'expired', items:[{key:'tp', old:'TP-SHOP-DEMO', new:'TP-SHOP-DEMO-2'}], reason:'Đổi mã touchpoint theo hợp đồng mới.', hist:[H('Gửi','nam','20/11/2026 09:00'), H('Hết hạn','sys','27/11/2026 09:00')]},
-  {id:'q9', card:'activate', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'binh', at:'26/11/2026 10:00', due:'03/12/2026 10:00', status:'approved', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện kích hoạt.', hist:[H('Gửi','binh','26/11/2026 10:00'), H('Phê duyệt','lan','26/11/2026 15:00')]},
-  {id:'q10', card:'config', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'nam', at:'24/11/2026 09:00', due:'01/12/2026 09:00', status:'rejected', items:[{key:'atTtl', old:15, new:60}], reason:'Đối tác muốn phiên dài hơn.', hist:[H('Gửi','nam','24/11/2026 09:00'), H('Từ chối','lan','24/11/2026 14:00','Hạn 60 phút vượt mức an toàn đã thống nhất.')]},
-  {id:'q11', card:'config', tgt:{name:'Phở Demo', code:'pho-demo'}, by:'lan', at:'27/11/2026 13:00', due:'04/12/2026 13:00', status:'withdrawn', items:[{key:'miniDesc', old:'Phở nóng mỗi ngày', new:'Phở nóng giao tận nơi'}], reason:'Cập nhật mô tả theo chiến dịch.', hist:[H('Gửi','lan','27/11/2026 13:00'), H('Rút','lan','27/11/2026 16:00','Chiến dịch lùi sang tháng sau.')]},
-  {id:'q12', card:'activate', tgt:{name:'Phở Demo', code:'pho-demo'}, by:'nam', at:'23/11/2026 09:00', due:'30/11/2026 09:00', status:'cancelled', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện kích hoạt.', hist:[H('Gửi','nam','23/11/2026 09:00'), H('Huỷ','sys','24/11/2026 10:00', MSG_CANCEL)]}
+  {id:'q2', card:'activate', tgt:{name:'Shop Demo', code:'shop-demo'}, by:'nam', at:'25/11/2026 11:00', due:'02/12/2026 11:00', status:'pending', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đối tác đã nghiệm thu trên môi trường thử.', hist:[H('Gửi đề nghị','nam','25/11/2026 11:00')]},
+  {id:'q3', card:'config', tgt:{name:'Book Demo', code:'book-demo'}, by:'lan', at:'01/12/2026 08:30', due:'08/12/2026 08:30', status:'pending', items:[{key:'android', old:'shopdemo://android', new:'shopdemo://android-v2'}], reason:'Đối tác đổi scheme Android.', hist:[H('Gửi đề nghị','lan','01/12/2026 08:30')]},
+  {id:'q4', card:'content', tgt:{name:'Cafe Demo', code:'cafe-demo'}, by:'hoa', at:'29/11/2026 16:00', due:'06/12/2026 16:00', status:'pending', items:null, reason:'Phát hành bản nội dung tháng 12.', hist:[H('Gửi đề nghị','hoa','29/11/2026 16:00')]},
+  {id:'q5', card:'suspend', tgt:{name:'Trà Demo', code:'tra-demo'}, by:'nam', at:'30/11/2026 14:00', due:'07/12/2026 14:00', status:'pending', items:null, prevTxt:'Hoạt động', reason:'Đối tác dừng hợp tác từ tháng 12.', hist:[H('Gửi đề nghị','nam','30/11/2026 14:00')]},
+  {id:'q6', card:'config', tgt:{name:'Trà Demo', code:'tra-demo'}, by:'lan', at:'28/11/2026 10:00', due:'05/12/2026 10:00', status:'returned', items:[{key:'mini', old:'https://mini.trademo.example', new:'https://mini2.trademo.example'}], reason:'Đối tác chuyển Mini App sang tên miền mới.', ret:{by:'binh', at:'29/11/2026 09:00', reason:'Tên miền mới chưa được kiểm tra bảo mật.'}, hist:[H('Gửi đề nghị','lan','28/11/2026 10:00'), H('Trả lại','binh','29/11/2026 09:00','Tên miền mới chưa được kiểm tra bảo mật.')]},
+  {id:'q7', card:'sys', tgt:{name:'Thông số hệ thống', code:''}, by:'binh', at:'30/11/2026 15:00', due:'07/12/2026 15:00', status:'pending', items:[{label:'Thời gian chờ xác thực', old:'60 giây', new:'90 giây', grp:'Thông số hệ thống'}], reason:'Giảm lỗi hết giờ khi mạng chậm.', hist:[H('Gửi đề nghị','binh','30/11/2026 15:00')]},
+  {id:'q8', card:'config', tgt:{name:'Shop Demo', code:'shop-demo'}, by:'nam', at:'20/11/2026 09:00', due:'27/11/2026 09:00', status:'expired', items:[{key:'tp', old:'TP-SHOP-DEMO', new:'TP-SHOP-DEMO-2'}], reason:'Đổi mã touchpoint theo hợp đồng mới.', hist:[H('Gửi đề nghị','nam','20/11/2026 09:00'), H('Hết hạn','sys','27/11/2026 09:00')]},
+  {id:'q9', card:'activate', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'binh', at:'26/11/2026 10:00', due:'03/12/2026 10:00', status:'approved', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện kích hoạt.', hist:[H('Gửi đề nghị','binh','26/11/2026 10:00'), H('Phê duyệt','lan','26/11/2026 15:00')]},
+  {id:'q10', card:'config', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'nam', at:'24/11/2026 09:00', due:'01/12/2026 09:00', status:'rejected', items:[{key:'atTtl', old:15, new:60}], reason:'Đối tác muốn phiên dài hơn.', hist:[H('Gửi đề nghị','nam','24/11/2026 09:00'), H('Từ chối','lan','24/11/2026 14:00','Hạn 60 phút vượt mức an toàn đã thống nhất.')]},
+  {id:'q11', card:'config', tgt:{name:'Phở Demo', code:'pho-demo'}, by:'lan', at:'27/11/2026 13:00', due:'04/12/2026 13:00', status:'withdrawn', items:[{key:'miniDesc', old:'Phở nóng mỗi ngày', new:'Phở nóng giao tận nơi'}], reason:'Cập nhật mô tả theo chiến dịch.', hist:[H('Gửi đề nghị','lan','27/11/2026 13:00'), H('Rút','lan','27/11/2026 16:00','Chiến dịch lùi sang tháng sau.')]},
+  {id:'q12', card:'activate', tgt:{name:'Phở Demo', code:'pho-demo'}, by:'nam', at:'23/11/2026 09:00', due:'30/11/2026 09:00', status:'cancelled', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện kích hoạt.', hist:[H('Gửi đề nghị','nam','23/11/2026 09:00'), H('Huỷ','sys','24/11/2026 10:00', MSG_CANCEL)]}
 ];}
 function q1Live(){
   return {kind:'config', status:'pending', by:'nam', at:'30/11/2026 09:00', due:'07/12/2026 09:00',
     reason:'Đối tác đổi khoá hộp IDRS, nâng ngưỡng chấm điểm và kéo dài phiên.',
     items:[{key:'idrsKey', old:KEY1, new:KEY2}, {key:'scoreThreshold', old:80, new:85}, {key:'atTtl', old:15, new:30}],
-    hist:[H('Gửi','nam','30/11/2026 09:00')]};
+    hist:[H('Gửi đề nghị','nam','30/11/2026 09:00')]};
 }
 const blankQf = () => ({grp:'', type:'', cfgGrp:'', status:'', risk:'', from:'', to:'', q:''});
 
 /* Đề nghị thật của Cafe Demo (S.P, S.SP của v3) đọc qua cùng một khuôn */
-function phist(p){ if(!p.hist) p.hist=[H('Gửi', p.by, p.at)]; return p.hist; }
+function phist(p){ if(!p.hist) p.hist=[H('Gửi đề nghị', p.by, p.at)]; return p.hist; }
 function liveReq(w){
   if(!S.T) return null;
   const tgt={name:S.T.cfg.name, code:S.T.code, cafe:true};
@@ -1949,7 +1974,7 @@ const canDecide = (r, u=S.user) => eff(r)==='pending' && r.by!==u && ROLE[u]===C
 const hasApproveRole = u => Object.values(CARDS).some(c=>c.approve===ROLE[u]);
 const pendingFor = u => allReqs().filter(r=>canDecide(r,u));
 const openOthers = r => allReqs().filter(x=>x.id!==r.id && CARDS[x.card].grp==='Tenant' && x.tgt.code===r.tgt.code && ['pending','returned'].includes(eff(x)));
-/* Nhóm cấu hình bị đổi: tên nhóm tab Khởi chạy & kết nối, tên mục tab Trải nghiệm khách */
+/* Nhóm cấu hình thay đổi: tên nhóm tab Khởi chạy & kết nối, tên mục tab Trải nghiệm khách */
 function cfgGroupOf(key){ const s=secOf(key); if(!s) return ''; if(s.tab==='launch'){ const g=LGROUPS.find(g=>g.secs.includes(s.id)); return g?g.l:s.l; } return s.l; }
 const CFG_GROUPS = () => [...LGROUPS.filter(g=>g.secs.some(id=>secById(id).f)).map(g=>g.l), ...SECTIONS.filter(s=>s.tab==='experience').map(s=>s.l)];
 
@@ -2008,16 +2033,18 @@ function viewQueue(){
   const grps=[...new Set(Object.values(CARDS).map(c=>c.grp))];
   const types=Object.entries(CARDS).filter(([,c])=>!f.grp || c.grp===f.grp);
   const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
+  /* Lần sửa 01/12: dropdown lọc mang .on khi đang lọc và title là lựa chọn đang hiện (chữ dài bị cắt "…") */
+  const qsel=(k,pairs)=>{ const cur=f[k]||'', hit=pairs.find(x=>x[0]===cur)||pairs[0]; return `<select data-qf="${k}" class="${cur?'on':''}" title="${esc(hit[1])}">${pairs.map(([v,l])=>opt(v,l,cur)).join('')}</select>`; };
   const bar=`<div class="qbar">
-    <label><span>Nhóm</span><select data-qf="grp">${opt('','Tất cả',f.grp)}${grps.map(g=>opt(g,g,f.grp)).join('')}</select></label>
-    <label><span>Loại</span><select data-qf="type">${opt('','Tất cả',f.type)}${types.map(([k,c])=>opt(k,c.type,f.type)).join('')}</select></label>
-    ${f.type && CARDS[f.type].scale ? `<label><span>Nhóm cấu hình bị đổi</span><select data-qf="cfgGrp">${opt('','Tất cả',f.cfgGrp)}${CFG_GROUPS().map(g=>opt(g,g,f.cfgGrp)).join('')}</select></label>` : ''}
-    <label><span>Trạng thái</span><select data-qf="status">${opt('','Tất cả',f.status)}${Object.entries(ST_L).map(([k,l])=>opt(k,l,f.status)).join('')}</select></label>
-    <label><span>Rủi ro</span><select data-qf="risk">${opt('','Tất cả',f.risk)}${opt('high','Rủi ro cao',f.risk)}</select></label>
+    <label><span>Nhóm</span>${qsel('grp',[['','Tất cả'],...grps.map(g=>[g,g])])}</label>
+    <label><span>Loại</span>${qsel('type',[['','Tất cả'],...types.map(([k,c])=>[k,c.type])])}</label>
+    ${f.type && CARDS[f.type].scale ? `<label><span>Nhóm cấu hình thay đổi</span>${qsel('cfgGrp',[['','Tất cả'],...CFG_GROUPS().map(g=>[g,g])])}</label>` : ''}
+    <label><span>Trạng thái</span>${qsel('status',[['','Tất cả'],...Object.entries(ST_L)])}</label>
+    <label><span>Rủi ro</span>${qsel('risk',[['','Tất cả'],['high','Rủi ro cao']])}</label>
     <label><span>Gửi từ ngày</span><input type="date" data-qf="from" value="${esc(f.from)}"></label>
     <label><span>Đến ngày</span><input type="date" data-qf="to" value="${esc(f.to)}"></label>
     <label class="grow"><span>Tìm</span><input type="search" data-qf="q" value="${esc(f.q)}" placeholder="Tên, mã tenant hoặc người gửi" autocomplete="off"></label>
-    <label><span>Sắp xếp</span><select id="qSort">${SORTS.map(([k,l])=>opt(k,l,S.qSort[S.qTab])).join('')}</select></label></div>`;
+    <label><span>Sắp xếp</span><select id="qSort" title="${esc((SORTS.find(x=>x[0]===S.qSort[S.qTab])||SORTS[0])[1])}">${SORTS.map(([k,l])=>opt(k,l,S.qSort[S.qTab])).join('')}</select></label></div>`;
   const body = rows.length ? rows.map(r=>{ const c=CARDS[r.card], st=eff(r);
     return `<tr class="q-row" data-act="q-open" data-id="${r.id}">
       <td>${isRisk(r)?riskPill():''}</td><td>${esc(c.grp)}</td><td>${esc(c.type)}</td>
@@ -2061,7 +2088,7 @@ function reqBlock(r){
   }
   if(b==='cancel'){
     const o=openOthers(r);
-    return `${o.length?`<div class="banner warn" role="note">${I.bad}<div>Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi ngưng sử dụng được duyệt.
+    return `${o.length?`<div class="banner warn" role="note">${I.bad}<div>Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt.
       ${o.map(x=>`<div class="small" style="margin-top:2px">${CARDS[x.card].type} của ${uname(x.by)} · gửi lúc ${fT(x.at)} · ${ST_L[eff(x)]}</div>`).join('')}</div></div>`:''}
       <p class="small" style="margin:0">Khi được duyệt, khách không mở được Mini App ${esc(r.tgt.name)}.</p>`;
   }
@@ -2076,10 +2103,10 @@ function openReq(id, o={}){
   const r=resolveReq(id); if(!r){ toast('Không có đề nghị đang mở.'); return; }
   const c=CARDS[r.card], stt=eff(r), me=S.user, mine=r.by===me;
   const rm = stt==='pending' ? remain(r.due) : null;
-  const conflict = o.conflict ? `<div class="banner err" role="alert">${I.bad}<div class="grow">Đề nghị này đã được ${esc(o.conflict.name)} xử lý lúc ${o.conflict.time}. Quyết định của anh chưa được ghi.
+  const conflict = o.conflict ? `<div class="banner err" role="alert">${I.bad}<div class="grow">Đề nghị này đã được ${esc(o.conflict.name)} xử lý lúc ${o.conflict.time}. Quyết định của anh không được ghi nhận.
       ${o.conflict.reason?`<label class="lbl" for="rqKeep" style="margin:8px 0 4px">Lý do</label><textarea id="rqKeep" class="inp" rows="2" readonly>${esc(o.conflict.reason)}</textarea>`:''}</div></div>` : '';
-  const retTop = mine && stt==='returned' && r.ret ? `<div class="banner warn" role="note">${I.info}<div class="grow"><b>Lý do trả lại</b><div>${esc(r.ret.reason)}</div><div style="margin-top:4px">Đề nghị cần sửa. Bấm Mở lại để sửa để đưa nội dung về giỏ, sửa rồi gửi lại.</div></div></div>` : '';
-  const selfNote = mine ? `<div class="note-box">${I.info} Anh là người gửi đề nghị này nên không duyệt được. Người khác cùng vai trò sẽ duyệt.</div>` : '';
+  const retTop = mine && stt==='returned' && r.ret ? `<div class="banner warn" role="note">${I.info}<div class="grow"><b>Lý do trả lại</b><div>${esc(r.ret.reason)}</div><div style="margin-top:4px">Đề nghị bị trả lại và cần sửa. Bấm nút Mở lại để sửa, chỉnh nội dung rồi gửi lại.</div></div></div>` : '';
+  const selfNote = mine ? `<div class="note-box">${I.info} Anh là người gửi đề nghị này nên không duyệt được. Người khác có quyền duyệt sẽ xử lý.</div>` : '';
   const headBox = `<div class="rq-head">
     <div class="rq-tgt"><span><b>${esc(r.tgt.name)}</b>${r.tgt.code?` <span class="mono">(${esc(r.tgt.code)})</span>`:''}</span><button class="btn sm" data-act="q-source" data-id="${r.id}">Mở trong trang nguồn</button></div>
     <div class="rq-pills">${stPill(stt)}${isRisk(r)?riskPill():''}</div>
@@ -2112,7 +2139,7 @@ function openSuspendProp(){ openReq('qsp'); }
 
 /* ---------- Quyết định ---------- */
 function impactTxt(r){
-  if(CARDS[r.card].risk==='high' && r.card==='suspend'){ const n=openOthers(r).length; return `${r.tgt.name} sẽ ngừng hoạt động với khách.${n?` ${n} đề nghị đang mở sẽ bị huỷ.`:''}`; }
+  if(CARDS[r.card].risk==='high' && r.card==='suspend'){ const n=openOthers(r).length; return `Khách sẽ không mở được Mini App ${r.tgt.name}.${n?' Đề nghị đang chờ xử lý của tenant sẽ bị huỷ.':''}`; }
   return `Tham số chấm điểm mới áp dụng ngay cho mọi lượt chấm điểm của ${r.tgt.name}.`;
 }
 function doApprove(id, from='box'){
@@ -2131,7 +2158,7 @@ function approveCore(by=S.user, at=NOW){
   const p=S.P;
   if(p.kind==='activate') S.T.status='active';
   else p.items.forEach(i=>S.T.cfg[i.key]=clone(i.new));
-  S.log.unshift({at, ev:'Duyệt', by, submitter:p.by, items:p.kind==='activate'?[{label:'Trạng thái',old:'Mới tạo',new:'Hoạt động'}]:p.items.map(i=>({label:F[i.key].l, old:fmt(i.key,i.old), new:fmt(i.key,i.new)})), reason:p.reason});
+  S.log.unshift({at, ev:'Phê duyệt', by, submitter:p.by, items:p.kind==='activate'?[{label:'Trạng thái',old:'Mới tạo',new:'Hoạt động'}]:p.items.map(i=>({label:F[i.key].l, old:fmt(i.key,i.old), new:fmt(i.key,i.new)})), reason:p.reason});
   S.P=null; return p;
 }
 function approve(){ doApprove('q1','box'); }
@@ -2146,7 +2173,7 @@ function applyApprove(id){
     r.status='approved'; r.hist.push(H('Phê duyệt',S.user,NOW));
     const tt=tenantByCode(r.tgt.code);
     if(tt){ if(r.card==='activate') tt.status='active'; else if(r.card==='suspend') tt.status='off'; else (r.items||[]).forEach(i=>{ if(i.key) tt.cfg[i.key]=clone(i.new); });
-      tt.log.unshift({at:NOW, ev:'Duyệt', by:S.user, submitter:r.by, items:[], reason:r.reason}); }
+      tt.log.unshift({at:NOW, ev:'Phê duyệt', by:S.user, submitter:r.by, items:[], reason:r.reason}); }
   }
   closeModal(true); rerenderKeepScroll(); toast(MSG_APPROVED);
 }
@@ -2182,7 +2209,7 @@ function applyReasoned(id, act, reason){
 }
 function showConflict(id, reason){
   const r=resolveReq(id); if(!r) return;
-  const last=[...histOf(r)].reverse().find(h=>h.ev!=='Gửi' && h.ev!=='Gửi lại') || {by:'sys', at:NOW};
+  const last=[...histOf(r)].reverse().find(h=>h.ev!=='Gửi đề nghị' && h.ev!=='Gửi lại') || {by:'sys', at:NOW};
   closeModal(true); rerenderKeepScroll();
   openReq(r.id, {conflict:{name:shortName(last.by), time:hhmm(last.at), reason}});
 }
@@ -2225,7 +2252,7 @@ const C_PRESETS = {
   C2:{g:'C', t:'Hàng chờ, chị Lan, tab Của tôi / Tất cả', vars:[['a','(a) Của tôi'],['b','(b) Tất cả']], run(v){ cBase('lan'); S.qTab=v==='a'?'mine':'all'; }},
   C3:{g:'C', t:'Hạn còn lại', vars:[['a','(a) 10:00 01/12'],['b','(b) 12:00 01/12'],['c','(c) 11:00 02/12']],
       run(v){ cBase('lan'); S.clock = v==='b' ? '01/12/2026 12:00' : v==='c' ? '02/12/2026 11:00' : NOW; if(v==='c') S.qTab='all'; }},
-  C4:{g:'C', t:'Lọc', vars:[['a','(a) Nhóm Tenant'],['b','(b) Trạng thái Bị trả lại'],['c','(c) Nhóm cấu hình bị đổi']],
+  C4:{g:'C', t:'Lọc', vars:[['a','(a) Nhóm Tenant'],['b','(b) Trạng thái Bị trả lại'],['c','(c) Nhóm cấu hình thay đổi']],
       run(v){ cBase('lan'); if(v==='a') S.qf.grp='Tenant'; if(v==='b'){ S.qTab='all'; S.qf.status='returned'; } if(v==='c'){ S.qTab='all'; S.qf.grp='Tenant'; S.qf.type='config'; S.qf.cfgGrp='Liên kết & IDRS'; } }},
   C5:{g:'C', t:'Chị Hoa, tab Chờ duyệt trống', run(){ cBase('hoa'); }},
   C6:{g:'C', t:'Hộp chi tiết Đề nghị cấu hình Cafe Demo, chị Lan', run(){ cBase('lan'); }, after(){ openReq('q1'); }},
@@ -2240,8 +2267,8 @@ const C_PRESETS = {
       const why='Ngưỡng chấm điểm 85 cần đối tác xác nhận bằng văn bản.';
       S.P.status='returned'; S.P.ret={by:'lan', at:'01/12/2026 09:30', reason:why}; S.P.hist.push(H('Trả lại','lan','01/12/2026 09:30',why)); S.qTab='mine'; }},
   C13:{g:'C', t:'Hai người cùng xử lý', run(){ cBase('lan'); }, after(){ openReq('q1'); }},
-  C14:{g:'C', t:'Lịch sử Gửi · Trả lại · Gửi lại', run(){ cBase('lan');
-      S.P.hist=[H('Gửi','nam','30/11/2026 09:00'), H('Trả lại','lan','30/11/2026 15:00','Cần bổ sung khoá IDRS bản mới nhất.'), H('Gửi lại','nam','01/12/2026 08:00')]; }, after(){ openReq('q1'); }},
+  C14:{g:'C', t:'Lịch sử Gửi đề nghị · Trả lại · Gửi lại', run(){ cBase('lan');
+      S.P.hist=[H('Gửi đề nghị','nam','30/11/2026 09:00'), H('Trả lại','lan','30/11/2026 15:00','Cần bổ sung khoá IDRS bản mới nhất.'), H('Gửi lại','nam','01/12/2026 08:00')]; }, after(){ openReq('q1'); }},
   C15:{g:'C', t:'Hàng chờ không tải được', run(){ cBase('lan'); S.qErr=true; }}
 };
 Object.assign(PRESETS, C_PRESETS);
@@ -2296,7 +2323,7 @@ function bindTenant(t){
 function reqFromV3(t, p, card){
   S.qN=(S.qN||0)+1;
   return {id:`n${S.qN}`, card, tgt:{name:t.cfg.name, code:t.code}, by:p.by, at:p.at, due:p.due, status:'pending',
-    items: card==='suspend' ? null : p.items, prevTxt:STATUS_TXT[p.prev||t.status], reason:p.reason, hist:[H('Gửi', p.by, p.at)]};
+    items: card==='suspend' ? null : p.items, prevTxt:STATUS_TXT[p.prev||t.status], reason:p.reason, hist:[H('Gửi đề nghị', p.by, p.at)]};
 }
 function unbindTenant(){
   const b=S.bound; if(!b) return;
