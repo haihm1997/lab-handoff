@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-C Yêu cầu phê duyệt (mã liên quan theo ảnh chụp: SCREEN-044, FR-032, US-049, BR-014)"
-phien_ban: v1.0
+phien_ban: v1.1
 ngay: 2026-12-02
 nguoi_chot: Hoàng Hải
-trang_thai: Đã chốt ở Lab (anh Hải chốt 02/12/2026)
-anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); quét QC chỉ đọc ngày 28/11/2026; enhancement yêu cầu phê duyệt (bước 1–4 chốt 27–30/11/2026); gói PRD-A v0.12 và PRD-B v0.8 (30/11/2026); TRANG-THAI mục 5 (luật dùng chung S1–S14, 30/11/2026)"
+trang_thai: Đã chốt ở Lab (v1.0 lát 1 anh Hải chốt 02/12/2026; v1.1 thêm lát 2, anh Hải giao chốt 02/12/2026, kiểm lại sau)
+anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); quét QC chỉ đọc ngày 28/11/2026; enhancement yêu cầu phê duyệt (bước 1–4 chốt 27–30/11/2026); gói PRD-A v0.12 và PRD-B v0.8 (30/11/2026); TRANG-THAI mục 5 (luật dùng chung S1–S14, 30/11/2026); lát 2: kiểm QC 02/12/2026 và gói PRD-D Ca xung đột v0.1 (02/12/2026)"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
 ban_nhap_goc: "admin-portal-revamp/03-prd/2026-11-30_yeu-cau-phe-duyet_goi-de-xuat_NHAP.md"
 ---
 
@@ -21,7 +21,7 @@ ban_nhap_goc: "admin-portal-revamp/03-prd/2026-11-30_yeu-cau-phe-duyet_goi-de-xu
 - **Phương án anh chốt (PA1):** một **bảng thẻ loại đề nghị** do gói này giữ. Mỗi PRD tính năng tự quyết dòng của loại mình, nhưng ghi vào bảng này. Một vòng đời, một bộ chữ trạng thái. Một khung hộp chi tiết có khe cho khối đặc thù, kèm nút "Mở trong trang nguồn". Một hàng chờ cho mọi loại, kể cả đề nghị của ca.
 - **Chia hai lát:**
   - **Lát 1:** hàng chờ, hộp chung, sắp xếp, lọc, xác nhận Rủi ro cao cho đề nghị tenant và phát hành nội dung.
-  - **Lát 2:** đề nghị của ca, quyền xem và che dữ liệu khách, tách duyệt khỏi thi hành.
+  - **Lát 2:** đề nghị của ca, quyền xem và che dữ liệu khách, tách duyệt khỏi thi hành. Làm cùng PRD-D Ca xung đột (v0.7, 02/12): vai trò gửi và duyệt đã thấy trên QC; thêm trạng thái thi hành "Đã thay thế"; che dữ liệu theo trang ca; kiểu Chặn không có thi hành kỹ thuật (quyết định 19–22).
 - **KPI chính:** thời gian từ gửi tới quyết định; tỉ lệ đề nghị quá hạn; tỉ lệ đề nghị Rủi ro cao được xử lý trước hạn 24 giờ. Baseline `[CHƯA CÓ]` (sản phẩm mới).
 - **Khả thi có điều kiện**, với 3 điều kiện:
   - DPO xác nhận cách che dữ liệu khách trong đề nghị của ca.
@@ -40,7 +40,7 @@ ban_nhap_goc: "admin-portal-revamp/03-prd/2026-11-30_yeu-cau-phe-duyet_goi-de-xu
 | S5 Luật lý do | Mở rộng | Một mẫu hộp lý do cho Trả lại, Từ chối, Rút (Quy tắc 6) |
 | S8 Khối "Đề nghị đang mở" | Kế thừa | Nút Xem mở hộp chi tiết chung |
 | S9 Hộp duyệt | **Sở hữu** | Thành Quy tắc 5. Bảng Trường · Hiện tại · Mới giữ nguyên |
-| S10 Nhật ký | Mở rộng | Thêm sự kiện "Thi hành lỗi", "Thử lại thi hành" cho loại có thi hành (lát 2) |
+| S10 Nhật ký | Mở rộng | Thêm sự kiện "Thi hành lỗi", "Thử lại thi hành", "Đã áp dụng", "Thay thế" cho loại có thi hành (lát 2) |
 | S12 Hướng thiết kế | Kế thừa | — |
 | S6, S7, S11, S13, S14 | Không chạm | — |
 
@@ -135,6 +135,10 @@ Tham khảo sản phẩm tương tự theo hiểu biết chung, chưa tra lại 
 | 16 | 30/11/2026 | "Mở trong trang nguồn" mở tab trình duyệt mới; hàng chờ và hộp giữ nguyên | Anh Hải chốt theo đề xuất |
 | 17 | 01/12/2026 | Cột "Quy mô" ghi "N thay đổi" cho mọi loại có bảng thay đổi theo trường (Cấu hình khởi chạy, Đề nghị cấu hình, Thông số hệ thống); Kích hoạt, Ngưng sử dụng, Phát hành nội dung để trống | Phê duyệt nằm trên dòng, người duyệt cần biết quy mô trước khi bấm. Anh Hải chốt theo đề xuất sau nghiệm thu MVP v4 |
 | 18 | 02/12/2026 | Câu chữ B11 chốt theo đợt rà câu chữ chung (B11.5, 11.8, 11.10, 11.13, 11.15, 11.21 sửa; thêm 11.22–11.29 từ câu nguyên mẫu v4 tự đặt). Bộ lọc "Nhóm cấu hình bị đổi" đổi tên thành "Nhóm cấu hình thay đổi". Lịch sử đề nghị ghi "Gửi đề nghị" thay "Gửi". Câu tác động Ngưng sử dụng không đếm số đề nghị (mỗi tenant tối đa 1 đề nghị cấu hình hoặc Kích hoạt đang mở) | Anh Hải giao rà câu chữ 02/12 |
+| 19 | 02/12/2026 | Đề nghị của ca: người gửi là Xử lý ca đang phụ trách ca; người duyệt là Duyệt ca, khác người gửi. Vai trò Duyệt ca không gửi đề nghị của ca | Đã thấy trên QC 02/12 (đăng nhập giả lập từng vai trò). BR-014 vẫn đối chiếu ở công ty (C1 mục 1) |
+| 20 | 02/12/2026 | Trạng thái thi hành thêm "Đã thay thế": đề nghị Đã duyệt · Thi hành lỗi bị thay bằng đề nghị khác của cùng ca. Không Thử lại được nữa. Bộ chữ trạng thái đề nghị (7 chữ) không đổi | PRD-D quyết định 4. Đặt ở lớp thi hành để không đổi vòng đời chung |
+| 21 | 02/12/2026 | Che dữ liệu trong hộp đề nghị của ca theo trang ca: tên che bớt; SĐT giữ 2 số đầu và 2 số cuối; căn cước giữ 4 số cuối (thay "3 số cuối"). Khối tóm tắt ca chỉ hiện app liên quan tới xung đột; không có "Xem mọi ứng dụng" trong hộp | QC 02/12; PRD-D quyết định 6 |
+| 22 | 02/12/2026 | Cột "Thi hành" của thẻ ca theo kiểu: Tách, Gộp có thi hành; Chặn không có (hiệu lực khi Phê duyệt); Rút số, Gỡ chặn `[ĐỐI CHIẾU]`. Phê duyệt kiểu không có thi hành dùng câu "Đã phê duyệt. Thay đổi đã có hiệu lực." | QC 02/12 (ca Chặn đóng ngay khi duyệt, không chuyển kỹ thuật) |
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
@@ -167,7 +171,14 @@ Tham khảo sản phẩm tương tự theo hiểu biết chung, chưa tra lại 
 
 - **Câu chữ đã duyệt (02/12/2026):** MVP v5 `2026-12-01_tenant-va-phe-duyet_mvp_v5.html` đã áp toàn bộ câu B11 của gói (biên bản v5 mục 10, Đạt 02/12/2026): mọi câu cũ đã thay, 76 màn dựng sẵn và chạy trọn luồng 60 bước không lỗi.
 
-**Chưa chứng minh:** bảng 11 tham số IDRS trong hộp (X1); trang nguồn của tenant khác và của nội dung (nguyên mẫu chỉ có trang Cafe Demo); lát 2 (đề nghị của ca, thi hành) làm cùng Ca xung đột.
+**MVP v6 lát 2** (`2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html`, nghiệm thu Đạt 02/12/2026):
+- Thẻ ca trong bảng thẻ: Tách, Gộp (Rủi ro cao, có thi hành), Chặn tài khoản ứng dụng (thường, không có thi hành), Rút số, Gỡ chặn (khai báo, chưa có dữ liệu).
+- Đề nghị của ca chỉ hiện với Xử lý ca, Duyệt ca: vai trò khác không thấy dòng, nhóm, loại trong bộ lọc, số đếm và tab của họ giữ nguyên như v5. Dòng ghi "Ca xung đột · <kiểu> · ca <mã>", không có app, SĐT, tên khách.
+- Hộp chi tiết có khối "Tóm tắt ca": tài khoản che như trang ca (SĐT 2 số đầu, 2 số cuối; căn cước 4 số cuối), chỉ app liên quan, bằng chứng, mã việc. Mỗi lần mở hộp ghi nhật ký truy cập.
+- Phê duyệt Tách, Gộp qua hộp xác nhận Rủi ro cao, rồi "Đã phê duyệt. Hệ thống đang thi hành."; Chặn áp ngay. Huy hiệu thi hành cạnh "Đã duyệt": Đang thi hành, Đã áp dụng, Thi hành lỗi (kèm câu B11.15 và "Thử lại thi hành" cho Duyệt ca), Đã thay thế (không còn Thử lại). Lịch sử có "Thi hành lỗi", "Thử lại thi hành", "Đã áp dụng", "Thay thế".
+- Trang ca không còn nút duyệt (PRD-D).
+
+**Chưa chứng minh:** bảng 11 tham số IDRS trong hộp (X1); trang nguồn của tenant khác và của nội dung (nguyên mẫu chỉ có trang Cafe Demo).
 
 ## B. Nháp gần solution brief (khung v0.2)
 
@@ -332,9 +343,10 @@ stateDiagram-v2
 | Tenant | Kích hoạt | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Phê duyệt · Từ chối | Thường | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Checklist chặng 1 lúc gửi và lúc mở hộp | Như trên | PRD-A quyết định 21 |
 | Tenant | Ngưng sử dụng | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Phê duyệt · Từ chối | **Cao** (quyết định 15) | 7 ngày [ĐỐI CHIẾU] | Không (ngoại lệ); tối đa 1 chờ duyệt | — | Không | Danh sách đề nghị đang mở sẽ bị huỷ | Như trên | PRD-A quyết định 14, 23, 24 |
 | Nội dung | Phát hành nội dung Mini App | Bản nội dung của tenant | Quản trị nội dung | Quản trị nội dung | Phê duyệt · Trả lại · Từ chối [PRD-E2 xác nhận] | Thường | 7 ngày [ĐỐI CHIẾU] | Không | `[CHƯA CÓ]` (X2, PRD-E2) | Không [ĐỐI CHIẾU] | So sánh bản đang chạy và bản mới `[scheduled PRD-E2]` | Như trên | PRD-A quyết định 20; UD-21 |
-| Ca xung đột | Tách | Ca | Xử lý ca [ĐỐI CHIẾU] | Duyệt ca | Phê duyệt · Trả lại · Từ chối | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Tóm tắt ca: loại ca, tài khoản liên quan (che dữ liệu), bằng chứng | Chỉ Xử lý ca, Duyệt ca | Quyết định 2, 6, 10 |
-| Ca xung đột | Gộp | Ca | Xử lý ca [ĐỐI CHIẾU] | Duyệt ca | Phê duyệt · Trả lại · Từ chối | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên |
-| Ca xung đột | Rút số; Chặn; Gỡ chặn | Ca | Xử lý ca [ĐỐI CHIẾU] | Duyệt ca | Phê duyệt · Trả lại · Từ chối | Thường (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên; danh sách loại `[ĐỐI CHIẾU]` |
+| Ca xung đột | Tách | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Tóm tắt ca: loại ca, tài khoản liên quan (che dữ liệu, chỉ app liên quan tới xung đột), bằng chứng, mã việc cho kỹ thuật | Chỉ Xử lý ca, Duyệt ca | Quyết định 2, 6, 10, 19, 21 |
+| Ca xung đột | Gộp | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên |
+| Ca xung đột | Chặn tài khoản ứng dụng | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | Thường (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Không (quyết định 22) | Như trên, không có mã việc | Chỉ Xử lý ca, Duyệt ca | Quyết định 19, 22 |
+| Ca xung đột | Rút số; Gỡ chặn | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | Thường (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | `[ĐỐI CHIẾU]` | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên; danh sách kiểu theo loại ca `[ĐỐI CHIẾU]` |
 | Cấu hình dùng chung | Các loại hiện có ngoài tenant (bảng dưới) | Theo loại | Giữ hiện trạng | Giữ hiện trạng | Giữ hiện trạng, đổi nhãn theo Quy tắc 2, 5 | Giữ hiện trạng | Giữ hiện trạng | Không | Không | Giữ hiện trạng | Bảng Trường · Hiện tại · Mới | Giữ hiện trạng | Điền ở công ty (C1) |
 
 - **20 loại đang có trên QC** (ảnh chụp 28/11/2026) ứng với bảng thẻ như sau. Đây là đề xuất của em, đối chiếu ở công ty:
@@ -353,7 +365,8 @@ stateDiagram-v2
 **Quy tắc 2 — Vòng đời và bộ chữ trạng thái**
 - Phát biểu:
   - Mọi loại dùng một vòng đời (B4). Bộ chữ trạng thái dùng **giống nhau** ở bộ lọc, huy hiệu dòng, đầu hộp, khối "Đề nghị đang mở" và Nhật ký: Chờ duyệt · Bị trả lại · Đã duyệt · Bị từ chối · Đã rút · Đã hết hạn · Đã huỷ.
-  - Loại có thi hành (thẻ cột Thi hành = Có) mang thêm **trạng thái thi hành** khi đã duyệt: Đang thi hành · Đã áp dụng · Thi hành lỗi. Trạng thái thi hành hiện thành huy hiệu thứ hai, cạnh "Đã duyệt". Không có trạng thái thi hành khi đề nghị chưa được duyệt.
+  - Loại có thi hành (thẻ cột Thi hành = Có) mang thêm **trạng thái thi hành** khi đã duyệt: Đang thi hành · Đã áp dụng · Thi hành lỗi · Đã thay thế. Trạng thái thi hành hiện thành huy hiệu thứ hai, cạnh "Đã duyệt". Không có trạng thái thi hành khi đề nghị chưa được duyệt.
+  - "Đã thay thế": chỉ đi từ Thi hành lỗi, khi người phụ trách ca gửi đề nghị khác cho cùng ca (quyết định 20; PRD-D Quy tắc 1). Là trạng thái cuối; không Thử lại được.
   - Chuyển bị cấm:
     - Đề nghị đã đóng (Đã duyệt, Bị từ chối, Đã rút, Đã hết hạn, Đã huỷ) không mở lại được.
     - Bị trả lại không chuyển thẳng sang Đã duyệt; phải gửi lại thành Chờ duyệt.
@@ -480,12 +493,12 @@ stateDiagram-v2
   - Trong hộp, khối tóm tắt ca:
     - mã OneID của các tài khoản liên quan;
     - tên che bớt;
-    - số điện thoại và căn cước che một phần, theo cách trang ca đang dùng `[ĐỐI CHIẾU]`; chưa có quy ước thì chỉ hiện 3 số cuối;
-    - app;
+    - số điện thoại giữ 2 số đầu và 2 số cuối, căn cước giữ 4 số cuối, như trang ca (quyết định 21; QC 02/12);
+    - app liên quan tới xung đột (PRD-D Quy tắc 7); không có "Xem mọi ứng dụng" trong hộp;
     - mức xác thực.
   - Muốn xem đầy đủ thì "Mở trong trang nguồn", theo quyền của trang ca (PRD-D).
-  - Mỗi lần mở hộp đề nghị của ca ghi một dòng nhật ký truy cập: người, thời điểm, đề nghị. Nơi lưu và thời gian lưu: `[ĐỐI CHIẾU]`.
-  - Người duyệt phải khác người gửi. Vai trò duyệt (Duyệt ca) có thể khác vai trò gửi (Xử lý ca) `[ĐỐI CHIẾU]` BR-014.
+  - Mỗi lần mở hộp đề nghị của ca ghi một dòng nhật ký truy cập: người, thời điểm, đề nghị. Mở trang ca cũng ghi (PRD-D Quy tắc 7). Nơi lưu và thời gian lưu: `[ĐỐI CHIẾU]`.
+  - Người duyệt phải khác người gửi. Vai trò duyệt (Duyệt ca) khác vai trò gửi (Xử lý ca), như đã thấy trên QC 02/12 (quyết định 19); `[ĐỐI CHIẾU]` BR-014.
 - Nguồn gốc: quyết định 2, 10; checklist A3.
 - Kịch bản: B10.6.1, B10.6.2, B10.6.6.
 
@@ -494,7 +507,9 @@ stateDiagram-v2
   - Với thẻ có thi hành, người duyệt chỉ bấm Phê duyệt. Đề nghị chuyển Đã duyệt, hệ thống tự thi hành, trạng thái thi hành là Đang thi hành.
   - Thi hành xong → Đã áp dụng. Thi hành không thành → Thi hành lỗi, kèm câu nghiệp vụ về lý do (không có mã lỗi kỹ thuật) và nút "Thử lại thi hành".
   - "Thử lại thi hành": người có vai trò Duyệt ca bấm được, không cần là người đã duyệt (quyết định 13). Mỗi lần bấm ghi sự kiện "Thử lại thi hành" vào lịch sử. Thử lại không làm hai lần thao tác đã thành `[ĐỐI CHIẾU]`. Giới hạn số lần thử lại: `[CHƯA CÓ]`.
-  - Trang ca không còn nút duyệt. Trang ca hiện trạng thái đề nghị và thi hành, kèm Xem mở hộp này (X7).
+  - Thi hành lỗi do dữ liệu: người phụ trách ca bấm "Gửi đề nghị khác" trên trang ca; đề nghị cũ chuyển "Đã thay thế", hộp của nó không còn "Thử lại thi hành"; lịch sử thêm sự kiện "Thay thế" (quyết định 20).
+  - Kiểu không có thi hành (thẻ cột Thi hành = Không, ví dụ Chặn): Phê duyệt là có hiệu lực, không có trạng thái thi hành, câu B11.9 dòng đầu (quyết định 22).
+  - Trang ca không còn nút duyệt. Trang ca hiện trạng thái đề nghị và thi hành, kèm Xem mở hộp này (X7). Vòng đời ca, nút trên trang ca, Thử lại trên trang ca: gói PRD-D Quy tắc 1, 4.
 - Nguồn gốc: quyết định 6, 13; giải E12, E13.
 - Kịch bản: B10.6.3–B10.6.5.
 
@@ -507,7 +522,7 @@ stateDiagram-v2
 | Gửi đề nghị nhóm Tenant | Có | Không | Không | Không |
 | Duyệt đề nghị nhóm Tenant (không phải của mình) | Có | Không | Không | Không |
 | Gửi / duyệt phát hành nội dung | Không | Có (người duyệt khác người gửi) | Không | Không |
-| Gửi đề nghị của ca | Không | Không | Có [ĐỐI CHIẾU] | [ĐỐI CHIẾU] |
+| Gửi đề nghị của ca | Không | Không | Có (người phụ trách ca; QC 02/12) | Không (QC 02/12) [ĐỐI CHIẾU] |
 | Duyệt đề nghị của ca (không phải của mình) | Không | Không | Không | Có |
 | Thử lại thi hành | Không | Không | Không | Có |
 | Rút đề nghị | Chỉ người gửi, khi Chờ duyệt hoặc Bị trả lại | | | |
@@ -629,12 +644,15 @@ Dữ liệu mẫu (giả):
 | # | Nhãn | Bối cảnh | Hành động | Kết quả |
 |---|---|---|---|---|
 | 10.6.1 | Happy | (e) Chờ duyệt | Chị Mai (Duyệt ca) mở tab Chờ duyệt | Có (e); dòng ghi "Ca xung đột · Tách · ca 1024", không có tên app hay số điện thoại |
-| 10.6.2 | Happy | Như trên | Chị Mai mở hộp (e) | Khối tóm tắt ca: số điện thoại "•••••••678", căn cước "•••••••••789"; nhật ký truy cập thêm 1 dòng (chị Mai, thời điểm, (e)) |
+| 10.6.2 | Happy | Như trên | Chị Mai mở hộp (e) | Khối tóm tắt ca: số điện thoại "09******78", căn cước "********3789"; chỉ app liên quan tới xung đột, không có "Xem mọi ứng dụng"; nhật ký truy cập thêm 1 dòng (chị Mai, thời điểm, (e)) |
 | 10.6.3 | Happy | Như trên | Chị Mai Phê duyệt (Rủi ro cao, quyết định 15), xác nhận | (e) Đã duyệt · Đang thi hành; sau đó Đã duyệt · Đã áp dụng. Trang ca 1024 hiện cùng trạng thái, không có nút duyệt |
 | 10.6.4 | Error | Thi hành (e) không thành | Xem hộp | Đã duyệt · Thi hành lỗi; câu B11.15; nút "Thử lại thi hành" |
 | 10.6.5 | Alt | Như 10.6.4, chị Mai nghỉ | Anh Đức (Duyệt ca) bấm Thử lại thi hành | Đang thi hành → Đã áp dụng; lịch sử ghi "Thử lại thi hành · Đức" |
 | 10.6.6 | Error | Chị Lan (Cấu hình hệ thống) mở tab Tất cả, lọc Nhóm | Xem danh sách | Không có nhóm Ca xung đột; không có dòng (e) |
 | 10.6.7 | Happy | (e) Chờ duyệt | Chị Mai bấm Từ chối, lý do 20 ký tự | (e) Bị từ chối; không có trạng thái thi hành |
+| 10.6.8 | Alt | (e) Đã duyệt · Thi hành lỗi; anh Tuấn gửi đề nghị Gộp cho cùng ca từ trang ca (PRD-D B10.5.3) | Chị Mai mở hộp (e) | Huy hiệu "Đã duyệt" · "Đã thay thế"; không có "Thử lại thi hành"; lịch sử có "Thay thế"; tab Chờ duyệt có đề nghị Gộp mới |
+| 10.6.9 | Alt | Đề nghị Chặn tài khoản ứng dụng của ca 1025, anh Tuấn gửi | Chị Mai Phê duyệt trên dòng | Áp ngay, không hộp xác nhận; câu "Đã phê duyệt. Thay đổi đã có hiệu lực."; không có trạng thái thi hành |
+| 10.6.10 | Error | (e) Chờ duyệt | Anh Tuấn (người gửi, Xử lý ca) mở tab Chờ duyệt | Không có (e); tab Của tôi có (e), chân hộp chỉ "Rút" và câu B11.5 |
 
 ### B11. Câu chữ hiển thị (đã duyệt 02/12/2026)
 
@@ -642,7 +660,7 @@ Dữ liệu mẫu (giả):
 |---|---|---|---|
 | 11.1 | Tab, ô sắp xếp | Tab "Chờ duyệt" · "Của tôi" · "Tất cả". Sắp xếp: "Ưu tiên (rủi ro, hạn)" · "Hạn gần nhất trước" · "Mới nhất trước" · "Cũ nhất trước" | 10.1.1, 10.2.1 |
 | 11.2 | Tab Chờ duyệt trống | "Không có đề nghị nào chờ anh duyệt." | 10.1.4 |
-| 11.3 | Trạng thái | "Chờ duyệt" · "Bị trả lại" · "Đã duyệt" · "Bị từ chối" · "Đã rút" · "Đã hết hạn" · "Đã huỷ". Thi hành: "Đang thi hành" · "Đã áp dụng" · "Thi hành lỗi" | 10.2.3 |
+| 11.3 | Trạng thái | "Chờ duyệt" · "Bị trả lại" · "Đã duyệt" · "Bị từ chối" · "Đã rút" · "Đã hết hạn" · "Đã huỷ". Thi hành: "Đang thi hành" · "Đã áp dụng" · "Thi hành lỗi" · "Đã thay thế" | 10.2.3, 10.6.8 |
 | 11.4 | Hạn | "Còn N ngày" · "Còn N giờ" · tooltip "Hết hạn HH:mm dd/mm/yyyy" | 10.2.4 |
 | 11.5 | Người gửi xem đề nghị của mình | "Anh là người gửi đề nghị này nên không duyệt được. Người khác có quyền duyệt sẽ xử lý." | 10.3.3 |
 | 11.6 | Tiêu đề hộp lý do | "Trả lại đề nghị" · "Từ chối đề nghị" · "Rút đề nghị"; nhãn "Lý do"; bộ đếm "N/1000"; gợi ý "Tối thiểu 10 ký tự" | 10.4.3, 10.4.4 |
@@ -663,12 +681,12 @@ Dữ liệu mẫu (giả):
 | 11.21 | Khối đặc thù của Ngưng sử dụng trong hộp | "Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt." (cùng câu hộp gửi, PRD-A B11.11) · mỗi đề nghị sẽ huỷ một dòng "<loại> của <người gửi> · gửi lúc <thời điểm> · <trạng thái>" | 10.4.8 |
 | 11.22 | Tiêu đề màn, đường dẫn | "Yêu cầu phê duyệt" · "Việc cần xử lý › Yêu cầu phê duyệt" | 10.1.1 |
 | 11.23 | Nhãn bộ lọc | "Nhóm" · "Loại" · "Nhóm cấu hình thay đổi" · "Trạng thái" · "Rủi ro" · "Gửi từ ngày" · "Đến ngày" · "Tìm" · "Sắp xếp"; lựa chọn rỗng "Tất cả" | 10.2.1, 10.2.2 |
-| 11.24 | Ô tìm | "Tên, mã tenant hoặc người gửi". Lát 2 có tìm theo mã ca thì đổi thành "Tên, mã tenant, mã ca hoặc người gửi" | 10.2.5 |
+| 11.24 | Ô tìm | Lát 1: "Tên, mã tenant hoặc người gửi". Lát 2 (người có vai trò ca): "Tên, mã tenant, mã ca hoặc người gửi" | 10.2.5 |
 | 11.25 | Tiêu đề cột hàng chờ | "Nhóm" · "Loại" · "Đối tượng" · "Quy mô" · "Người gửi" · "Gửi lúc" · "Hạn" · "Trạng thái" · "Hành động" | 10.1.1 |
 | 11.26 | Phân trang | "N đề nghị" · "Trang trước" · "Trang N/M" · "Trang sau" | — |
 | 11.27 | Nhãn trong hộp | "Người gửi" · "Gửi lúc" · "Hết hạn" · "Lý do gửi" · "Thay đổi" · "Lịch sử đề nghị" · "Đóng" | 10.3.1 |
 | 11.28 | Khối checklist trong hộp Kích hoạt | "Chặng 1 · Đủ để kích hoạt N/N Đạt" | 10.3.4 |
-| 11.29 | Tên sự kiện lịch sử | "Gửi đề nghị" · "Trả lại" · "Gửi lại" · "Rút" · "Phê duyệt" · "Từ chối" · "Hết hạn" · "Huỷ"; lát 2 thêm "Thi hành lỗi" · "Thử lại thi hành" · "Đã áp dụng". Trùng tên với cột Sự kiện của Nhật ký trang tenant (PRD-B B11.29) | 10.3.6 |
+| 11.29 | Tên sự kiện lịch sử | "Gửi đề nghị" · "Trả lại" · "Gửi lại" · "Rút" · "Phê duyệt" · "Từ chối" · "Hết hạn" · "Huỷ"; lát 2 thêm "Thi hành lỗi" · "Thử lại thi hành" · "Đã áp dụng" · "Thay thế". Trùng tên với cột Sự kiện của Nhật ký trang tenant (PRD-B B11.29) | 10.3.6 |
 
 Câu chữ đã duyệt 02/12/2026 (rà câu chữ chung A, B, C, E1; `04-ui-ux/2026-12-02_ra-cau-chu_ket-qua.md`). Xưng hô "anh" theo quy ước portal [ĐỐI CHIẾU].
 
@@ -747,11 +765,11 @@ GLOSS hiện có cho các từ này: `[ĐỐI CHIẾU]`.
 
 | # | Điều gói đang giả định | Theo ảnh chụp ngày | Kiểm ở đâu | Nếu khác thì ảnh hưởng mục nào |
 |---|---|---|---|---|
-| 1 | BR-014 cho phép vai trò duyệt khác vai trò gửi (Xử lý ca gửi, Duyệt ca duyệt) | 27/11 | Repo (BR-014, US-042) | Quy tắc 1 dòng ca, Quy tắc 10 |
+| 1 | BR-014 cho phép vai trò duyệt khác vai trò gửi (Xử lý ca gửi, Duyệt ca duyệt) — QC 02/12 đã thấy đúng như vậy | 02/12 | Repo (BR-014, US-042) | Quy tắc 1 dòng ca, Quy tắc 10 |
 | 2 | 20 loại đề nghị hiện có ứng với bảng thẻ như Quy tắc 1; nhóm của Tham số theo app và ba loại AuthOM | 28/11 | Repo, Confluence | Quy tắc 1, bộ lọc |
 | 3 | Hạn chờ duyệt 7 ngày cho mọi loại; hạn của đề nghị ca | 28/11 | Repo | Quy tắc 1 cột Hạn, B10.2.4 |
-| 4 | Danh sách loại đề nghị của ca (Tách, Gộp, Rút số, Chặn, Gỡ chặn) | 27/11 | Repo (US-042), QC | Quy tắc 1 |
-| 5 | Cách che số điện thoại, căn cước ở trang ca hiện có | 28/11 | QC, repo | Quy tắc 10 |
+| 4 | Danh sách kiểu đề nghị theo loại ca (QC 02/12: Tách, Gộp cho ca "Số ở OneID này, căn cước ở OneID khác"; "Chặn tài khoản ứng dụng" cho ca Gắn nhầm theo báo cáo); kiểu nào có thi hành kỹ thuật | 02/12 | Repo (US-042), QC | Quy tắc 1, quyết định 22 |
+| 5 | Cách che số điện thoại, căn cước (QC 02/12: SĐT 2 số đầu, 2 số cuối; căn cước 4 số cuối) | 02/12 | Repo | Quy tắc 10, quyết định 21 |
 | 6 | Nơi ghi và thời gian lưu nhật ký truy cập | — | Kiến trúc sư | Quy tắc 10, B9 |
 | 7 | Thi hành đề nghị ca gọi lại an toàn | — | Đội OneID Core | Quy tắc 11 |
 | 8 | Phát hành nội dung có bước thi hành riêng không | 27/11 | Repo (AC-079) | Quy tắc 1 dòng Nội dung |
@@ -767,7 +785,7 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 | # | Câu hỏi | Hỏi ai | Chặn gì |
 |---|---|---|---|
 | 1 | Loại đề nghị đang khai báo ở đâu trong backend; khai báo tập trung được không | Tech lead | Điều kiện khả thi 2 |
-| 2 | Hiện đề nghị của ca trên hàng chờ chung với quyền xem riêng, che dữ liệu, nhật ký truy cập có đủ theo Luật 91/2025/QH15, NĐ 356/2025/NĐ-CP không | DPO / Legal | Lát 2 |
+| 2 | Hiện đề nghị của ca trên hàng chờ chung với quyền xem riêng (chỉ Xử lý ca, Duyệt ca), dòng không có dữ liệu khách, hộp che dữ liệu (SĐT 2 số đầu, 2 số cuối; căn cước 4 số cuối; tên che), chỉ app liên quan tới xung đột, nhật ký truy cập mỗi lần mở hộp: có đủ theo Luật 91/2025/QH15, NĐ 356/2025/NĐ-CP và nguyên tắc số 5 của BRD không? (Câu cho trang ca: gói PRD-D C3 câu 1) | DPO / Legal | Lát 2 |
 | 3 | Thử lại thi hành có an toàn, giới hạn số lần | Đội OneID Core | Lát 2 |
 | 4 | Đo KPI ở đâu | Đội dữ liệu | B3 |
 
@@ -785,7 +803,7 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 - [x] Phần A có vấn đề gốc, ≥ 2 phương án, checklist, phản biện 5 góc, kết luận khả thi
 - [x] KPI có công thức, nguồn đo, và ghi rõ đã đo được chưa
 - [x] Mỗi tính năng Must có ≥ 1 kịch bản Happy và kịch bản Error cho đầu vào sai
-- [x] A5 mô tả đủ những gì nguyên mẫu chứng minh (lát 1 ở MVP v4, v5, câu chữ đã duyệt 02/12/2026; lát 2 chưa có nguyên mẫu)
+- [x] A5 mô tả đủ những gì nguyên mẫu chứng minh (lát 1 ở MVP v4, v5, câu chữ đã duyệt 02/12/2026; lát 2 ở MVP v6, nghiệm thu Đạt 02/12/2026)
 - [x] Không còn "chờ SA / chờ ECMP" trong kịch bản; chỗ đó nằm ở B15 hoặc C3
 - [x] File tự đứng được: không "như đã bàn", sơ đồ mermaid, không nhúng ảnh
 
