@@ -3222,7 +3222,7 @@ const B11 = {
   risk:'Bản này đổi chữ ở màn khách đồng ý chia sẻ dữ liệu. Anh kiểm kỹ trước khi phê duyệt.',
   reuse:(n,m)=>`App đang có Bản #${n} chưa gửi. Dùng lại Bản #${m} sẽ đưa Bản #${n} vào lưu trữ.`, replace:'Thay bản nháp',
   cancel2:'Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng.', backDraft:n=>`Bản #${n} đã trở về bản nháp.`,
-  same:'Bản này giống bản đang chạy, không có gì để phát hành.',
+  same:'Bản này giống bản đang chạy. Chưa có thay đổi nào để gửi duyệt.',
   susp:'Tenant đang có đề nghị chờ xử lý. Các đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt.'
 };
 const MSG_B1117 = B11.susp;
@@ -3549,10 +3549,10 @@ function openCtSend(){
 }
 function ctSubmit(code, n, reason){
   const v=ctVer(code,n); let msg;
-  if(v.st==='returned' && v.req && getReq(v.req)){ const r=getReq(v.req); r.status='pending'; r.due=addDays(CT_NOW,7); r.ret=null; v.st='pending'; r.hist.push(H('Gửi lại',S.user,CT_NOW,reason)); msg=`Đã gửi lại Bản #${n} để duyệt.`; }
+  if(v.st==='returned' && v.req && getReq(v.req)){ const r=getReq(v.req); r.status='pending'; r.due=addDays(CT_NOW,7); r.ret=null; v.st='pending'; r.hist.push(H('Gửi lại',S.user,CT_NOW,reason)); msg=`Đã gửi lại đề nghị phát hành Bản #${n}. Bản #${n} lên app sau khi được duyệt.`; }
   else { S.ctN=(S.ctN||0)+1; const run=ctRunning(code), id=`ct${S.ctN}`;
     S.Q.unshift({id, card:'content', ver:n, base:run?run.n:null, tgt:{name:`${ctName(code)} · Bản #${n}`, code, app:ctName(code)}, by:S.user, at:CT_NOW, due:addDays(CT_NOW,7), status:'pending', items:null, reason, hist:[H('Gửi đề nghị',S.user,CT_NOW,reason)]});
-    v.st='pending'; v.req=id; msg=`Đã gửi Bản #${n} để duyệt.`; }
+    v.st='pending'; v.req=id; msg=`Đã gửi đề nghị phát hành Bản #${n}. Bản #${n} lên app sau khi được duyệt.`; }
   v.upd=CT_NOW; v.updBy=S.user; S.ctEd.banner=false;
   rerenderKeepScroll(); toast(msg);
 }
@@ -3746,11 +3746,11 @@ STEPS.push(
    Hàm cùng tên với v7 ở phía trên được định nghĩa lại ở đây (khai báo sau thắng).
    ========================================================= */
 Object.assign(B11, {
-  expired: n => `Đề nghị phát hành Bản #${n} đã hết hạn. Bản đã trở về bản nháp, anh có thể gửi lại.`,
+  expired: n => `Đề nghị phát hành Bản #${n} đã hết hạn. Bản đã trở về bản nháp. Anh có thể gửi duyệt lại.`,
   reuseRet: (n,m) => `Bản #${n} đang bị trả lại. Dùng lại Bản #${m} sẽ rút đề nghị của Bản #${n} và đưa Bản #${n} vào lưu trữ.`,
   approved: 'Đã phê duyệt. App thấy bản mới trong vòng 10 phút.',
   saveFail: 'Chưa lưu được. Kiểm tra kết nối rồi thử lại.', sendFail: 'Chưa gửi được. Kiểm tra kết nối rồi thử lại.',
-  other: (by, at) => `Bản nháp vừa được ${USERS[by].name.charAt(0).toLowerCase()+USERS[by].name.slice(1)} lưu lúc ${hhmm(at)}. Tải lại để xem bản mới nhất; phần anh đang gõ vẫn còn trên màn.`
+  other: (by, at) => `Bản nháp vừa được ${USERS[by].name.charAt(0).toLowerCase()+USERS[by].name.slice(1)} lưu lúc ${hhmm(at)}. Bấm Tải lại để xem bản mới nhất. Phần anh đang gõ vẫn còn trên màn.`
 });
 
 /* ---------- X1: Chấm điểm IDRS ---------- */
@@ -3910,10 +3910,10 @@ function openCtSend(){
 function ctSubmit(code, n, reason){
   const v=ctVer(code,n); let msg;
   ctPersist();
-  if(v.st==='returned' && v.req && getReq(v.req)){ const r=getReq(v.req); r.status='pending'; r.by=S.user; r.at=CT_NOW; r.due=addDays(CT_NOW,7); r.ret=null; v.st='pending'; r.hist.push(H('Gửi lại',S.user,CT_NOW,reason)); msg=`Đã gửi lại Bản #${n} để duyệt.`; }
+  if(v.st==='returned' && v.req && getReq(v.req)){ const r=getReq(v.req); r.status='pending'; r.by=S.user; r.at=CT_NOW; r.due=addDays(CT_NOW,7); r.ret=null; v.st='pending'; r.hist.push(H('Gửi lại',S.user,CT_NOW,reason)); msg=`Đã gửi lại đề nghị phát hành Bản #${n}. Bản #${n} lên app sau khi được duyệt.`; }
   else { S.ctN=(S.ctN||0)+1; const run=ctRunning(code), id=`ct${S.ctN}`;
     S.Q.unshift({id, card:'content', ver:n, base:run?run.n:null, tgt:{name:`${ctName(code)} · Bản #${n}`, code, app:ctName(code)}, by:S.user, at:CT_NOW, due:addDays(CT_NOW,7), status:'pending', items:null, reason, hist:[H('Gửi đề nghị',S.user,CT_NOW,reason)]});
-    v.st='pending'; v.req=id; msg=`Đã gửi Bản #${n} để duyệt.`; }
+    v.st='pending'; v.req=id; msg=`Đã gửi đề nghị phát hành Bản #${n}. Bản #${n} lên app sau khi được duyệt.`; }
   S.ctEd.banner=false; rerenderKeepScroll(); toast(msg);
 }
 function ctReuse(code, m){
