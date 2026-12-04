@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-G lát 2 Thông số hệ thống — OneID Admin Portal revamp"
-phien_ban: v1.0
+phien_ban: v1.1
 ngay: 2026-12-04
 nguoi_chot: Hoàng Hải
 trang_thai: "Đã chốt ở Lab theo POC (Jarvis), chờ anh xác nhận"
 anh_chup_nguon: "quét QC 28/11/2026 mục 4.1, 5, 6 (01-feature-inventory/admin-portal_quet-qc_28-11-2026.md); TRANG-THAI.md mục 8 câu 14 (đọc 04/12/2026); gói đã chốt ở Lab PRD-F lát 1 v1.1, lát 2 v1.0, PRD-C v1.4 (quyết định 17), PRD-B v1.5; kiến thức nền v0.3-lab"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "chưa có"
+nguyen_mau: "04-ui-ux/2026-12-04_admin-portal-tra-cuu-nhat-ky_mvp_v12.html (Đạt, chờ anh duyệt)"
 ---
 
 # Gói đề xuất — Tra cứu & nhật ký, lát 2: Thông số hệ thống (PRD-G lát 2)
@@ -102,7 +102,9 @@ Chưa quyết định nào có lời anh. Mọi dòng **chờ anh xác nhận**.
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-Chưa có nguyên mẫu.
+MVP v12 (`2026-12-04_admin-portal-tra-cuu-nhat-ky_mvp_v12.html`, Dum-E dựng, Vision nghiệm thu **Đạt** 04/12/2026; **chờ anh duyệt**). Nguyên mẫu chứng minh:
+- Thông số hệ thống mang nhãn "Qua duyệt hai người"; bảng 7 nhóm; cột Ứng dụng đặt riêng chỉ xem; Cập nhật lần cuối giữ lý do và có "Mở đề nghị"; ô không áp lúc chạy chỉ xem với "Đổi qua đội kỹ thuật".
+- Một giỏ "Thông số hệ thống"; hộp duyệt gắn nhãn "Nới lỏng an toàn" cho cả chiều tăng lẫn chiều giảm theo bảng Quy tắc 4 (ví dụ "Số lần nhập sai tối đa 5 → 7"); đổi đầu số luôn Rủi ro cao; giá trị đổi ngoài portal trong lúc chờ thì Bị từ chối bởi Hệ thống (B11.6).
 
 ## B. Nháp gần solution brief (khung v0.2)
 
@@ -425,7 +427,7 @@ Không dùng ký hiệu tenant. Người, giá trị, khoảng, đầu số ở 
 - [x] Phần A đủ
 - [x] KPI có công thức
 - [x] Mỗi Must có Happy và Error
-- [ ] A5
+- [x] A5 (MVP v12 Đạt, chờ anh duyệt)
 - [x] Không "chờ SA"
 - [x] Tự đứng được
 
@@ -439,7 +441,8 @@ Không dùng ký hiệu tenant. Người, giá trị, khoảng, đầu số ở 
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 04/12/2026 | v1.0 | Bản chốt từ nháp v0.3; Happy Hogan ĐẠT 90/100 (vòng 2); chờ anh xác nhận |
+| 04/12/2026 | v1.1 | Bản chốt từ nháp v0.4 (A5 MVP v12); thay v1.0 |
+| 04/12/2026 | v0.4 | A5 theo nghiệm thu MVP v12 (Đạt); email giả đổi thành x.demo@example.com; không đổi quy tắc, không chấm lại. Bản chốt v1.1 |
 | 04/12/2026 | v0.3 | Chấm vòng 2 ĐẠT 90/100; sửa lỗi S2 (B11.2 thêm câu khi xoá hết đầu số). Tạo bản chốt v1.0 |
 | 04/12/2026 | v0.2 | Sửa theo chấm vòng 1 Happy Hogan (70/100, 4 lỗi): lúc Phê duyệt kiểm giá trị hiệu lực còn bằng Hiện tại, khác thì Bị từ chối bởi Hệ thống, B11.6 (R1); nơi sửa giá trị đặt riêng `[CHƯA CÓ]`, C1.7, C3.3, ảnh hưởng chéo PRD-B (N1); giữ lý do ở cột Cập nhật lần cuối và Lịch sử (N2); thêm kịch bản giảm là nới lỏng, đầu số xoá, trùng, xoá hết, lẫn dòng, Mở đề nghị, thông số không áp lúc chạy (K1) |
 | 04/12/2026 | v0.1 | Vision viết theo phiếu Jarvis 03 PRD-G (lát 2 song song lát 1) |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Cấu hình dùng chung — MVP v11</title>
+<title>Admin Portal — Tra cứu và nhật ký — MVP v12</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -701,6 +701,24 @@ body.nt-on .pf-gd{display:inline-block;background:#0F766E;color:#fff;font-size:1
 .pf-kv td:first-child{width:46%}
 .pf-cartwrap{position:sticky;top:var(--proto-h);z-index:8;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
 .pf-cartwrap .cartbar{position:static;margin-bottom:0}
+
+/* ===== v12 — PRD-G Tra cứu & nhật ký ===== */
+.pf-ro .pill{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border-strong)}
+.pf12-flt{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.pf12-flt label{display:flex;flex-direction:column;font-size:12px;color:var(--text-3);gap:2px}
+.pf12-flt select,.pf12-flt input{padding:5px 8px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);min-width:130px}
+.pf12-sug{position:absolute;z-index:20;background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12);min-width:220px;margin-top:2px}
+.pf12-sug button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 10px;cursor:pointer}
+.pf12-sug button:hover{background:var(--accent-soft)}
+.pf12-chip{display:inline-flex;gap:6px;align-items:center;background:var(--accent-soft);border:1px solid #C7D2FE;border-radius:14px;padding:3px 4px 3px 10px;font-size:13px;margin-bottom:10px}
+.pf12-chip button{border:0;background:none;cursor:pointer;color:var(--text-3)}
+.pf12-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pf12-chips button{border:1px solid var(--border-strong);background:var(--surface);border-radius:14px;padding:3px 12px;cursor:pointer;font-size:13px}
+.pf12-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf-nllink{margin:-6px 0 8px}
+.pf12-tbl td.act .btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.pf-hr{border:0;border-top:1px solid #4B5563;margin:6px 0}
+.pf12-empty{padding:22px;text-align:center;color:var(--text-3)}
 </style>
 </head>
 <body>
@@ -733,6 +751,14 @@ body.nt-on .pf-gd{display:inline-block;background:#0F766E;color:#fff;font-size:1
       <ul>
         <li><button class="nav" data-act="pf-go-purpose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2.5l6 2.4v4.6c0 3.6-2.4 6.5-6 8-3.6-1.5-6-4.4-6-8V4.9l6-2.4z"/><path d="M7.5 10l1.8 1.8L12.8 8"/></svg><span class="lbl">Purpose &amp; đồng ý</span></button></li>
         <li><button class="nav" data-act="pf-go-thuthap"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="1.8"/><path d="M7 7h6M7 10h6M7 13h3"/></svg><span class="lbl">Thu thập thông tin</span></button></li>
+      </ul>
+    </div>
+    <div class="nav-grp" role="group" aria-labelledby="ng-4">
+      <h3 id="ng-4">Tra cứu &amp; nhật ký</h3>
+      <ul>
+        <li><button class="nav" data-act="pf12-go-sys"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/><circle cx="7" cy="6" r="1.4" fill="currentColor"/><circle cx="13" cy="10" r="1.4" fill="currentColor"/><circle cx="9" cy="14" r="1.4" fill="currentColor"/></svg><span class="lbl">Thông số hệ thống</span></button></li>
+        <li><button class="nav" data-act="pf12-go-nl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><span class="lbl">Nhật ký hệ thống</span></button></li>
+        <li><button class="nav" data-act="pf12-go-rc"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/></svg><span class="lbl">Đối soát IDRS</span></button></li>
       </ul>
     </div>
   </aside>
@@ -1062,7 +1088,7 @@ function runPreset(id, v){
   p.run(S.variant);
   if(p.g==='C') S.screen='Q';
   else if(p.g==='D') S.screen='M1';
-  else if(['E','F','G','H','I','J','K','L','M','N','O','Q','R','S','V'].includes(p.g)){ /* màn nhóm E, F tự đặt S.screen */ }
+  else if(['E','F','G','H','I','J','K','L','M','N','O','Q','R','S','V','W'].includes(p.g)){ /* màn nhóm E, F tự đặt S.screen */ }
   else if(id!=='M2' && S.T) S.screen = id==='M1' ? 'M1' : 'T';
   document.getElementById('whoSel').value=S.user;
   render(); window.scrollTo(0,0);
@@ -1084,7 +1110,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v11</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v12</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -1906,7 +1932,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v11';
+const STORE_KEY='oneid-lab-mvp-v12';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2297,7 +2323,7 @@ const getReq = id => allReqs().find(r=>r.id===id) || (S.hid||[]).find(r=>r.id===
 const resolveReq = id => getReq(id) || (S.arch||[]).find(r=>r.orig===id) || null;
 let eff = r => (r.status==='pending' && r.due && (remain(r.due, clockOf(r))||{}).exp) ? 'expired' : r.status;
 const histOf = r => eff(r)==='expired' && r.status==='pending' ? [...r.hist, H('Hết hạn','sys',r.due)] : r.hist;
-const isRisk = r => { const c=CARDS[r.card]; return c.risk==='high' || (c.risk==='idrs' && (r.items||[]).some(i=>i.key && secOf(i.key) && secOf(i.key).risk)) || (c.risk==='content' && ctRisky(r)) || (c.risk==='host' && hsRisky(r)); };
+let isRisk = r => { const c=CARDS[r.card]; return c.risk==='high' || (c.risk==='idrs' && (r.items||[]).some(i=>i.key && secOf(i.key) && secOf(i.key).risk)) || (c.risk==='content' && ctRisky(r)) || (c.risk==='host' && hsRisky(r)); };
 const canDecide = (r, u=S.user) => eff(r)==='pending' && r.by!==u && ROLE[u]===CARDS[r.card].approve;
 const hasApproveRole = u => Object.values(CARDS).some(c=>c.approve===ROLE[u]);
 const pendingFor = u => allReqs().filter(r=>canDecide(r,u));
@@ -4555,14 +4581,14 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v11-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v11-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v12-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v12-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
     <div class="st-cards"><section class="card ct-card"><h2>Việc cần xử lý</h2><p class="ct-note">Yêu cầu phê duyệt và Ca xung đột.</p><div style="margin-top:8px"><button class="btn primary" data-act="to-queue">Vào Yêu cầu phê duyệt</button></div></section>
     <section class="card ct-card"><h2>Ứng dụng</h2><p class="ct-note">Danh sách ứng dụng, trang tenant, Nội dung Mini App và Ưu đãi.</p><div style="margin-top:8px"><button class="btn primary" data-act="to-list">Vào Danh sách ứng dụng</button></div></section>
-    <section class="card ct-card"><h2>Checklist kiểm thử</h2><p class="ct-note">51 chức năng, mỗi dòng có cách check và nút Mở màn dựng sẵn.</p><div style="margin-top:8px"><button class="btn" data-act="to-checklist">Checklist kiểm thử</button></div></section></div></div>`;
+    <section class="card ct-card"><h2>Checklist kiểm thử</h2><p class="ct-note">59 chức năng, mỗi dòng có cách check và nút Mở màn dựng sẵn.</p><div style="margin-top:8px"><button class="btn" data-act="to-checklist">Checklist kiểm thử</button></div></section></div></div>`;
 }
 function viewChecklist(){
   const done=clDone(), n=CL_ROWS.filter(r=>done[r[0]]).length;
@@ -5625,7 +5651,7 @@ function pfSeed(){
   return {n:10, tab:{PP:'fields', PT:'lib'}, eff, carts:{}, link:{}, notes:[], cn:[], dayOne:false, legacy:null, logFail:false, histFail:false, hf:{PP:{type:'',st:''}, PT:{type:'',st:''}}, errs:{}, dlg:null, seq:0};
 }
 const PFS = () => S.PF || (S.PF=pfSeed());
-const pfc = (card,u) => { u=u||S.user; const P=PFS(); const c=P.carts[u]||(P.carts[u]={purpose:[],thuthap:[],dsgt:[]}); return c[card]; };
+const pfc = (card,u) => { u=u||S.user; const P=PFS(); const c=P.carts[u]||(P.carts[u]={purpose:[],thuthap:[],dsgt:[]}); return c[card]||(c[card]=[]); };
 const pfCanEdit = () => ROLE[S.user]==='cfg';
 const pfBiz = id => PFS().eff.biz.find(b=>b.id===id);
 const pfLib = n => PFS().eff.lib.find(x=>x.name===n);
@@ -5633,7 +5659,7 @@ const pfVal = n => PFS().eff.vals.find(x=>x.name===n);
 
 /* ---------- Giỏ: dòng, trạng thái sau khi áp giỏ, luật giữ cấu hình hợp lệ ---------- */
 const pfList = (base,row) => { const out=base.filter(x=>!(row.rm||[]).includes(x)); (row.add||[]).forEach(x=>{ if(!out.includes(x)) out.push(x); }); return out; };
-const pfKey = r => r.k==='p' ? 'p:'+r.p : r.k==='b' ? 'b:'+r.b : r.k==='l' ? 'l:'+r.name : r.k==='v' ? 'v:'+r.name : 'c:max';
+let pfKey = r => r.k==='p' ? 'p:'+r.p : r.k==='b' ? 'b:'+r.b : r.k==='l' ? 'l:'+r.name : r.k==='v' ? 'v:'+r.name : 'c:max';
 function pfApply(rows){
   const e=PFS().eff, P=clone(e.purpose), B={}, dropped=[];
   e.biz.forEach(b=>B[b.id]=[...b.codes]);
@@ -5651,7 +5677,7 @@ function pfViol(st){
   Object.keys(st.P).forEach(p=>{ if(!st.P[p].length) out.push({key:'p:'+p, rule:14, msg:PFM.noField(p)}); });
   return out;
 }
-const pfNowOf = r => { const e=PFS().eff;
+let pfNowOf = r => { const e=PFS().eff;
   if(r.k==='p') return r.nw ? undefined : e.purpose[r.p];
   if(r.k==='b') return pfBiz(r.b).codes;
   if(r.k==='l') return r.op==='add' ? undefined : (pfLib(r.name)||{}).desc;
@@ -5686,7 +5712,7 @@ function pfRowOf(rows, key){ return rows.find(r=>pfKey(r)===key); }
 function pfPut(rows, row){ const i=rows.findIndex(r=>pfKey(r)===pfKey(row)); if(pfEmptyRow(row)){ if(i>=0) rows.splice(i,1); return; } if(i>=0) rows[i]=row; else rows.push(row); }
 
 /* ---------- Đề nghị mở, chặn gửi, giỏ gắn đề nghị bị trả lại ---------- */
-const pfReqs = card => [...(S.Q||[]), ...(S.hid||[])].filter(r=>r.card===card);
+let pfReqs = card => [...(S.Q||[]), ...(S.hid||[])].filter(r=>r.card===card);
 const pfOpenReqs = card => pfReqs(card).filter(r=>['pending','returned'].includes(eff(r)));
 const pfLinked = (card,u) => PFS().link[(u||S.user)+':'+card] || null;
 function pfBlockedBy(card, u){
@@ -5705,8 +5731,8 @@ function pfDiffHtml(base, r){          // danh sách + dấu + và − (Quy tắ
   (r.add||[]).forEach(x=>{ if(!base.includes(x)) parts.push(`<span class="pf-plus">+ ${esc(x)}</span>`); });
   return parts.join(', ') || '<span class="muted">Chưa có</span>';
 }
-const pfLabelOf = r => r.k==='p' ? r.p : r.k==='b' ? pfBiz(r.b).name : r.k==='l' ? r.name : r.k==='v' ? r.name : 'Số giá trị tối đa mỗi danh sách';
-const pfGroupOf = r => r.k==='p' ? 'Trường theo purpose' : r.k==='b' ? 'Purpose theo nghiệp vụ' : r.k==='l' ? 'Thư viện trường' : r.k==='v' ? 'Danh sách giá trị' : 'Cấu hình';
+let pfLabelOf = r => r.k==='p' ? r.p : r.k==='b' ? pfBiz(r.b).name : r.k==='l' ? r.name : r.k==='v' ? r.name : 'Số giá trị tối đa mỗi danh sách';
+let pfGroupOf = r => r.k==='p' ? 'Trường theo purpose' : r.k==='b' ? 'Purpose theo nghiệp vụ' : r.k==='l' ? 'Thư viện trường' : r.k==='v' ? 'Danh sách giá trị' : 'Cấu hình';
 const pfExpands = r => r.k==='p' && (r.nw ? r.fields.length>0 : (r.add||[]).length>0);
 /* "Hiện tại" và "Mới" của một dòng theo đối tượng đề nghị (dùng ở hộp gửi và hộp duyệt; cur là ảnh chụp lúc gửi) */
 function pfCells(r, cur){
@@ -5778,14 +5804,14 @@ function pfGo(page, tab){ closeModal(true); S.screen=page==='purpose'?'PP':'PT';
 
 /* ---- Menu, nhãn cơ chế, khối Đề nghị đang mở ---- */
 function pfHead(title, tabs, cur, cxn){
-  return `<div class="ct-head" data-nt="NT-1"><div><h1>${title}</h1>
+  return `<div class="ct-head"><div><h1>${title}</h1>
     <div class="pf-mechrow"><span class="pf-mech" tabindex="0" aria-describedby="pfMechTip"><span class="pill" id="pfMechLbl">Qua duyệt hai người</span><span class="pf-tip" role="tooltip" id="pfMechTip">${esc(PFM.mech)}</span></span>${cxn?'<span class="pf-cxn">Chờ anh xác nhận · quyết định 1</span>':''}</div></div></div>
     <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${cur===k}" data-act="pf-tab" data-tab="${k}">${l}</button>`).join('')}</div>`;
 }
 function pfOpenBlock(page){
   const cards=PF_PAGE[page], rows=cards.flatMap(c=>pfOpenReqs(c));
   if(!rows.length) return '';
-  return `<div class="pf-open" data-nt="NT-2"><h3>Đề nghị đang mở</h3><div class="card"><table class="pf-tbl"><thead><tr><th>Loại</th><th>Người gửi</th><th>Gửi lúc</th><th>Hạn</th><th></th></tr></thead><tbody>
+  return `<div class="pf-open"><h3>Đề nghị đang mở</h3><div class="card"><table class="pf-tbl"><thead><tr><th>Loại</th><th>Người gửi</th><th>Gửi lúc</th><th>Hạn</th><th></th></tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${esc(PF_CARD[r.card])}</td><td>${uname(r.by)}</td><td>${fT(r.at)}</td><td>${pfDue(r)}<span class="pf-gd">Giả định (chờ đối chiếu)</span></td>
       <td class="act"><button class="btn sm" data-act="q-open" data-id="${r.id}">Xem</button>${r.by===S.user?`<button class="btn sm" data-act="withdraw" data-id="${r.id}">Rút</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
@@ -5795,7 +5821,7 @@ function pfCartBars(cards){
   const bars=cards.filter(c=>pfRowCount(c)>0).map(card=>{
     const n=pfRowCount(card), blk=pfBlockedBy(card), lk=pfLinked(card), name=PF_CARD[card];
     const note=PFS().cn.filter(x=>x.user===S.user && x.card===card);
-    return `<div class="cartbar" role="region" aria-label="Thay đổi chưa gửi · ${esc(name)}" data-pf-cart="${card}" data-nt="NT-2">
+    return `<div class="cartbar" role="region" aria-label="Thay đổi chưa gửi · ${esc(name)}" data-pf-cart="${card}">
       <span class="n">${I.cart}${esc(name)}: ${n} thay đổi chưa gửi</span>
       <div class="btns"><button class="btn sm" data-act="pf-send-open" data-card="${card}">Xem lại</button>
         <button class="btn sm primary" data-act="pf-send-open" data-card="${card}" ${blk?`aria-disabled="true" title="${esc(PFM.held(name))}"`:''}>Gửi đề nghị</button>
@@ -5838,9 +5864,9 @@ function pfBizTab(){
 /* ---- Lịch sử một mẫu (Quy tắc 7) ---- */
 function pfHistTab(page){
   const P=PFS(), f=P.hf[page==='purpose'?'PP':'PT'], pg=page==='purpose'?'PP':'PT';
-  if(P.histFail) return `<div class="banner err" role="alert" data-nt="NT-5">${I.bad}<div class="grow">${esc(PFM.histFail.replace(/ Thử lại\.$/,''))}</div><button class="btn sm" data-act="pf-hist-retry">Thử lại</button></div>`;
+  if(P.histFail) return `<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(PFM.histFail.replace(/ Thử lại\.$/,''))}</div><button class="btn sm" data-act="pf-hist-retry">Thử lại</button></div>`;
   const cards=PF_PAGE[pg];
-  let rows=[...(S.Q||[]), ...(S.hid||[])].filter(r=>cards.includes(r.card));
+  let rows=[...(S.Q||[]), ...(S.hid||[])].filter(r=>cards.includes(r.card) && !r.nl);
   if(P.dayOne) rows=[];
   if(f.type) rows=rows.filter(r=>r.card===f.type);
   if(f.st) rows=rows.filter(r=>eff(r)===f.st);
@@ -5850,14 +5876,14 @@ function pfHistTab(page){
     <label><span>Trạng thái</span><select data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
   const body=rows.map(r=>{ const st=eff(r), dec=pfDecider(r);
     return `<tr data-pf-hist="${r.id}"><td class="nw">${fT(r.at)}</td><td>${esc(PF_CARD[r.card])}${r.legacy?'<span class="pf-gd">Giả định (chờ đối chiếu)</span>':''}</td><td>${r.items.length} thay đổi</td><td>${uname(r.by)}</td><td>${dec?uname2(dec):''}</td><td>${stPill(st)}</td>
-      <td class="small">${esc((r.reason||'').length>60?r.reason.slice(0,60)+'…':r.reason||'')}</td><td class="act"><button class="btn sm" data-act="q-open" data-id="${r.id}">Mở đề nghị</button></td></tr>`; }).join('');
+      <td class="small">${esc((r.reason||'').length>60?r.reason.slice(0,60)+'…':r.reason||'')}</td><td class="act"><button class="btn sm" data-act="pf12-view" data-id="${r.id}">Mở đề nghị</button></td></tr>`; }).join('');
   const mile = page==='purpose' ? `<tr data-pf-mile="1"><td colspan="8" class="muted">${esc(PFM.mile(PF_LAUNCH))}</td></tr>` : '';
-  return `<div data-nt="NT-5">${flt}<div class="card"><table class="pf-tbl"><thead><tr><th>Gửi lúc</th><th>Loại</th><th>Quy mô</th><th>Người gửi</th><th>Người duyệt</th><th>Trạng thái</th><th>Lý do gửi</th><th></th></tr></thead><tbody>${body}${mile}</tbody></table></div></div>`;
+  return `<div>${flt}<div class="card"><table class="pf-tbl"><thead><tr><th>Gửi lúc</th><th>Loại</th><th>Quy mô</th><th>Người gửi</th><th>Người duyệt</th><th>Trạng thái</th><th>Lý do gửi</th><th></th></tr></thead><tbody>${body}${mile}</tbody></table></div></div>`;
 }
 function pfViewPurpose(){
   const P=PFS(), tab=P.tab.PP;
   const body = tab==='fields' ? pfFieldsTab() : tab==='biz' ? pfBizTab() : pfHistTab('purpose');
-  return `<div class="content" data-nt="NT-2">${pfHead('Purpose &amp; đồng ý', [['fields','Trường theo purpose'],['biz','Purpose theo nghiệp vụ'],['hist','Lịch sử']], tab, true)}${pfNotes()}${pfOpenBlock('PP')}${pfCartBars(['purpose'])}${body}</div>`;
+  return `<div class="content">${pfHead('Purpose &amp; đồng ý', [['fields','Trường theo purpose'],['biz','Purpose theo nghiệp vụ'],['hist','Lịch sử']], tab, true)}${pfNotes()}${pfOpenBlock('PP')}${pfCartBars(['purpose'])}${body}</div>`;
 }
 /* ---- Trang Thu thập thông tin (Quy tắc 9, 11) ---- */
 function pfLibTab(){
@@ -5881,7 +5907,7 @@ function pfCfgTab(){
 function pfViewThuthap(){
   const P=PFS(), tab=P.tab.PT;
   const body = tab==='lib' ? pfLibTab() : tab==='vals' ? pfValsTab() : tab==='cfg' ? pfCfgTab() : pfHistTab('thuthap');
-  return `<div class="content" data-nt="NT-3">${pfHead('Thu thập thông tin', [['lib','Thư viện trường'],['vals','Danh sách giá trị'],['cfg','Cấu hình'],['hist','Lịch sử']], tab, false)}${pfNotes()}${pfOpenBlock('PT')}${pfCartBars(['thuthap','dsgt'])}${body}</div>`;
+  return `<div class="content">${pfHead('Thu thập thông tin', [['lib','Thư viện trường'],['vals','Danh sách giá trị'],['cfg','Cấu hình'],['hist','Lịch sử']], tab, false)}${pfNotes()}${pfOpenBlock('PT')}${pfCartBars(['thuthap','dsgt'])}${body}</div>`;
 }
 /* thông báo của người dùng hiện tại (chuyển đổi lúc ra mắt, hết hạn Bị trả lại) */
 function pfNotes(){
@@ -6094,7 +6120,7 @@ Object.assign(CARDS, {
 /* Hộp duyệt: bảng thay đổi theo ảnh chụp lúc gửi (Quy tắc 6) */
 const _reqChanges = reqChanges;
 reqChanges = function(r){
-  if(!pfIsCard(r.card)) return _reqChanges(r);
+  if(!pfReq(r)) return _reqChanges(r);
   const rows=r.pf.rows, order=['Trường theo purpose','Purpose theo nghiệp vụ','Thư viện trường','Danh sách giá trị','Cấu hình'];
   const groups=order.map(g=>({l:g, rows:rows.filter(x=>pfGroupOf(x)===g).map(x=>{ const c=pfCells(x, x.cur);
     return `<tr><td>${x.k==='p'?`<span class="mono">${esc(x.p)}</span>`:esc(pfLabelOf(x))}${pfExpands(x)?' <span class="pill err">Mở rộng dữ liệu chia sẻ</span>':''}</td><td>${c.old}</td><td>${c.neu}</td></tr>`; })})).filter(g=>g.rows.length);
@@ -6108,19 +6134,19 @@ function pfAffected(r){
 }
 const _reqBlock = reqBlock;
 reqBlock = function(r){
-  if(!pfIsCard(r.card)) return _reqBlock(r);
+  if(!pfReq(r)) return _reqBlock(r);
   const rows=r.pf.rows;
   if(r.card==='purpose'){
     const aff=pfAffected(r), exp=rows.some(pfExpands);
-    return `${exp?`<div class="banner warn" role="note" id="pfLegal" data-nt="NT-4">${I.info}<div class="grow">${esc(PFM.legal)}</div></div>`:''}
-      <div class="rq-sec" id="pfAff" data-nt="NT-4"><h3>Nghiệp vụ bị ảnh hưởng</h3>${aff.length?`<ul class="pf-aff">${aff.map(a=>`<li><b>${esc(a.name)}</b> · <span class="mono">${esc(a.codes.join(', '))}</span></li>`).join('')}</ul>`:`<p class="muted" style="margin:0">${PFM.noAff}</p>`}</div>`;
+    return `${exp?`<div class="banner warn" role="note" id="pfLegal">${I.info}<div class="grow">${esc(PFM.legal)}</div></div>`:''}
+      <div class="rq-sec" id="pfAff"><h3>Nghiệp vụ bị ảnh hưởng</h3>${aff.length?`<ul class="pf-aff">${aff.map(a=>`<li><b>${esc(a.name)}</b> · <span class="mono">${esc(a.codes.join(', '))}</span></li>`).join('')}</ul>`:`<p class="muted" style="margin:0">${PFM.noAff}</p>`}</div>`;
   }
   if(r.card==='thuthap'){
     const ls=rows.filter(x=>x.k==='l' && x.op!=='add');
-    return ls.length ? `<div class="rq-sec" id="pfApps" data-nt="NT-4"><h3>App đang dùng</h3><ul class="pf-aff">${ls.map(x=>{ const l=pfLib(x.name)||{apps:0,appNames:[]}; return `<li><b>${esc(x.name)}</b> · ${l.apps} app${l.appNames.length?` (${esc(l.appNames.join(', '))})`:''}</li>`; }).join('')}</ul></div>` : '';
+    return ls.length ? `<div class="rq-sec" id="pfApps"><h3>App đang dùng</h3><ul class="pf-aff">${ls.map(x=>{ const l=pfLib(x.name)||{apps:0,appNames:[]}; return `<li><b>${esc(x.name)}</b> · ${l.apps} app${l.appNames.length?` (${esc(l.appNames.join(', '))})`:''}</li>`; }).join('')}</ul></div>` : '';
   }
   const vs=rows.filter(x=>x.k==='v');
-  return vs.length ? `<div class="rq-sec" id="pfUsed" data-nt="NT-4"><h3>Dùng trong trường</h3><ul class="pf-aff">${vs.map(x=>`<li><b>${esc(x.name)}</b> · ${esc((pfVal(x.name)||{}).usedIn||'')}</li>`).join('')}</ul></div>` : '';
+  return vs.length ? `<div class="rq-sec" id="pfUsed"><h3>Dùng trong trường</h3><ul class="pf-aff">${vs.map(x=>`<li><b>${esc(x.name)}</b> · ${esc((pfVal(x.name)||{}).usedIn||'')}</li>`).join('')}</ul></div>` : '';
 };
 const _impactTxt2 = impactTxt;
 impactTxt = function(r){
@@ -6138,7 +6164,7 @@ function pfSysReject(r, why){
 const _applyApprove2 = applyApprove;
 applyApprove = function(id){
   const r=resolveReq(id);
-  if(r && pfIsCard(r.card)){
+  if(r && pfReq(r)){
     if(eff(r)!=='pending' || !canDecide(r)) return showConflict(id,'');
     const f=wfail('c'); if(f){ failShow(f); return; }
     const why=pfRecheck(r); if(why){ pfSysReject(r, why); return; }
@@ -6149,7 +6175,7 @@ applyApprove = function(id){
 };
 const _applyReasoned2 = applyReasoned;
 applyReasoned = function(id, act, reason){
-  const r=resolveReq(id), pf=r && pfIsCard(r.card);
+  const r=resolveReq(id), pf=r && pfReq(r);
   _applyReasoned2(id, act, reason);
   if(pf && act==='withdraw'){ const P=PFS(); if(P.link[r.by+':'+r.card]===id) delete P.link[r.by+':'+r.card]; r.reopened=false; rerenderKeepScroll(); }
 };
@@ -6170,10 +6196,10 @@ function pfReopen(r){
   curModal='merge'; MH.back=()=>closeModal(); MH.ok=()=>pfReopenCore(r);
 }
 const _doReopen2 = doReopen;
-doReopen = function(id){ const r=resolveReq(id); if(r && pfIsCard(r.card)) return pfReopen(r); return _doReopen2(id); };
+doReopen = function(id){ const r=resolveReq(id); if(r && pfReq(r)) return pfReopen(r); return _doReopen2(id); };
 const _sourceUrl = sourceUrl;
 sourceUrl = function(r){
-  if(!pfIsCard(r.card)) return _sourceUrl(r);
+  if(!pfReq(r)) return _sourceUrl(r);
   const base=location.href.split('?')[0].split('#')[0];
   return `${base}?view=pf&page=${r.card==='purpose'?'purpose':'thuthap'}&tab=${r.card==='purpose'?'fields':r.card==='thuthap'?'lib':'vals'}`;
 };
@@ -6401,6 +6427,562 @@ CL_ROWS.push(
  ['VC-49','Xoá trường đang có app dùng','PRD-F Quy tắc 11','Xoá Nghề nghiệp vào giỏ; bấm Tenant gắn trường Nghề nghiệp; gửi','Dòng báo câu và nút Bỏ; lúc duyệt thì Bị từ chối bởi Hệ thống',['V3','j']],
  ['VC-50','Lịch sử một mẫu','PRD-F Quy tắc 7','Anh Tú mở tab Lịch sử của hai trang; bật Ngày đầu ra mắt, Lịch sử không tải được','Bảng có người gửi, người duyệt theo tên; dòng mốc; câu lỗi và nút Thử lại',['V5','a']],
  ['VC-51','Chuyển đổi lúc ra mắt (Thu thập thông tin)','PRD-F Quy tắc 9','Bấm Ra mắt có thay đổi cũ ở tab Yêu cầu rồi mở Thu thập thông tin','Thông báo chuyển và hàng giỏ "Thu thập chung: 2 thay đổi chưa gửi"',['V7','a']]
+);
+
+/* =========================================================
+   v12 — PRD-G: nhóm Tra cứu & nhật ký (Thông số hệ thống, Nhật ký hệ thống, Đối soát IDRS)
+   Câu chữ B11 của lát 1 (11.1–11.7, 11.9–11.11) và lát 2 (11.1–11.6) nguyên văn; câu tự đặt ngoài B11 có ghi "tự đặt".
+   Mã người dùng đầy đủ KHÔNG có trong file: máy chủ giả (RC_SRV) chỉ ghép mã sau khi đã ghi nhật ký truy cập.
+   ========================================================= */
+Object.assign(PF_CARD,{sys:'Thông số hệ thống'}); PF_TGT.sys='Thông số hệ thống'; PF_PAGE.PS=['sys'];
+Object.assign(CARDS.sys,{src:'pf', reopen:true, pf:true});
+const pfReq = r => !!(r && r.pf);
+const P12 = {   // câu chữ
+  lock:'Chỉ vai trò Xử lý ca, Duyệt ca mở được mục này.',                                  // lát 1 B11.3
+  gone:'Đối tượng này không còn trên hệ thống.',                                           // B11.4
+  act:'Xem mã người dùng đầy đủ',                                                         // B11.5
+  verT:(n,t)=>`Phiên bản ${n} · ${t}`,                                                    // B11.6
+  accFail:'Chưa ghi được nhật ký truy cập nên chưa hiện được mã đầy đủ. Thử lại sau.',   // B11.7
+  noVer:'Không tìm thấy phiên bản này trong bảng Các phiên bản.',                         // B11.9
+  loadFail:'Chưa tải được dữ liệu. Thử lại.',                                             // B11.10
+  empty:'Không có dòng nào khớp bộ lọc.',                                                 // B11.11
+  ro:'Trang này không có thay đổi.',                                                      // PRD-F lát 1 B11.1 (Chỉ xem)
+  tech:'Đổi qua đội kỹ thuật',                                                            // PRD-F lát 2 B11.2
+  range:(a,b,u)=>`Nhập giá trị từ ${a} đến ${b} ${u}.`,                                   // lát 2 B11.2
+  prefix:'Mỗi đầu số gồm 3 chữ số, không trùng.', prefix0:'Cần ít nhất một đầu số.',
+  loosen:l=>`Đề nghị này nới lỏng an toàn cho mọi app không đặt riêng: ${l}.`,            // lát 2 B11.3
+  prefixImp:'Danh sách đầu số mới áp ngay cho mọi lượt nhập số điện thoại của khách.',    // lát 2 B11.4
+  stale:(n,a,b)=>`giá trị đang hiệu lực của ${n} đã đổi ngoài portal (từ ${a} thành ${b}).`  // lát 2 B11.6 (phần lý do)
+};
+const SYS_GROUPS = ['Liên kết & phiên','Mã bảo mật OTP','Mật khẩu OneID','Xem thông tin cá nhân đầy đủ','Vận hành','IDRS','Số điện thoại'];
+/* key, nhóm, tên, tên biến, min, max, đơn vị, giá trị, hướng nới lỏng (up: tăng · down: giảm · none · prefix), áp lúc chạy, đặt riêng */
+const SYS0 = [
+  ['otp_ttl','Mã bảo mật OTP','Hiệu lực mã','ONEID_OTP_TTL_SEC',60,300,'giây',120,'up',true,[['Cafe Demo',180]]],
+  ['otp_fail','Mã bảo mật OTP','Số lần nhập sai tối đa','ONEID_OTP_MAX_FAIL',3,10,'lần',5,'up',true,[]],
+  ['otp_resend','Mã bảo mật OTP','Chờ trước khi gửi lại','ONEID_OTP_RESEND_SEC',30,300,'giây',60,'down',true,[]],
+  ['pwd_lock','Mật khẩu OneID','Thời gian tạm khoá','ONEID_PWD_LOCK_MIN',5,1440,'phút',30,'down',true,[]],
+  ['ops_unlink','Vận hành','Số liên kết huỷ tối đa trong một lệnh','ONEID_OPS_UNLINK_MAX',1,1000,'liên kết',100,'up',true,[]],
+  ['ticket_ttl','Liên kết & phiên','Hiệu lực vé thông tin','ONEID_TICKET_TTL_SEC',60,900,'giây',300,'up',false,[]],
+  ['pii_view','Xem thông tin cá nhân đầy đủ','Thời gian tối đa của phiên xem đầy đủ','ONEID_PII_VIEW_MIN',1,30,'phút',5,'up',true,[]],
+  ['idrs_wait','IDRS','Thời gian chờ mỗi câu hỏi dò tìm','ONEID_IDRS_WAIT_MS',1000,10000,'ms',3000,'none',true,[]],
+  ['prefix','Số điện thoại','Đầu số di động hợp lệ','ONEID_PHONE_PREFIXES',null,null,'',['032','033','090','091'],'prefix',true,[]]
+];
+const sysMeta = k => PFS().eff.sys[k];
+const sysFmt = (k,v) => Array.isArray(v) ? v.join(', ') : `${v} ${sysMeta(k).unit}`;
+function sysErr(k, raw){
+  const m=sysMeta(k);
+  if(m.dir==='prefix'){ const a=String(raw).split(/[,\s]+/).filter(Boolean); if(!a.length) return {err:P12.prefix0}; if(a.some(x=>!/^\d{3}$/.test(x)) || new Set(a).size!==a.length) return {err:P12.prefix}; return {val:a}; }
+  const t=String(raw).trim(), n=Number(t);
+  if(!/^\d+$/.test(t) || n<m.min || n>m.max) return {err:P12.range(m.min,m.max,m.unit)};
+  return {val:n};
+}
+const sysRelax = (k,cur,nw) => { const d=sysMeta(k).dir; return (d==='up' && nw>cur) || (d==='down' && nw<cur); };
+function sysRowsRelax(rows){ return rows.filter(x=>x.k==='s' && sysMeta(x.key).dir!=='prefix' && sysRelax(x.key, x.cur!==undefined?x.cur:pfNowOf(x), x.new)); }
+const sysRisky = r => r.pf.rows.some(x=>x.k==='s' && (sysMeta(x.key).dir==='prefix' || (sysMeta(x.key).dir!=='none' && sysRelax(x.key,x.cur,x.new))));
+
+/* ---------- dữ liệu giả thêm vào PF ---------- */
+const NL0 = () => [
+  ['N0','03/12/2026 15:00','nam','Đề nghị & phê duyệt','Gửi đề nghị (Đề nghị cấu hình Cafe Demo)','Cafe Demo','ĐN-DEMO-28','',{t:'tenant',c:'cafe-demo'},'Thay đổi'],
+  ['N1','04/12/2026 10:00','nam','Đề nghị & phê duyệt','Gửi đề nghị (Purpose và đồng ý)','Hệ thống','ĐN-DEMO-31','',{t:'page',c:'purpose'},'Thay đổi'],
+  ['N2','04/12/2026 10:20','lan','Đề nghị & phê duyệt','Phê duyệt (Đề nghị cấu hình Cafe Demo)','Cafe Demo','ĐN-DEMO-28','',{t:'tenant',c:'cafe-demo'},'Thay đổi'],
+  ['N3','04/12/2026 11:00','mai','Ca xung đột','Xem ca','Hệ thống','','',{t:'case',c:'CA-DEMO-07'},'Đọc'],
+  ['N4','20/11/2026 09:00','binh','Cấu hình tham số','Thay đổi tham số (trước ra mắt)','Hệ thống','','',null,'Thay đổi'],
+  ['N5','04/12/2026 12:00','sys','Đề nghị & phê duyệt','Hết hạn','Hệ thống','ĐN-DEMO-25','Quá 7 ngày không xử lý',null,'Thay đổi'],
+  ['N6','04/12/2026 12:30','tu','Đăng nhập & phân quyền','Đăng nhập thành công','Hệ thống','','',null,'Phiên đăng nhập'],
+  ['N7','04/12/2026 13:00','x:x.demo@example.com','Cấu hình tham số','Thay đổi tham số','Hệ thống','ĐN-DEMO-33','',null,'Thay đổi'],
+  ['N8','04/12/2026 13:30','duc','Đề nghị & phê duyệt','Gửi đề nghị (Tách, ca CA-DEMO-07)','Hệ thống','ĐN-DEMO-34','',{t:'case',c:'CA-DEMO-07'},'Thay đổi','Ca xung đột']
+].map(a=>({id:a[0], at:a[1], user:a[2], group:a[3], act:a[4], scope:a[5], req:a[6], note:a[7], obj:a[8], kind:a[9], reqGrp:a[10]||'', res:'Thành công'}))
+ .concat(Array.from({length:14}, (_,i)=>({id:'F'+(i+1), at:`${19-Math.floor(i/3)}/11/2026 ${String(16-i%7).padStart(2,'0')}:${i%2?'30':'00'}`, user:['nam','sys','tu','binh'][i%4], group:i%3?'Đăng nhập & phân quyền':'Cấu hình tham số', act:i%3?(i===4?'Đăng nhập thất bại':'Đăng nhập thành công'):'Thay đổi tham số', scope:'Hệ thống', req:'', note:'', obj:null, kind:i%3?'Phiên đăng nhập':'Thay đổi', reqGrp:'', res:i===4?'Lỗi':'Thành công'})));
+const RC0 = () => [
+  {id:'LUOT-DEMO-01', at:'04/12/2026 10:30', tn:'Cafe Demo', u:'u1', res:'Điểm dưới ngưỡng X', ver:3},
+  {id:'LUOT-DEMO-02', at:'01/12/2026 14:00', tn:'Cafe Demo', u:'u1', res:'Khớp nhờ điểm (R3/R4)', ver:2},
+  {id:'LUOT-DEMO-03', at:'30/11/2026 08:00', tn:'Gạo Demo', u:'u2', res:'Khớp định danh mạnh (R1/R2)', ver:1},
+  {id:'LUOT-DEMO-04', at:'15/11/2026 08:00', tn:'Gạo Demo', u:'u2', res:'Nhiều tài khoản khớp', ver:9}];
+const RC_RES = ['Khớp định danh mạnh (R1/R2)','Khớp nhờ điểm (R3/R4)','Điểm dưới ngưỡng X','Nhiều tài khoản khớp','Không khớp tài khoản nào','Thiếu thông tin đối khớp','Khách đang bị đóng băng','Lượt bị bỏ qua','Hộp IDRS không phản hồi','Hết thời gian chờ','Đối khớp lại sau xác thực'];
+/* máy chủ giả: chỉ trả mã đầy đủ qua yêu cầu riêng, sau khi đã ghi nhật ký truy cập */
+const RC_SRV = id => ({u1:['u','7f3a','41b0','c9d2'], u2:['u','22e1','9a7c','5b10']}[id]||['u','x']).join('-');
+let RC_SHOWN = {};
+const _pfSeed12 = pfSeed;
+pfSeed = function(){
+  const P=_pfSeed12(); P.eff.sys={};
+  SYS0.forEach(a=>{ P.eff.sys[a[0]]={key:a[0], group:a[1], name:a[2], env:a[3], min:a[4], max:a[5], unit:a[6], val:clone(a[7]), dir:a[8], runtime:a[9], own:clone(a[10]), last:{at:'20/11/2026 09:00', by:'binh', reason:'Giá trị khởi tạo ban đầu', req:''}}; });
+  P.eff.sys.pwd_lock.last={at:'02/12/2026 15:00', by:'nam', reason:'Đối tác yêu cầu khoá lâu hơn.', req:'ĐN-DEMO-30'};
+  P.sysChip=''; P.sysQ=''; P.tab.PS='tp'; P.hf.PS={type:'',st:''};
+  P.nl=NL0(); P.nlf={user:'', uq:'', grp:'', res:'', scope:'', from:'', to:'', kind:'', req:'', page:1};
+  P.rcf={from:'', to:'', tn:'', res:''}; P.rcErr=''; P.nlFail=false; P.rcFail=false; P.verFail=false; P.reqFail=false; P.accFail=false;
+  P.dba=[{at:'20/11/2026 09:00', by:'binh', n:2, reason:'Giá trị khởi tạo ban đầu'}];
+  return P;
+};
+const _reset12 = reset;
+reset = function(){ _reset12(); pf12Seed(); RC_SHOWN={}; };
+function pf12Seed(){
+  const base=clone(S.hid.find(x=>x.id==='sv-r3'));
+  const mk=(id,over)=>{ const r=Object.assign(clone(base), over); r.id=id; r.nl=true; r.hist=over.hist; S.hid.push(r); return r; };
+  S.hid.forEach(r=>{ if(r.id==='sv-r2') r.nl=true; });
+  mk('ĐN-DEMO-28',{at:'03/12/2026 15:00', due:'10/12/2026 15:00', reason:'Nâng ngưỡng IDRS sau tuần chạy thử.', status:'approved', hist:[H('Gửi đề nghị','nam','03/12/2026 15:00'), H('Phê duyệt','lan','04/12/2026 10:20')]});
+  mk('ĐN-DEMO-25',{at:'27/11/2026 12:00', due:'04/12/2026 12:00', reason:'Đổi mã touchpoint theo hợp đồng mới.', status:'expired', hist:[H('Gửi đề nghị','nam','27/11/2026 12:00'), H('Hết hạn','sys','04/12/2026 12:00')]});
+  mk('ĐN-DEMO-12',{at:'10/11/2026 09:00', due:'17/11/2026 09:00', reason:'Đề nghị trước ngày ra mắt Nhật ký.', status:'approved', hist:[H('Gửi đề nghị','lan','10/11/2026 09:00'), H('Phê duyệt','nam','11/11/2026 09:00')]});
+  const q31=pfNewReq('purpose','nam',[{k:'p',p:'SHARE_EMAIL',add:['Họ tên'],rm:[],base:['Email']}],'Đối tác cần họ tên khi chia sẻ email.',{at:'04/12/2026 10:00', hid:true}); q31.id='ĐN-DEMO-31'; q31.nl=true;
+  const q33=pfNewReq('sys','nam',[{k:'s',key:'otp_resend',new:90,base:60,cur:60}],'Giảm gửi lại quá dày.',{at:'04/12/2026 13:00', hid:true}); q33.id='ĐN-DEMO-33'; q33.nl=true; q33.status='approved'; q33.hist.push(H('Phê duyệt','lan','04/12/2026 13:20'));
+  const q30=pfNewReq('sys','nam',[{k:'s',key:'pwd_lock',new:30,base:15,cur:15}],'Đối tác yêu cầu khoá lâu hơn.',{at:'02/12/2026 14:00', hid:true}); q30.id='ĐN-DEMO-30'; q30.nl=true; q30.status='approved'; q30.hist.push(H('Phê duyệt','lan','02/12/2026 15:00'));
+  const _n=PFS().n; PFS().n=_n;
+}
+/* khớp đúng thứ tự trường hợp: pfReqs bỏ đề nghị chỉ phục vụ Nhật ký (r.nl) để không đổi hàng chờ, khối Đề nghị đang mở của PRD-F */
+const _pfReqs = pfReqs;
+pfReqs = function(card){ return _pfReqs(card).filter(r=>!r.nl && (card!=='sys' || r.pf)); };
+
+/* ---------- vá hàm của PRD-F cho dòng giỏ k='s' ---------- */
+const _pfKey = pfKey; pfKey = r => r.k==='s' ? 's:'+r.key : _pfKey(r);
+const _pfNowOf = pfNowOf; pfNowOf = r => r.k==='s' ? sysMeta(r.key).val : _pfNowOf(r);
+const _pfLabelOf = pfLabelOf; pfLabelOf = r => r.k==='s' ? sysMeta(r.key).name : _pfLabelOf(r);
+const _pfGroupOf = pfGroupOf; pfGroupOf = r => r.k==='s' ? sysMeta(r.key).group : _pfGroupOf(r);
+const _pfNoop = pfNoop; pfNoop = function(r){ return r.k==='s' ? same(r.new, pfNowOf(r)) : _pfNoop(r); };
+const _pfCells = pfCells;
+pfCells = function(r, cur){
+  if(r.k!=='s') return _pfCells(r, cur);
+  const k=r.key, relax = !Array.isArray(r.new) && sysMeta(k).dir!=='none' && sysMeta(k).dir!=='prefix' && sysRelax(k, cur, r.new);
+  return {old:esc(sysFmt(k,cur)), neu:`${esc(sysFmt(k,r.new))}${relax?' <span class="pill err">Nới lỏng an toàn</span>':''}`};
+};
+const _isRisk = isRisk; isRisk = r => (r.pf && r.card==='sys') ? sysRisky(r) : _isRisk(r);
+const _pfRecheck = pfRecheck;
+pfRecheck = function(r){
+  if(r.card!=='sys' || !r.pf) return _pfRecheck(r);
+  for(const x of r.pf.rows){ if(x.k!=='s') continue; const now=pfNowOf(x);
+    if(!same(now, x.cur)) return P12.stale(sysMeta(x.key).name, sysFmt(x.key,x.cur), sysFmt(x.key,now)); }
+  for(const x of r.pf.rows){ if(x.k!=='s') continue; const e=sysErr(x.key, Array.isArray(x.new)?x.new.join(','):String(x.new)); if(e.err) return e.err; }
+  return '';
+};
+const _pfApplyReq = pfApplyReq;
+pfApplyReq = function(r){
+  _pfApplyReq(r);
+  if(r.card==='sys') r.pf.rows.forEach(x=>{ if(x.k==='s'){ const m=sysMeta(x.key); m.val=clone(x.new); m.last={at:NOW, by:r.by, reason:r.reason, req:r.id}; } });
+};
+const _impactTxt3 = impactTxt;
+impactTxt = function(r){
+  if(!(r.pf && r.card==='sys')) return _impactTxt3(r);
+  const rl=sysRowsRelax(r.pf.rows).filter(x=>sysMeta(x.key).dir!=='none'), pre=r.pf.rows.some(x=>x.k==='s' && sysMeta(x.key).dir==='prefix');
+  return [rl.length?P12.loosen(rl.map(x=>sysMeta(x.key).name).join(', ')):'', pre?P12.prefixImp:''].filter(Boolean).join(' ');
+};
+const _reqChanges3 = reqChanges;
+reqChanges = function(r){
+  if(!(r.pf && r.card==='sys')) return _reqChanges3(r);
+  const gs=[...new Set(r.pf.rows.map(pfGroupOf))];
+  return chgTable(gs.map(g=>({l:g, rows:r.pf.rows.filter(x=>pfGroupOf(x)===g).map(x=>{ const c=pfCells(x,x.cur); return `<tr><td>${esc(pfLabelOf(x))}</td><td>${c.old}</td><td>${c.neu}</td></tr>`; })})));
+};
+const _reqBlock3 = reqBlock;
+reqBlock = function(r){
+  if(!(r.pf && r.card==='sys')) return _reqBlock3(r);
+  const own=r.pf.rows.filter(x=>x.k==='s' && sysMeta(x.key).own.length);
+  return own.length ? `<div class="rq-sec" id="pfOwn" data-nt="NT-4"><h3>Ứng dụng đặt riêng</h3><ul class="pf-aff">${own.map(x=>`<li><b>${esc(sysMeta(x.key).name)}</b> · ${sysMeta(x.key).own.map(a=>`${esc(a[0])} · ${esc(String(a[1]))} ${esc(sysMeta(x.key).unit)}`).join('; ')}</li>`).join('')}</ul></div>` : '';
+};
+const _sourceUrl12 = sourceUrl;
+sourceUrl = function(r){
+  if(r.pf && r.card==='sys'){ const base=location.href.split('?')[0].split('#')[0], f=r.pf.rows.find(x=>x.k==='s'); return `${base}?view=pf&page=sys&chip=${encodeURIComponent(f?pfGroupOf(f):'')}`; }
+  return _sourceUrl12(r);
+};
+const _pfFix = pfFix;
+pfFix = function(card, key){ const r=pfRowOf(pfc(card), key); if(r && r.k==='s'){ closeModal(true); S.screen='PS'; render(); sysOpenEdit(r.key); return; } _pfFix(card, key); };
+const _pfSend12 = pfSend;
+pfSend = function(card){
+  if(card==='sys' && !S.busy && document.getElementById('mReason') && document.getElementById('mReason').value.trim() && !wfail('b')){
+    const P=PFS(); P.errs={}; pfc('sys').forEach(r=>{ const e=sysErr(r.key, Array.isArray(r.new)?r.new.join(','):String(r.new)); if(e.err) P.errs[pfKey(r)]={msg:e.err, btn:'fix'}; });
+    if(Object.keys(P.errs).length){ const t=document.getElementById('mReason'); S.sub.reason=t.value; pfRefreshSend(); return; }
+  }
+  _pfSend12(card);
+};
+const _pfDlgOk12 = pfDlgOk;
+pfDlgOk = function(){
+  const d=PFS().dlg; if(!d || d.kind!=='sysed') return _pfDlgOk12();
+  const raw=document.getElementById('sysIn').value, res=sysErr(d.key, raw);
+  if(res.err){ pfDlgErr(res.err); return; }
+  const m=sysMeta(d.key), row={k:'s', key:d.key, new:res.val, base:clone(m.val)};
+  pfCommit('sys', rs=>{ const i=rs.findIndex(x=>x.key===d.key); if(same(res.val,m.val)){ if(i>=0) rs.splice(i,1); } else if(i>=0) rs[i]=row; else rs.push(row); });
+};
+function sysOpenEdit(k){
+  const m=sysMeta(k), ex=pfc('sys').find(x=>x.key===k), cur=ex?ex.new:m.val;
+  pfDlgOpen('sysed', `Sửa ${m.name}`, `<div class="field"><label class="lbl" for="sysIn">${m.dir==='prefix'?'Đầu số (cách nhau bằng dấu phẩy)':`Giá trị (${m.unit})`}</label><input id="sysIn" class="inp" value="${esc(Array.isArray(cur)?cur.join(', '):String(cur))}" autocomplete="off"></div>${m.dir==='prefix'?'':`<div class="pf-sub">Khoảng cho phép ${m.min}–${m.max} ${esc(m.unit)}</div>`}`, 'Thêm vào thay đổi', {key:k});
+}
+
+/* =========================================================
+   Trang
+   ========================================================= */
+function pf12Head(title, label, tip, tabs, cur, nt, cxn){
+  return `<div class="ct-head" data-nt="${nt}"><div><h1>${title}</h1>
+    <div class="pf-mechrow ${label==='Chỉ xem'?'pf-ro':''}"><span class="pf-mech" tabindex="0" aria-describedby="pf12Tip"><span class="pill" id="pf12Lbl">${label}</span><span class="pf-tip" role="tooltip" id="pf12Tip">${esc(tip)}</span></span>${cxn?`<span class="pf-cxn">${esc(cxn)}</span>`:''}</div></div></div>
+    ${tabs?`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${cur===k}" data-act="pf12-tab" data-tab="${k}">${l}</button>`).join('')}</div>`:''}`;
+}
+const nlWho = u => u==='sys' ? 'Hệ thống' : u.startsWith('x:') ? u.slice(2) : u==='binh' ? `${USERS[u].name} (không còn hoạt động)` : `${USERS[u].name} · ${ROLE_L[ROLE[u]]}`;
+const nlWhoName = u => u==='sys' ? 'Hệ thống' : u.startsWith('x:') ? u.slice(2) : USERS[u].name;
+/* ---- Thông số hệ thống ---- */
+function sysTable(){
+  const P=PFS(), e=P.eff.sys, rows=pfc('sys'), ed=pfCanEdit(), q=fold(P.sysQ||'');
+  const list=Object.values(e).filter(m=>(!P.sysChip || m.group===P.sysChip) && (!q || fold(m.name+' '+m.env).includes(q)));
+  const body=list.map(m=>{ const r=rows.find(x=>x.key===m.key), val=m.dir==='prefix'?m.val.join(', '):`${m.val} ${m.unit}`;
+    const last=m.last, who=last.by?USERS[last.by].name:'—';
+    return `<tr data-sys="${m.key}"><td>${esc(m.name)} ${r?pfUnsent:''}<div class="pf-sub mono">${esc(m.env)}${m.dir==='prefix'?'':` · ${m.min}–${m.max} ${esc(m.unit)}`}</div></td>
+      <td>${r?`${esc(sysFmt(m.key,r.new))}<div class="pf-sub">Đang hiệu lực: ${esc(val)}</div>`:esc(val)}${m.runtime?'':`<div class="pf-sub">${P12.tech}</div>`}</td>
+      <td>${m.own.length?`<button class="btn link sm" data-act="pf12-own" data-k="${m.key}">${m.own.length} ứng dụng</button>`:'<span class="muted">—</span>'}</td>
+      <td class="small">${fT(last.at)} · ${esc(who)}<div class="pf-sub">${esc(last.reason||'')}</div>${last.req?`<button class="btn link sm" data-act="pf12-view" data-id="${esc(last.req)}">Mở đề nghị</button>`:''}</td>
+      <td class="act">${ed && m.runtime?`<button class="btn sm" data-act="pf12-sysed" data-k="${m.key}">Sửa</button>`:''}</td></tr>`; }).join('');
+  return `<div class="pf12-chips" role="group" aria-label="Nhóm thông số"><button data-act="pf12-chip" data-g="" aria-pressed="${!P.sysChip}">Tất cả</button>${SYS_GROUPS.map(g=>`<button data-act="pf12-chip" data-g="${esc(g)}" aria-pressed="${P.sysChip===g}">${esc(g)}</button>`).join('')}</div>
+    <div class="pf12-flt"><label>Tìm thông số<input type="search" data-pf12="sysq" value="${esc(P.sysQ||'')}" placeholder="Tên hoặc tên biến" autocomplete="off"></label></div>
+    <div class="card"><table class="pf-tbl pf12-tbl"><thead><tr><th>Thông số</th><th>Giá trị chung</th><th>Ứng dụng đặt riêng</th><th>Cập nhật lần cuối</th><th><span class="sr">Sửa</span></th></tr></thead><tbody>${body||`<tr><td colspan="5" class="pf12-empty">${P12.empty}</td></tr>`}</tbody></table></div>`;
+}
+function sysHist(){
+  const P=PFS(), f=P.hf.PS;
+  let rows=[...S.Q,...S.hid].filter(r=>r.card==='sys' && r.pf);
+  if(f.st) rows=rows.filter(r=>eff(r)===f.st);
+  rows=rows.sort((a,b)=>pT(b.at)-pT(a.at));
+  const dba=f.st?[]:P.dba;
+  const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
+  const flt=`<div class="pf-flt"><label><span>Loại</span><select data-pfh="type"><option value="">Tất cả</option><option value="sys">Thông số hệ thống</option></select></label><label><span>Trạng thái</span><select data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
+  const body=rows.map(r=>{ const st=eff(r), dec=pfDecider(r);
+    return `<tr data-pf-hist="${esc(r.id)}"><td class="nw">${fT(r.at)}</td><td>Thông số hệ thống</td><td>${r.items.length} thay đổi</td><td>${uname(r.by)}</td><td>${dec?uname2(dec):''}</td><td>${stPill(st)}</td><td class="small">${esc(r.reason||'')}</td><td class="act"><button class="btn sm" data-act="pf12-view" data-id="${esc(r.id)}">Mở đề nghị</button></td></tr>`; }).join('')
+   + dba.map(d=>`<tr data-pf-dba="1"><td class="nw">${fT(d.at)}</td><td>Thông số hệ thống</td><td>${d.n} thay đổi</td><td>${uname(d.by)}</td><td>—</td><td><span class="pill off">Đổi qua DBA</span></td><td class="small">${esc(d.reason)}</td><td></td></tr>`).join('');
+  return `<div data-nt="NT-4">${flt}<div class="card"><table class="pf-tbl"><thead><tr><th>Gửi lúc</th><th>Loại</th><th>Quy mô</th><th>Người gửi</th><th>Người duyệt</th><th>Trạng thái</th><th>Lý do gửi</th><th></th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+function pf12ViewSys(){
+  const P=PFS(), tab=P.tab.PS;
+  return `<div class="content" data-nt="NT-4">${pf12Head('Thông số hệ thống','Qua duyệt hai người',PFM.mech,[['tp','Thông số'],['hist','Lịch sử']],tab,'NT-1','Chờ anh xác nhận · quyết định 1')}${pfNotes()}${pfOpenBlock('PS')}${pfCartBars(['sys'])}${tab==='tp'?sysTable():sysHist()}</div>`;
+}
+/* ---- Nhật ký hệ thống ---- */
+function nlRows(){
+  const f=PFS().nlf, uq=fold(f.uq||'');
+  let r=PFS().nl.slice();
+  if(f.user) r=r.filter(x=>x.user===f.user); else if(uq) r=r.filter(x=>fold(nlWhoName(x.user)+' '+(x.user.startsWith('x:')?x.user:'')).includes(uq));
+  if(f.grp) r=r.filter(x=>x.group===f.grp);
+  if(f.res) r=r.filter(x=>x.res===f.res);
+  if(f.scope) r=r.filter(x=>x.scope===f.scope);
+  if(f.kind) r=r.filter(x=>x.kind===f.kind);
+  if(f.req) r=r.filter(x=>x.req===f.req);
+  if(f.from) r=r.filter(x=>dayKey(x.at)>=f.from);
+  if(f.to) r=r.filter(x=>dayKey(x.at)<=f.to);
+  return r.sort((a,b)=>pT(b.at)-pT(a.at));
+}
+const NL_PER = 10;
+const nlLocked = x => (x.reqGrp==='Ca xung đột' || (x.obj && x.obj.t==='case')) && !isCaseRole();
+function nlBody(){
+  const f=PFS().nlf, all=nlRows(), pages=Math.max(1,Math.ceil(all.length/NL_PER)); if(f.page>pages) f.page=pages;
+  const rows=all.slice((f.page-1)*NL_PER, f.page*NL_PER);
+  const kindL={'Thay đổi':'Thay đổi','Đọc':'Đọc','Phiên đăng nhập':'Phiên đăng nhập'};
+  const tr=rows.map(x=>{
+    const lockReq = x.reqGrp==='Ca xung đột' && !isCaseRole(), lockObj = x.obj && x.obj.t==='case' && !isCaseRole();
+    const bReq = x.req ? `<button class="btn sm" data-act="pf12-nlreq" data-id="${esc(x.req)}" ${lockReq?`aria-disabled="true" title="${esc(P12.lock)}"`:''}>Mở đề nghị</button>` : '';
+    const bObj = x.obj ? `<button class="btn sm" data-act="pf12-nlobj" data-t="${x.obj.t}" data-c="${esc(x.obj.c)}" ${lockObj?`aria-disabled="true" title="${esc(P12.lock)}"`:''}>Mở đối tượng</button>` : '';
+    return `<tr data-nl="${x.id}"><td class="nw">${fT(x.at)}</td><td>${esc(nlWho(x.user))}</td><td>${esc(x.group)} · ${esc(x.act)}</td><td>${x.res==='Lỗi'?'<span class="pill err">Lỗi</span>':'Thành công'}</td><td>${esc(x.scope)}</td><td class="small">${esc(x.note||'')}</td><td class="act">${bReq}${bObj}</td></tr>`; }).join('');
+  return {tr: tr || `<tr><td colspan="7" class="pf12-empty">${P12.empty} <button class="btn sm" data-act="pf12-nlreset">Đặt lại bộ lọc</button></td></tr>`, pages, n:all.length, page:f.page};
+}
+const NL_GROUPS=['Cấu hình tham số','Quản trị nội dung','Đề nghị & phê duyệt','Ca xung đột','Đăng nhập & phân quyền'];
+function pf12ViewNl(){
+  const P=PFS(), f=P.nlf, opt=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
+  const head=pf12Head('Nhật ký hệ thống','Chỉ xem',P12.ro,null,'','NT-1','');
+  if(P.nlFail) return `<div class="content" data-nt="NT-2">${head}${pf12NlFilters()}<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(P12.loadFail.replace(' Thử lại.',''))}</div><button class="btn sm" data-act="pf12-retry">Thử lại</button></div></div>`;
+  const b=nlBody();
+  return `<div class="content" data-nt="NT-2">${head}${pf12NlFilters()}
+    <div class="card"><table class="pf-tbl pf12-tbl"><thead><tr><th>Thời điểm</th><th>Người thao tác</th><th>Hành động</th><th>Kết quả</th><th>Phạm vi</th><th>Ghi chú</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody id="nlBody">${b.tr}</tbody></table>
+    <div class="qpage"><span class="muted">${b.n} dòng</span><div class="qpg"><button class="btn sm" data-act="pf12-nlpage" data-p="${b.page-1}" ${b.page<=1?'aria-disabled="true"':''}>Trang trước</button><span>Trang ${b.page}/${b.pages}</span><button class="btn sm" data-act="pf12-nlpage" data-p="${b.page+1}" ${b.page>=b.pages?'aria-disabled="true"':''}>Trang sau</button></div></div></div></div>`;
+}
+function pf12NlFilters(){
+  const P=PFS(), f=P.nlf, opt=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
+  return `${f.req?`<div class="pf12-chip" data-chip-req="1">Đề nghị: ${esc(f.req)}<button data-act="pf12-chipx" aria-label="Bỏ lọc đề nghị">×</button></div>`:''}
+  <div class="pf12-flt" data-nt="NT-2"><label style="position:relative">Người thao tác<input id="nlUser" data-pf12="nluser" value="${esc(f.uq||'')}" placeholder="Tên hoặc email" autocomplete="off"><div id="nlSug" class="pf12-sug" hidden></div></label>
+    <label>Nhóm<select data-pf12="grp">${opt('','Tất cả',f.grp)}${NL_GROUPS.map(g=>opt(g,g,f.grp)).join('')}</select></label>
+    <label>Kết quả<select data-pf12="res">${opt('','Tất cả',f.res)}${opt('Thành công','Thành công',f.res)}${opt('Lỗi','Lỗi',f.res)}</select></label>
+    <label>Phạm vi / App<select data-pf12="scope">${opt('','Tất cả',f.scope)}${['Hệ thống','Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.scope)).join('')}</select></label>
+    <label>Từ ngày<input type="date" data-pf12="from" value="${esc(f.from)}"></label><label>Đến ngày<input type="date" data-pf12="to" value="${esc(f.to)}"></label>
+    <label>Loại thao tác<select data-pf12="kind">${opt('','Tất cả',f.kind)}${['Thay đổi','Đọc','Phiên đăng nhập'].map(g=>opt(g,g,f.kind)).join('')}</select></label>
+    <button class="btn" data-act="pf12-nlreset">Đặt lại</button></div>`;
+}
+/* ---- Đối soát IDRS ---- */
+function pf12ViewRc(){
+  const P=PFS(), f=P.rcf, caseU=isCaseRole(), opt=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
+  const head=pf12Head('Đối soát IDRS','Chỉ xem',P12.ro,null,'','NT-1','Chờ anh xác nhận · che mã người dùng');
+  const flt=`<div class="pf12-flt" data-nt="NT-3"><label>Từ<input type="date" id="rcFrom" value="${esc(f.from)}"></label><label>Đến<input type="date" id="rcTo" value="${esc(f.to)}"></label>
+    <label>Tenant<select id="rcTn">${opt('','Tất cả',f.tn)}${['Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.tn)).join('')}</select></label>
+    <label>Kết quả<select id="rcRes">${opt('','Tất cả',f.res)}${RC_RES.map(g=>opt(g,g,f.res)).join('')}</select></label>
+    <button class="btn primary" data-act="pf12-rcfilter">Lọc</button><button class="btn" data-act="pf12-rcreset">Đặt lại</button></div>`;
+  if(P.rcFail) return `<div class="content" data-nt="NT-3">${head}${flt}<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(P12.loadFail.replace(' Thử lại.',''))}</div><button class="btn sm" data-act="pf12-retry">Thử lại</button></div></div>`;
+  let rows=RC0();
+  if(f.tn) rows=rows.filter(x=>x.tn===f.tn); if(f.res) rows=rows.filter(x=>x.res===f.res); if(f.from) rows=rows.filter(x=>dayKey(x.at)>=f.from); if(f.to) rows=rows.filter(x=>dayKey(x.at)<=f.to);
+  const tr=rows.map(x=>{ const sh=!!RC_SHOWN[x.id];
+    return `<tr data-rc="${x.id}"><td class="nw">${fT(x.at)}</td><td>${esc(x.tn)}</td><td><span class="mono" data-rc-code="${x.id}">${sh?esc(RC_SRV(x.u)):'Đã che'}</span> ${caseU?`<button class="btn link sm" data-act="${sh?'pf12-rchide':'pf12-rcshow'}" data-id="${x.id}">${sh?'Che':'Hiện đầy đủ'}</button>`:''}</td><td>${esc(x.res)}</td>
+      <td><button class="btn link sm" data-act="pf12-rcver" data-tn="${esc(x.tn)}" data-n="${x.ver}">Phiên bản ${x.ver}</button></td></tr>`; }).join('');
+  return `<div class="content" data-nt="NT-3">${head}${P.rcErr?`<div class="banner err" role="alert" id="rcErr">${I.bad}<div class="grow">${esc(P.rcErr)}</div></div>`:''}${flt}
+    <div class="card"><table class="pf-tbl"><thead><tr><th>Thời điểm</th><th>Tenant</th><th>Mã người dùng</th><th>Kết quả</th><th>Phiên bản tham số</th></tr></thead><tbody>${tr||`<tr><td colspan="5" class="pf12-empty">${P12.empty} <button class="btn sm" data-act="pf12-rcreset">Đặt lại bộ lọc</button></td></tr>`}</tbody></table></div></div>`;
+}
+/* ---- trang đối tượng mở từ Nhật ký (tab mới) ---- */
+const NL_OBJ = {case:['CA-DEMO-07'], tenant:['cafe-demo'], page:['purpose','thuthap']};
+function pf12ViewObj(){
+  const o=PFS().obj||{t:'',c:''}, ok=(NL_OBJ[o.t]||[]).includes(o.c);
+  if(!ok) return `<div class="content"><div class="ct-head"><div><h1>${esc(o.c||'Đối tượng')}</h1></div></div><div class="banner warn" role="status">${I.info}<div class="grow">${esc(P12.gone)}</div></div></div>`;
+  if(o.t==='case' && !isCaseRole()) return `<div class="content"><div class="ct-head"><div><h1>Ca ${esc(o.c)}</h1></div></div><div class="banner warn" role="status">${I.info}<div class="grow">${esc(P12.lock)}</div></div></div>`;
+  return `<div class="content"><div class="ct-head"><div><h1>Ca ${esc(o.c)}</h1><p class="ct-sub">Ca xung đột mẫu của nguyên mẫu, dùng để thử liên kết từ Nhật ký hệ thống. Nội dung ca không dựng ở lát này.</p></div></div></div>`;
+}
+/* ---- render ---- */
+const _render4 = render;
+const PF12_SCREENS = ['PS','PN','PR','PO'];
+render = function(){
+  if(!PF12_SCREENS.includes(S.screen)){ if(S.screen!=='PR') RC_SHOWN={}; _render4(); return; }
+  if(S.bound) unbindTenant();
+  pfSweep(); if(S.screen!=='PR') RC_SHOWN={};
+  document.body.classList.toggle('nt-on', !!S.nt);
+  renderProto();
+  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  const T={PS:['Thông số hệ thống',pf12ViewSys],PN:['Nhật ký hệ thống',pf12ViewNl],PR:['Đối soát IDRS',pf12ViewRc],PO:['Đối tượng',pf12ViewObj]}[S.screen];
+  setCrumb([{t:'Tra cứu & nhật ký'},{t:T[0]}]);
+  document.getElementById('view').innerHTML = T[1]();
+  document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
+  const nv=document.querySelector(`.side .nav[data-act=pf12-go-${{PS:'sys',PN:'nl',PR:'rc'}[S.screen]}]`); if(nv) nv.setAttribute('aria-current','page');
+  saveState(); renderRunner();
+};
+/* ---- openReq: chỉ xem + liên kết ngược (lát 1 Quy tắc 3, 4) ---- */
+const _openReq12 = openReq;
+openReq = function(id, o){
+  _openReq12(id, o);
+  const r=resolveReq(id), m=document.querySelector('.modal'); if(!r || !m) return;
+  if(o && o.view){ const f=m.querySelector('.m-f'); if(f) f.innerHTML=`<div class="btns"><button class="btn" data-act="pf12-openq" data-id="${esc(r.id)}">Mở trong Yêu cầu phê duyệt</button><button class="btn" data-act="close">Đóng</button></div>`; }
+  else { const b=m.querySelector('.m-b'); if(b && !b.querySelector('.pf-nllink')) b.insertAdjacentHTML('afterbegin', `<div class="pf-nllink"><button class="btn link sm" data-act="pf12-fromreq" data-id="${esc(r.id)}">Xem trong Nhật ký hệ thống</button></div>`); }
+};
+/* ---- nút và công tắc giả lập ---- */
+const _renderProto12 = renderProto;
+renderProto = function(){
+  _renderProto12();
+  const P=PFS(), n=document.getElementById('simMenu') && document.querySelector('#simMenu .psim-n');
+  if(n) n.insertAdjacentHTML('beforebegin', `<hr class="pf-hr">
+    <label><input type="checkbox" id="pf12nlFail" ${P.nlFail?'checked':''}> Giả lập kho nhật ký lỗi</label>
+    <label><input type="checkbox" id="pf12rcFail" ${P.rcFail?'checked':''}> Giả lập kho đối soát lỗi</label>
+    <label><input type="checkbox" id="pf12verFail" ${P.verFail?'checked':''}> Giả lập bảng phiên bản không tải được</label>
+    <label><input type="checkbox" id="pf12reqFail" ${P.reqFail?'checked':''}> Giả lập hộp đề nghị không tải được</label>
+    <label><input type="checkbox" id="pf12accFail" ${P.accFail?'checked':''}> Giả lập nhật ký truy cập không ghi được</label>
+    <button data-act="pf12-dba-fail">Đổi ngoài portal (DBA): Số lần nhập sai xuống 3</button><button data-act="pf12-dba-range">Đổi ngoài portal (DBA): khoảng Hiệu lực mã thành 60–150</button>`);
+  const b=document.getElementById('simBtn'); if(b && (P.nlFail||P.rcFail||P.verFail||P.reqFail||P.accFail)) b.classList.add('on');
+};
+
+
+/* =========================================================
+   Hành động, liên kết sâu, hộp phiên bản
+   ========================================================= */
+const NOW4 = '04/12/2026 14:00';
+const SC_VER = () => ({
+  'Cafe Demo': {1:{st:'Đã thay', at:'15/11/2026 08:00', by:'', apr:'sys', req:'', vals:SCORE_DEFAULT, label:'Bộ mặc định'},
+                2:{st:'Đã thay', at:'22/11/2026 14:00', by:'nam', apr:'lan', req:'sv-r2', vals:Object.assign(scoreDef(),{scoreThreshold:50})},
+                3:{st:'Đang hiệu lực', at:'04/12/2026 10:20', by:'nam', apr:'lan', req:'ĐN-DEMO-28', vals:scoreDef()}},
+  'Gạo Demo': {1:{st:'Đang hiệu lực', at:'15/11/2026 08:00', by:'', apr:'sys', req:'', vals:SCORE_DEFAULT, label:'Bộ mặc định'}}
+});
+function rcVerModal(tn, n){
+  const P=PFS(), v=(SC_VER()[tn]||{})[n];
+  if(P.verFail){ openModal(`${mHead(P12.verT(n,tn))}<div class="m-b"><div class="banner err" role="alert" id="verErr">${I.bad}<div class="grow">${esc(P12.loadFail.replace(' Thử lại.',''))}</div></div></div><div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button><button class="btn primary" data-act="pf12-rcver" data-tn="${esc(tn)}" data-n="${n}">Thử lại</button></div></div>`); curModal='pf12-ver'; return; }
+  if(!v){ openModal(`${mHead(P12.verT(n,tn))}<div class="m-b"><p id="verNone" style="margin:0">${esc(P12.noVer)}</p></div><div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button></div></div>`); curModal='pf12-ver'; return; }
+  const val = k => k==='scoreThreshold' ? fmtN(v.vals[k]) : fmtP(v.vals[k]);
+  openModal(`${mHead(P12.verT(n,tn))}<div class="m-b"><dl class="metaline"><dt>Trạng thái</dt><dd>${esc(v.st)}${v.label?` · ${esc(v.label)}`:''}</dd><dt>Có hiệu lực lúc</dt><dd>${fT(v.at)}</dd><dt>Người gửi</dt><dd>${v.by?uname(v.by):'—'}</dd><dt>Người duyệt</dt><dd>${uname2(v.apr)}</dd></dl>
+    <div class="card" style="margin-top:10px"><table class="pf-tbl"><thead><tr><th>Mã</th><th>Tham số</th><th>Giá trị</th></tr></thead><tbody>${SCORE_KEYS.map(k=>`<tr><td class="mono">${esc(SCORE_CODE(k))}</td><td>${esc(F[k].l)}</td><td>${val(k)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="m-f"><div class="btns">${v.req?`<button class="btn" data-act="pf12-view" data-id="${esc(v.req)}">Xem đề nghị</button>`:''}<button class="btn" data-act="close">Đóng</button></div></div>`, true);
+  curModal='pf12-ver';
+}
+const pf12Open = qs => { const url=location.href.split('?')[0].split('#')[0]+'?'+qs; S.lastSource=url; saveState(); window.open(url,'_blank','noopener'); };
+function nlLog(row){ const P=PFS(); P.nl.push(Object.assign({id:'L'+(P.nl.length+1), res:'Thành công', scope:'Hệ thống', req:'', note:'', obj:null}, row)); }
+function nlUserSug(){
+  const f=PFS().nlf, q=fold(f.uq||''), el=document.getElementById('nlSug'); if(!el) return;
+  const items=[...Object.keys(USERS).filter(k=>k!=='sys' && ['cfg','content','caseH','caseA','ro'].includes(ROLE[k])).map(k=>[k,`${USERS[k].name} · ${ROLE_L[ROLE[k]]}`]), ['x:x.demo@example.com','x.demo@example.com']].filter(([k,l])=>q && fold(l).includes(q));
+  el.innerHTML=items.map(([k,l])=>`<button type="button" data-act="pf12-sug" data-u="${esc(k)}">${esc(l)}</button>`).join(''); el.hidden=!items.length;
+}
+function nlRefreshBody(){ const b=document.getElementById('nlBody'); if(!b) return; const r=nlBody(); b.innerHTML=r.tr; }
+const _ctAct12 = ctAct;
+ctAct = function(a, t){
+  if(!a || !a.startsWith('pf12-')) return _ctAct12(a, t);
+  const d=t.dataset, P=PFS();
+  const go = (scr, v) => { closeModal(true); S.screen=scr; S.preset='W1'; S.variant=v; render(); window.scrollTo(0,0); };
+  switch(a){
+    case 'pf12-go-sys': go('PS','c'); break;
+    case 'pf12-go-nl': go('PN','a'); break;
+    case 'pf12-go-rc': go('PR','b'); break;
+    case 'pf12-tab': P.tab.PS=d.tab; render(); break;
+    case 'pf12-chip': P.sysChip=d.g; render(); break;
+    case 'pf12-own': { const m=sysMeta(d.k); openModal(`${mHead(`Ứng dụng đặt riêng · ${esc(m.name)}`)}<div class="m-b"><div class="card"><table class="pf-tbl"><thead><tr><th>Ứng dụng</th><th>Giá trị</th><th></th></tr></thead><tbody>${m.own.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(String(a[1]))} ${esc(m.unit)}</td><td class="act"><button class="btn sm" data-act="pf12-tenant">Mở trang tenant</button></td></tr>`).join('')}</tbody></table></div></div><div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button></div></div>`); curModal='pf12-own'; break; }
+    case 'pf12-tenant': pf12Open('view=tenant&tab=overview'); break;
+    case 'pf12-sysed': sysOpenEdit(d.k); break;
+    case 'pf12-view': openReq(d.id, {view:true}); break;
+    case 'pf12-nlreq': {
+      if(P.reqFail){ openModal(`${mHead('Đề nghị')}<div class="m-b"><div class="banner err" role="alert" id="reqErr">${I.bad}<div class="grow">${esc(P12.loadFail.replace(' Thử lại.',''))}</div></div></div><div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button><button class="btn primary" data-act="pf12-nlreq" data-id="${esc(d.id)}">Thử lại</button></div></div>`); curModal='pf12-req'; break; }
+      if(resolveReq(d.id)) openReq(d.id, {view:true});
+      else { openModal(`${mHead(`Đề nghị ${esc(d.id)}`)}<div class="m-b"><p style="margin:0">Đề nghị nhóm Ca xung đột. Nội dung chi tiết xem ở Yêu cầu phê duyệt.</p></div><div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button></div></div>`); curModal='pf12-req'; }
+      break; }
+    case 'pf12-nlobj': { const c=d.c; if(d.t==='tenant') pf12Open('view=tenant&tab=overview'); else if(d.t==='page') pf12Open(`view=pf&page=${c}&tab=${c==='purpose'?'fields':'lib'}`); else pf12Open(`view=nlobj&t=case&c=${encodeURIComponent(c)}`); break; }
+    case 'pf12-nlpage': if(S.sessOff){ toast(SESS_MSG); break; } P.nlf.page=Number(d.p); render(); break;
+    case 'pf12-nlreset': P.nlf={user:'', uq:'', grp:'', res:'', scope:'', from:'', to:'', kind:'', req:'', page:1}; render(); break;
+    case 'pf12-chipx': P.nlf.req=''; P.nlf.page=1; render(); break;
+    case 'pf12-sug': { const k=d.u; P.nlf.user=k; P.nlf.uq=nlWhoName(k); P.nlf.page=1; render(); break; }
+    case 'pf12-retry': render(); break;
+    case 'pf12-rcfilter': { if(S.sessOff){ toast(SESS_MSG); break; } P.rcf={from:document.getElementById('rcFrom').value, to:document.getElementById('rcTo').value, tn:document.getElementById('rcTn').value, res:document.getElementById('rcRes').value}; render(); break; }
+    case 'pf12-rcreset': P.rcf={from:'', to:'', tn:'', res:''}; render(); break;
+    case 'pf12-rcshow': {
+      if(!isCaseRole()) break; P.rcErr='';
+      if(S.sessOff){ toast(SESS_MSG); break; }
+      if(P.accFail){ P.rcErr=P12.accFail; render(); break; }
+      const x=RC0().find(r=>r.id===d.id);
+      nlLog({at:NOW4, user:S.user, group:'Đối soát IDRS', act:P12.act, kind:'Đọc', scope:x.tn, note:`Tenant ${x.tn} · Lượt ${x.id} · ${x.at}`});   // không ghi mã người dùng
+      RC_SHOWN[x.id]=true; render(); break; }
+    case 'pf12-rchide': delete RC_SHOWN[d.id]; render(); break;
+    case 'pf12-rcver': closeModal(true); rcVerModal(d.tn, Number(d.n)); break;
+    case 'pf12-openq': pf12Open(`view=queue&req=${encodeURIComponent(d.id)}`); break;
+    case 'pf12-fromreq': pf12Open(`view=nl&req=${encodeURIComponent(d.id)}`); break;
+    case 'pf12-dba-fail': S.simOpen=false; sysMeta('otp_fail').val=3; render(); break;
+    case 'pf12-dba-range': S.simOpen=false; sysMeta('otp_ttl').max=150; render(); break;
+    default: return _ctAct12(a, t);
+  }
+};
+document.addEventListener('input', e=>{
+  const t=e.target, k=t.dataset && t.dataset.pf12; if(!k) return;
+  const P=PFS();
+  if(k==='sysq'){ P.sysQ=t.value; const pos=t.selectionStart; render(); const el=document.querySelector('[data-pf12="sysq"]'); if(el){ el.focus(); el.setSelectionRange(pos,pos); } }
+  if(k==='nluser'){ P.nlf.uq=t.value; P.nlf.user=''; P.nlf.page=1; nlUserSug(); nlRefreshBody(); }
+});
+document.addEventListener('change', e=>{
+  const t=e.target, k=t.dataset && t.dataset.pf12; const P=PFS();
+  if(k && ['grp','res','scope','kind','from','to'].includes(k)){ if(S.sessOff){ toast(SESS_MSG); render(); return; } P.nlf[k]=t.value; P.nlf.page=1; render(); const el=document.querySelector(`[data-pf12="${k}"]`); if(el) el.focus(); }
+  const map={pf12nlFail:'nlFail', pf12rcFail:'rcFail', pf12verFail:'verFail', pf12reqFail:'reqFail', pf12accFail:'accFail'};
+  if(map[t.id]){ P[map[t.id]]=t.checked; saveState(); renderProto(); if(PF12_SCREENS.includes(S.screen)) rerenderKeepScroll(); }
+});
+/* liên kết sâu từ tab mới */
+const _deepLink12 = deepLink;
+deepLink = function(){
+  const q=new URLSearchParams(location.search), v=q.get('view'), P=PFS();
+  if(v==='pf' && q.get('page')==='sys'){ closeModal(true); P.sysChip=q.get('chip')||''; P.tab.PS='tp'; S.screen='PS'; render(); return; }
+  if(v==='nl'){ closeModal(true); P.nlf={user:'', uq:'', grp:'', res:'', scope:'', from:'', to:'', kind:'', req:q.get('req')||'', page:1}; S.screen='PN'; render(); return; }
+  if(v==='queue'){ closeModal(true); S.screen='Q'; qInit(); S.qTab='all'; render(); if(resolveReq(q.get('req'))) openReq(q.get('req')); return; }
+  if(v==='nlobj'){ closeModal(true); P.obj={t:q.get('t'), c:q.get('c')}; S.screen='PO';
+    if(P.obj.t==='case' && isCaseRole() && (NL_OBJ.case||[]).includes(P.obj.c)) nlLog({at:NOW4, user:S.user, group:'Ca xung đột', act:'Xem ca', kind:'Đọc', obj:{t:'case', c:P.obj.c}});
+    render(); return; }
+  _deepLink12();
+};
+
+const _viewStart12 = viewStart;
+viewStart = function(){
+  const h=_viewStart12();
+  return h.replace(/<\/section><\/div><\/div>\s*$/, `</section><section class="card ct-card"><h2>Tra cứu &amp; nhật ký</h2><p class="ct-note">Thông số hệ thống, Nhật ký hệ thống và Đối soát IDRS.</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="pf12-go-sys">Thông số hệ thống</button><button class="btn" data-act="pf12-go-nl">Nhật ký hệ thống</button><button class="btn" data-act="pf12-go-rc">Đối soát IDRS</button></div></section></div></div>`);
+};
+
+
+/* =========================================================
+   Màn dựng sẵn nhóm W (mỗi biến thể là bối cảnh của một kịch bản B10 của PRD-G), Chạy trọn luồng, Checklist
+   "L1" = gói lát 1 (Nhật ký, Đối soát), "L2" = gói lát 2 (Thông số hệ thống)
+   ========================================================= */
+const sRow = (key, nw, cur) => ({k:'s', key, new:nw, base: cur!==undefined ? cur : clone(sysMeta(key).val)});
+const sReq = (by, rows, reason, st, o) => vReq('sys', by, rows, reason||'Điều chỉnh thông số.', st, o);
+const lastId = () => 'pf'+PFS().n;
+function wQueue(user, tab){ vBase(user,'Q'); qInit(); if(tab) S.qTab=tab; }
+function wEdit(key, val){ sysOpenEdit(key); document.getElementById('sysIn').value=val; }
+const openNlReq = id => document.querySelector(`[data-act=pf12-nlreq][data-id="${id}"]`).click();
+function unhide(id){ const r=S.hid.find(x=>x.id===id); S.hid=S.hid.filter(x=>x!==r); delete r.nl; S.Q.unshift(r); return r; }
+const W_ITEMS = {
+W1: ['Menu, nhãn ba trang (NT-1)', [
+  ['a','L1 10.1.1 · Anh Tú mở Nhật ký hệ thống: nhãn "Chỉ xem"', ()=>vBase('tu','PN')],
+  ['b','L1 10.1.2 · Anh Tú mở Đối soát IDRS: nhãn "Chỉ xem"', ()=>vBase('tu','PR')],
+  ['c','L2 10.1.1 · Anh Nam mở Thông số hệ thống: nhãn "Qua duyệt hai người", không còn câu DBA', ()=>vBase('nam','PS')],
+  ['d','L2 10.1.3 · Anh Tú mở Thông số hệ thống: không có Sửa, không có giỏ', ()=>vBase('tu','PS')],
+  ['e','Trang Bắt đầu: dòng nút vào nhóm Tra cứu & nhật ký', ()=>{ vBase('nam','PS'); S.screen='BD'; }]]],
+W2: ['L1 Nhật ký hệ thống (NT-2)', [
+  ['a','10.2.1 · Anh Nam mở Nhật ký: cột Người thao tác theo tên', ()=>vBase('nam','PN')],
+  ['b','10.2.2 · Ô lọc Người thao tác: gõ "Lan" thấy gợi ý', ()=>vBase('nam','PN'), ()=>{ const e=document.getElementById('nlUser'); e.value='Lan'; e.dispatchEvent(new Event('input',{bubbles:true})); }],
+  ['c','10.2.2b · Chọn "Chị Lan" từ gợi ý: chỉ còn N2', ()=>vBase('nam','PN'), ()=>{ const e=document.getElementById('nlUser'); e.value='Lan'; e.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('#nlSug button').click(); }],
+  ['d','10.2.3 · Dòng N1: bấm Mở đề nghị (hộp chỉ xem)', ()=>vBase('nam','PN')],
+  ['e','10.2.4 · Dòng N2: anh Tú bấm Mở đối tượng (tab mới trang tenant)', ()=>vBase('tu','PN')],
+  ['f','10.2.5, 10.2.12 · Anh Tú: nút ở dòng N3, N8 (nhóm Ca xung đột) tắt, rê chuột ra câu', ()=>vBase('tu','PN')],
+  ['g','10.2.6 · Chị Mai bấm Mở đối tượng ở N3: tab mới trang ca, nhật ký thêm dòng Xem ca', ()=>vBase('mai','PN')],
+  ['h','10.2.7 · Anh Nam: dòng N4, N6 không có nút thao tác', ()=>vBase('nam','PN')],
+  ['i','10.2.8 · Anh Tú bấm Mở đề nghị ở N2: hộp chỉ xem', ()=>vBase('tu','PN')],
+  ['j','10.2.9, 10.2.9b · Lọc Loại thao tác "Đọc", "Thay đổi"', ()=>vBase('nam','PN')],
+  ['k','10.2.10 · Dòng "Xem ca" của ca CA-DEMO-03 đã gộp; chị Mai bấm Mở đối tượng', ()=>{ vBase('mai','PN'); nlLog({at:'04/12/2026 11:30', user:'mai', group:'Ca xung đột', act:'Xem ca', kind:'Đọc', obj:{t:'case', c:'CA-DEMO-03'}}); }],
+  ['l','10.2.11 · Dòng N7: người không tra được tên hiện email', ()=>vBase('nam','PN')],
+  ['m','10.2.13 · Hộp ĐN-DEMO-31 mở từ N1; bấm Mở trong Yêu cầu phê duyệt (tab mới, chân hộp có Rút)', ()=>vBase('nam','PN'), ()=>openNlReq('ĐN-DEMO-31')]]],
+W3: ['L1 Liên kết ngược từ hộp đề nghị (NT-2)', [
+  ['a','10.3.1 · Hộp ĐN-DEMO-28 mở từ hàng chờ; chị Lan bấm Xem trong Nhật ký hệ thống', ()=>{ wQueue('lan','all'); unhide('ĐN-DEMO-28'); }, ()=>openReq('ĐN-DEMO-28')],
+  ['b','10.3.2 · Hộp đề nghị không có dòng nhật ký nào (trước ra mắt)', ()=>{ wQueue('lan','all'); unhide('ĐN-DEMO-12'); }, ()=>openReq('ĐN-DEMO-12')],
+  ['c','10.3.3 · Nhật ký đang lọc "Đề nghị: ĐN-DEMO-28"; bấm × trên chip', ()=>{ vBase('lan','PN'); PFS().nlf.req='ĐN-DEMO-28'; }]]],
+W4: ['L1 Mã người dùng ở Đối soát IDRS (NT-3)', [
+  ['a','10.4.1 · Chị Mai mở Đối soát: mọi dòng "Đã che", có nút Hiện đầy đủ', ()=>vBase('mai','PR')],
+  ['b','10.4.2 · Chị Mai bấm Hiện đầy đủ ở D1', ()=>vBase('mai','PR')],
+  ['c','10.4.3, 10.4.3b · Sau khi hiện: tải lại hoặc bấm Che', ()=>{ vBase('mai','PR'); nlLog({at:NOW4, user:'mai', group:'Đối soát IDRS', act:P12.act, kind:'Đọc', scope:'Cafe Demo', note:'Tenant Cafe Demo · Lượt LUOT-DEMO-01 · 04/12/2026 10:30'}); RC_SHOWN['LUOT-DEMO-01']=true; }],
+  ['d','10.4.4 · Nhật ký truy cập không ghi được; chị Mai bấm Hiện đầy đủ ở D1', ()=>{ vBase('mai','PR'); PFS().accFail=true; }],
+  ['e','10.4.5 · Anh Nam (Cấu hình hệ thống) mở Đối soát: không có Hiện đầy đủ', ()=>vBase('nam','PR')],
+  ['f','10.4.6 · Anh Nam: không có ô lọc theo mã người dùng', ()=>vBase('nam','PR')],
+  ['g','10.4.8 · Phiên đăng nhập đã hết; chị Mai bấm Hiện đầy đủ', ()=>{ vBase('mai','PR'); S.sessOff=true; }]]],
+W5: ['L1 Phiên bản tham số (NT-3)', [
+  ['a','10.5.1 · Anh Nam bấm "Phiên bản 3" ở D1', ()=>vBase('nam','PR'), ()=>document.querySelector('[data-act=pf12-rcver][data-n="3"]').click()],
+  ['b','10.5.2 · Hộp Phiên bản 3: bấm Xem đề nghị', ()=>vBase('nam','PR'), ()=>document.querySelector('[data-act=pf12-rcver][data-n="3"]').click()],
+  ['c','10.5.3 · D2 bấm "Phiên bản 2": trạng thái Đã thay', ()=>vBase('nam','PR'), ()=>document.querySelector('[data-act=pf12-rcver][data-n="2"]').click()],
+  ['d','10.5.4 · D3 bấm "Phiên bản 1": Bộ mặc định, người duyệt Hệ thống, không có Xem đề nghị', ()=>vBase('nam','PR'), ()=>document.querySelector('[data-act=pf12-rcver][data-n="1"]').click()],
+  ['e','10.5.5 · D4 bấm "Phiên bản 9": không tìm thấy', ()=>vBase('nam','PR'), ()=>document.querySelector('[data-act=pf12-rcver][data-n="9"]').click()],
+  ['f','10.5.6 · Bảng phiên bản không tải được; bấm "Phiên bản 3"', ()=>{ vBase('nam','PR'); PFS().verFail=true; }, ()=>document.querySelector('[data-act=pf12-rcver][data-n="3"]').click()]]],
+W6: ['L1 Lỗi tải, rỗng, hết phiên (NT-2, NT-3)', [
+  ['a','10.6.1 · Kho nhật ký lỗi: anh Nam mở Nhật ký', ()=>{ vBase('nam','PN'); PFS().nlFail=true; }],
+  ['b','10.6.1b · Đang lọc Kết quả "Lỗi"; kho nhật ký lỗi; bấm Thử lại', ()=>{ vBase('nam','PN'); PFS().nlf.res='Lỗi'; PFS().nlFail=true; }],
+  ['c','10.6.2 · Kho đối soát lỗi: anh Nam mở Đối soát', ()=>{ vBase('nam','PR'); PFS().rcFail=true; }],
+  ['d','10.6.3 · Chọn Kết quả "Khách đang bị đóng băng" rồi bấm Lọc: không có dòng', ()=>vBase('nam','PR'), ()=>{ document.getElementById('rcRes').value='Khách đang bị đóng băng'; }],
+  ['e','10.6.4 · Phiên đăng nhập đã hết; anh Nam chuyển sang trang 2 của Nhật ký', ()=>{ vBase('nam','PN'); S.sessOff=true; }],
+  ['f','10.6.5 · Hộp đề nghị không tải được; bấm Mở đề nghị ở N1', ()=>{ vBase('nam','PN'); PFS().reqFail=true; }]]],
+W7: ['L2 Thông số hệ thống: trang, giỏ, gửi (NT-4)', [
+  ['a','10.1.2 · Anh Nam bấm "1 ứng dụng" ở OTP · Hiệu lực mã', ()=>vBase('nam','PS')],
+  ['b','10.1.4 · Dòng Hiệu lực vé thông tin (không áp lúc chạy): ô chỉ xem', ()=>{ vBase('nam','PS'); PFS().sysChip='Liên kết & phiên'; }],
+  ['c','10.1.5 · Dòng Mật khẩu · Thời gian tạm khoá: bấm Mở đề nghị ở cột Cập nhật lần cuối', ()=>{ vBase('nam','PS'); PFS().sysChip='Mật khẩu OneID'; }],
+  ['d','10.2.1 · Hộp sửa Chờ trước khi gửi lại nhập 90', ()=>vBase('nam','PS'), ()=>wEdit('otp_resend','90')],
+  ['e','10.2.2 · Hộp sửa Số lần nhập sai tối đa nhập 20', ()=>vBase('nam','PS'), ()=>wEdit('otp_fail','20')],
+  ['f','10.2.3 · Hộp sửa Đầu số thêm "09"', ()=>vBase('nam','PS'), ()=>wEdit('prefix','032, 033, 090, 091, 09')],
+  ['g','10.2.4 · Đề nghị Thông số hệ thống của chị Lan Chờ duyệt; anh Nam thêm một dòng', ()=>{ vBase('nam','PS'); sReq('lan',[sRow('otp_resend',90)],'Giảm gửi lại quá dày.'); }, ()=>wEdit('otp_fail',6)],
+  ['h','10.2.5 · Hộp sửa Đầu số: xoá cả bốn đầu số', ()=>vBase('nam','PS'), ()=>wEdit('prefix','')],
+  ['i','10.2.6 · Hộp sửa Đầu số: thêm "090" (đã có)', ()=>vBase('nam','PS'), ()=>wEdit('prefix','032, 033, 090, 091, 090')],
+  ['j','10.3.1 · Giỏ Chờ trước khi gửi lại 60 → 90, lý do đã nhập; hộp gửi', ()=>{ vBase('nam','PS'); vCart('nam','sys',sRow('otp_resend',90)); }, ()=>vOpenSend('sys','Giảm gửi lại quá dày')],
+  ['k','10.3.2 · Giỏ Hiệu lực mã 200; khoảng đổi ngoài portal thành 60–150; hộp gửi', ()=>{ vBase('nam','PS'); vCart('nam','sys',sRow('otp_ttl',200)); sysMeta('otp_ttl').max=150; }, ()=>vOpenSend('sys','Tăng thời gian chờ mã')],
+  ['l','10.3.3 · Phiên đăng nhập đã hết; hộp gửi', ()=>{ vBase('nam','PS'); S.sessOff=true; vCart('nam','sys',sRow('otp_resend',90)); }, ()=>vOpenSend('sys','Giảm gửi lại quá dày')]]],
+W8: ['L2 Duyệt Thông số hệ thống (NT-4)', [
+  ['a','10.4.1, 10.4.2 · OTP Số lần nhập sai tối đa 5 → 7; chị Lan mở hộp, bấm Phê duyệt', ()=>{ wQueue('lan'); sReq('nam',[sRow('otp_fail',7)]); }, ()=>openReq(lastId())],
+  ['b','10.4.3 · OTP Hiệu lực mã 120 → 150: khối Ứng dụng đặt riêng Cafe Demo 180 giây', ()=>{ wQueue('lan'); sReq('nam',[sRow('otp_ttl',150)]); }, ()=>openReq(lastId())],
+  ['c','10.4.4 · Mật khẩu Thời gian tạm khoá 30 → 60: Phê duyệt trên dòng áp ngay', ()=>{ wQueue('lan'); sReq('nam',[sRow('pwd_lock',60)]); }],
+  ['d','10.4.4b · Thời gian tạm khoá 30 → 10 (giảm là nới lỏng)', ()=>{ wQueue('lan'); sReq('nam',[sRow('pwd_lock',10)]); }, ()=>openReq(lastId())],
+  ['e','10.4.4c · OTP Chờ trước khi gửi lại 60 → 30', ()=>{ wQueue('lan'); sReq('nam',[sRow('otp_resend',30)]); }, ()=>openReq(lastId())],
+  ['f','10.4.4d · Hai dòng: Số lần nhập sai 5 → 7 (nới lỏng) và Thời gian tạm khoá 30 → 60 (siết)', ()=>{ wQueue('lan'); sReq('nam',[sRow('otp_fail',7), sRow('pwd_lock',60)]); }, ()=>openReq(lastId())],
+  ['g','10.4.5 · Thêm đầu số 034', ()=>{ wQueue('lan'); sReq('nam',[sRow('prefix',['032','033','034','090','091'])]); }, ()=>{ openReq(lastId()); document.querySelector('.modal [data-act=approve]').click(); }],
+  ['h','10.4.5b · Xoá đầu số 033', ()=>{ wQueue('lan'); sReq('nam',[sRow('prefix',['032','090','091'])]); }, ()=>openReq(lastId())],
+  ['i','10.4.9 · Số lần nhập sai 5 → 4 (siết); ngoài portal đã hạ xuống 3; Phê duyệt trên dòng', ()=>{ wQueue('lan'); sReq('nam',[sRow('otp_fail',4)]); sysMeta('otp_fail').val=3; }],
+  ['j','10.4.10 · Vận hành Số liên kết huỷ tối đa 100 → 500', ()=>{ wQueue('lan'); sReq('nam',[sRow('ops_unlink',500)]); }, ()=>openReq(lastId())],
+  ['k','10.4.6 · Đề nghị Hiệu lực mã 200; khoảng đổi ngoài portal thành 60–150; bấm Phê duyệt ở hộp xác nhận', ()=>{ wQueue('lan'); sReq('nam',[sRow('otp_ttl',200)]); sysMeta('otp_ttl').max=150; }, ()=>{ openReq(lastId()); document.querySelector('.modal [data-act=approve]').click(); }],
+  ['l','10.4.7 · Anh Nam mở đề nghị của mình: chân hộp chỉ Rút', ()=>{ wQueue('nam','mine'); sReq('nam',[sRow('otp_fail',7)]); }, ()=>openReq(lastId())],
+  ['m','10.4.8 · Đề nghị của anh Nam Bị trả lại, dòng đầu nhóm OTP; bấm Mở lại để sửa', ()=>{ wQueue('nam','mine'); sReq('nam',[sRow('otp_fail',7)],'Điều chỉnh thông số.','returned'); }, ()=>openReq(lastId())]]],
+W9: ['L2 Lịch sử, chuyển đổi (NT-4)', [
+  ['a','10.5.1 · Sau khi duyệt Thời gian tạm khoá 30 → 60: anh Tú mở tab Lịch sử', ()=>{ vBase('tu','PS'); sReq('nam',[sRow('pwd_lock',60)],'Siết thời gian khoá.','approved'); PFS().tab.PS='hist'; }],
+  ['b','10.5.2 · Dòng cũ đổi qua DBA ngày 20/11: người duyệt "—", không có Mở đề nghị', ()=>{ vBase('tu','PS'); PFS().tab.PS='hist'; }],
+  ['c','10.6.1 · Có đề nghị Chờ duyệt từ trước ra mắt; hàng giỏ của anh Nam có 1 dòng', ()=>{ vBase('nam','PS'); sReq('lan',[sRow('otp_resend',90)],'đề nghị đang chờ (vai Cấu hình)'); vCart('nam','sys',sRow('otp_fail',6)); }]]]
+};
+const W_PRESETS = {};
+Object.entries(W_ITEMS).forEach(([id,[t,items]])=>{
+  W_PRESETS[id]={g:'W', t, vars:items.map(i=>[i[0],i[1]]), run(v){ const it=items.find(i=>i[0]===v)||items[0]; it[2](); }, after(){ const it=items.find(i=>i[0]===S.variant)||items[0]; if(it[3]) it[3](); }};
+});
+PROTO_GROUPS.splice(PROTO_GROUPS.length-1, 0, ['W','PRD-G Tra cứu & nhật ký']);
+Object.assign(PRESETS, W_PRESETS);
+
+/* ---------- Chạy trọn luồng: bước PRD-G ---------- */
+STEPS.push(
+  ['PRD-G: anh Nam mở Nhật ký hệ thống: nhãn "Chỉ xem", cột Người thao tác theo tên, dòng N4 "(không còn hoạt động)"', ()=>{ runPreset('W2','a'); }],
+  ['Anh Nam bấm Mở đề nghị ở N1: hộp ĐN-DEMO-31 chỉ xem, có "Mở trong Yêu cầu phê duyệt"', ()=>{ openNlReq('ĐN-DEMO-31'); }],
+  ['Lọc Loại thao tác "Đọc": chỉ còn dòng Xem ca của chị Mai', ()=>{ closeModal(true); PFS().nlf.kind='Đọc'; render(); }],
+  ['Chị Mai mở Đối soát IDRS: mọi mã "Đã che", có nút Hiện đầy đủ', ()=>{ setUser('mai'); S.screen='PR'; render(); }],
+  ['Chị Mai bấm Hiện đầy đủ ở D1: Nhật ký có dòng "Xem mã người dùng đầy đủ" không chứa mã', ()=>{ document.querySelector('[data-act=pf12-rcshow][data-id="LUOT-DEMO-01"]').click(); }],
+  ['Bấm Phiên bản 3 ở D1 rồi Xem đề nghị: hộp ĐN-DEMO-28', ()=>{ document.querySelector('[data-act=pf12-rcver][data-n="3"]').click(); }],
+  ['Anh Nam mở Thông số hệ thống: sửa Chờ trước khi gửi lại 60 → 90 vào giỏ', ()=>{ closeModal(true); setUser('nam'); S.screen='PS'; render(); wEdit('otp_resend','90'); pfDlgOk(); }],
+  ['Sửa Số lần nhập sai tối đa thành 20: không vào giỏ, câu khoảng 3 đến 10 lần', ()=>{ wEdit('otp_fail','20'); pfDlgOk(); }],
+  ['Gửi đề nghị: Thông số hệ thống · 1 thay đổi, Rủi ro thường (tăng thời gian chờ là siết)', ()=>{ closeModal(true); vOpenSend('sys','Giảm gửi lại quá dày'); pfSend('sys'); }],
+  ['Chị Lan Phê duyệt ngay trên dòng: "Đã phê duyệt. Thay đổi đã có hiệu lực."', ()=>{ setUser('lan'); S.screen='Q'; qInit(); render(); applyApprove(lastId()); }],
+  ['Anh Tú xem tab Lịch sử của Thông số hệ thống: dòng Đã duyệt và dòng DBA cũ', ()=>{ setUser('tu'); S.screen='PS'; PFS().tab.PS='hist'; render(); }]
+);
+CL_ROWS.push(
+ ['VC-52','Menu và nhãn nhóm Tra cứu & nhật ký','PRD-G lát 1 Quy tắc 1; lát 2 Quy tắc 1','Đăng nhập anh Tú, mở ba trang của nhóm Tra cứu & nhật ký; rê chuột lên nhãn','Nhật ký, Đối soát "Chỉ xem"; Thông số hệ thống "Qua duyệt hai người"; Tú không thấy nút sửa',['W1','a']],
+ ['VC-53','Nhật ký: người hiện bằng tên, lọc Người thao tác','PRD-G lát 1 Quy tắc 2','Mở Nhật ký, gõ "Lan" ở ô Người thao tác, chọn gợi ý','Cột hiện tên và vai trò; "Hệ thống"; "(không còn hoạt động)"; email khi không tra được tên',['W2','b']],
+ ['VC-54','Nhật ký: Mở đề nghị, Mở đối tượng, nhóm Ca xung đột','PRD-G lát 1 Quy tắc 3','Bấm Mở đề nghị ở N1; đăng nhập anh Tú xem dòng N3, N8','Hộp chỉ xem có "Mở trong Yêu cầu phê duyệt"; vai trò khác Xử lý ca, Duyệt ca thấy nút tắt',['W2','d']],
+ ['VC-55','Liên kết ngược từ hộp đề nghị, lọc Loại thao tác','PRD-G lát 1 Quy tắc 4, 5','Ở hàng chờ mở hộp ĐN-DEMO-28, bấm Xem trong Nhật ký hệ thống; lọc Loại thao tác','Tab mới có chip "Đề nghị: ĐN-DEMO-28", bỏ được; lọc Đọc, Thay đổi đúng dòng',['W3','a']],
+ ['VC-56','Đối soát: mã người dùng che, Hiện đầy đủ có nhật ký','PRD-G lát 1 Quy tắc 6','Chị Mai bấm Hiện đầy đủ ở D1; bật Giả lập nhật ký truy cập không ghi được rồi thử lại','Ghi dòng "Xem mã người dùng đầy đủ" (không có mã) rồi mới hiện; lỗi ghi thì giữ "Đã che"',['W4','b']],
+ ['VC-57','Đối soát: hộp phiên bản tham số, lỗi tải, rỗng','PRD-G lát 1 Quy tắc 7, 8','Bấm Phiên bản 3, 9; bật Giả lập kho đối soát lỗi; lọc Khách đang bị đóng băng','Hộp 11 tham số và Xem đề nghị; không tìm thấy; lỗi tải có Thử lại; lọc rỗng có Đặt lại bộ lọc',['W5','a']],
+ ['VC-58','Thông số hệ thống: bảng, giỏ, kiểm khoảng, gửi','PRD-G lát 2 Quy tắc 1–3','Sửa Chờ trước khi gửi lại 90; thử Số lần nhập sai 20, Đầu số "09"; gửi','Giỏ "Thông số hệ thống"; ngoài khoảng báo câu khoảng; đề nghị Thường vì tăng là siết',['W7','d']],
+ ['VC-59','Thông số hệ thống: Rủi ro theo hướng, kiểm lại lúc duyệt, Lịch sử','PRD-G lát 2 Quy tắc 4–6','Chị Lan mở các đề nghị nới lỏng, đầu số; thử Đổi ngoài portal (DBA) rồi Phê duyệt; tab Lịch sử','Nhãn "Nới lỏng an toàn", Rủi ro cao; giá trị đã đổi thì Bị từ chối bởi Hệ thống; dòng DBA không có Mở đề nghị',['W8','a']]
 );
 
 /* Tooltip đủ câu cho dòng tóm tắt bị cắt (PRD-A quyết định 32) */

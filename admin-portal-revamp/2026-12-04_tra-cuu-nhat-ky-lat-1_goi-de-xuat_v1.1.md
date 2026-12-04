@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-G lát 1 Tra cứu: Nhật ký hệ thống, Đối soát IDRS — OneID Admin Portal revamp"
-phien_ban: v1.0
+phien_ban: v1.1
 ngay: 2026-12-04
 nguoi_chot: Hoàng Hải
 trang_thai: "Đã chốt ở Lab theo POC (Jarvis), chờ anh xác nhận"
 anh_chup_nguon: "quét QC 28/11/2026 mục 4.2, 4.3, 5 (01-feature-inventory/admin-portal_quet-qc_28-11-2026.md); TRANG-THAI.md mục 5, 8 (đọc 04/12/2026); gói đã chốt ở Lab PRD-B v1.5 (Quy tắc 16), PRD-C v1.4 (Quy tắc 5, 9b, bảng quyền, B11), PRD-D v1.3 (quyết định 6, 7), PRD-F lát 1 v1.1 (Quy tắc 1); kiến thức nền v0.3-lab"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "chưa có"
+nguyen_mau: "04-ui-ux/2026-12-04_admin-portal-tra-cuu-nhat-ky_mvp_v12.html (Đạt, chờ anh duyệt)"
 ---
 
 # Gói đề xuất — Tra cứu & nhật ký, lát 1: Nhật ký hệ thống, Đối soát IDRS (PRD-G lát 1)
@@ -104,7 +104,9 @@ Chưa quyết định nào có lời anh. Mọi dòng **chờ anh xác nhận**.
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-Chưa có nguyên mẫu.
+MVP v12 (`2026-12-04_admin-portal-tra-cuu-nhat-ky_mvp_v12.html`, Dum-E dựng, Vision nghiệm thu **Đạt** 04/12/2026, biên bản `04-ui-ux/..._mvp_v12_nghiem-thu.md`; **chờ anh duyệt**). Nguyên mẫu chứng minh:
+- Nhật ký hệ thống hiện người bằng tên và vai trò, có gợi ý khi lọc người thao tác. Mỗi dòng có "Mở đề nghị" hoặc "Mở đối tượng". Hộp mở từ Nhật ký là chỉ xem, chân hộp chỉ có "Mở trong Yêu cầu phê duyệt" và "Đóng". Nút mở nhóm Ca xung đột tắt với vai trò khác. Từ hộp ở hàng chờ, "Xem trong Nhật ký hệ thống" mở Nhật ký với chip "Đề nghị: <mã>".
+- Đối soát IDRS hiện "Đã che" ở mọi dòng. Chỉ Xử lý ca, Duyệt ca có nút "Hiện đầy đủ"; bấm thì ghi nhật ký truy cập (không chứa mã) trước rồi mới hiện; "Che" đưa về che. Không có ô lọc theo mã người dùng. "Phiên bản N" mở hộp phiên bản với 11 tham số và "Xem đề nghị".
 
 ## B. Nháp gần solution brief (khung v0.2)
 
@@ -267,7 +269,7 @@ Nhật ký hệ thống:
 | N4 | 20/11 09:00 | Anh Bình | Cấu hình tham số · Thay đổi tham số (trước ra mắt) | Không có |
 | N5 | 04/12 12:00 | Hệ thống | Đề nghị & phê duyệt · Hết hạn | Đề nghị ĐN-DEMO-25 |
 | N6 | 04/12 12:30 | Anh Tú | Đăng nhập & phân quyền · Đăng nhập thành công | Không có |
-| N7 | 04/12 13:00 | Người không tra được tên, email x.demo@oneid.example | Cấu hình tham số · Thay đổi tham số | Đề nghị ĐN-DEMO-33 |
+| N7 | 04/12 13:00 | Người không tra được tên, email x.demo@example.com | Cấu hình tham số · Thay đổi tham số | Đề nghị ĐN-DEMO-33 |
 | N8 | 04/12 13:30 | Anh Đức (Xử lý ca) | Đề nghị & phê duyệt · Gửi đề nghị (Tách, ca CA-DEMO-07) | Đề nghị ĐN-DEMO-34 (nhóm Ca xung đột); đối tượng ca CA-DEMO-07 |
 
 Tên hành động nhóm "Đề nghị & phê duyệt" (Gửi đề nghị, Phê duyệt, Hết hạn) là giả định `[ĐỐI CHIẾU]` (C1.6).
@@ -301,7 +303,7 @@ Tên hành động nhóm "Đề nghị & phê duyệt" (Gửi đề nghị, Phê
 | 10.2.6 | Happy | Dòng N3 | Chị Mai bấm "Mở đối tượng" | Tab mới mở trang ca CA-DEMO-07; nhật ký có thêm dòng "Xem ca" của chị Mai |
 | 10.2.7 | Edge | Dòng N4, N6 | Anh Nam xem cột thao tác | Không có nút |
 | 10.2.8 | Edge | Dòng N2 | Anh Tú bấm "Mở đề nghị" | Hộp ĐN-DEMO-28 chỉ xem, không có nút quyết định |
-| 10.2.11 | Edge | Dòng N7 | Anh Nam xem cột Người thao tác | "x.demo@oneid.example" |
+| 10.2.11 | Edge | Dòng N7 | Anh Nam xem cột Người thao tác | "x.demo@example.com" |
 | 10.2.12 | Error | Dòng N8 (đề nghị nhóm Ca xung đột) | Anh Tú xem nút "Mở đề nghị" | Nút tắt; rê chuột ra B11.3 |
 | 10.2.13 | Happy | Hộp ĐN-DEMO-31 mở từ N1 (10.2.3) | Anh Nam bấm "Mở trong Yêu cầu phê duyệt" | Tab mới mở hàng chờ với hộp ĐN-DEMO-31; chân hộp có "Rút" (người gửi) |
 | 10.2.9 | Happy | Lọc Loại thao tác | Anh Nam chọn "Đọc" | Chỉ còn N3 |
@@ -446,7 +448,7 @@ Không dùng ký hiệu tenant. Người, mã đề nghị ĐN-DEMO-xx, mã ca C
 - [x] Phần A đủ
 - [x] KPI có công thức, nguồn, đã đo chưa
 - [x] Mỗi Must có Happy và Error
-- [ ] A5 (chưa có nguyên mẫu)
+- [x] A5 (MVP v12 Đạt, chờ anh duyệt)
 - [x] Không "chờ SA" trong kịch bản
 - [x] Tự đứng được
 
@@ -460,7 +462,8 @@ Không dùng ký hiệu tenant. Người, mã đề nghị ĐN-DEMO-xx, mã ca C
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 04/12/2026 | v1.0 | Bản chốt từ nháp v0.3; Happy Hogan ĐẠT 87,5/100 (vòng 2); chờ anh xác nhận |
+| 04/12/2026 | v1.1 | Bản chốt từ nháp v0.4 (A5 MVP v12); thay v1.0 |
+| 04/12/2026 | v0.4 | A5 theo nghiệm thu MVP v12 (Đạt); email giả đổi thành x.demo@example.com; không đổi quy tắc, không chấm lại. Bản chốt v1.1 |
 | 04/12/2026 | v0.3 | Chấm vòng 2 ĐẠT 87,5/100; sửa lỗi S1 (B12 định nghĩa Che mã, quyết định 5, B15 dòng 1 theo Quy tắc 6). Tạo bản chốt v1.0 |
 | 04/12/2026 | v0.2 | Sửa theo chấm vòng 1 Happy Hogan (50/100, 10 lỗi): che toàn bộ, C1.8 mã chung hay riêng (R1); Hiện đầy đủ chỉ Xử lý ca, Duyệt ca, quyết định 9 (R2, Jarvis quyết); máy chủ chỉ trả mã đã che (R3); bỏ lọc theo mã, quyết định 10 (N1, Jarvis quyết); S10 Không áp (N2); hộp từ Nhật ký chỉ xem, quyết định 11 (T1); trường dòng vết không chứa mã (E1); chip lọc đề nghị, loại Phiên đăng nhập (E2); sửa giờ D1, thêm N0 (K1); thêm kịch bản, tách 10.2.2 (K2) |
 | 04/12/2026 | v0.1 | Vision viết theo phiếu Jarvis 03 PRD-G |
