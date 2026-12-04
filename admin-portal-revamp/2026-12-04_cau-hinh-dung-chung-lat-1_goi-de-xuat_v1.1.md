@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-F lát 1 Cấu hình dùng chung: khung thay đổi chung, Purpose & đồng ý, Thu thập thông tin — OneID Admin Portal revamp"
-phien_ban: v1.0
+phien_ban: v1.1
 ngay: 2026-12-04
 nguoi_chot: Hoàng Hải
 trang_thai: "Đã chốt ở Lab theo POC (Jarvis, phiếu 07), chờ anh xác nhận"
 anh_chup_nguon: "quét QC 28/11/2026 mục 3.1, 3.2, 5, 6 (01-feature-inventory/admin-portal_quet-qc_28-11-2026.md); TRANG-THAI.md mục 5, 6, 7, 8 (đọc 04/12/2026); gói đã chốt ở Lab PRD-B v1.5, PRD-C v1.4; kiến thức nền v0.3-lab (mã PRD theo ảnh chụp 14/11/2026)"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "chưa có"
+nguyen_mau: "04-ui-ux/2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11.html (Đạt, chờ anh duyệt)"
 ---
 
 # Gói đề xuất — Cấu hình dùng chung, lát 1: khung thay đổi chung, Purpose & đồng ý, Thu thập thông tin (PRD-F lát 1)
@@ -114,7 +114,13 @@ Chưa quyết định nào có lời anh. Mọi dòng dưới đây **chờ anh 
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-Chưa có nguyên mẫu. Dự kiến dựng sau khi gói qua chấm, để kiểm thanh giỏ ở trang dùng chung, trang Purpose sau revamp và hộp duyệt có khối "Nghiệp vụ bị ảnh hưởng".
+MVP v11 (`2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11.html`, Dum-E dựng, Vision nghiệm thu **Đạt** 04/12/2026, biên bản `04-ui-ux/2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11_nghiem-thu.md`; **chờ anh duyệt**). 64 kịch bản B10 chạy trực tiếp, 0 lỗi JS, 0 request mạng. Nguyên mẫu chứng minh:
+- Menu trái có nhóm Cấu hình dùng chung (Purpose & đồng ý, Thu thập thông tin); mỗi trang có nhãn "Qua duyệt hai người" ngay dưới tiêu đề, rê chuột ra câu B11.1.
+- Purpose & đồng ý: ba tab; bảng Mã purpose · Trường (chip có ×) · Thêm trường, Gỡ purpose; nút Thêm purpose ở đầu bảng. Mọi thay đổi vào thanh giỏ ở đầu trang ("Purpose và đồng ý: N thay đổi chưa gửi" · Xem lại · Gửi đề nghị · Huỷ mọi thay đổi); dòng và chip có nhãn "Chưa gửi" kèm "Đang hiệu lực: <giá trị>". Bốn luật giữ cấu hình hợp lệ chặn lúc thêm, lúc bỏ dòng và lúc gửi.
+- Thu thập thông tin: bốn tab, không còn tab Yêu cầu; hai hàng giỏ độc lập; loại này bị chặn thì loại kia vẫn gửi được.
+- Hàng chờ có nhóm Cấu hình dùng chung với ba loại, Quy mô "N thay đổi"; Purpose luôn Rủi ro cao. Hộp Purpose: bảng "Trường theo purpose" (ví dụ SHARE_EMAIL · Email → Email, + Họ tên, nhãn "Mở rộng dữ liệu chia sẻ"), câu nhắc B11.9, khối "Nghiệp vụ bị ảnh hưởng"; chân hộp Từ chối · Trả lại · Phê duyệt; Phê duyệt mở hộp "Phê duyệt đề nghị rủi ro cao?" với câu B11.8.
+- Lịch sử một mẫu ở cả hai trang, người hiện bằng tên, dòng mốc trước ngày ra mắt ở Purpose.
+- Câu nháp Dum-E tự đặt ở hộp sửa (chờ anh duyệt cùng B11): "Nhập mã purpose." · "Chọn ít nhất một trường." · "Không còn trường nào để thêm." · "Nhập tên trường." · "Nhập một số nguyên dương." · "Không có nghiệp vụ nào bị ảnh hưởng." · nhãn "Cần xem lại" ở dòng gộp.
 
 ## B. Nháp gần solution brief (khung v0.2)
 
@@ -627,7 +633,7 @@ Không dùng ký hiệu tenant. Tên người (anh Nam, chị Lan, anh Hùng, an
 - [x] Phần A có vấn đề gốc, ≥ 2 phương án, checklist, phản biện 5 góc, kết luận khả thi
 - [x] KPI có công thức, nguồn đo, ghi rõ chưa đo được
 - [x] Mỗi tính năng Must có ≥ 1 kịch bản Happy và kịch bản Error
-- [ ] A5 (chưa có nguyên mẫu)
+- [x] A5 (MVP v11 nghiệm thu Đạt, chờ anh duyệt)
 - [x] Không còn "chờ SA / chờ ECMP" trong kịch bản
 - [x] File tự đứng được
 
@@ -643,7 +649,8 @@ Không dùng ký hiệu tenant. Tên người (anh Nam, chị Lan, anh Hùng, an
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 04/12/2026 | v1.0 | Bản chốt từ nháp v0.4; Happy Hogan ĐẠT 100/100 (vòng 3); chờ anh xác nhận |
+| 04/12/2026 | v1.1 | Bản chốt từ nháp v0.5 (thêm A5 MVP v11); thay v1.0 |
+| 04/12/2026 | v0.5 | A5 theo nghiệm thu MVP v11 (Đạt); không đổi quy tắc, không chấm lại (cùng cách "ghi A5 không chấm lại" anh duyệt 04/12 ở review cuối hai section). Bản chốt v1.1 |
 | 04/12/2026 | v0.4 | Thêm khung nổi bật quyết định 1 và PA2 lùi ở mục 0; nhãn chờ xác nhận cho A4, B11 (phiếu Jarvis 07). Không đổi quy tắc, kịch bản. Tạo bản chốt v1.0 |
 | 04/12/2026 | v0.3 | Chấm vòng 3 ĐẠT 100/100; sửa chữ "Cả ba luật" thành "Cả bốn luật" theo ghi chú. Sửa theo chấm vòng 2 (70/100, 5 lỗi): luật thứ tư "mã của nghiệp vụ phải là purpose có trên trang", chặn bỏ dòng Thêm purpose còn được chọn, B11.22, 10.3.15 (C1); tách hai ca hết hạn Bị trả lại, B11.21, 10.3.10b (D1); B11.17 đi với nút Bỏ (D2); tách 10.2.9 thành 10.2.9, 10.2.9b, 10.2.9c (G1); luật đảo thay đổi chưa gửi trong Quy tắc 2, 10.2.19, đổi 10.3.8 sang ca dựng được (G2) |
 | 04/12/2026 | v0.2 | Sửa theo chấm vòng 1 Happy Hogan (50/100, 15 lỗi): luật giữ cấu hình hợp lệ tính trên cả tập, chạy lúc thêm, gửi, duyệt (R1); Quy tắc 11 lên Must, kiểm lúc gửi (R2); A3 thêm dòng Thu thập thông tin, quyết định 9 (R3, Jarvis giữ Rủi ro thường); Mở lại để sửa cho loại dùng chung, ảnh hưởng chéo PRD-C Quy tắc 5, 8 (N1); sửa tên nguồn BRD-BR-006, ghi "em suy luận" (N2); nguồn quyền xem (N3); Quy tắc 1 theo lát, quyết định 11 cho S1 (N4); Bị trả lại hết hạn 7 ngày, sơ đồ trạng thái (T1, quyết định 12); Thêm purpose, cấm gõ mã tự do (T2, quyết định 13); hết phiên dùng PRD-B B11.30, B11.31 (E1); chuyển đổi tab Yêu cầu (E2); nhật ký không ghi được (E3); thêm kịch bản cho mọi luật, tách kịch bản gộp, khai dữ liệu SHARE_* (K1–K3) |

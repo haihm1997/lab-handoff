@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hai section Admin Portal — MVP v10</title>
+<title>Admin Portal — Cấu hình dùng chung — MVP v11</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -656,6 +656,51 @@ body.nt-on [data-gd]::before{content:"Giả định (chờ đối chiếu)";posi
 .blk .bh .sg-c{margin-left:6px}
 .gd-only{display:none;margin-top:12px;padding:8px 12px;border:1px dashed #0F766E;border-radius:var(--r);font-size:12px;color:#0F766E}
 body.nt-on .gd-only{display:block}
+
+/* ===== v11 — PRD-F lát 1 Cấu hình dùng chung ===== */
+.pf-mechrow{display:flex;align-items:center;gap:10px;margin:2px 0 6px;flex-wrap:wrap}
+.pf-mech{position:relative;display:inline-flex;cursor:help}
+.pf-mech .pill{background:var(--accent-soft);color:var(--accent);border:1px solid #C7D2FE}
+.pf-mech .pf-tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:320px;background:#1F2937;color:#fff;font-size:12px;line-height:1.45;padding:8px 10px;border-radius:6px;font-weight:400}
+.pf-mech:hover .pf-tip,.pf-mech:focus .pf-tip,.pf-mech:focus-within .pf-tip{display:block}
+.pf-cxn,.pf-gd{display:none}
+body.nt-on .pf-cxn{display:inline-block;background:#B45309;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}
+body.nt-on .pf-gd{display:inline-block;background:#0F766E;color:#fff;font-size:10px;font-weight:700;line-height:1;padding:2px 6px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.pf-sub{color:var(--text-3);font-size:12px;margin-top:2px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pf-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border-strong);background:var(--surface-2);border-radius:12px;padding:2px 4px 2px 10px;font-size:13px}
+.pf-chip.nox{padding-right:10px}
+.pf-chip .x{border:0;background:none;cursor:pointer;color:var(--text-3);padding:0 4px;line-height:1}
+.pf-chip.add{background:var(--accent-soft);border-color:#C7D2FE}
+.pf-chip.del{text-decoration:line-through;color:var(--text-3)}
+.pf-chip.del .pill{text-decoration:none}
+.pf-tbl{width:100%;border-collapse:collapse}
+.pf-tbl th{text-align:left;font-size:12px;color:var(--text-3);font-weight:600;padding:8px 14px;border-bottom:1px solid var(--border)}
+.pf-tbl td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.pf-tbl tr:last-child td{border-bottom:0}
+.pf-tbl td.act{white-space:nowrap;text-align:right}
+.pf-tbl td.act .btn{margin-left:6px}
+.pf-tbl .strike{text-decoration:line-through;color:var(--text-3)}
+.pf-plus{color:var(--ok);font-weight:600}
+.pf-minus{color:var(--err);font-weight:600}
+.pf-open{margin-bottom:16px}
+.pf-open h3{margin:0 0 6px;font-size:14px}
+.pf-open .card{padding:4px 0}
+.pf-open .pf-tbl td{padding:8px 14px}
+.pf-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.pf-flt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pf-flt label{display:flex;flex-direction:column;font-size:12px;color:var(--text-3);gap:2px}
+.pf-flt select{padding:4px 8px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface)}
+.pf-row-err{background:var(--err-soft)}
+.pf-row-err .err{margin-top:6px;display:flex;gap:6px;align-items:flex-start;color:var(--err);font-size:13px}
+.pf-row-flag{background:var(--wait-soft)}
+.pf-aff{margin:0;padding-left:18px}
+.pf-aff li{margin:2px 0}
+.pf-dlg-opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.pf-dlg-opts label{display:flex;gap:8px;align-items:center}
+.pf-kv td:first-child{width:46%}
+.pf-cartwrap{position:sticky;top:var(--proto-h);z-index:8;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.pf-cartwrap .cartbar{position:static;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -683,6 +728,13 @@ body.nt-on .gd-only{display:block}
         <li><button class="nav" data-act="to-offers"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10.5V4.5A1.5 1.5 0 014.5 3h6l6.5 6.5a1.5 1.5 0 010 2.1l-5.4 5.4a1.5 1.5 0 01-2.1 0L3 10.5z"/><circle cx="7.2" cy="7.2" r="1.2"/></svg><span class="lbl">Ưu đãi</span></button></li>
       </ul>
     </div>
+    <div class="nav-grp" role="group" aria-labelledby="ng-3">
+      <h3 id="ng-3">Cấu hình dùng chung</h3>
+      <ul>
+        <li><button class="nav" data-act="pf-go-purpose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2.5l6 2.4v4.6c0 3.6-2.4 6.5-6 8-3.6-1.5-6-4.4-6-8V4.9l6-2.4z"/><path d="M7.5 10l1.8 1.8L12.8 8"/></svg><span class="lbl">Purpose &amp; đồng ý</span></button></li>
+        <li><button class="nav" data-act="pf-go-thuthap"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="1.8"/><path d="M7 7h6M7 10h6M7 13h3"/></svg><span class="lbl">Thu thập thông tin</span></button></li>
+      </ul>
+    </div>
   </aside>
   <div class="main">
     <header class="top">
@@ -693,6 +745,8 @@ body.nt-on .gd-only{display:block}
           <option value="nam">Anh Nam (Cấu hình hệ thống)</option>
           <option value="lan">Chị Lan (Cấu hình hệ thống)</option>
           <option value="binh">Anh Bình (Cấu hình hệ thống)</option>
+          <option value="hung">Anh Hùng (Cấu hình hệ thống)</option>
+          <option value="tu">Anh Tú (Chỉ đọc)</option>
           <option value="hoa">Chị Hoa (Quản trị nội dung)</option>
           <option value="thu">Chị Thu (Quản trị nội dung)</option>
           <option value="tuan">Anh Tuấn (Xử lý ca)</option>
@@ -1008,7 +1062,7 @@ function runPreset(id, v){
   p.run(S.variant);
   if(p.g==='C') S.screen='Q';
   else if(p.g==='D') S.screen='M1';
-  else if(['E','F','G','H','I','J','K','L','M','N','O','Q','R','S'].includes(p.g)){ /* màn nhóm E, F tự đặt S.screen */ }
+  else if(['E','F','G','H','I','J','K','L','M','N','O','Q','R','S','V'].includes(p.g)){ /* màn nhóm E, F tự đặt S.screen */ }
   else if(id!=='M2' && S.T) S.screen = id==='M1' ? 'M1' : 'T';
   document.getElementById('whoSel').value=S.user;
   render(); window.scrollTo(0,0);
@@ -1030,7 +1084,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v10</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v11</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -1852,8 +1906,8 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v10';
-const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad'];
+const STORE_KEY='oneid-lab-mvp-v11';
+const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
   try{
@@ -2241,7 +2295,7 @@ function liveReq(w){
 const allReqs = () => [liveReq('P'), liveReq('SP'), ...(S.arch||[]), ...(S.Q||[])].filter(Boolean);
 const getReq = id => allReqs().find(r=>r.id===id) || (S.hid||[]).find(r=>r.id===id) || null;
 const resolveReq = id => getReq(id) || (S.arch||[]).find(r=>r.orig===id) || null;
-const eff = r => (r.status==='pending' && r.due && (remain(r.due, clockOf(r))||{}).exp) ? 'expired' : r.status;
+let eff = r => (r.status==='pending' && r.due && (remain(r.due, clockOf(r))||{}).exp) ? 'expired' : r.status;
 const histOf = r => eff(r)==='expired' && r.status==='pending' ? [...r.hist, H('Hết hạn','sys',r.due)] : r.hist;
 const isRisk = r => { const c=CARDS[r.card]; return c.risk==='high' || (c.risk==='idrs' && (r.items||[]).some(i=>i.key && secOf(i.key) && secOf(i.key).risk)) || (c.risk==='content' && ctRisky(r)) || (c.risk==='host' && hsRisky(r)); };
 const canDecide = (r, u=S.user) => eff(r)==='pending' && r.by!==u && ROLE[u]===CARDS[r.card].approve;
@@ -4251,7 +4305,7 @@ const M9 = {
   listFail:'Chưa tải được danh sách ứng dụng. Thử lại.',
   stale:'Trạng thái tenant vừa đổi. Danh sách đã cập nhật. Anh xem lại rồi thao tác.'
 };
-const wfail = k => S.sessOff ? SESS_MSG : S.netOff ? FAIL_MSG[k] : '';
+const wfail = k => S.sessOff ? SESS_MSG : S.netOff ? FAIL_MSG[k] : (S.PF && S.PF.logFail && (k==='b' || k==='c')) ? FAIL_MSG[k] : '';
 function modalErr(msg){
   const m=document.querySelector('.modal .m-b'); if(!m) return false;
   const e=document.getElementById('wErr'); if(e) e.remove();
@@ -4501,18 +4555,18 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v10-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v10-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v11-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v11-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
     <div class="st-cards"><section class="card ct-card"><h2>Việc cần xử lý</h2><p class="ct-note">Yêu cầu phê duyệt và Ca xung đột.</p><div style="margin-top:8px"><button class="btn primary" data-act="to-queue">Vào Yêu cầu phê duyệt</button></div></section>
     <section class="card ct-card"><h2>Ứng dụng</h2><p class="ct-note">Danh sách ứng dụng, trang tenant, Nội dung Mini App và Ưu đãi.</p><div style="margin-top:8px"><button class="btn primary" data-act="to-list">Vào Danh sách ứng dụng</button></div></section>
-    <section class="card ct-card"><h2>Checklist kiểm thử</h2><p class="ct-note">41 chức năng, mỗi dòng có cách check và nút Mở màn dựng sẵn.</p><div style="margin-top:8px"><button class="btn" data-act="to-checklist">Checklist kiểm thử</button></div></section></div></div>`;
+    <section class="card ct-card"><h2>Checklist kiểm thử</h2><p class="ct-note">51 chức năng, mỗi dòng có cách check và nút Mở màn dựng sẵn.</p><div style="margin-top:8px"><button class="btn" data-act="to-checklist">Checklist kiểm thử</button></div></section></div></div>`;
 }
 function viewChecklist(){
   const done=clDone(), n=CL_ROWS.filter(r=>done[r[0]]).length;
-  return `<div class="content" data-nt="NT-5"><div class="ct-head"><div><h1>Checklist kiểm thử</h1><p class="ct-sub">${CL_ROWS.length} chức năng. Bấm "Mở" để chạy màn dựng sẵn, làm theo cột Cách check, so với cột Kết quả mong đợi rồi đánh dấu. Đã check ${n}/${CL_ROWS.length}.</p></div><div class="r"><button class="btn" data-act="to-start">Về trang Bắt đầu</button></div></div>
+  return `<div class="content"><div class="ct-head"><div><h1>Checklist kiểm thử</h1><p class="ct-sub">${CL_ROWS.length} chức năng. Bấm "Mở" để chạy màn dựng sẵn, làm theo cột Cách check, so với cột Kết quả mong đợi rồi đánh dấu. Đã check ${n}/${CL_ROWS.length}.</p></div><div class="r"><button class="btn" data-act="to-start">Về trang Bắt đầu</button></div></div>
     <div class="card ltbl"><table class="ct cl"><thead><tr><th>Đã check</th><th>Mã</th><th>Chức năng</th><th>Gói và quy tắc</th><th>Cách check</th><th>Kết quả mong đợi</th><th></th></tr></thead><tbody>
     ${CL_ROWS.map(r=>`<tr><td><input type="checkbox" data-cl="${r[0]}" ${done[r[0]]?'checked':''} aria-label="Đã check ${r[0]}"></td><td class="nw"><b>${r[0]}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="nw">${r[5]?`<button class="btn sm primary" data-act="cl-open" data-p="${r[5][0]}" data-v="${r[5][1]||''}">Mở</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
@@ -4882,7 +4936,7 @@ function dSubmit(kind,key,n,reason){
 }
 function dOpenSend(kind,key,n,after){
   const v=dVer(kind,key,n), again=ctSt(v)==='returned', name=kind==='host'?dStore('host',key).name:'Cấu hình ưu đãi';
-  const warn = kind==='offer' && v.c.home.length===0 ? `<div class="banner warn" role="note" data-nt="NT-3">${I.bad}<div class="grow">${esc(M10.ofEmpty)}</div></div>` : '';
+  const warn = kind==='offer' && v.c.home.length===0 ? `<div class="banner warn" role="note">${I.bad}<div class="grow">${esc(M10.ofEmpty)}</div></div>` : '';
   S.sub={reason:'',errs:{},ecmp:false};
   openModal(`${mHead(`Gửi duyệt phát hành Bản #${v.n}`, esc(name))}<div class="m-b"><div id="ctSendErr"></div>${warn}${reasonField(B11.sendLbl,'send')}</div>
     <div class="m-f"><div class="btns"><button class="btn" data-act="m-back">${B11.back}</button><button class="btn primary" data-act="m-ok" aria-disabled="true">${again?'Gửi lại':B11.send}</button></div></div>`);
@@ -4919,7 +4973,7 @@ function sgLbl(b, E){
 function sgFrame(b, E){
   if(!(E && E.step==='intro' && b.id===sgId(E.c))) return '';
   const n=b.text.length, name=ctName(E.code);
-  return `<div class="sg" id="sgBox" data-nt="NT-1" data-gd="1"><div class="sg-h">${M10.sgTitle}</div><p class="sg-g">${esc(M10.sgGuide(name))}</p><p class="sg-t"><span class="muted small">Mẫu câu</span><br>${esc(M10.sgTpl(name))}</p>
+  return `<div class="sg" id="sgBox" data-gd="1"><div class="sg-h">${M10.sgTitle}</div><p class="sg-g">${esc(M10.sgGuide(name))}</p><p class="sg-t"><span class="muted small">Mẫu câu</span><br>${esc(M10.sgTpl(name))}</p>
     <div class="sg-r"><button type="button" class="btn sm" data-act="sg-ins">${M10.sgIns}</button><button type="button" class="btn sm" data-act="sg-undo" id="sgUndo" ${E.sgUndo?'':'hidden'}>${M10.sgUndo}</button><span class="sg-c ${sgOver(b.text)?'over':''}" id="sgCnt" aria-live="polite">${n}/200</span></div>
     <div class="banner warn sg-w" id="sgWarn" role="status" ${sgOver(b.text)?'':'hidden'}>${I.bad}<div class="grow">${esc(M10.sgWarn(n))}</div></div></div>`;
 }
@@ -4935,7 +4989,7 @@ function sgInsert(){
   const put=()=>{ x.value=tpl; sgRefresh(tpl.length); const u=document.getElementById('sgUndo'); if(u) u.hidden=!E.sgUndo; x.focus(); };
   if(!x.value.trim()){ E.sgUndo=null; put(); return; }
   const old=x.value;
-  openModal(`${mHead('Chèn mẫu')}<div class="m-b"><p style="margin:0" data-nt="NT-1">${esc(M10.sgAsk)}</p></div>
+  openModal(`${mHead('Chèn mẫu')}<div class="m-b"><p style="margin:0">${esc(M10.sgAsk)}</p></div>
     <div class="m-f"><div class="btns"><button class="btn" data-act="m-back">${M10.sgNo}</button><button class="btn primary" data-act="m-ok">${M10.sgYes}</button></div></div>`);
   curModal='sgask'; MH.back=()=>closeModal();
   MH.ok=()=>{ closeModal(true); const y=document.getElementById('ctBlkTxt'); if(!y) return; E.sgUndo={text:old}; y.value=tpl; sgRefresh(tpl.length); const u=document.getElementById('sgUndo'); if(u){ u.hidden=false; } y.focus(); };
@@ -5001,7 +5055,7 @@ function hsTable(rows, first){
 function hsReqChanges(r){
   const v=dVer('host',r.tgt.code,r.ver), b=r.base?dVer('host',r.tgt.code,r.base):null; if(!v) return '';
   const first=!b;
-  return `<p style="margin:0 0 8px" data-nt="NT-2">${esc(first?B11.first:B11.sub(r.ver,r.base))}</p>${hsTable(hsDiffRows(b?b.c:null, v.c), first)}<p class="small" style="margin:8px 0 0" data-gd="1">${esc(B11.eff)}</p>`;
+  return `<p style="margin:0 0 8px">${esc(first?B11.first:B11.sub(r.ver,r.base))}</p>${hsTable(hsDiffRows(b?b.c:null, v.c), first)}<p class="small" style="margin:8px 0 0" data-gd="1">${esc(B11.eff)}</p>`;
 }
 function hsPrevHtml(r){
   const v=dVer('host',r.tgt.code,r.ver), b=r.base?dVer('host',r.tgt.code,r.base):null, gs=hsDiffRows(b?b.c:null, v.c), oldM=new Set(), newM=new Set();
@@ -5024,7 +5078,7 @@ viewCtList = function(){
   const h=_viewCtList(); return h.replace('\n   <div class="lbar" role="search"', `\n   ${hsTabs()}<div class="lbar" role="search"`);
 };
 function viewHsList(){
-  const head=`<div class="ct-head" data-nt="NT-2"><div><h1>${esc(B11.t1)}</h1><p class="ct-sub" style="margin-bottom:0">${esc(M10.hsSub)}</p></div></div>${hsTabs()}`;
+  const head=`<div class="ct-head"><div><h1>${esc(B11.t1)}</h1><p class="ct-sub" style="margin-bottom:0">${esc(M10.hsSub)}</p></div></div>${hsTabs()}`;
   let body;
   if(S.hErr) body=`<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(M10.hsListFail)}</div><button class="btn sm" data-act="hs-retry">${M10.hsRetry}</button></div>`;
   else if(!(S.HSL||[]).length) body=`<div class="card"><div class="empty">${esc(M10.hsNone)}</div></div>`;
@@ -5039,7 +5093,7 @@ function viewHsApp(){
   const headBtn = !ed ? '' : dr ? `<button class="btn primary" data-act="hs-edit" data-code="${code}" data-n="${dr.n}">Mở bản nháp</button>` : `<button class="btn primary" data-act="hs-new" data-code="${code}">Soạn bản nháp mới</button>`;
   const tabBody = S.ctTab==='hist' ? dHistTab('host',code) : dVersTab('host',code,'hs-edit','hs-reuse');
   return `<div class="content">
-   <div class="ct-head" data-nt="NT-2"><span class="avatar lg" aria-hidden="true">${esc(initials(name))}</span><div><h1>${esc(name)}</h1><div class="meta" style="margin:4px 0 0"><span class="mono">${esc(code)}</span><span class="muted">${esc(M10.scr)}</span></div></div><div class="r">${headBtn}</div></div>
+   <div class="ct-head"><span class="avatar lg" aria-hidden="true">${esc(initials(name))}</span><div><h1>${esc(name)}</h1><div class="meta" style="margin:4px 0 0"><span class="mono">${esc(code)}</span><span class="muted">${esc(M10.scr)}</span></div></div><div class="r">${headBtn}</div></div>
    <div class="ct-two">${dRunCard('host',code,'hs-edit')}${dDrCard('host',code,'hs-edit')}</div>
    ${dOpenBlock('host',code)}
    <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="${S.ctTab!=='hist'}" data-act="hs-tab" data-tab="vers">Các bản</button><button class="tab" role="tab" aria-selected="${S.ctTab==='hist'}" data-act="hs-tab" data-tab="hist">Lịch sử phát hành</button></div>
@@ -5082,7 +5136,7 @@ function viewHsEdit(){
         : `<div class="bt">${b.kind==='list'?b.text.split(' · ').map(x=>`• ${esc(x)}`).join('<br>'):esc(b.text)}</div>`}</div>`; }).join('');
   const top = st==='pending' ? `<div class="note-box">${I.info} ${esc(B11.lock(v.n))}</div>` : '';
   const ret = st==='returned' && r && r.ret ? `<div class="banner warn" role="note">${I.info}<div class="grow"><b>Lý do trả lại</b><div>${esc(r.ret.reason)}</div><div class="small muted">${lcName(r.ret.by)} · ${fT(r.ret.at)}</div></div></div>` : '';
-  const ban = canEdit && E.banner && errs.length ? `<div class="banner err" role="alert" id="hsBan" tabindex="-1" data-nt="NT-2">${I.bad}<div class="grow"><b>${esc(M10.hsViol(errs.length))}</b><ul style="margin:6px 0 0;padding-left:18px">${errs.map(x=>`<li><button class="btn link sm" data-act="hs-jump" data-id="${x.b.id}">${esc(x.b.name)}: ${esc(x.msg)}</button></li>`).join('')}</ul></div></div>` : '';
+  const ban = canEdit && E.banner && errs.length ? `<div class="banner err" role="alert" id="hsBan" tabindex="-1">${I.bad}<div class="grow"><b>${esc(M10.hsViol(errs.length))}</b><ul style="margin:6px 0 0;padding-left:18px">${errs.map(x=>`<li><button class="btn link sm" data-act="hs-jump" data-id="${x.b.id}">${esc(x.b.name)}: ${esc(x.msg)}</button></li>`).join('')}</ul></div></div>` : '';
   const serr = canEdit && E.saveErr ? `<div class="banner err" role="alert" id="ctSaveErr">${I.bad}<div class="grow">${esc(B11.saveFail)}</div></div>` : '';
   const acts = canEdit ? `<div class="ct-acts"><div style="display:flex;gap:8px;align-items:center">${dirty?'<span class="small muted" id="ctDirty">Có thay đổi chưa lưu</span>':''}<button class="btn" data-act="hs-save">Lưu nháp</button><button class="btn primary" data-act="hs-send" ${why?'aria-disabled="true"':''}>${st==='returned'?'Gửi lại':B11.send}</button></div>${why?`<div class="reason ct-why">${I.info}<span>${esc(why)}</span></div>`:''}</div>` : '';
   return `<div class="content">
@@ -5147,7 +5201,7 @@ function ofRowOffer(id, i, sec, t, edit, n){
 }
 function ofHomeBody(c, edit){
   const full=c.home.length>=OF_MAX.home, off=S.catLoad==='fail';
-  return `<section class="card of-card" data-nt="NT-3" data-gd="1"><div class="of-h"><h2>Trang chủ</h2><span class="muted small">${c.home.length}/${OF_MAX.home} thẻ</span></div>
+  return `<section class="card of-card" data-gd="1"><div class="of-h"><h2>Trang chủ</h2><span class="muted small">${c.home.length}/${OF_MAX.home} thẻ</span></div>
     ${c.home.length ? `<ol class="of-list">${c.home.map((id,i)=>ofRowOffer(id,i,'home',null,edit,c.home.length)).join('')}</ol>` : `<div class="empty">${esc(M10.ofHomeNone)}</div>`}
     ${edit?`<div class="of-foot"><button class="btn" data-act="of-add" data-sec="home" ${full||off?'aria-disabled="true"':''}>Thêm ưu đãi</button>${full?`<span class="small muted" id="ofFull">${esc(M10.ofFull)}</span>`:''}</div>`:''}</section>`;
 }
@@ -5160,7 +5214,7 @@ function ofRightsBody(c, edit){
       ${edit?`<div class="of-a"><button class="btn sm" data-act="of-up" data-sec="tab" data-i="${ti}" ${ti===0?'aria-disabled="true"':''}>Lên</button><button class="btn sm" data-act="of-down" data-sec="tab" data-i="${ti}" ${ti===c.tabs.length-1?'aria-disabled="true"':''}>Xuống</button><button class="btn sm danger" data-act="of-del" data-sec="tab" data-i="${ti}">Bỏ tab</button></div>`:''}</div>
       ${t.items.length?`<ol class="of-list">${t.items.map((id,i)=>ofRowOffer(id,i,'tabitem',ti,edit,t.items.length)).join('')}</ol>`:''}
       ${edit?`<div class="of-foot"><button class="btn sm" data-act="of-add" data-sec="tabitem" data-t="${ti}" ${iFull||off?'aria-disabled="true"':''}>Thêm ưu đãi</button>${iFull?`<span class="small muted">${esc(M10.ofItemCap)}</span>`:''}</div>`:''}</div>`; }).join('');
-  return `<section class="card of-card" data-nt="NT-3" data-gd="1"><div class="of-h"><h2>Banner</h2><span class="muted small">${c.banners.length}/${OF_MAX.banner} banner</span></div>
+  return `<section class="card of-card" data-gd="1"><div class="of-h"><h2>Banner</h2><span class="muted small">${c.banners.length}/${OF_MAX.banner} banner</span></div>
       ${c.banners.length?`<ol class="of-list">${ban}</ol>`:`<div class="empty">${esc(M10.ofBanNone)}</div>`}
       ${edit?`<div class="of-foot"><button class="btn" data-act="of-add" data-sec="banner" ${bFull||off?'aria-disabled="true"':''} ${bFull?`title="${esc(M10.ofBannerCap)}"`:''}>Thêm banner</button>${bFull?`<span class="small muted">${esc(M10.ofBannerCap)}</span>`:''}</div>`:''}</section>
     <section class="card of-card" data-gd="1"><div class="of-h"><h2>Tab theo app</h2><span class="muted small">${c.tabs.length}/${OF_MAX.tab} tab</span></div>
@@ -5180,14 +5234,14 @@ function viewOffers(){
     else if(sSt==='pending') note=`<div class="note-box">${I.info} ${esc(B11.lock(shown.n))}</div>`;
     else if(!edit && sSt==='running' && ed) note=`<div class="note-box">${I.info} Đang xem Bản #${shown.n} đang chạy. Bấm Soạn bản nháp mới để sửa.</div>`; }
   const ret = shown && sSt==='returned' && ctReq(shown) && ctReq(shown).ret ? `<div class="banner warn" role="note">${I.info}<div class="grow"><b>Lý do trả lại</b><div>${esc(ctReq(shown).ret.reason)}</div><div class="small muted">${lcName(ctReq(shown).ret.by)} · ${fT(ctReq(shown).ret.at)}</div></div></div>` : '';
-  const catBan = S.catLoad==='fail' && ['home','rights'].includes(tab) ? `<div class="banner err" role="alert" data-nt="NT-3">${I.bad}<div class="grow">${esc(M10.ofCatPage)}</div></div>` : '';
+  const catBan = S.catLoad==='fail' && ['home','rights'].includes(tab) ? `<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(M10.ofCatPage)}</div></div>` : '';
   let body;
   if(tab==='home') body = shown ? ofHomeBody(shown.c, edit) : `<div class="card"><div class="empty">${esc(B11.noRun)}</div></div>`;
   else if(tab==='rights') body = shown ? ofRightsBody(shown.c, edit) : `<div class="card"><div class="empty">${esc(B11.noRun)}</div></div>`;
   else if(tab==='hist') body = dHistTab('offer',OF_KEY);
   else body = dVersTab('offer',OF_KEY,'of-view','of-reuse');
   const T=[['home','Trang chủ'],['rights','Quyền lợi'],['vers','Các bản'],['hist','Lịch sử phát hành']];
-  return `<div class="content" data-nt="NT-3">
+  return `<div class="content">
    <div class="ct-head"><div><h1>${esc(M10.ofT)}</h1><p class="ct-sub" style="margin-bottom:0">${esc(M10.ofSub)}</p></div><div class="r">${headBtn}${why?`<div class="reason ct-why">${I.info}<span>${esc(why)}</span></div>`:''}</div></div>
    ${catBan}
    <div class="ct-two">${dRunCard('offer',OF_KEY,'of-view')}${dDrCard('offer',OF_KEY,'of-view')}</div>
@@ -5206,7 +5260,7 @@ function ofOpenNew(src){
 function ofReqChanges(r){
   const v=dVer('offer',OF_KEY,r.ver), b=r.base?dVer('offer',OF_KEY,r.base):null; if(!v) return '';
   const rows=ofDiffRows(b?b.c:{home:[],banners:[],tabs:[]}, v.c);
-  const tbl = rows.length ? `<div class="card chg-wrap"><table class="chg ct4 of-chg" data-nt="NT-3"><colgroup><col class="c-m"><col class="c-p"><col class="c-t"><col class="c-t"></colgroup><thead><tr><th scope="col">Màn</th><th scope="col">Vị trí</th><th scope="col">Hiện tại</th><th scope="col">Mới</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.m)}</td><td class="nw">${esc(x.p)}</td><td>${x.cur}</td><td>${x.nw}</td></tr>`).join('')}</tbody></table></div>` : `<div class="note-box">Không có thay đổi nào so với bản đang chạy.</div>`;
+  const tbl = rows.length ? `<div class="card chg-wrap"><table class="chg ct4 of-chg"><colgroup><col class="c-m"><col class="c-p"><col class="c-t"><col class="c-t"></colgroup><thead><tr><th scope="col">Màn</th><th scope="col">Vị trí</th><th scope="col">Hiện tại</th><th scope="col">Mới</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.m)}</td><td class="nw">${esc(x.p)}</td><td>${x.cur}</td><td>${x.nw}</td></tr>`).join('')}</tbody></table></div>` : `<div class="note-box">Không có thay đổi nào so với bản đang chạy.</div>`;
   return `<p style="margin:0 0 8px">${esc(b?B11.sub(r.ver,r.base):B11.first)}</p>${tbl}`;
 }
 function ofDiffRows(oc, nc){
@@ -5243,7 +5297,7 @@ function pkListHtml(){
 }
 function pkBody(){
   const P=S.pk;
-  if(S.catDown) return `<div class="banner err" role="alert" data-nt="NT-3">${I.bad}<div class="grow">${esc(M10.ofCatPick)}</div><button class="btn sm" data-act="pk-retry">${M10.hsRetry}</button></div>`;
+  if(S.catDown) return `<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(M10.ofCatPick)}</div><button class="btn sm" data-act="pk-retry">${M10.hsRetry}</button></div>`;
   const apps = P.sec==='home' ? `<label class="pk-f"><span class="sr">Lọc theo app</span><select class="inp" data-pk="app" aria-label="Lọc theo app"><option value="">Tất cả app</option>${['cafe-demo','gao-demo','banh-demo'].map(c=>`<option value="${c}" ${P.app===c?'selected':''}>${esc(ctName(c))}</option>`).join('')}</select></label>` : '';
   const search = P.sec==='banner' ? '' : `<div class="pk-bar"><label class="lsearch"><span class="sr">Tìm</span><input type="search" data-pk="q" value="${esc(P.q||'')}" placeholder="${P.sec==='tab'?'Tìm app':'Tìm theo tên ưu đãi'}" autocomplete="off"></label>${apps}</div>`;
   return `${search}<div id="pkList">${pkListHtml()}</div>`;
@@ -5350,7 +5404,7 @@ oidcCard = function(){
   if(t.oidc) return `<div class="kv"><div class="k">Client ID</div><div class="v mono">cafe-demo-oidc-001</div><div class="k">Sector identifier</div><div class="v mono">cafe-demo.example</div></div>${note}`;
   const state = p ? `<span class="pill wait">${I.wait}Đang chờ duyệt</span> <span class="muted small">Đăng ký mới</span>` : it ? `<span class="pill unsent">Chưa gửi</span> <span class="muted small">Đăng ký mới</span>` : `<span class="muted">Chưa đăng ký</span>`;
   const dis = !!(it || p);
-  return `<div class="kv" data-nt="NT-4"><div class="k">Client OIDC</div><div class="v">${state}</div></div>
+  return `<div class="kv"><div class="k">Client OIDC</div><div class="v">${state}</div></div>
     ${canEdit()?`<div style="padding:8px 0"><button class="btn sm" data-act="oidc-reg" ${dis?`aria-disabled="true" title="${esc(M10.oidcDup)}"`:''}>Đăng ký</button></div>`:''}${note}`;
 };
 
@@ -5507,6 +5561,846 @@ STEPS.push(
   ['Chị Thu Phê duyệt: Bản #4 Đang chạy, "Đã phê duyệt. Cấu hình ưu đãi mới có hiệu lực."', ()=>{ runPreset('U3','c'); }],
   ['UD-10: Phê duyệt khi cấp Client ID không thành: không áp, câu "Chưa cấp được client OIDC…"', ()=>{ runPreset('N2','c'); }],
   ['Phê duyệt lại sau khi hết lỗi: thẻ Client OIDC hiện Client ID', ()=>{ runPreset('N2','d'); }]
+);
+
+/* =========================================================
+   v11 — PRD-F lát 1: Cấu hình dùng chung (Purpose & đồng ý, Thu thập thông tin)
+   Câu chữ B11.1–B11.22 nguyên văn gói PRD-F lát 1 v1.0 (trừ B11.7, đã bỏ); câu tự đặt ngoài B11 có ghi "tự đặt".
+   Hàm của v10 được bọc lại bằng cách gán đè tên hàm (cùng cách v9, v10).
+   ========================================================= */
+USERS.hung={name:'Anh Hùng', id:'user-hung-10'}; USERS.tu={name:'Anh Tú', id:'user-tu-11'};
+ROLE.hung='cfg'; ROLE.tu='ro'; ROLE_L.ro='Chỉ đọc';
+const PF_LAUNCH='30/11/2026';
+const PF_CARD = {purpose:'Purpose và đồng ý', thuthap:'Thu thập chung', dsgt:'Danh sách giá trị'};
+const PF_TGT = {purpose:'Purpose & đồng ý', thuthap:'Thư viện trường thu thập', dsgt:'Danh sách giá trị'};
+const PF_PAGE = {PP:['purpose'], PT:['thuthap','dsgt']};
+const PF_FIELDS = ['Ngày sinh','Email','Họ tên','Giới tính','CCCD','SĐT','Địa chỉ email'];
+const PF_ECMP = ['DATA_SHARING','LINK_ACCOUNT','SHARE_EMAIL','SHARE_FULL_NAME','SHARE_NATIONAL_ID','SHARE_PHONE','SHARE_GENDER','SHARE_DOB'];
+const PF_KINDS = ['Văn bản','Danh sách một lựa chọn'];
+const pfIsCard = c => c==='purpose' || c==='thuthap' || c==='dsgt';
+const PFM = {   // B11 nguyên văn
+  mech:'Thay đổi ở trang này vào danh sách chưa gửi, rồi gửi đề nghị. Người khác duyệt thì mới có hiệu lực.',                                   // B11.1
+  held:t=>`${t} đang có một đề nghị chờ xử lý. Xử lý đề nghị đó trước khi gửi thay đổi mới.`,                                                 // B11.3
+  sent:n=>`Đã gửi đề nghị gồm ${n} thay đổi. Thay đổi có hiệu lực sau khi được duyệt.`,                                                       // B11.4
+  ecmpNo:c=>`Mã ${c} không có trên ECMP. Tạo mã trên ECMP trước, hoặc bỏ dòng này.`,                                                          // B11.5
+  ecmpDown:'Chưa gửi được vì không kết nối được ECMP. Thay đổi vẫn được giữ lại. Thử gửi lại sau.',                                          // B11.6
+  impact:l=>`Thay đổi áp dụng ngay cho mọi app ở các nghiệp vụ: ${l}. Trường thêm vào purpose sẽ được chia sẻ theo đồng ý khách đã cho.`,  // B11.8
+  impact0:l=>`Thay đổi áp dụng ngay cho mọi app ở các nghiệp vụ: ${l}.`,                                                                      // B11.8 bỏ câu sau khi không có trường "+"
+  legal:'Đề nghị này mở rộng dữ liệu được chia sẻ theo purpose. Kiểm tra căn cứ đã được Legal duyệt trước khi phê duyệt.',                  // B11.9
+  mile:d=>`Trước ${d}, thay đổi ở trang này lưu ngay và không có lịch sử.`,                                                                   // B11.10
+  histFail:'Chưa tải được lịch sử. Thử lại.',                                                                                                 // B11.11
+  bizEmpty:n=>`Nghiệp vụ ${n} cần ít nhất một mã purpose. Thêm mã khác trước khi bỏ mã này.`,                                                 // B11.12
+  inUse:(c,l)=>`Purpose ${c} đang dùng cho: ${l}. Bỏ purpose khỏi các nghiệp vụ này trước.`,                                                 // B11.13
+  noField:c=>`Purpose ${c} cần ít nhất một trường. Muốn bỏ hết, dùng Gỡ purpose.`,                                                            // B11.14
+  sysRej:w=>`Không phê duyệt được: ${w}. Đề nghị đã chuyển Bị từ chối.`,                                                                      // B11.15
+  appUse:(n,k)=>`Trường ${n} đang được ${k} app dùng nên không xoá được. Bỏ dòng này rồi gửi.`,                                              // B11.17
+  expRe:'Đề nghị bị trả lại đã hết hạn vì không được gửi lại trong 7 ngày. Các thay đổi vẫn còn trong danh sách chưa gửi của anh.',         // B11.18
+  dup:c=>`Purpose ${c} đã có trên trang. Dùng Thêm trường ở dòng purpose đó.`,                                                                // B11.19
+  legacy:'Các thay đổi chưa gửi ở tab Yêu cầu cũ đã chuyển vào danh sách thay đổi chưa gửi của anh.',                                         // B11.20
+  expNo:'Đề nghị bị trả lại đã hết hạn vì không được gửi lại trong 7 ngày. Nội dung vẫn xem được trong đề nghị. Muốn đổi tiếp, thêm lại vào danh sách chưa gửi.', // B11.21
+  orphan:(n,c)=>`Nghiệp vụ ${n} đang chọn purpose ${c} nhưng purpose này không có trên trang. Bỏ mã khỏi nghiệp vụ trước.`,                  // B11.22
+  /* kế thừa */
+  cartFail:'Chưa lưu được thay đổi này. Thử lại.',                                                                                            // PRD-B B11.7
+  stale:'Giá trị đang hiệu lực đã đổi sau khi anh sửa trường này. Kiểm tra lại trước khi gửi.',                                              // PRD-B B11.8
+  noChange:'Đề nghị chưa có thay đổi nào so với cấu hình đang hiệu lực.',                                                                     // PRD-C B11.12
+  /* tự đặt (ngoài B11) */
+  needCode:'Nhập mã purpose.', needField:'Chọn ít nhất một trường.', noMoreField:'Không còn trường nào để thêm.', needName:'Nhập tên trường.',
+  noOpen:'Không có đề nghị nào đang mở.', noAff:'Không có nghiệp vụ nào bị ảnh hưởng.', noRows:'Chưa có dòng nào.', needNum:'Nhập một số nguyên dương.'
+};
+
+/* ---------- Dữ liệu giả ---------- */
+function pfSeed(){
+  const eff={
+    purpose:{DATA_SHARING:['Ngày sinh','Email','Họ tên','Giới tính','CCCD','SĐT'], LINK_ACCOUNT:['Ngày sinh','Email','Họ tên','SĐT'], SHARE_EMAIL:['Email'], SHARE_FULL_NAME:['Họ tên'], SHARE_NATIONAL_ID:['CCCD'], SHARE_PHONE:['SĐT'], SHARE_GENDER:['Giới tính','Ngày sinh']},
+    biz:[ {id:'link', name:'Liên kết tài khoản', codes:['LINK_ACCOUNT']},
+          {id:'app2id', name:'Chia sẻ hồ sơ từ app tới OneID', codes:['DATA_SHARING','SHARE_EMAIL','SHARE_FULL_NAME','SHARE_NATIONAL_ID','SHARE_PHONE']},
+          {id:'id2app', name:'Chia sẻ hồ sơ từ OneID tới app khác', codes:['DATA_SHARING','SHARE_EMAIL','SHARE_FULL_NAME','SHARE_NATIONAL_ID','SHARE_PHONE']},
+          {id:'sso', name:'Đăng nhập SSO', codes:['LINK_ACCOUNT']} ],
+    lib:[ {name:'Nghề nghiệp', code:'GIA-FLD-01', kind:'Danh sách một lựa chọn', apps:0, appNames:[], desc:'Nghề nghiệp hiện tại của khách'},
+          {name:'Thu nhập', code:'GIA-FLD-02', kind:'Danh sách một lựa chọn', apps:2, appNames:['Shop Demo','Book Demo'], desc:'Mức thu nhập hằng tháng của khách'} ],
+    vals:[ {name:'Nhóm nghề nghiệp', usedIn:'Nghề nghiệp', values:['Nhân viên văn phòng','Kinh doanh tự do','Học sinh, sinh viên']},
+           {name:'Mức thu nhập', usedIn:'Thu nhập', values:['Dưới 10 triệu','Từ 10 đến 30 triệu','Trên 30 triệu']} ],
+    cfg:{max:20}
+  };
+  return {n:10, tab:{PP:'fields', PT:'lib'}, eff, carts:{}, link:{}, notes:[], cn:[], dayOne:false, legacy:null, logFail:false, histFail:false, hf:{PP:{type:'',st:''}, PT:{type:'',st:''}}, errs:{}, dlg:null, seq:0};
+}
+const PFS = () => S.PF || (S.PF=pfSeed());
+const pfc = (card,u) => { u=u||S.user; const P=PFS(); const c=P.carts[u]||(P.carts[u]={purpose:[],thuthap:[],dsgt:[]}); return c[card]; };
+const pfCanEdit = () => ROLE[S.user]==='cfg';
+const pfBiz = id => PFS().eff.biz.find(b=>b.id===id);
+const pfLib = n => PFS().eff.lib.find(x=>x.name===n);
+const pfVal = n => PFS().eff.vals.find(x=>x.name===n);
+
+/* ---------- Giỏ: dòng, trạng thái sau khi áp giỏ, luật giữ cấu hình hợp lệ ---------- */
+const pfList = (base,row) => { const out=base.filter(x=>!(row.rm||[]).includes(x)); (row.add||[]).forEach(x=>{ if(!out.includes(x)) out.push(x); }); return out; };
+const pfKey = r => r.k==='p' ? 'p:'+r.p : r.k==='b' ? 'b:'+r.b : r.k==='l' ? 'l:'+r.name : r.k==='v' ? 'v:'+r.name : 'c:max';
+function pfApply(rows){
+  const e=PFS().eff, P=clone(e.purpose), B={}, dropped=[];
+  e.biz.forEach(b=>B[b.id]=[...b.codes]);
+  rows.forEach(r=>{
+    if(r.k==='p'){ if(r.nw) P[r.p]=[...r.fields]; else if(r.drop){ delete P[r.p]; dropped.push(r.p); } else P[r.p]=pfList(e.purpose[r.p]||[], r); }
+    else if(r.k==='b') B[r.b]=pfList(pfBiz(r.b).codes, r);
+  });
+  return {P,B,dropped};
+}
+function pfViol(st){
+  const e=PFS().eff, out=[];
+  e.biz.forEach(b=>{ if(!st.B[b.id].length) out.push({key:'b:'+b.id, rule:12, msg:PFM.bizEmpty(b.name)}); });
+  st.dropped.forEach(p=>{ const used=e.biz.filter(b=>st.B[b.id].includes(p)); if(used.length) out.push({key:'p:'+p, rule:13, msg:PFM.inUse(p, used.map(b=>b.name).join(', '))}); });
+  e.biz.forEach(b=>st.B[b.id].forEach(c=>{ if(!st.P[c] && !st.dropped.includes(c)) out.push({key:'b:'+b.id, rule:22, code:c, msg:PFM.orphan(b.name,c)}); }));
+  Object.keys(st.P).forEach(p=>{ if(!st.P[p].length) out.push({key:'p:'+p, rule:14, msg:PFM.noField(p)}); });
+  return out;
+}
+const pfNowOf = r => { const e=PFS().eff;
+  if(r.k==='p') return r.nw ? undefined : e.purpose[r.p];
+  if(r.k==='b') return pfBiz(r.b).codes;
+  if(r.k==='l') return r.op==='add' ? undefined : (pfLib(r.name)||{}).desc;
+  if(r.k==='v') return pfVal(r.name).values;
+  return e.cfg.max; };
+const pfFlag = r => r.base!==undefined && !r.nw && !(r.k==='l' && r.op!=='edit') && !same(r.base, pfNowOf(r));
+function pfNoop(r){
+  if(r.k==='p') return !r.nw && !r.drop && same(pfList(pfNowOf(r), r), pfNowOf(r));
+  if(r.k==='b') return same(pfList(pfNowOf(r), r), pfNowOf(r));
+  if(r.k==='l') return r.op==='edit' && r.new===pfNowOf(r);
+  if(r.k==='v') return same(r.new, pfNowOf(r));
+  if(r.k==='c') return r.new===pfNowOf(r);
+  return false;
+}
+const pfNew = r => r.k==='p' ? (r.nw ? r.fields : r.drop ? null : pfList(pfNowOf(r), r)) : r.k==='b' ? pfList(pfNowOf(r), r) : r.new;
+const pfEmptyRow = r => (r.k==='p' && !r.nw && !r.drop && !(r.add||[]).length && !(r.rm||[]).length) || (r.k==='b' && !(r.add||[]).length && !(r.rm||[]).length);
+/* Thêm hoặc bớt một mục của dòng danh sách theo luật đảo (Quy tắc 2): bỏ dấu ngược lại, không tạo dấu thừa */
+function pfToggle(row, item, want){   // want: 'add' | 'rm'
+  const cur=pfNowOf(row);
+  if(row.nw){ if(want==='add'){ if(!row.fields.includes(item)) row.fields.push(item); } else row.fields=row.fields.filter(x=>x!==item); return; }
+  row.add=row.add||[]; row.rm=row.rm||[];
+  if(want==='add'){ if(row.rm.includes(item)) row.rm=row.rm.filter(x=>x!==item); else if(!cur.includes(item) && !row.add.includes(item)) row.add.push(item); }
+  else { if(row.add.includes(item)) row.add=row.add.filter(x=>x!==item); else if(cur.includes(item) && !row.rm.includes(item)) row.rm.push(item); }
+}
+/* Chạy thử một thay đổi trên bản sao của giỏ: trả về dòng vi phạm đầu tiên hoặc null */
+function pfTry(card, mut){
+  const rows=clone(pfc(card)); mut(rows);
+  const v=pfViol(pfApply(rows.filter(r=>r.k==='p'||r.k==='b')));
+  return v.length ? v[0] : null;
+}
+function pfRowOf(rows, key){ return rows.find(r=>pfKey(r)===key); }
+function pfPut(rows, row){ const i=rows.findIndex(r=>pfKey(r)===pfKey(row)); if(pfEmptyRow(row)){ if(i>=0) rows.splice(i,1); return; } if(i>=0) rows[i]=row; else rows.push(row); }
+
+/* ---------- Đề nghị mở, chặn gửi, giỏ gắn đề nghị bị trả lại ---------- */
+const pfReqs = card => [...(S.Q||[]), ...(S.hid||[])].filter(r=>r.card===card);
+const pfOpenReqs = card => pfReqs(card).filter(r=>['pending','returned'].includes(eff(r)));
+const pfLinked = (card,u) => PFS().link[(u||S.user)+':'+card] || null;
+function pfBlockedBy(card, u){
+  u=u||S.user; const lk=pfLinked(card,u);
+  return pfOpenReqs(card).find(r=>!(lk && r.id===lk && r.status==='returned' && r.by===u)) || null;
+}
+const pfDue = r => eff(r)==='returned' ? fT(addDays(r.ret.at,7)) : fT(r.due);
+const pfRowCount = card => pfc(card).length;
+
+/* ---------- Hiển thị giá trị ---------- */
+const pfTxt = v => Array.isArray(v) ? v.join(', ') : (v===undefined||v===null||v==='') ? 'Chưa có' : String(v);
+function pfDiffHtml(base, r){          // danh sách + dấu + và − (Quy tắc 2, 6)
+  if(r.drop) return `<span class="pf-minus">Gỡ purpose</span>`;
+  if(r.nw) return r.fields.map(x=>`<span class="pf-plus">+ ${esc(x)}</span>`).join(', ');
+  const parts=base.map(x=>(r.rm||[]).includes(x) ? `<span class="pf-minus">− ${esc(x)}</span>` : esc(x));
+  (r.add||[]).forEach(x=>{ if(!base.includes(x)) parts.push(`<span class="pf-plus">+ ${esc(x)}</span>`); });
+  return parts.join(', ') || '<span class="muted">Chưa có</span>';
+}
+const pfLabelOf = r => r.k==='p' ? r.p : r.k==='b' ? pfBiz(r.b).name : r.k==='l' ? r.name : r.k==='v' ? r.name : 'Số giá trị tối đa mỗi danh sách';
+const pfGroupOf = r => r.k==='p' ? 'Trường theo purpose' : r.k==='b' ? 'Purpose theo nghiệp vụ' : r.k==='l' ? 'Thư viện trường' : r.k==='v' ? 'Danh sách giá trị' : 'Cấu hình';
+const pfExpands = r => r.k==='p' && (r.nw ? r.fields.length>0 : (r.add||[]).length>0);
+/* "Hiện tại" và "Mới" của một dòng theo đối tượng đề nghị (dùng ở hộp gửi và hộp duyệt; cur là ảnh chụp lúc gửi) */
+function pfCells(r, cur){
+  if(r.k==='p'||r.k==='b'){ const base = r.nw ? [] : cur; return {old: r.nw ? '<span class="muted">Chưa có</span>' : esc(pfTxt(base)), neu: pfDiffHtml(base, r)}; }
+  if(r.k==='l'){ if(r.op==='add') return {old:'<span class="muted">Chưa có</span>', neu:`Thêm trường (${esc(r.kind)})`}; if(r.op==='del') return {old:'Có trong thư viện', neu:'<span class="pf-minus">Xoá khỏi thư viện</span>'}; return {old:esc(pfTxt(cur)), neu:esc(r.new)}; }
+  if(r.k==='v'){ const o=cur||[], n=r.new; return {old:esc(pfTxt(o)), neu:n.map(x=>o.includes(x)?esc(x):`<span class="pf-plus">+ ${esc(x)}</span>`).concat(o.filter(x=>!n.includes(x)).map(x=>`<span class="pf-minus">− ${esc(x)}</span>`)).join(', ')}; }
+  return {old:esc(pfTxt(cur)), neu:esc(String(r.new))};
+}
+const pfCl = v => v===undefined ? undefined : clone(v);
+const pfSnap = rows => rows.map(r=>Object.assign(clone(r), {cur: r.cur!==undefined ? r.cur : pfCl(pfNowOf(r))}));
+
+/* ---------- Áp đề nghị đã duyệt, kiểm lại lúc Phê duyệt ---------- */
+function pfRecheck(r){
+  const rows=r.pf.rows;
+  if(r.card==='purpose'){ const v=pfViol(pfApply(rows)); return v.length ? v[0].msg.replace(/\.$/,'.') : ''; }
+  if(r.card==='thuthap'){ const d=rows.find(x=>x.k==='l' && x.op==='del' && (pfLib(x.name)||{}).apps>0); if(d) return `Trường ${d.name} đang được ${pfLib(d.name).apps} app dùng.`; }
+  return '';
+}
+function pfApplyReq(r){
+  const e=PFS().eff;
+  r.pf.rows.forEach(x=>{
+    if(x.k==='p'){ if(x.nw) e.purpose[x.p]=[...x.fields]; else if(x.drop) delete e.purpose[x.p]; else e.purpose[x.p]=pfList(e.purpose[x.p]||[], x); }
+    else if(x.k==='b'){ const b=pfBiz(x.b); b.codes=pfList(b.codes, x); }
+    else if(x.k==='l'){ if(x.op==='add') e.lib.push({name:x.name, code:'GIA-FLD-0'+(e.lib.length+1), kind:x.kind, apps:0, appNames:[], desc:x.desc||''}); else if(x.op==='del') e.lib=e.lib.filter(l=>l.name!==x.name); else pfLib(x.name).desc=x.new; }
+    else if(x.k==='v') pfVal(x.name).values=[...x.new];
+    else if(x.k==='c') e.cfg.max=x.new;
+  });
+}
+function pfMakeItems(rows){ return rows.map(x=>({label:pfLabelOf(x), old:'', new:'', grp:pfGroupOf(x)})); }
+function pfNewReq(card, by, rows, reason, o={}){
+  const P=PFS(), id='pf'+(++P.n), at=o.at||NOW;
+  const snap=pfSnap(rows);
+  const r={id, card, tgt:{name:PF_TGT[card], code:''}, by, at, due:o.due||addDays(at,7), status:o.status||'pending', items:pfMakeItems(rows), reason, hist:[H('Gửi đề nghị',by,at)], pf:{rows:snap}};
+  if(o.hid) (S.hid=S.hid||[]).push(r); else S.Q.unshift(r);
+  return r;
+}
+/* Người duyệt gần nhất theo lịch sử đề nghị */
+function pfDecider(r){ const h=[...r.hist].reverse().find(x=>['Phê duyệt','Từ chối','Trả lại'].includes(x.ev)); return h ? h.by : ''; }
+
+/* ---------- Hết hạn Bị trả lại (Quy tắc 3, quyết định 12) ---------- */
+const _eff = eff;
+eff = function(r){ if(r.pf && r.status==='returned' && r.ret){ const d=pT(addDays(r.ret.at,7)); if(d!=null && pT(S.clock||NOW)>=d) return 'expired'; } return _eff(r); };
+function pfSweep(){
+  (S.Q||[]).filter(r=>r.pf && r.status==='returned' && eff(r)==='expired').forEach(r=>{
+    const P=PFS(), lk=P.link[r.by+':'+r.card]===r.id;
+    r.status='expired'; r.hist.push(H('Hết hạn','sys',addDays(r.ret.at,7)));
+    if(lk){ delete P.link[r.by+':'+r.card]; r.reopened=false; P.cn.push({user:r.by, card:r.card, msg:PFM.expRe}); P.notes.push({user:r.by, where:'mine', msg:PFM.expRe}); }
+    else P.notes.push({user:r.by, where:'mine', msg:PFM.expNo});
+  });
+}
+
+
+/* =========================================================
+   Trang, giỏ, hộp sửa, hộp gửi
+   ========================================================= */
+const _reset = reset;
+reset = function(){ _reset(); S.PF=pfSeed(); pfSeedReqs(); };
+function pfSeedReqs(){
+  const P=PFS(), q=S.Q;
+  // lịch sử một mẫu: một đề nghị Purpose đã duyệt sau ngày ra mắt; lô cũ Thu thập thông tin (Đã rút) theo Quy tắc 7
+  const a=pfNewReq('purpose','nam',[{k:'p',p:'LINK_ACCOUNT',add:['SĐT'],rm:[],cur:['Ngày sinh','Email','Họ tên']}],'Đối tác cần số điện thoại khi liên kết tài khoản.',{at:'30/11/2026 14:00', hid:true});
+  a.status='approved'; a.hist.push(H('Phê duyệt','lan','30/11/2026 16:00'));
+  const o=pfNewReq('thuthap','nam',[{k:'l',op:'edit',name:'Nghề nghiệp',new:'Nghề nghiệp của khách',cur:'Nghề nghiệp'},{k:'l',op:'edit',name:'Thu nhập',new:'Thu nhập của khách',cur:'Thu nhập'},{k:'l',op:'add',name:'Sở thích',kind:'Văn bản',cur:null}],'Lô thay đổi thư viện trường gom ở tab Yêu cầu cũ.',{at:'25/11/2026 09:00', hid:true});
+  o.status='withdrawn'; o.legacy=true; o.hist.push(H('Rút','nam','26/11/2026 09:00','Chờ chốt danh sách trường với đối tác.'));
+  P.seq=0;
+}
+const pfPageOf = () => S.screen==='PP' ? 'purpose' : 'thuthap';
+function pfGo(page, tab){ closeModal(true); S.screen=page==='purpose'?'PP':'PT'; if(tab) PFS().tab[S.screen]=tab; S.preset='V1'; S.variant=page==='purpose'?'a':'b'; render(); window.scrollTo(0,0); }
+
+/* ---- Menu, nhãn cơ chế, khối Đề nghị đang mở ---- */
+function pfHead(title, tabs, cur, cxn){
+  return `<div class="ct-head" data-nt="NT-1"><div><h1>${title}</h1>
+    <div class="pf-mechrow"><span class="pf-mech" tabindex="0" aria-describedby="pfMechTip"><span class="pill" id="pfMechLbl">Qua duyệt hai người</span><span class="pf-tip" role="tooltip" id="pfMechTip">${esc(PFM.mech)}</span></span>${cxn?'<span class="pf-cxn">Chờ anh xác nhận · quyết định 1</span>':''}</div></div></div>
+    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${cur===k}" data-act="pf-tab" data-tab="${k}">${l}</button>`).join('')}</div>`;
+}
+function pfOpenBlock(page){
+  const cards=PF_PAGE[page], rows=cards.flatMap(c=>pfOpenReqs(c));
+  if(!rows.length) return '';
+  return `<div class="pf-open" data-nt="NT-2"><h3>Đề nghị đang mở</h3><div class="card"><table class="pf-tbl"><thead><tr><th>Loại</th><th>Người gửi</th><th>Gửi lúc</th><th>Hạn</th><th></th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td>${esc(PF_CARD[r.card])}</td><td>${uname(r.by)}</td><td>${fT(r.at)}</td><td>${pfDue(r)}<span class="pf-gd">Giả định (chờ đối chiếu)</span></td>
+      <td class="act"><button class="btn sm" data-act="q-open" data-id="${r.id}">Xem</button>${r.by===S.user?`<button class="btn sm" data-act="withdraw" data-id="${r.id}">Rút</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+/* ---- Thanh giỏ (Quy tắc 2): mỗi loại một hàng ---- */
+function pfCartBars(cards){
+  if(!pfCanEdit()) return '';
+  const bars=cards.filter(c=>pfRowCount(c)>0).map(card=>{
+    const n=pfRowCount(card), blk=pfBlockedBy(card), lk=pfLinked(card), name=PF_CARD[card];
+    const note=PFS().cn.filter(x=>x.user===S.user && x.card===card);
+    return `<div class="cartbar" role="region" aria-label="Thay đổi chưa gửi · ${esc(name)}" data-pf-cart="${card}" data-nt="NT-2">
+      <span class="n">${I.cart}${esc(name)}: ${n} thay đổi chưa gửi</span>
+      <div class="btns"><button class="btn sm" data-act="pf-send-open" data-card="${card}">Xem lại</button>
+        <button class="btn sm primary" data-act="pf-send-open" data-card="${card}" ${blk?`aria-disabled="true" title="${esc(PFM.held(name))}"`:''}>Gửi đề nghị</button>
+        <button class="btn sm danger" data-act="pf-clear" data-card="${card}">Huỷ mọi thay đổi</button></div>
+      ${blk?`<div class="blk">${I.info}<span>${esc(PFM.held(name))} <button class="btn link sm" data-act="q-open" data-id="${blk.id}">Xem</button></span></div>`:''}
+      ${lk?`<div class="blk">${I.info}<span>${esc(M9.editingRet)} · <button class="btn link sm" data-act="q-open" data-id="${lk}">Xem</button></span></div>`:''}
+      ${note.map((x,i)=>`<div class="blk">${I.info}<span>${esc(x.msg)} <button class="btn link sm" data-act="pf-note-ok" data-card="${card}" data-i="${i}">Đã hiểu</button></span></div>`).join('')}
+    </div>`; });
+  return bars.length ? `<div class="pf-cartwrap">${bars.join('')}</div>` : '';
+}
+
+/* ---- Trang Purpose & đồng ý (Quy tắc 2, 8) ---- */
+const pfChip = (t,cls,x) => `<span class="pf-chip ${cls||''} ${x?'':'nox'}">${esc(t)}${x||''}</span>`;
+const pfUnsent = '<span class="pill unsent">Chưa gửi</span>';
+function pfFieldsTab(){
+  const e=PFS().eff, rows=pfc('purpose'), ed=pfCanEdit();
+  const codes=[...Object.keys(e.purpose), ...rows.filter(r=>r.nw).map(r=>r.p)];
+  const body=codes.map(p=>{
+    const r=rows.find(x=>x.k==='p' && x.p===p), eff0=e.purpose[p], nw=r&&r.nw;
+    let chips;
+    if(r && r.drop) chips=`<span class="pf-minus">Gỡ purpose</span>`;
+    else if(nw) chips=`<div class="pf-chips">${r.fields.map(f=>pfChip(f,'add',ed?`<button class="x" data-act="pf-rmf" data-p="${esc(p)}" data-f="${esc(f)}" aria-label="Bỏ trường ${esc(f)}">×</button>`:'')).join('')}</div>`;
+    else chips=`<div class="pf-chips">${eff0.map(f=>{ const del=r && (r.rm||[]).includes(f);
+        return del ? `<span class="pf-chip del" data-chip="${esc(f)}">${esc(f)} ${pfUnsent}${ed?`<button class="x" data-act="pf-addf-back" data-p="${esc(p)}" data-f="${esc(f)}" aria-label="Giữ lại trường ${esc(f)}">↺</button>`:''}</span>`
+          : pfChip(f,'',ed?`<button class="x" data-act="pf-rmf" data-p="${esc(p)}" data-f="${esc(f)}" aria-label="Bỏ trường ${esc(f)}">×</button>`:''); }).join('')}
+      ${(r&&r.add||[]).filter(f=>!eff0.includes(f)).map(f=>`<span class="pf-chip add" data-chip="${esc(f)}">${esc(f)} ${pfUnsent}${ed?`<button class="x" data-act="pf-rmf" data-p="${esc(p)}" data-f="${esc(f)}" aria-label="Bỏ trường ${esc(f)}">×</button>`:''}</span>`).join('')}</div>`;
+    return `<tr data-pf-row="p:${esc(p)}"><td><span class="mono ${r&&r.drop?'strike':''}">${esc(p)}</span> ${r?pfUnsent:''}${r&&!nw?`<div class="pf-sub">Đang hiệu lực: ${esc(pfTxt(eff0))}</div>`:''}</td><td>${chips}</td>
+      <td class="act">${ed && !(r&&r.drop) ? `<button class="btn sm" data-act="pf-addf" data-p="${esc(p)}">Thêm trường</button><button class="btn sm danger" data-act="pf-dropp" data-p="${esc(p)}">Gỡ purpose</button>`:''}</td></tr>`; }).join('');
+  return `<div class="pf-tools"><span class="muted small">${codes.length} purpose<span class="pf-gd">Giả định (chờ đối chiếu): gỡ từng trường</span></span>${ed?`<button class="btn sm primary" data-act="pf-addp">Thêm purpose</button>`:''}</div>
+    <div class="card"><table class="pf-tbl"><thead><tr><th>Mã purpose</th><th>Trường</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function pfBizTab(){
+  const e=PFS().eff, rows=pfc('purpose'), ed=pfCanEdit();
+  const body=e.biz.map(b=>{
+    const r=rows.find(x=>x.k==='b' && x.b===b.id);
+    const cells=b.codes.map(c=>(r&&(r.rm||[]).includes(c)) ? `<span class="pf-chip del">${esc(c)} ${pfUnsent}</span>` : pfChip(c)).concat((r&&r.add||[]).filter(c=>!b.codes.includes(c)).map(c=>`<span class="pf-chip add nox">${esc(c)} ${pfUnsent}</span>`));
+    return `<tr data-pf-row="b:${esc(b.id)}"><td>${esc(b.name)} ${r?pfUnsent:''}${r?`<div class="pf-sub">Đang hiệu lực: ${esc(pfTxt(b.codes))}</div>`:''}</td><td><div class="pf-chips">${cells.join('')}</div></td><td class="act">${ed?`<button class="btn sm" data-act="pf-editb" data-b="${b.id}">Sửa</button>`:''}</td></tr>`; }).join('');
+  return `<div class="card"><table class="pf-tbl"><thead><tr><th>Nghiệp vụ</th><th>Mã purpose</th><th><span class="sr">Sửa</span></th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+/* ---- Lịch sử một mẫu (Quy tắc 7) ---- */
+function pfHistTab(page){
+  const P=PFS(), f=P.hf[page==='purpose'?'PP':'PT'], pg=page==='purpose'?'PP':'PT';
+  if(P.histFail) return `<div class="banner err" role="alert" data-nt="NT-5">${I.bad}<div class="grow">${esc(PFM.histFail.replace(/ Thử lại\.$/,''))}</div><button class="btn sm" data-act="pf-hist-retry">Thử lại</button></div>`;
+  const cards=PF_PAGE[pg];
+  let rows=[...(S.Q||[]), ...(S.hid||[])].filter(r=>cards.includes(r.card));
+  if(P.dayOne) rows=[];
+  if(f.type) rows=rows.filter(r=>r.card===f.type);
+  if(f.st) rows=rows.filter(r=>eff(r)===f.st);
+  rows=rows.sort((a,b)=>pT(b.at)-pT(a.at));
+  const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
+  const flt=`<div class="pf-flt"><label><span>Loại</span><select data-pfh="type">${opt('','Tất cả',f.type)}${cards.map(c=>opt(c,PF_CARD[c],f.type)).join('')}</select></label>
+    <label><span>Trạng thái</span><select data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
+  const body=rows.map(r=>{ const st=eff(r), dec=pfDecider(r);
+    return `<tr data-pf-hist="${r.id}"><td class="nw">${fT(r.at)}</td><td>${esc(PF_CARD[r.card])}${r.legacy?'<span class="pf-gd">Giả định (chờ đối chiếu)</span>':''}</td><td>${r.items.length} thay đổi</td><td>${uname(r.by)}</td><td>${dec?uname2(dec):''}</td><td>${stPill(st)}</td>
+      <td class="small">${esc((r.reason||'').length>60?r.reason.slice(0,60)+'…':r.reason||'')}</td><td class="act"><button class="btn sm" data-act="q-open" data-id="${r.id}">Mở đề nghị</button></td></tr>`; }).join('');
+  const mile = page==='purpose' ? `<tr data-pf-mile="1"><td colspan="8" class="muted">${esc(PFM.mile(PF_LAUNCH))}</td></tr>` : '';
+  return `<div data-nt="NT-5">${flt}<div class="card"><table class="pf-tbl"><thead><tr><th>Gửi lúc</th><th>Loại</th><th>Quy mô</th><th>Người gửi</th><th>Người duyệt</th><th>Trạng thái</th><th>Lý do gửi</th><th></th></tr></thead><tbody>${body}${mile}</tbody></table></div></div>`;
+}
+function pfViewPurpose(){
+  const P=PFS(), tab=P.tab.PP;
+  const body = tab==='fields' ? pfFieldsTab() : tab==='biz' ? pfBizTab() : pfHistTab('purpose');
+  return `<div class="content" data-nt="NT-2">${pfHead('Purpose &amp; đồng ý', [['fields','Trường theo purpose'],['biz','Purpose theo nghiệp vụ'],['hist','Lịch sử']], tab, true)}${pfNotes()}${pfOpenBlock('PP')}${pfCartBars(['purpose'])}${body}</div>`;
+}
+/* ---- Trang Thu thập thông tin (Quy tắc 9, 11) ---- */
+function pfLibTab(){
+  const e=PFS().eff, rows=pfc('thuthap'), ed=pfCanEdit();
+  const body=e.lib.map(l=>{ const r=rows.find(x=>x.k==='l' && x.name===l.name), del=r&&r.op==='del', edt=r&&r.op==='edit';
+    return `<tr data-pf-row="l:${esc(l.name)}"><td><span class="${del?'strike':''}">${esc(l.name)}</span> ${r?pfUnsent:''}${del?' <span class="pf-minus">Xoá khỏi thư viện</span>':''}<div class="pf-sub">${edt?esc(r.new)+`</div><div class="pf-sub">Đang hiệu lực: ${esc(l.desc)}`:esc(l.desc)}</div></td><td class="mono">${esc(l.code)}</td><td>${esc(l.kind)}</td><td>${l.apps}</td>
+      <td class="act">${ed && !del?`<button class="btn sm" data-act="pf-edlib" data-n="${esc(l.name)}">Sửa</button>${l.apps===0?`<button class="btn sm danger" data-act="pf-dellib" data-n="${esc(l.name)}">Xoá</button>`:''}`:''}</td></tr>`; }).join('');
+  const added=rows.filter(r=>r.k==='l' && r.op==='add').map(r=>`<tr data-pf-row="l:${esc(r.name)}"><td>${esc(r.name)} ${pfUnsent}<div class="pf-sub">Thêm trường mới</div></td><td class="muted">—</td><td>${esc(r.kind)}</td><td>0</td><td class="act">${ed?`<button class="btn sm danger" data-act="pf-unadd" data-n="${esc(r.name)}">Bỏ</button>`:''}</td></tr>`).join('');
+  return `<div class="pf-tools"><span class="muted small">${e.lib.length} trường</span>${ed?`<button class="btn sm primary" data-act="pf-addlib">Thêm trường</button>`:''}</div>
+    <div class="card"><table class="pf-tbl"><thead><tr><th>Tên trường</th><th>Mã</th><th>Kiểu</th><th>App đang dùng</th><th><span class="sr">Thao tác</span></th></tr></thead><tbody>${body}${added}</tbody></table></div>`;
+}
+function pfValsTab(){
+  const e=PFS().eff, rows=pfc('dsgt'), ed=pfCanEdit();
+  return `<div class="card"><table class="pf-tbl"><thead><tr><th>Danh sách</th><th>Dùng trong trường</th><th>Giá trị</th><th><span class="sr">Sửa</span></th></tr></thead><tbody>${e.vals.map(v=>{ const r=rows.find(x=>x.name===v.name);
+    return `<tr data-pf-row="v:${esc(v.name)}"><td>${esc(v.name)} ${r?pfUnsent:''}</td><td>${esc(v.usedIn)}</td><td>${r?`${esc(pfTxt(r.new))}<div class="pf-sub">Đang hiệu lực: ${esc(pfTxt(v.values))}</div>`:esc(pfTxt(v.values))}</td><td class="act">${ed?`<button class="btn sm" data-act="pf-edval" data-n="${esc(v.name)}">Sửa</button>`:''}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function pfCfgTab(){
+  const e=PFS().eff, r=pfc('thuthap').find(x=>x.k==='c'), ed=pfCanEdit();
+  return `<div class="card"><table class="pf-tbl pf-kv"><tbody><tr data-pf-row="c:max"><td>Số giá trị tối đa mỗi danh sách<span class="pf-gd">Giả định (chờ đối chiếu)</span> ${r?pfUnsent:''}</td><td>${r?`${esc(String(r.new))}<div class="pf-sub">Đang hiệu lực: ${e.cfg.max}</div>`:e.cfg.max}</td><td class="act">${ed?`<button class="btn sm" data-act="pf-edcfg">Sửa</button>`:''}</td></tr></tbody></table></div>`;
+}
+function pfViewThuthap(){
+  const P=PFS(), tab=P.tab.PT;
+  const body = tab==='lib' ? pfLibTab() : tab==='vals' ? pfValsTab() : tab==='cfg' ? pfCfgTab() : pfHistTab('thuthap');
+  return `<div class="content" data-nt="NT-3">${pfHead('Thu thập thông tin', [['lib','Thư viện trường'],['vals','Danh sách giá trị'],['cfg','Cấu hình'],['hist','Lịch sử']], tab, false)}${pfNotes()}${pfOpenBlock('PT')}${pfCartBars(['thuthap','dsgt'])}${body}</div>`;
+}
+/* thông báo của người dùng hiện tại (chuyển đổi lúc ra mắt, hết hạn Bị trả lại) */
+function pfNotes(){
+  const P=PFS(), mine=(P.notes||[]).map((n,i)=>({n,i})).filter(x=>x.n.user===S.user && x.n.where==='page' && !x.n.done);
+  return mine.map(x=>`<div class="banner warn" role="status" data-pf-note="${x.i}">${I.info}<div class="grow">${esc(x.n.msg)}${x.n.gd?'<span class="pf-gd">Giả định (chờ đối chiếu)</span>':''}</div><button class="btn sm" data-act="pf-note-x" data-i="${x.i}">Đã hiểu</button></div>`).join('');
+}
+/* Chuyển đổi lúc ra mắt (Quy tắc 9): thay đổi gom ở tab Yêu cầu cũ thành dòng trong giỏ của người đã thêm */
+function pfLegacyMigrate(){
+  const P=PFS(); if(!P.legacy || P.legacy.done || S.screen!=='PT' || S.user!==P.legacy.user) return;
+  const rows=pfc('thuthap');
+  P.legacy.rows.forEach(r=>{ if(!rows.some(x=>pfKey(x)===pfKey(r))) rows.push(Object.assign(clone(r), {base:pfCl(pfNowOf(r))})); });
+  P.legacy.done=true; P.notes.push({user:P.legacy.user, where:'page', msg:PFM.legacy, gd:true});
+}
+
+/* ---- Render ---- */
+const _render2 = render;
+render = function(){
+  if(S.screen!=='PP' && S.screen!=='PT'){ pfSweep(); _render2(); return; }
+  if(S.bound) unbindTenant();
+  pfSweep(); pfLegacyMigrate();
+  document.body.classList.toggle('nt-on', !!S.nt);
+  renderProto();
+  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  const pg=pfPageOf();
+  setCrumb([{t:'Cấu hình dùng chung'},{t: pg==='purpose'?'Purpose & đồng ý':'Thu thập thông tin'}]);
+  document.getElementById('view').innerHTML = pg==='purpose' ? pfViewPurpose() : pfViewThuthap();
+  document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
+  const nv=document.querySelector(`.side .nav[data-act=pf-go-${pg}]`); if(nv) nv.setAttribute('aria-current','page');
+  saveState(); renderRunner();
+};
+
+/* =========================================================
+   Hộp sửa (vào giỏ), hộp gửi
+   ========================================================= */
+function pfDlgOpen(kind, title, bodyHtml, okLabel, opts={}){
+  PFS().dlg=Object.assign({kind}, opts);
+  openModal(`${mHead(title, opts.sub)}<div class="m-b"><div id="pfErr"></div>${bodyHtml}</div>
+    <div class="m-f"><div class="btns"><button class="btn" data-act="close">Huỷ</button><button class="btn primary" data-act="pf-ok" id="pfOk">${okLabel||'Thêm vào thay đổi'}</button></div></div>`);
+  curModal='pf-dlg';
+}
+const pfDlgErr = msg => { const e=document.getElementById('pfErr'); if(e) e.innerHTML=`<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(msg)}</div></div>`; };
+const pfAvail = () => Object.keys(pfApply(pfc('purpose').filter(r=>r.k==='p'||r.k==='b')).P);
+/* Lưu vào giỏ: lỗi lưu (B11.7), hết phiên (B11.31) giữ nguyên hộp */
+function pfCommit(card, mut, keepDlg){
+  if(S.sessOff){ pfDlgErr(SESS_MSG); return false; }
+  if(S.cartFail){ pfDlgErr(PFM.cartFail); return false; }
+  mut(pfc(card)); closeModal(true); PFS().dlg=null; rerenderKeepScroll(); return true;
+}
+function pfAddField(p, f, replaceKey){
+  const rows=pfc('purpose'), cur=clone(pfRowOf(rows,'p:'+p) || {k:'p',p,add:[],rm:[],base:clone(PFS().eff.purpose[p])});
+  pfToggle(cur, f, 'add');
+  return cur;
+}
+function pfEdit(card, row){ const rows=pfc(card); pfPut(rows, row); }
+const pfBaseRow = p => ({k:'p', p, add:[], rm:[], base:clone(PFS().eff.purpose[p])});
+function pfFieldChange(p, f, want){
+  const rows=pfc('purpose'), ex=pfRowOf(rows,'p:'+p), row=clone(ex || pfBaseRow(p));
+  pfToggle(row, f, want);
+  const v=pfTry('purpose', rs=>pfPut(rs,row));
+  if(v){ toast(v.msg); return; }
+  if(S.sessOff){ toast(SESS_MSG); return; }
+  if(S.cartFail){ toast(PFM.cartFail); return; }
+  pfPut(rows,row); rerenderKeepScroll();
+}
+function pfDropPurpose(p){
+  const row={k:'p', p, drop:true, base:clone(PFS().eff.purpose[p])};
+  const v=pfTry('purpose', rs=>pfPut(rs,row));
+  if(v){ toast(v.msg); return; }
+  if(S.sessOff){ toast(SESS_MSG); return; }
+  if(S.cartFail){ toast(PFM.cartFail); return; }
+  pfPut(pfc('purpose'), row); rerenderKeepScroll();
+}
+function pfOpenAddField(p){
+  const have=pfApply(pfc('purpose').filter(r=>r.k==='p'||r.k==='b')).P[p]||[], opts=PF_FIELDS.filter(f=>!have.includes(f));
+  pfDlgOpen('addf', `Thêm trường vào ${p}`, opts.length ? `<div class="field"><label class="lbl" for="pfSel">Trường</label><select id="pfSel" class="inp">${opts.map(f=>`<option>${esc(f)}</option>`).join('')}</select></div>` : `<p class="muted" id="pfNoMore">${PFM.noMoreField}</p>`, 'Thêm vào thay đổi', {p});
+  if(!opts.length) document.getElementById('pfOk').setAttribute('aria-disabled','true');
+}
+function pfOpenAddPurpose(pre){
+  pfDlgOpen('addp', 'Thêm purpose', `<div class="field"><label class="lbl" for="pfCode">Mã purpose</label><input id="pfCode" class="inp mono" maxlength="40" value="${esc(pre?pre.p:'')}" autocomplete="off"></div>
+    <div class="field"><span class="lbl">Trường</span><div class="pf-dlg-opts" id="pfFlds">${PF_FIELDS.map(f=>`<label><input type="checkbox" value="${esc(f)}" ${pre&&pre.fields.includes(f)?'checked':''}> ${esc(f)}</label>`).join('')}</div></div>`, 'Thêm vào thay đổi', {replace: pre?pre.p:null});
+}
+function pfOpenEditBiz(id){
+  const b=pfBiz(id), st=pfApply(pfc('purpose').filter(r=>r.k==='p'||r.k==='b')), now=st.B[id], avail=Object.keys(st.P);
+  pfDlgOpen('editb', `Sửa mã purpose · ${b.name}`, `<div class="field"><span class="lbl">Mã purpose (chỉ chọn mã có trên trang)</span><div class="pf-dlg-opts" id="pfCodes">${avail.map(c=>`<label><input type="checkbox" value="${esc(c)}" ${now.includes(c)?'checked':''}> <span class="mono">${esc(c)}</span></label>`).join('')}</div></div>`, 'Thêm vào thay đổi', {b:id});
+}
+function pfBizRowFor(id, want){
+  const b=pfBiz(id), row={k:'b', b:id, add:want.filter(c=>!b.codes.includes(c)), rm:b.codes.filter(c=>!want.includes(c)), base:clone(b.codes)};
+  return row;
+}
+function pfDlgOk(){
+  const d=PFS().dlg; if(!d) return;
+  if(d.kind==='addf'){ const sel=document.getElementById('pfSel'); if(!sel) return; const f=sel.value, p=d.p;
+    const row=clone(pfRowOf(pfc('purpose'),'p:'+p) || pfBaseRow(p)); pfToggle(row,f,'add');
+    const v=pfTry('purpose', rs=>pfPut(rs,row)); if(v){ pfDlgErr(v.msg); return; }
+    pfCommit('purpose', rs=>pfPut(rs,row)); }
+  else if(d.kind==='addp'){ const code=document.getElementById('pfCode').value.trim(), flds=[...document.querySelectorAll('#pfFlds input:checked')].map(x=>x.value);
+    if(!code){ pfDlgErr(PFM.needCode); return; }
+    const exists = !!PFS().eff.purpose[code] || pfc('purpose').some(r=>r.k==='p' && r.p===code && r.p!==d.replace);
+    if(exists){ pfDlgErr(PFM.dup(code)); return; }
+    if(!flds.length){ pfDlgErr(PFM.needField); return; }
+    pfCommit('purpose', rs=>{ if(d.replace){ const i=rs.findIndex(r=>r.k==='p' && r.p===d.replace); if(i>=0) rs.splice(i,1); } rs.push({k:'p', p:code, nw:true, fields:flds}); }); }
+  else if(d.kind==='editb'){ const want=[...document.querySelectorAll('#pfCodes input:checked')].map(x=>x.value), row=pfBizRowFor(d.b, want);
+    const v=pfTry('purpose', rs=>pfPut(rs,row)); if(v){ pfDlgErr(v.msg); return; }
+    pfCommit('purpose', rs=>pfPut(rs,row)); }
+  else if(d.kind==='edlib'){ const t=document.getElementById('pfDesc').value.trim(), l=pfLib(d.n); pfCommit('thuthap', rs=>pfPut(rs,{k:'l', op:'edit', name:d.n, new:t, base:l.desc})); }
+  else if(d.kind==='addlib'){ const n=document.getElementById('pfName').value.trim(); if(!n){ pfDlgErr(PFM.needName); return; }
+    pfCommit('thuthap', rs=>rs.push({k:'l', op:'add', name:n, kind:document.getElementById('pfKind').value, desc:''})); }
+  else if(d.kind==='edval'){ const vals=document.getElementById('pfVals').value.split('\n').map(x=>x.trim()).filter(Boolean), v=pfVal(d.n);
+    pfCommit('dsgt', rs=>pfPut(rs,{k:'v', name:d.n, new:vals, base:clone(v.values)})); }
+  else if(d.kind==='edcfg'){ const n=Number(document.getElementById('pfNum').value); if(!Number.isInteger(n)||n<1){ pfDlgErr(PFM.needNum); return; }
+    pfCommit('thuthap', rs=>pfPut(rs,{k:'c', new:n, base:PFS().eff.cfg.max})); }
+}
+/* Dòng giỏ rỗng sau khi đảo thì rời giỏ; pfPut ở trên lo phần này. Thu thập: dòng Sửa không đổi giá trị cũng rời giỏ */
+const _pfPut = pfPut;
+pfPut = function(rows,row){ if((row.k==='l'&&row.op==='edit'&&row.new===row.base)||(row.k==='v'&&same(row.new,row.base))||(row.k==='c'&&row.new===row.base)){ const i=rows.findIndex(r=>pfKey(r)===pfKey(row)); if(i>=0) rows.splice(i,1); return; } _pfPut(rows,row); };
+
+/* ---- Hộp gửi (Quy tắc 4) ---- */
+function pfSendRows(card){
+  const rows=pfc(card), P=PFS(), errs=P.errs;
+  const grp={};
+  rows.forEach(r=>{ (grp[pfGroupOf(r)]=grp[pfGroupOf(r)]||[]).push(r); });
+  return Object.entries(grp).map(([g,rs])=>({l:g, rows:rs.map(r=>{
+    const key=pfKey(r), er=errs[key], fl=pfFlag(r), now=pfNowOf(r);
+    if(fl){ const st=r.k==='p'||r.k==='b'; const txt=v=>esc(pfTxt(v));
+      const mid = r.k==='p'||r.k==='b' ? pfDiffHtml(now, r) : esc(String(r.new));
+      return `<tr class="pf-row-flag" data-pf-srow="${esc(key)}"><td>${esc(pfLabelOf(r))}</td><td>${txt(now)}<span class="pf-sub">Lúc thêm vào thay đổi: ${txt(r.base)}</span></td><td>${mid}</td><td class="act"></td></tr>
+        <tr class="pf-row-flag"><td colspan="4"><div class="note-line">${I.bad}${esc(PFM.stale)}</div><div style="display:flex;gap:8px;margin-top:6px"><button class="btn sm" data-act="pf-keep" data-key="${esc(key)}" data-card="${card}">Giữ giá trị mới</button><button class="btn sm danger" data-act="pf-dropr" data-key="${esc(key)}" data-card="${card}">Bỏ</button></div></td></tr>`; }
+    const c=pfCells(r, now);
+    const errH = er ? `<div class="err">${I.bad}<span>${esc(er.msg)}</span>${er.btn==='fix'?`<button type="button" class="btn link sm" data-act="pf-fix" data-key="${esc(key)}" data-card="${card}">Sửa</button>`:`<button type="button" class="btn link sm" data-act="pf-dropr" data-key="${esc(key)}" data-card="${card}">Bỏ</button>`}</div>` : '';
+    return `<tr class="${er?'pf-row-err':''}" data-pf-srow="${esc(key)}"><td>${esc(pfLabelOf(r))}${r.review?' <span class="pill wait">Cần xem lại</span>':''}${r.k==='p'?` ${pfExpands(r)?'<span class="pill err">Mở rộng dữ liệu chia sẻ</span>':''}`:''}</td><td>${c.old}</td><td>${c.neu}${errH}</td><td class="act"><button class="btn link sm" data-act="pf-dropr" data-key="${esc(key)}" data-card="${card}">Bỏ</button></td></tr>`; })}));
+}
+function pfOpenSend(card, keep){
+  const P=PFS(); if(!keep){ P.errs={}; P.sendCard=card; S.sub={reason:'',errs:{},ecmp:false}; P.ecmpMsg=false; }
+  const rows=pfc(card); if(!rows.length){ closeModal(true); return; }
+  const blk=pfBlockedBy(card), flagged=rows.filter(pfFlag).length, allNoop=rows.every(r=>pfNoop(r) && !pfFlag(r)), reo=!!pfLinked(card);
+  const groups=pfSendRows(card);
+  const why = blk ? PFM.held(PF_CARD[card]) : flagged ? `Xử lý ${flagged} dòng được đánh dấu trước khi gửi.` : allNoop ? PFM.noChange : '';
+  const disabled=!!why;
+  openModal(`${mHead(reo?'Gửi lại đề nghị':'Gửi đề nghị', `${PF_CARD[card]} · ${rows.length} thay đổi chưa gửi`)}
+    <div class="m-b">
+      ${blk?`<div class="banner warn" role="note">${I.info}<div class="grow">${esc(PFM.held(PF_CARD[card]))} <button class="btn link sm" data-act="q-open" data-id="${blk.id}">Xem đề nghị</button></div></div>`:''}
+      ${allNoop&&!flagged?`<div class="banner err" role="alert" id="pfNoChg">${I.bad}<div class="grow">${esc(PFM.noChange)}</div></div>`:''}
+      ${P.ecmpMsg?`<div class="banner err" role="alert" id="wErr">${I.bad}<div class="grow">${esc(PFM.ecmpDown)}</div></div>`:''}
+      ${card==='purpose'?`<div class="note-box"><span class="pill err">Rủi ro cao</span> Đề nghị Purpose và đồng ý luôn là Rủi ro cao.</div>`:''}
+      <div class="grp">${groups.map(g=>`<div class="card chg-wrap" style="margin-bottom:10px"><table class="pf-tbl"><thead><tr><th colspan="4">${esc(g.l)}</th></tr><tr><th>${g.l==='Trường theo purpose'?'Purpose':g.l==='Purpose theo nghiệp vụ'?'Nghiệp vụ':'Trường'}</th><th>Hiện tại</th><th>Mới</th><th></th></tr></thead><tbody>${g.rows.join('')}</tbody></table></div>`).join('')}</div>
+      ${reasonField('Lý do','send')}
+    </div>
+    <div class="m-f"><span class="small muted" id="pfWhy">${esc(why)}</span><div class="btns"><button class="btn" data-act="close">Đóng</button>
+      <button class="btn primary" data-act="pf-send" data-card="${card}" ${disabled?`aria-disabled="true" title="${esc(why)}"`:''}>${reo?'Gửi lại':'Gửi đề nghị'}</button></div></div>`, true);
+  curModal='pf-send';
+}
+function pfRefreshSend(){ const r=document.getElementById('mReason'); if(r) S.sub.reason=r.value; const y=document.querySelector('.modal .m-b')?.scrollTop||0; pfOpenSend(PFS().sendCard, true); const b=document.querySelector('.modal .m-b'); if(b) b.scrollTop=y; }
+function pfDropRow(card, key){
+  const rows=pfc(card), i=rows.findIndex(r=>pfKey(r)===key); if(i<0) return;
+  const r=rows[i], P=PFS();
+  if(r.k==='p' && r.nw){   // Quy tắc 8 luật 4: không bỏ dòng Thêm purpose khi giỏ còn nghiệp vụ chọn mã đó
+    const rs=clone(rows); rs.splice(i,1); const v=pfViol(pfApply(rs.filter(x=>x.k==='p'||x.k==='b'))).find(x=>x.rule===22);
+    if(v){ P.errs[key]={msg:v.msg, btn:'fix'}; pfRefreshSend(); return; }
+  }
+  rows.splice(i,1); delete P.errs[key];
+  const t=document.getElementById('mReason'); if(t) S.sub.reason=t.value;
+  if(!rows.length){ closeModal(true); rerenderKeepScroll(); return; }
+  rerenderKeepScroll(); pfOpenSend(card, true);
+}
+function pfFix(card, key){
+  closeModal(true); const r=pfRowOf(pfc(card), key); if(!r) return;
+  if(r.k==='b'){ PFS().tab.PP='biz'; S.screen='PP'; render(); pfOpenEditBiz(r.b); }
+  else if(r.k==='p' && r.nw){ PFS().tab.PP='fields'; S.screen='PP'; render(); pfOpenAddPurpose(r); }
+  else if(r.k==='p'){ PFS().tab.PP='fields'; S.screen='PP'; render(); pfOpenAddField(r.p); }
+}
+function pfSend(card){
+  if(S.busy) return;
+  if(!checkReason('send')) return;
+  const P=PFS(), reason=document.getElementById('mReason').value.trim(); S.sub.reason=reason;
+  const f=wfail('b'); if(f){ modalErr(f); return; }
+  const rows=pfc(card); if(!rows.length) return;
+  if(pfBlockedBy(card)) return;
+  if(rows.some(pfFlag)) return;
+  if(rows.every(r=>pfNoop(r))) return;
+  P.errs={}; P.ecmpMsg=false;
+  // 1. kiểm trong trên cả tập
+  if(card==='purpose'){ pfViol(pfApply(rows.filter(r=>r.k==='p'||r.k==='b'))).forEach(v=>{ if(!P.errs[v.key]) P.errs[v.key]={msg:v.msg, btn:'fix'}; }); }
+  if(card==='thuthap'){ rows.forEach(r=>{ if(r.k==='l' && r.op==='del' && pfLib(r.name) && pfLib(r.name).apps>0) P.errs[pfKey(r)]={msg:PFM.appUse(r.name, pfLib(r.name).apps), btn:'drop'}; }); }
+  if(Object.keys(P.errs).length){ pfRefreshSend(); return; }
+  // 2. loại Purpose: mã mới có trên ECMP
+  if(card==='purpose'){
+    if(S.ecmpDown){ P.ecmpMsg=true; pfRefreshSend(); return; }
+    rows.filter(r=>r.k==='p' && r.nw && !PF_ECMP.includes(r.p)).forEach(r=>{ P.errs[pfKey(r)]={msg:PFM.ecmpNo(r.p), btn:'fix'}; });
+    if(Object.keys(P.errs).length){ pfRefreshSend(); return; }
+  }
+  S.busy=true; const btn=document.querySelector('.modal [data-act=pf-send]'); if(btn) btn.setAttribute('aria-disabled','true');
+  setTimeout(()=>{ try{
+    const lk=pfLinked(card), snap=pfSnap(rows);
+    if(lk){ const r=resolveReq(lk); Object.assign(r,{status:'pending', items:pfMakeItems(rows), reason, at:NOW, due:DUE7, reopened:false, ret:null}); r.pf={rows:snap}; r.hist.push(H('Gửi lại',S.user,NOW)); delete P.link[S.user+':'+card]; }
+    else pfNewReq(card, S.user, rows, reason, {at:NOW, due:DUE7});
+    P.carts[S.user][card]=[]; P.errs={}; S.sub={reason:'',errs:{},ecmp:false};
+    closeModal(true); rerenderKeepScroll(); toast(PFM.sent(rows.length));
+  } finally { S.busy=false; } }, 0);
+}
+
+
+/* =========================================================
+   Thẻ loại trong hàng chờ, hộp duyệt, Mở lại để sửa, hành động
+   ========================================================= */
+Object.assign(CARDS, {
+  purpose:{grp:'Cấu hình dùng chung', type:'Purpose và đồng ý', approve:'cfg', acts:['reject','return','approve'], risk:'high', block:'pf', reopen:true, src:'pf', scale:true, pf:true},
+  thuthap:{grp:'Cấu hình dùng chung', type:'Thu thập chung', approve:'cfg', acts:['reject','return','approve'], risk:'normal', block:'pf', reopen:true, src:'pf', scale:true, pf:true},
+  dsgt:   {grp:'Cấu hình dùng chung', type:'Danh sách giá trị', approve:'cfg', acts:['reject','return','approve'], risk:'normal', block:'pf', reopen:true, src:'pf', scale:true, pf:true}
+});
+/* Hộp duyệt: bảng thay đổi theo ảnh chụp lúc gửi (Quy tắc 6) */
+const _reqChanges = reqChanges;
+reqChanges = function(r){
+  if(!pfIsCard(r.card)) return _reqChanges(r);
+  const rows=r.pf.rows, order=['Trường theo purpose','Purpose theo nghiệp vụ','Thư viện trường','Danh sách giá trị','Cấu hình'];
+  const groups=order.map(g=>({l:g, rows:rows.filter(x=>pfGroupOf(x)===g).map(x=>{ const c=pfCells(x, x.cur);
+    return `<tr><td>${x.k==='p'?`<span class="mono">${esc(x.p)}</span>`:esc(pfLabelOf(x))}${pfExpands(x)?' <span class="pill err">Mở rộng dữ liệu chia sẻ</span>':''}</td><td>${c.old}</td><td>${c.neu}</td></tr>`; })})).filter(g=>g.rows.length);
+  return chgTable(groups);
+};
+function pfAffected(r){
+  const e=PFS().eff, rows=r.pf.rows, chg=new Set(rows.filter(x=>x.k==='p').map(x=>x.p)), out=[];
+  e.biz.forEach(b=>{ const br=rows.find(x=>x.k==='b' && x.b===b.id), rel=b.codes.filter(c=>chg.has(c)), rel2=br?[...(br.add||[]),...(br.rm||[])]:[], all=[...new Set([...rel,...rel2])];
+    if(all.length) out.push({name:b.name, codes:all}); });
+  return out;
+}
+const _reqBlock = reqBlock;
+reqBlock = function(r){
+  if(!pfIsCard(r.card)) return _reqBlock(r);
+  const rows=r.pf.rows;
+  if(r.card==='purpose'){
+    const aff=pfAffected(r), exp=rows.some(pfExpands);
+    return `${exp?`<div class="banner warn" role="note" id="pfLegal" data-nt="NT-4">${I.info}<div class="grow">${esc(PFM.legal)}</div></div>`:''}
+      <div class="rq-sec" id="pfAff" data-nt="NT-4"><h3>Nghiệp vụ bị ảnh hưởng</h3>${aff.length?`<ul class="pf-aff">${aff.map(a=>`<li><b>${esc(a.name)}</b> · <span class="mono">${esc(a.codes.join(', '))}</span></li>`).join('')}</ul>`:`<p class="muted" style="margin:0">${PFM.noAff}</p>`}</div>`;
+  }
+  if(r.card==='thuthap'){
+    const ls=rows.filter(x=>x.k==='l' && x.op!=='add');
+    return ls.length ? `<div class="rq-sec" id="pfApps" data-nt="NT-4"><h3>App đang dùng</h3><ul class="pf-aff">${ls.map(x=>{ const l=pfLib(x.name)||{apps:0,appNames:[]}; return `<li><b>${esc(x.name)}</b> · ${l.apps} app${l.appNames.length?` (${esc(l.appNames.join(', '))})`:''}</li>`; }).join('')}</ul></div>` : '';
+  }
+  const vs=rows.filter(x=>x.k==='v');
+  return vs.length ? `<div class="rq-sec" id="pfUsed" data-nt="NT-4"><h3>Dùng trong trường</h3><ul class="pf-aff">${vs.map(x=>`<li><b>${esc(x.name)}</b> · ${esc((pfVal(x.name)||{}).usedIn||'')}</li>`).join('')}</ul></div>` : '';
+};
+const _impactTxt2 = impactTxt;
+impactTxt = function(r){
+  if(r.card!=='purpose') return _impactTxt2(r);
+  const l=pfAffected(r).map(a=>a.name).join(', ') || 'không có nghiệp vụ nào';
+  return r.pf.rows.some(pfExpands) ? PFM.impact(l) : PFM.impact0(l);
+};
+/* Phê duyệt: kiểm lại (Quy tắc 8, 11), Bị từ chối bởi Hệ thống */
+function pfSysReject(r, why){
+  r.status='rejected'; r.hist.push(H('Từ chối','sys',NOW,why));
+  const P=PFS(); P.notes.push({user:r.by, where:'mine', msg:why});
+  if(P.link[r.by+':'+r.card]===r.id) delete P.link[r.by+':'+r.card];
+  closeModal(true); rerenderKeepScroll(); openReq(r.id, {noLog:true, sysMsg:PFM.sysRej(why.replace(/\.$/,''))});
+}
+const _applyApprove2 = applyApprove;
+applyApprove = function(id){
+  const r=resolveReq(id);
+  if(r && pfIsCard(r.card)){
+    if(eff(r)!=='pending' || !canDecide(r)) return showConflict(id,'');
+    const f=wfail('c'); if(f){ failShow(f); return; }
+    const why=pfRecheck(r); if(why){ pfSysReject(r, why); return; }
+    pfApplyReq(r); r.status='approved'; r.hist.push(H('Phê duyệt',S.user,NOW));
+    closeModal(true); rerenderKeepScroll(); toast(MSG_APPROVED); return;
+  }
+  return _applyApprove2(id);
+};
+const _applyReasoned2 = applyReasoned;
+applyReasoned = function(id, act, reason){
+  const r=resolveReq(id), pf=r && pfIsCard(r.card);
+  _applyReasoned2(id, act, reason);
+  if(pf && act==='withdraw'){ const P=PFS(); if(P.link[r.by+':'+r.card]===id) delete P.link[r.by+':'+r.card]; r.reopened=false; rerenderKeepScroll(); }
+};
+/* Mở lại để sửa cho loại dùng chung (PRD-C Quy tắc 5, 8 mở rộng; gói Quy tắc 3) */
+function pfReopenCore(r, o={}){
+  const P=PFS(), u=S.user, cart=pfc(r.card);
+  const rows=clone(r.pf.rows).map(x=>{ delete x.cur; x.base=pfCl(pfNowOf(x)); return x; });
+  rows.forEach(x=>{ const i=cart.findIndex(c=>pfKey(c)===pfKey(x)); if(i>=0) cart[i].review=true; else cart.push(x); });
+  P.link[u+':'+r.card]=r.id; r.reopened=true; saveState(); closeModal(true);
+  if(o.open!==false){ const url=sourceUrl(r); S.lastSource=url; window.open(url,'_blank','noopener'); }
+  rerenderKeepScroll(); if(!o.quiet) toast('Nội dung đề nghị đã vào danh sách thay đổi chưa gửi. Sửa xong bấm Gửi đề nghị để gửi lại.');
+}
+function pfReopen(r){
+  const n=pfc(r.card).length;
+  if(!n) return pfReopenCore(r);
+  openModal(`${mHead('Mở lại để sửa')}<div class="m-b"><p style="margin:0">${esc(M9.merge(n))}</p></div>
+    <div class="m-f"><div class="btns"><button class="btn" data-act="m-back">Quay lại</button><button class="btn primary" data-act="m-ok">Gộp vào danh sách</button></div></div>`);
+  curModal='merge'; MH.back=()=>closeModal(); MH.ok=()=>pfReopenCore(r);
+}
+const _doReopen2 = doReopen;
+doReopen = function(id){ const r=resolveReq(id); if(r && pfIsCard(r.card)) return pfReopen(r); return _doReopen2(id); };
+const _sourceUrl = sourceUrl;
+sourceUrl = function(r){
+  if(!pfIsCard(r.card)) return _sourceUrl(r);
+  const base=location.href.split('?')[0].split('#')[0];
+  return `${base}?view=pf&page=${r.card==='purpose'?'purpose':'thuthap'}&tab=${r.card==='purpose'?'fields':r.card==='thuthap'?'lib':'vals'}`;
+};
+const _deepLink = deepLink;
+deepLink = function(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('view')==='pf'){ const pg=q.get('page')==='purpose'?'PP':'PT', tab=q.get('tab'); closeModal(true); S.screen=pg; if(tab) PFS().tab[pg]=tab; render(); return; }
+  _deepLink();
+};
+/* Hàng chờ: bỏ ô "Nhóm cấu hình thay đổi" của tenant với ba thẻ mới; thông báo ở tab Của tôi */
+const _viewQueue = viewQueue;
+viewQueue = function(){
+  let h=_viewQueue();
+  if(S.qf && S.qf.type && CARDS[S.qf.type].pf) h=h.replace(/<label><span>Nhóm cấu hình thay đổi<\/span>[\s\S]*?<\/select><\/label>/, '');
+  if(S.qTab==='mine'){
+    const P=PFS(), mine=(P.notes||[]).map((n,i)=>({n,i})).filter(x=>x.n.user===S.user && x.n.where==='mine' && !x.n.done);
+    if(mine.length) h=h.replace(/(<div class="tabs" role="tablist">[\s\S]*?<\/div>)/, `$1${mine.map(x=>`<div class="banner warn" role="status" data-pf-note="${x.i}">${I.info}<div class="grow">${esc(x.n.msg)}</div><button class="btn sm" data-act="pf-note-x" data-i="${x.i}">Đã hiểu</button></div>`).join('')}`);
+  }
+  return h;
+};
+/* Thanh giả lập: công tắc và nút của PRD-F */
+const _renderProto = renderProto;
+renderProto = function(){
+  _renderProto();
+  const P=PFS(), m=document.getElementById('simMenu'), n=m && m.querySelector('.psim-n');
+  if(n) n.insertAdjacentHTML('beforebegin', `<hr class="pf-hr">
+    <label><input type="checkbox" id="pfLogFail" ${P.logFail?'checked':''}> Giả lập nhật ký hệ thống không ghi được</label>
+    <label><input type="checkbox" id="pfHistFail" ${P.histFail?'checked':''}> Giả lập lịch sử không tải được</label>
+    <button data-act="pf-sim-7d">Qua 7 ngày</button><button data-act="pf-sim-ext">Đổi ngoài portal</button><button data-act="pf-sim-day1">Ngày đầu ra mắt</button>
+    <button data-act="pf-sim-legacy">Ra mắt có thay đổi cũ ở tab Yêu cầu</button><button data-act="pf-sim-attach">Tenant gắn trường Nghề nghiệp</button>`);
+  const b=document.getElementById('simBtn'); if(b && (P.logFail||P.histFail||P.dayOne)) b.classList.add('on');
+  const pn=document.querySelector('.proto .pnav');
+  if(pn && S.preset==='V6' && S.variant==='c') pn.insertAdjacentHTML('afterend', `<button id="pfRace" data-act="pf-race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: anh Hùng Từ chối trước</button>`);
+};
+document.addEventListener('change', e=>{
+  const t=e.target;
+  if(t.id==='pfLogFail'){ PFS().logFail=t.checked; saveState(); renderProto(); }
+  if(t.id==='pfHistFail'){ PFS().histFail=t.checked; saveState(); renderProto(); if(S.screen==='PP'||S.screen==='PT') rerenderKeepScroll(); }
+  if(t.dataset && t.dataset.pfh){ PFS().hf[S.screen][t.dataset.pfh]=t.value; rerenderKeepScroll(); const el=document.querySelector(`[data-pfh="${t.dataset.pfh}"]`); if(el) el.focus(); }
+});
+/* Bắt đầu: dòng vào nhóm Cấu hình dùng chung */
+const _viewStart = viewStart;
+viewStart = function(){
+  const h=_viewStart();
+  return h.replace(/<\/section><\/div><\/div>\s*$/, `</section><section class="card ct-card"><h2>Cấu hình dùng chung</h2><p class="ct-note">Purpose &amp; đồng ý và Thu thập thông tin: sửa vào danh sách chưa gửi, gửi đề nghị, người khác duyệt.</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="pf-go-purpose">Vào Purpose &amp; đồng ý</button><button class="btn" data-act="pf-go-thuthap">Vào Thu thập thông tin</button></div></section></div></div>`);
+};
+
+/* ---- Hành động ---- */
+const _ctAct11 = ctAct;
+ctAct = function(a, t){
+  if(!a || !a.startsWith('pf-')) return _ctAct11(a, t);
+  const d=t.dataset, P=PFS();
+  switch(a){
+    case 'pf-go-purpose': pfGo('purpose'); break;
+    case 'pf-go-thuthap': pfGo('thuthap'); break;
+    case 'pf-tab': P.tab[S.screen]=d.tab; render(); window.scrollTo(0,0); break;
+    case 'pf-addf': pfOpenAddField(d.p); break;
+    case 'pf-addp': pfOpenAddPurpose(); break;
+    case 'pf-editb': pfOpenEditBiz(d.b); break;
+    case 'pf-dropp': pfDropPurpose(d.p); break;
+    case 'pf-rmf': pfFieldChange(d.p, d.f, 'rm'); break;
+    case 'pf-addf-back': pfFieldChange(d.p, d.f, 'add'); break;
+    case 'pf-ok': pfDlgOk(); break;
+    case 'pf-edlib': { const l=pfLib(d.n), ex=pfc('thuthap').find(x=>x.k==='l' && x.name===d.n && x.op==='edit');
+      pfDlgOpen('edlib', `Sửa trường ${d.n}`, `<div class="field"><label class="lbl" for="pfDesc">Mô tả</label><textarea id="pfDesc" class="inp" rows="3" maxlength="200">${esc(ex?ex.new:l.desc)}</textarea></div>`, 'Thêm vào thay đổi', {n:d.n}); break; }
+    case 'pf-dellib': { const l=pfLib(d.n); if(l.apps>0) break; if(S.sessOff){ toast(SESS_MSG); break; } if(S.cartFail){ toast(PFM.cartFail); break; }
+      pfPut(pfc('thuthap'), {k:'l', op:'del', name:d.n, base:l.desc}); rerenderKeepScroll(); break; }
+    case 'pf-unadd': { const rs=pfc('thuthap'), i=rs.findIndex(x=>x.k==='l' && x.name===d.n && x.op==='add'); if(i>=0) rs.splice(i,1); rerenderKeepScroll(); break; }
+    case 'pf-addlib': pfDlgOpen('addlib', 'Thêm trường', `<div class="field"><label class="lbl" for="pfName">Tên trường</label><input id="pfName" class="inp" maxlength="60" autocomplete="off"></div><div class="field"><label class="lbl" for="pfKind">Kiểu</label><select id="pfKind" class="inp">${PF_KINDS.map(k=>`<option>${esc(k)}</option>`).join('')}</select></div>`, 'Thêm vào thay đổi'); break;
+    case 'pf-edval': { const v=pfVal(d.n), ex=pfc('dsgt').find(x=>x.name===d.n);
+      pfDlgOpen('edval', `Sửa danh sách ${d.n}`, `<div class="field"><label class="lbl" for="pfVals">Giá trị (mỗi dòng một giá trị)</label><textarea id="pfVals" class="inp" rows="6">${esc((ex?ex.new:v.values).join('\n'))}</textarea></div>`, 'Thêm vào thay đổi', {n:d.n}); break; }
+    case 'pf-edcfg': { const ex=pfc('thuthap').find(x=>x.k==='c');
+      pfDlgOpen('edcfg', 'Sửa cấu hình', `<div class="field"><label class="lbl" for="pfNum">Số giá trị tối đa mỗi danh sách</label><input id="pfNum" class="inp" inputmode="numeric" value="${ex?ex.new:P.eff.cfg.max}"></div>`, 'Thêm vào thay đổi'); break; }
+    case 'pf-send-open': pfOpenSend(d.card); break;
+    case 'pf-send': pfSend(d.card); break;
+    case 'pf-clear': { const n=pfc(d.card).length; openModal(`${mHead('Huỷ thay đổi chưa gửi')}<div class="m-b"><p style="margin:0">Huỷ ${n} thay đổi chưa gửi? Thao tác này không hoàn tác được.</p></div>
+        <div class="m-f"><div class="btns"><button class="btn" data-act="close">Quay lại</button><button class="btn danger-solid" data-act="pf-clear-ok" data-card="${d.card}">Huỷ thay đổi</button></div></div>`); curModal='pf-clear'; break; }
+    case 'pf-clear-ok': { P.carts[S.user][d.card]=[]; const lk=pfLinked(d.card); if(lk){ const r=resolveReq(lk); if(r) r.reopened=false; delete P.link[S.user+':'+d.card]; } closeModal(true); rerenderKeepScroll(); toast('Đã huỷ mọi thay đổi chưa gửi.'); break; }
+    case 'pf-keep': { const r=pfRowOf(pfc(d.card), d.key); if(r) r.base=pfCl(pfNowOf(r)); pfRefreshSend(); break; }
+    case 'pf-dropr': pfDropRow(d.card, d.key); break;
+    case 'pf-fix': pfFix(d.card, d.key); break;
+    case 'pf-hist-retry': rerenderKeepScroll(); break;
+    case 'pf-note-x': { const n=P.notes[Number(d.i)]; if(n) n.done=true; rerenderKeepScroll(); break; }
+    case 'pf-note-ok': { const l=P.cn.filter(x=>x.user===S.user && x.card===d.card); const x=l[Number(d.i)]; if(x) P.cn.splice(P.cn.indexOf(x),1); rerenderKeepScroll(); break; }
+    case 'pf-sim-7d': S.simOpen=false; S.clock=addDays(S.clock||NOW,7); closeModal(true); render(); break;
+    case 'pf-sim-ext': S.simOpen=false; pfBiz('app2id').codes=['SHARE_PHONE']; render(); break;
+    case 'pf-sim-day1': S.simOpen=false; P.dayOne=true; render(); break;
+    case 'pf-sim-legacy': S.simOpen=false; P.legacy={user:'nam', done:false, rows:[{k:'l',op:'edit',name:'Nghề nghiệp',new:'Nghề nghiệp của khách',base:'Nghề nghiệp hiện tại của khách'},{k:'l',op:'add',name:'Sở thích',kind:'Văn bản',desc:''}]}; render(); break;
+    case 'pf-sim-attach': S.simOpen=false; Object.assign(pfLib('Nghề nghiệp'),{apps:1, appNames:['Cafe Demo']}); render(); break;
+    case 'pf-race': { const r=pfOpenReqs('purpose')[0]; if(r){ r.status='rejected'; r.hist.push(H('Từ chối','hung',NOW,'Cần bổ sung căn cứ trước khi duyệt.')); } toast('Anh Hùng vừa Từ chối đề nghị này.'); break; }
+    default: return _ctAct11(a, t);
+  }
+};
+
+
+/* =========================================================
+   Màn dựng sẵn nhóm V (mỗi biến thể là bối cảnh của một kịch bản B10), Chạy trọn luồng, Checklist
+   ========================================================= */
+function vBase(user, screen, tab){ reset(); S.user=user; S.screen=screen; S.ecmpDown=false; S.cartFail=false; S.simOpen=false; S.clock=NOW; if(tab) PFS().tab[screen]=tab; S.nt=false; }
+const vP = (p,add=[],rm=[]) => ({k:'p', p, add, rm, base:clone(PFS().eff.purpose[p])});
+const vB = (id,add=[],rm=[]) => ({k:'b', b:id, add, rm, base:clone(pfBiz(id).codes)});
+const vNew = (p,fields) => ({k:'p', p, nw:true, fields});
+const vCart = (u,card,...rows) => pfc(card,u).push(...rows);
+function vReq(card, by, rows, reason, st, o={}){
+  const r=pfNewReq(card, by, rows, reason, o);
+  if(st==='approved'){ r.status='approved'; r.hist.push(H('Phê duyệt', o.by||'lan', NOW)); pfApplyReq(r); }
+  else if(st==='returned'){ const at=o.retAt||NOW; r.status='returned'; r.ret={by:'lan', at, reason:'Cần bổ sung căn cứ trước khi gửi lại.'}; r.hist.push(H('Trả lại','lan',at,r.ret.reason)); }
+  return r;
+}
+const vOpenSend = (card, reason) => { pfOpenSend(card); if(reason) fillReason(reason); };
+const vRow = k => document.querySelector(`[data-pf-srow="${k}"]`);
+const R_NAM = 'Đối tác cần họ tên khi chia sẻ email';
+const SHARE_EMAIL_ADD = () => vP('SHARE_EMAIL',['Họ tên']);
+
+const V_ITEMS = {
+V1: ['10.1 Nhãn cơ chế (NT-1)', [
+  ['a','10.1.1 · Anh Nam mở Purpose & đồng ý: nhãn "Qua duyệt hai người", rê chuột thấy câu B11.1', ()=>vBase('nam','PP','fields')],
+  ['b','10.1.2 · Anh Nam mở Thu thập thông tin: nhãn, bốn tab, không có tab Yêu cầu', ()=>vBase('nam','PT','lib')],
+  ['c','Anh Tú (Chỉ đọc) mở Purpose & đồng ý: thấy nhãn, không thấy nút sửa', ()=>vBase('tu','PP','fields')],
+  ['d','Trang Bắt đầu: dòng nút vào nhóm Cấu hình dùng chung', ()=>{ vBase('nam','PP'); S.screen='BD'; }]]],
+V2: ['10.2 Thêm vào giỏ (NT-2, NT-3)', [
+  ['a','10.2.1 · Hộp Thêm trường của SHARE_EMAIL đã chọn "Họ tên"', ()=>vBase('nam','PP','fields'), ()=>{ pfOpenAddField('SHARE_EMAIL'); document.getElementById('pfSel').value='Họ tên'; }],
+  ['b','10.2.2 · Hộp Sửa Liên kết tài khoản đã bỏ LINK_ACCOUNT', ()=>vBase('nam','PP','biz'), ()=>{ pfOpenEditBiz('link'); document.querySelector('#pfCodes input[value=LINK_ACCOUNT]').checked=false; }],
+  ['c','10.2.3 · LINK_ACCOUNT dùng cho hai nghiệp vụ; bấm Gỡ purpose', ()=>vBase('nam','PP','fields')],
+  ['d','10.2.4 · SHARE_PHONE chỉ có SĐT; bấm × trên chip SĐT', ()=>vBase('nam','PP','fields')],
+  ['e','10.2.5 · Thu thập thông tin, hai giỏ trống; hộp Sửa mô tả "Nghề nghiệp" đã nhập', ()=>vBase('nam','PT','lib'), ()=>{ document.querySelector('[data-act=pf-edlib][data-n="Nghề nghiệp"]').click(); document.getElementById('pfDesc').value='Nghề nghiệp chính của khách'; }],
+  ['f','10.2.6 · Như 10.2.5 và hộp Sửa một danh sách giá trị đã nhập', ()=>{ vBase('nam','PT','vals'); vCart('nam','thuthap',{k:'l',op:'edit',name:'Nghề nghiệp',new:'Nghề nghiệp chính của khách',base:'Nghề nghiệp hiện tại của khách'}); }, ()=>{ document.querySelector('[data-act=pf-edval][data-n="Nhóm nghề nghiệp"]').click(); document.getElementById('pfVals').value+='\nNông dân'; }],
+  ['g','10.2.7 · Anh Tú (Chỉ đọc) mở Purpose & đồng ý', ()=>vBase('tu','PP','fields')],
+  ['h','10.2.8 · Giỏ Purpose của anh Nam có 1 dòng (đăng xuất, đăng nhập lại: tải lại trang)', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); }],
+  ['i','10.2.9 · Giỏ có 2 dòng; hộp xác nhận Huỷ mọi thay đổi (9b: Huỷ thay đổi, 9c: Quay lại)', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD(), vP('SHARE_PHONE',['Email'])); }, ()=>document.querySelector('[data-act=pf-clear][data-card=purpose]').click()],
+  ['j','10.2.10 · Hộp gửi của giỏ Purpose có 1 dòng; bấm Bỏ', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>vOpenSend('purpose')],
+  ['k','10.2.11 · Giỏ của anh Nam có 1 dòng; anh Hùng mở trang', ()=>{ vBase('hung','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); }],
+  ['l','10.2.12 · Giỏ đã có "+ Họ tên" ở SHARE_EMAIL; mở hộp Thêm trường', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>pfOpenAddField('SHARE_EMAIL')],
+  ['m','10.2.13 · SHARE_GENDER không nghiệp vụ nào dùng; bấm Gỡ purpose', ()=>vBase('nam','PP','fields')],
+  ['n','10.2.14 · SHARE_GENDER có Giới tính, Ngày sinh; bấm × trên chip Ngày sinh', ()=>vBase('nam','PP','fields')],
+  ['o','10.2.15 · Giỏ đã có "− Ngày sinh" ở SHARE_GENDER; bấm × trên chip Giới tính', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',vP('SHARE_GENDER',[],['Ngày sinh'])); }],
+  ['p','10.2.16 · Hộp Thêm purpose: mã SHARE_DOB, trường Ngày sinh', ()=>vBase('nam','PP','fields'), ()=>{ pfOpenAddPurpose(); document.getElementById('pfCode').value='SHARE_DOB'; document.querySelector('#pfFlds input[value="Ngày sinh"]').checked=true; }],
+  ['q','10.2.17 · Hộp Thêm purpose: mã SHARE_EMAIL (trùng)', ()=>vBase('nam','PP','fields'), ()=>{ pfOpenAddPurpose(); document.getElementById('pfCode').value='SHARE_EMAIL'; document.querySelector('#pfFlds input[value="Email"]').checked=true; }],
+  ['r','10.2.18 · Tab Cấu hình của Thu thập thông tin; hộp Sửa một ô đã nhập', ()=>vBase('nam','PT','cfg'), ()=>{ document.querySelector('[data-act=pf-edcfg]').click(); document.getElementById('pfNum').value='25'; }],
+  ['s','10.2.19 · Giỏ chỉ có SHARE_EMAIL "+ Họ tên"; bấm × trên chip Họ tên', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); }]]],
+V3: ['10.3 Gửi giỏ (NT-2, NT-3)', [
+  ['a','10.3.1 · Giỏ SHARE_EMAIL "+ Họ tên"; hộp gửi với lý do', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['b','10.3.2 · Giỏ Thêm purpose SHARE_ADDRESS (trường Địa chỉ email); hộp gửi', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',vNew('SHARE_ADDRESS',['Địa chỉ email'])); }, ()=>vOpenSend('purpose','Thêm purpose địa chỉ')],
+  ['c','10.3.3 · ECMP không phản hồi; giỏ 1 dòng, lý do đã nhập', ()=>{ vBase('nam','PP','fields'); S.ecmpDown=true; vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['d','10.3.4 · Đề nghị Purpose của chị Lan Chờ duyệt; anh Nam thêm một dòng vào giỏ', ()=>{ vBase('nam','PP','fields'); vReq('purpose','lan',[vP('SHARE_FULL_NAME',['Email'])],'Cần email khi chia sẻ họ tên.'); }],
+  ['e','10.3.5 · Như 10.3.4; giỏ Danh sách giá trị của anh Nam có 1 dòng', ()=>{ vBase('nam','PT','vals'); vReq('purpose','lan',[vP('SHARE_FULL_NAME',['Email'])],'Cần email khi chia sẻ họ tên.'); vCart('nam','dsgt',{k:'v',name:'Nhóm nghề nghiệp',new:['Nhân viên văn phòng','Kinh doanh tự do','Học sinh, sinh viên','Nông dân'],base:clone(pfVal('Nhóm nghề nghiệp').values)}); }],
+  ['f','10.3.6 · Đề nghị Purpose của anh Nam Bị trả lại; giỏ trống; hộp đề nghị mở', ()=>{ vBase('nam','PP','fields'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM,'returned'); }, ()=>openReq('pf'+PFS().n)],
+  ['g','10.3.6b · Sau Mở lại để sửa, đã sửa một dòng, lý do đã nhập', ()=>{ vBase('nam','PP','fields'); const r=vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM,'returned'); pfReopenCore(r,{open:false,quiet:true}); pfc('purpose').push(vP('SHARE_FULL_NAME',['Email'])); }, ()=>vOpenSend('purpose','Đã sửa theo góp ý của chị Lan')],
+  ['h','10.3.7 · Giỏ có 1 dòng, mất kết nối', ()=>{ vBase('nam','PP','fields'); S.netOff=true; vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['i','10.3.8 · Giữ giá trị mới sau khi anh Hùng được duyệt thêm Họ tên vào SHARE_EMAIL', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); vReq('purpose','hung',[SHARE_EMAIL_ADD()],'Đối tác cần họ tên.','approved'); const r=pfc('purpose')[0]; r.base=clone(pfNowOf(r)); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['j','10.3.9 · Giỏ Thu thập chung: Xoá "Nghề nghiệp"; tenant gắn trường sau khi thêm vào giỏ', ()=>{ vBase('nam','PT','lib'); vCart('nam','thuthap',{k:'l',op:'del',name:'Nghề nghiệp',base:'Nghề nghiệp hiện tại của khách'}); Object.assign(pfLib('Nghề nghiệp'),{apps:1, appNames:['Cafe Demo']}); }, ()=>vOpenSend('thuthap','Bỏ trường không còn dùng')],
+  ['k','10.3.10 · Đề nghị bị trả lại 01/12; anh Nam chưa mở lại; bấm "Qua 7 ngày" ở Giả lập', ()=>{ vBase('nam','PP','fields'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM,'returned',{retAt:'01/12/2026 09:00'}); S.screen='Q'; qInit(); S.qTab='mine'; }],
+  ['l','10.3.10b · Anh Nam đã Mở lại để sửa (giỏ gắn, 1 dòng); bấm "Qua 7 ngày" ở Giả lập', ()=>{ vBase('nam','PP','fields'); const r=vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM,'returned',{retAt:'01/12/2026 09:00'}); pfReopenCore(r,{open:false,quiet:true}); }],
+  ['m','10.3.11 · Sau khi đề nghị hết hạn; giỏ Purpose của chị Lan có 1 dòng', ()=>{ vBase('lan','PP','fields'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM,'returned',{retAt:'01/12/2026 09:00'}); vCart('lan','purpose',vP('SHARE_PHONE',['Email'])); S.clock=addDays(NOW,7); render(); }],
+  ['n','10.3.12 · Dữ liệu riêng: Đăng nhập SSO có LINK_ACCOUNT, SHARE_EMAIL; anh Hùng bỏ LINK_ACCOUNT, anh Nam Giữ giá trị mới', ()=>{ vBase('nam','PP','biz'); pfBiz('sso').codes=['LINK_ACCOUNT','SHARE_EMAIL']; vCart('nam','purpose',vB('sso',[],['SHARE_EMAIL'])); vReq('purpose','hung',[vB('sso',[],['LINK_ACCOUNT'])],'Đăng nhập SSO chỉ cần email.','approved'); const r=pfc('purpose')[0]; r.base=clone(pfNowOf(r)); }, ()=>vOpenSend('purpose','Bỏ email khỏi đăng nhập SSO')],
+  ['o','10.3.13 · Giỏ có 1 dòng; phiên đăng nhập đã hết', ()=>{ vBase('nam','PP','fields'); S.sessOff=true; vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['p','10.3.14 · Hộp gửi hợp lệ; bấm Gửi đề nghị hai lần liên tiếp', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['q','10.3.15 · Giỏ: Thêm purpose SHARE_DOB và Đăng nhập SSO "+ SHARE_DOB"; hộp gửi mở; bấm Bỏ dòng SHARE_DOB', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',vNew('SHARE_DOB',['Ngày sinh']), vB('sso',['SHARE_DOB'],[])); }, ()=>vOpenSend('purpose','Thêm purpose ngày sinh')]]],
+V4: ['10.4 Duyệt (NT-4)', [
+  ['a','10.4.1 · Đề nghị Purpose của anh Nam; chị Lan mở hộp (4.2, 4.2b: bấm Phê duyệt hai lần)', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); qInit(); }, ()=>openReq('pf'+PFS().n)],
+  ['c','10.4.3 · Đề nghị Purpose chỉ đổi danh sách mã của Đăng nhập SSO; chị Lan mở hộp', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[vB('sso',['SHARE_EMAIL'],[])],'Đăng nhập SSO cần email.'); qInit(); }, ()=>openReq('pf'+PFS().n)],
+  ['d','10.4.4 · Đề nghị Purpose của anh Nam Chờ duyệt; anh Nam mở hộp', ()=>{ vBase('nam','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); qInit(); S.qTab='mine'; }, ()=>openReq('pf'+PFS().n)],
+  ['e','10.4.5 · Đề nghị Thu thập chung sửa mô tả "Nghề nghiệp"; chị Lan Phê duyệt trên dòng', ()=>{ vBase('lan','Q'); vReq('thuthap','nam',[{k:'l',op:'edit',name:'Nghề nghiệp',new:'Nghề nghiệp chính của khách',base:'Nghề nghiệp hiện tại của khách'}],'Làm rõ mô tả trường.'); qInit(); }],
+  ['f','10.4.6 · Đề nghị Purpose Chờ duyệt; chị Lan bấm Trả lại', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); qInit(); }, ()=>openReq('pf'+PFS().n)],
+  ['g','10.4.7 · Đề nghị Purpose: Thêm purpose SHARE_DOB; Gỡ purpose SHARE_GENDER; chị Lan mở hộp', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[vNew('SHARE_DOB',['Ngày sinh']), {k:'p',p:'SHARE_GENDER',drop:true,base:clone(PFS().eff.purpose.SHARE_GENDER)}],'Đổi purpose giới tính thành ngày sinh.'); qInit(); }, ()=>openReq('pf'+PFS().n)]]],
+V5: ['10.5 Lịch sử (NT-5)', [
+  ['a','10.5.1 · Sau khi duyệt đề nghị Purpose; anh Tú mở tab Lịch sử (5.2: bấm Mở đề nghị)', ()=>{ vBase('lan','Q'); const r=vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); qInit(); S.user='lan'; applyApprove(r.id); S.user='tu'; S.screen='PP'; PFS().tab.PP='hist'; }],
+  ['b','10.5.3 · Purpose ngày đầu ra mắt: chỉ có dòng mốc', ()=>{ vBase('tu','PP','hist'); PFS().dayOne=true; }],
+  ['c','10.5.4 · Lịch sử không tải được: câu và nút Thử lại', ()=>{ vBase('tu','PP','hist'); PFS().histFail=true; }],
+  ['d','10.5.5 · Thu thập thông tin: lô cũ "Thư viện trường: 3 thay đổi" Đã rút', ()=>vBase('tu','PT','hist')]]],
+V6: ['10.6 Lỗi, kiểm lại lúc duyệt, đồng thời (NT-2, NT-4)', [
+  ['a','10.6.1 · Anh Hùng được duyệt thêm Ngày sinh vào SHARE_EMAIL sau khi anh Nam thêm Họ tên; hộp gửi', ()=>{ vBase('nam','PP','fields'); vCart('nam','purpose',SHARE_EMAIL_ADD()); vReq('purpose','hung',[vP('SHARE_EMAIL',['Ngày sinh'])],'Cần ngày sinh.','approved'); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['b','10.6.2 · Hộp xác nhận Rủi ro cao đang mở; mất kết nối', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); qInit(); S.netOff=true; }, ()=>{ openReq('pf'+PFS().n); document.querySelector('.modal [data-act=approve]').click(); }],
+  ['c','10.6.3 · Chị Lan và anh Hùng cùng mở một đề nghị; bấm "Giả lập: anh Hùng Từ chối trước" rồi Phê duyệt', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); qInit(); }, ()=>openReq('pf'+PFS().n)],
+  ['d','10.6.4 · Đề nghị Thu thập chung xoá "Nghề nghiệp" Chờ duyệt; tenant gắn trường; chị Lan Phê duyệt', ()=>{ vBase('lan','Q'); vReq('thuthap','nam',[{k:'l',op:'del',name:'Nghề nghiệp',base:'Nghề nghiệp hiện tại của khách'}],'Bỏ trường không dùng.'); Object.assign(pfLib('Nghề nghiệp'),{apps:1, appNames:['Cafe Demo']}); qInit(); }, ()=>openReq('pf'+PFS().n)],
+  ['e','10.6.5 · Hộp Thêm trường đã chọn; backend lỗi (lưu giỏ lỗi)', ()=>{ vBase('nam','PP','fields'); S.cartFail=true; }, ()=>{ pfOpenAddField('SHARE_EMAIL'); document.getElementById('pfSel').value='Họ tên'; }],
+  ['f','10.6.6 · Hộp Thêm trường đã chọn; phiên đăng nhập đã hết', ()=>{ vBase('nam','PP','fields'); S.sessOff=true; }, ()=>{ pfOpenAddField('SHARE_EMAIL'); document.getElementById('pfSel').value='Họ tên'; }],
+  ['g','10.6.7 · Hộp gửi hợp lệ; nhật ký hệ thống không ghi được', ()=>{ vBase('nam','PP','fields'); PFS().logFail=true; vCart('nam','purpose',SHARE_EMAIL_ADD()); }, ()=>vOpenSend('purpose', R_NAM)],
+  ['h','10.6.8 · Đề nghị bỏ SHARE_PHONE khỏi nghiệp vụ Chia sẻ hồ sơ từ app tới OneID; bấm "Đổi ngoài portal" rồi Phê duyệt', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[vB('app2id',[],['SHARE_PHONE'])],'Bỏ số điện thoại khỏi nghiệp vụ chia sẻ.'); qInit(); }, ()=>openReq('pf'+PFS().n)],
+  ['i','10.6.9 · Hộp Từ chối đã có lý do; nhật ký hệ thống không ghi được', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); qInit(); PFS().logFail=true; }, ()=>{ openReq('pf'+PFS().n); document.querySelector('.modal [data-act=reject]').click(); fillReason('Cần bổ sung căn cứ pháp lý.'); }]]],
+V7: ['10.7 Chuyển đổi lúc ra mắt (NT-3)', [
+  ['a','10.7.1 · Anh Nam có 2 thay đổi Thư viện trường chưa gửi ở tab Yêu cầu cũ; mở Thu thập thông tin lần đầu', ()=>{ vBase('nam','PT','lib'); PFS().legacy={user:'nam', done:false, rows:[{k:'l',op:'edit',name:'Nghề nghiệp',new:'Nghề nghiệp của khách',base:'Nghề nghiệp hiện tại của khách'},{k:'l',op:'add',name:'Sở thích',kind:'Văn bản',desc:''}]}; }],
+  ['b','10.7.2 · Hai đề nghị Thu thập chung Chờ duyệt từ trước ra mắt; anh Nam bấm Gửi', ()=>{ vBase('nam','PT','lib'); vReq('thuthap','lan',[{k:'l',op:'edit',name:'Thu nhập',new:'Thu nhập hằng tháng',base:'Mức thu nhập hằng tháng của khách'}],'Đổi mô tả thu nhập.'); vReq('thuthap','hung',[{k:'l',op:'edit',name:'Nghề nghiệp',new:'Nghề nghiệp của khách',base:'Nghề nghiệp hiện tại của khách'}],'Đổi mô tả nghề nghiệp.'); vCart('nam','thuthap',{k:'l',op:'add',name:'Sở thích',kind:'Văn bản',desc:''}); }]]],
+V8: ['Hàng chờ và hộp duyệt chung (NT-4)', [
+  ['a','Hàng chờ: lọc nhóm "Cấu hình dùng chung" khi chưa có đề nghị: "Không có đề nghị nào chờ anh duyệt."', ()=>{ vBase('lan','Q'); S.Q=S.Q.filter(r=>r.id!=='q7'); S.qf=Object.assign(blankQf(),{grp:'Cấu hình dùng chung'}); qInit(); }],
+  ['b','Hàng chờ: ba loại mới Chờ duyệt, cột Quy mô "N thay đổi", Rủi ro cao ở Purpose', ()=>{ vBase('lan','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM); vReq('thuthap','nam',[{k:'l',op:'edit',name:'Thu nhập',new:'Thu nhập của khách',base:'Mức thu nhập hằng tháng của khách'},{k:'c',new:25,base:20}],'Đổi mô tả và giới hạn.'); vReq('dsgt','hung',[{k:'v',name:'Mức thu nhập',new:['Dưới 10 triệu','Từ 10 đến 30 triệu','Trên 30 triệu','Trên 100 triệu'],base:clone(pfVal('Mức thu nhập').values)}],'Thêm bậc thu nhập.'); qInit(); S.qf=Object.assign(blankQf(),{grp:'Cấu hình dùng chung'}); }],
+  ['c','Mở lại để sửa: giỏ Purpose của anh Nam đang có 1 dòng, đề nghị Bị trả lại có 1 dòng khác (hộp gộp)', ()=>{ vBase('nam','Q'); vReq('purpose','nam',[SHARE_EMAIL_ADD()],R_NAM,'returned'); vCart('nam','purpose',vP('SHARE_PHONE',['Email'])); qInit(); S.qTab='mine'; }, ()=>openReq('pf'+PFS().n)],
+  ['d','Hộp đề nghị Thu thập chung: khối "App đang dùng" cho dòng Sửa, Xoá trường', ()=>{ vBase('lan','Q'); vReq('thuthap','nam',[{k:'l',op:'edit',name:'Thu nhập',new:'Thu nhập của khách',base:'Mức thu nhập hằng tháng của khách'}],'Đổi mô tả.'); qInit(); }, ()=>openReq('pf'+PFS().n)],
+  ['e','Hộp đề nghị Danh sách giá trị: khối "Dùng trong trường"', ()=>{ vBase('lan','Q'); vReq('dsgt','nam',[{k:'v',name:'Mức thu nhập',new:['Dưới 10 triệu','Từ 10 đến 30 triệu','Trên 30 triệu','Trên 100 triệu'],base:clone(pfVal('Mức thu nhập').values)}],'Thêm bậc thu nhập.'); qInit(); }, ()=>openReq('pf'+PFS().n)]]]
+};
+const V_PRESETS = {};
+Object.entries(V_ITEMS).forEach(([id,[t,items]])=>{
+  V_PRESETS[id]={g:'V', t, vars:items.map(i=>[i[0],i[1]]), run(v){ const it=items.find(i=>i[0]===v)||items[0]; it[2](); }, after(){ const it=items.find(i=>i[0]===S.variant)||items[0]; if(it[3]) it[3](); }};
+});
+PROTO_GROUPS.splice(PROTO_GROUPS.length-1, 0, ['V','PRD-F lát 1 Cấu hình dùng chung']);
+Object.assign(PRESETS, V_PRESETS);
+
+/* ---------- Chạy trọn luồng: bước PRD-F (nối sau các bước cũ) ---------- */
+const pfSel = (kind, val) => { const el=document.getElementById(kind); if(el) el.value=val; };
+STEPS.push(
+  ['PRD-F: anh Nam mở Purpose & đồng ý: nhãn "Qua duyệt hai người", tab Trường theo purpose', ()=>{ runPreset('V1','a'); }],
+  ['Thêm trường "Họ tên" vào SHARE_EMAIL: chip "Chưa gửi", thanh giỏ "Purpose và đồng ý: 1 thay đổi chưa gửi"', ()=>{ pfOpenAddField('SHARE_EMAIL'); pfSel('pfSel','Họ tên'); pfDlgOk(); }],
+  ['Bấm × trên chip SĐT của SHARE_PHONE: không vào giỏ, câu "Purpose SHARE_PHONE cần ít nhất một trường…"', ()=>{ closeModal(true); pfFieldChange('SHARE_PHONE','SĐT','rm'); }],
+  ['Thêm purpose SHARE_DOB (Ngày sinh), rồi thêm mã vào Đăng nhập SSO', ()=>{ pfOpenAddPurpose(); pfSel('pfCode','SHARE_DOB'); document.querySelector('#pfFlds input[value="Ngày sinh"]').checked=true; pfDlgOk(); PFS().tab.PP='biz'; render(); pfOpenEditBiz('sso'); document.querySelector('#pfCodes input[value=SHARE_DOB]').checked=true; pfDlgOk(); }],
+  ['Mở hộp gửi: hai nhóm Trường theo purpose, Purpose theo nghiệp vụ, dấu + và −, nhãn "Mở rộng dữ liệu chia sẻ"', ()=>{ PFS().tab.PP='fields'; render(); vOpenSend('purpose','Thêm họ tên cho chia sẻ email và ngày sinh cho đăng nhập SSO'); }],
+  ['Bấm Gửi đề nghị: đề nghị Purpose và đồng ý Chờ duyệt, Rủi ro cao, giỏ trống', ()=>{ pfSend('purpose'); }],
+  ['Chị Lan mở hộp đề nghị: Rủi ro cao, câu nhắc căn cứ Legal, khối "Nghiệp vụ bị ảnh hưởng"', ()=>{ setUser('lan'); S.screen='Q'; qInit(); render(); openReq('pf'+PFS().n); }],
+  ['Chị Lan bấm Phê duyệt: hộp xác nhận Rủi ro cao với câu tác động', ()=>{ document.querySelector('.modal [data-act=approve]').click(); }],
+  ['Xác nhận: "Đã phê duyệt. Thay đổi đã có hiệu lực." SHARE_EMAIL có Họ tên', ()=>{ MH.ok(); }],
+  ['Anh Tú xem tab Lịch sử của Purpose: dòng Đã duyệt có tên người gửi, người duyệt và dòng mốc', ()=>{ setUser('tu'); S.screen='PP'; PFS().tab.PP='hist'; render(); }],
+  ['Anh Nam mở Thu thập thông tin: sửa mô tả "Nghề nghiệp" và danh sách giá trị, thanh giỏ hai hàng', ()=>{ setUser('nam'); S.screen='PT'; PFS().tab.PT='lib'; render(); document.querySelector('[data-act=pf-edlib][data-n="Nghề nghiệp"]').click(); pfSel('pfDesc','Nghề nghiệp chính của khách'); pfDlgOk(); PFS().tab.PT='vals'; render(); document.querySelector('[data-act=pf-edval][data-n="Nhóm nghề nghiệp"]').click(); document.getElementById('pfVals').value+='\nNông dân'; pfDlgOk(); }],
+  ['Gửi riêng hàng Thu thập chung: gửi được; loại Danh sách giá trị vẫn trong giỏ', ()=>{ vOpenSend('thuthap','Làm rõ mô tả nghề nghiệp'); pfSend('thuthap'); }],
+  ['Chị Lan Phê duyệt trên dòng hàng chờ: áp ngay, không hộp xác nhận (Rủi ro thường)', ()=>{ setUser('lan'); S.screen='Q'; qInit(); render(); applyApprove('pf'+PFS().n); }]
+);
+
+/* ---------- Checklist: dòng PRD-F lát 1 (mỗi dòng có nút Mở) ---------- */
+CL_ROWS.push(
+ ['VC-42','Nhãn cơ chế và menu Cấu hình dùng chung','PRD-F Quy tắc 1','Đăng nhập anh Nam, mở nhóm Cấu hình dùng chung, rê chuột lên nhãn dưới tiêu đề','Hai trang có nhãn "Qua duyệt hai người"; rê chuột thấy câu giải thích; không còn "Lưu ngay, không qua duyệt."',['V1','a']],
+ ['VC-43','Purpose: thêm trường, gỡ trường, gỡ purpose vào giỏ','PRD-F Quy tắc 2, 8','Bấm Thêm trường ở SHARE_EMAIL, chọn Họ tên; bấm × trên chip; thử Gỡ purpose LINK_ACCOUNT','Chip "Chưa gửi", thanh giỏ; luật giữ cấu hình hợp lệ chặn ca sai và báo câu của luật',['V2','a']],
+ ['VC-44','Purpose: Thêm purpose và Purpose theo nghiệp vụ','PRD-F Quy tắc 8','Bấm Thêm purpose, nhập SHARE_DOB và Ngày sinh; sang tab Purpose theo nghiệp vụ, bấm Sửa','Mã mới vào danh sách chọn; mã trùng báo câu riêng; không gõ mã tự do ở nghiệp vụ',['V2','p']],
+ ['VC-45','Gửi giỏ: kiểm lúc gửi, ECMP, lỗi','PRD-F Quy tắc 4','Mở hộp gửi, nhập lý do, thử mã SHARE_ADDRESS, bật Giả lập ECMP không phản hồi','Đề nghị Chờ duyệt, Rủi ro cao; mã không có trên ECMP báo dòng; ECMP lỗi không tạo đề nghị',['V3','a']],
+ ['VC-46','Một loại một đề nghị mở, Bị trả lại hết hạn 7 ngày','PRD-F Quy tắc 3','Khi chị Lan có đề nghị Chờ duyệt, anh Nam thêm vào giỏ; mở ca Bị trả lại rồi bấm Qua 7 ngày','Gửi bị chặn có câu và nút Xem; hết hạn chuyển Đã hết hạn, hai câu cho hai ca',['V3','d']],
+ ['VC-47','Hộp duyệt Purpose: nghiệp vụ bị ảnh hưởng','PRD-F Quy tắc 5, 6','Chị Lan mở đề nghị Purpose, bấm Phê duyệt','Rủi ro cao, nhãn "Mở rộng dữ liệu chia sẻ", câu nhắc Legal, khối Nghiệp vụ bị ảnh hưởng, hộp xác nhận',['V4','a']],
+ ['VC-48','Thu thập thông tin: giỏ hai loại, bỏ tab Yêu cầu','PRD-F Quy tắc 9','Sửa mô tả Nghề nghiệp và một danh sách giá trị','Bốn tab, không có tab Yêu cầu; thanh giỏ hai hàng',['V2','f']],
+ ['VC-49','Xoá trường đang có app dùng','PRD-F Quy tắc 11','Xoá Nghề nghiệp vào giỏ; bấm Tenant gắn trường Nghề nghiệp; gửi','Dòng báo câu và nút Bỏ; lúc duyệt thì Bị từ chối bởi Hệ thống',['V3','j']],
+ ['VC-50','Lịch sử một mẫu','PRD-F Quy tắc 7','Anh Tú mở tab Lịch sử của hai trang; bật Ngày đầu ra mắt, Lịch sử không tải được','Bảng có người gửi, người duyệt theo tên; dòng mốc; câu lỗi và nút Thử lại',['V5','a']],
+ ['VC-51','Chuyển đổi lúc ra mắt (Thu thập thông tin)','PRD-F Quy tắc 9','Bấm Ra mắt có thay đổi cũ ở tab Yêu cầu rồi mở Thu thập thông tin','Thông báo chuyển và hàng giỏ "Thu thập chung: 2 thay đổi chưa gửi"',['V7','a']]
 );
 
 /* Tooltip đủ câu cho dòng tóm tắt bị cắt (PRD-A quyết định 32) */
