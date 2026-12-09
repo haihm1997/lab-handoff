@@ -2,10 +2,10 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-F lát 1 Cấu hình dùng chung: khung thay đổi chung, Purpose & đồng ý, Thu thập thông tin — OneID Admin Portal revamp"
-phien_ban: v1.1
+phien_ban: v1.2
 ngay: 2026-12-04
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo POC (Jarvis, phiếu 07), chờ anh xác nhận"
+trang_thai: "Đã chốt ở Lab theo lời anh 09/12/2026 22:31 (phiếu Jarvis 29), chờ anh final check MVP v17"
 anh_chup_nguon: "quét QC 28/11/2026 mục 3.1, 3.2, 5, 6 (01-feature-inventory/admin-portal_quet-qc_28-11-2026.md); TRANG-THAI.md mục 5, 6, 7, 8 (đọc 04/12/2026); gói đã chốt ở Lab PRD-B v1.5, PRD-C v1.4; kiến thức nền v0.3-lab (mã PRD theo ảnh chụp 14/11/2026)"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
 nguyen_mau: "04-ui-ux/2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11.html (Đạt, chờ anh duyệt)"
@@ -20,7 +20,7 @@ nguyen_mau: "04-ui-ux/2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11.html (
 - **Vấn đề:** cấu hình cấp hệ thống không có quy ước thay đổi chung. Trang Purpose & đồng ý quyết định trường hồ sơ nào (gồm CCCD, SĐT) được chia sẻ theo purpose khách đã đồng ý. Trang này đang **lưu ngay, không qua duyệt, không có lịch sử** (quét QC 28/11 mục 3.1). Trang Thu thập thông tin có giỏ và duyệt, nhưng theo cách riêng, khác giỏ của trang tenant.
 - **Giải pháp (PA1, chia 3 lát; đây là lát 1):**
   - Quy ước nhãn cơ chế ở đầu trang; lát này gắn cho hai trang.
-  - Trang qua duyệt dùng **giỏ dùng chung**: mỗi người × mỗi loại đề nghị một giỏ, mỗi loại tối đa 1 đề nghị mở. Đề nghị Bị trả lại hết hạn sau 7 ngày để không chặn cả loại.
+  - Trang qua duyệt dùng **giỏ dùng chung**: mỗi người × mỗi loại đề nghị một giỏ. Từ 09/12 (PRD-C quyết định 44, 46): không giới hạn số đề nghị mở của một loại, Bị trả lại không hết hạn, như bản gốc.
   - Luật giữ cấu hình hợp lệ chạy ở ba lúc: thêm vào giỏ, gửi, phê duyệt.
   - Lịch sử một mẫu, dòng mở hộp đề nghị chung.
   - **Purpose & đồng ý chuyển sang qua duyệt hai người, mọi đề nghị là Rủi ro cao.**
@@ -33,7 +33,7 @@ nguyen_mau: "04-ui-ux/2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11.html (
 | # | Ảnh hưởng | Ghi chú |
 |---|---|---|
 | S1 Duyệt hai người | **Muốn đổi câu chữ**, không đổi luật (quyết định 11) | S1 ghi "Mọi thay đổi cấu hình qua duyệt", chưa đúng toàn portal. Đề xuất sửa thành "Mọi trang mang nhãn 'Qua duyệt hai người' (gói này, Quy tắc 1); người gửi không tự duyệt". Purpose & đồng ý vào phạm vi duyệt (quyết định 1) |
-| S2 Mỗi tenant tối đa 1 đề nghị mở | Mở rộng | Cấu hình dùng chung: mỗi **loại** tối đa 1 đề nghị mở (Quy tắc 3, quyết định 4); Bị trả lại có hạn 7 ngày (quyết định 12). Luật của tenant không đổi |
+| S2 Mỗi tenant tối đa 1 đề nghị mở | Không áp | Cấu hình dùng chung không giới hạn số đề nghị mở, Bị trả lại không hết hạn (quyết định 14, thay quyết định 4 phần luật, quyết định 12). Luật của tenant không đổi |
 | S3 Ngưng sử dụng | Không áp | Cấu hình dùng chung không gắn tenant |
 | S4 Bảng thẻ loại | Mở rộng | Thay dòng "Cấu hình dùng chung: giữ hiện trạng" của PRD-C Quy tắc 1 bằng 3 dòng thẻ thật cho các loại của lát này (Quy tắc 5), theo quyết định 8 của PRD-C |
 | S5 Luật lý do | Kế thừa | Gửi ≤ 300 bắt buộc; Trả lại, Từ chối, Rút 10–1000 |
@@ -94,14 +94,14 @@ Tham khảo (kiến thức chung, chưa tra web): bảng quản trị danh tính
 
 ### A4. Quyết định ở Lab
 
-Chưa quyết định nào có lời anh. Mọi dòng dưới đây **chờ anh xác nhận** (Jarvis cho đi theo POC, phiếu Jarvis 07). Quyết định 1 chạm consent: xem khung đầu mục 0.
+> **Anh duyệt 04/12/2026** (lời anh: "Duyệt, xác nhận các quyết định", Jarvis chuyển, phiếu Jarvis 13). Cả bảng dưới đây (gồm quyết định 1) và câu chữ B11 đã duyệt; cột Người chốt giữ để biết ai đề xuất. Nhãn [ĐỐI CHIẾU] vẫn giữ.
 
 | # | Ngày | Quyết định | Người chốt | Lý do |
 |---|---|---|---|---|
 | 1 | 04/12/2026 | Purpose & đồng ý chuyển sang qua duyệt hai người; mọi đề nghị loại này là Rủi ro cao | Jarvis quyết theo POC (phiếu Jarvis 03; câu xuyên gói 13) | Đổi trường chia sẻ theo consent hiện lưu ngay, không duyệt, không lịch sử; sai thì lộ dữ liệu cá nhân |
 | 2 | 04/12/2026 | PA1, chia 3 lát; lát 1 gồm khung chung, Purpose & đồng ý, Thu thập thông tin. PA2 là phương án lùi | Jarvis quyết theo POC (phiếu 03) | Giải vấn đề gốc; dùng lại hợp đồng đã chốt |
 | 3 | 04/12/2026 | Ô số ở Đăng nhập & phiên giả định qua duyệt `[ĐỐI CHIẾU]`; làm ở lát 2 | Jarvis quyết theo POC (phiếu 03) | Công tắc cùng trang đã qua duyệt (quét QC mục 3.4) |
-| 4 | 04/12/2026 | Giỏ dùng chung: mỗi người × mỗi loại đề nghị một giỏ; mỗi loại tối đa 1 đề nghị mở | Jarvis quyết theo POC (phiếu 03) | Thu thập thông tin có hai loại đề nghị (Thu thập chung, Danh sách giá trị) |
+| 4 | 04/12/2026 | Giỏ dùng chung: mỗi người × mỗi loại đề nghị một giỏ; ~~mỗi loại tối đa 1 đề nghị mở~~ (bỏ 09/12, quyết định 14) | Jarvis quyết theo POC (phiếu 03) | Thu thập thông tin có hai loại đề nghị (Thu thập chung, Danh sách giá trị) |
 | 5 | 04/12/2026 | Vai trò Cấu hình hệ thống gửi và duyệt; người duyệt khác người gửi `[ĐỐI CHIẾU]` | Jarvis quyết theo POC (phiếu 03) | Ảnh chụp chưa ghi vai trò từng trang; theo trang tenant |
 | 6 | 04/12/2026 | Hoãn lát 3 Xoay khoá định danh tới khi anh chép mô tả luồng xoay khoá đã làm sạch | Jarvis quyết theo POC (phiếu 03) | Lab chưa thấy chỗ khởi tạo xoay khoá |
 | 7 | 04/12/2026 | Câu cho Legal/DPO ghi vào C3, không chặn | Jarvis quyết theo POC (phiếu 03) | Không đưa ý kiến pháp lý |
@@ -109,10 +109,13 @@ Chưa quyết định nào có lời anh. Mọi dòng dưới đây **chờ anh 
 | 9 | 04/12/2026 | Thu thập chung, Danh sách giá trị là Rủi ro thường (kể cả dòng Thêm trường); Purpose luôn Rủi ro cao | Vision đề xuất; Jarvis giữ theo POC (phiếu Jarvis 05, câu R3) | Thêm trường vào thư viện chưa thu dữ liệu; thu thật khi tenant gắn trường qua đề nghị cấu hình đã có duyệt (A3). Chỉ Purpose quyết định phạm vi chia sẻ |
 | 10 | 04/12/2026 | Kiểm "trường đang có app dùng" cho dòng Xoá khỏi thư viện ở cả ba lúc: thêm vào giỏ, gửi, phê duyệt (Must). Lúc phê duyệt không đạt thì cả đề nghị Bị từ chối bởi "Hệ thống" | Vision đề xuất theo POC | Cùng mẫu PRD-B Quy tắc 4 (kiểm lại deeplink lúc Phê duyệt) |
 | 11 | 04/12/2026 | Sửa câu chữ S1 ở TRANG-THAI: "Mọi trang mang nhãn 'Qua duyệt hai người'; người gửi không tự duyệt" | Vision đề xuất theo POC | TRANG-THAI mục 6 bước 3: muốn đổi mục S thì ghi thành quyết định |
-| 12 | 04/12/2026 | Với loại dùng chung, đề nghị Bị trả lại hết hạn sau 7 ngày kể từ lúc trả lại, chuyển Đã hết hạn | Jarvis quyết theo POC (phiếu Jarvis 05, câu T1 phương án a) | Một đề nghị Bị trả lại bỏ đó chặn cả loại cho mọi người; dùng trạng thái đã có, không thêm thao tác |
+| 12 | 04/12/2026 | ~~Với loại dùng chung, đề nghị Bị trả lại hết hạn sau 7 ngày kể từ lúc trả lại, chuyển Đã hết hạn~~ (bỏ 09/12, quyết định 14) | Jarvis quyết theo POC (phiếu Jarvis 05, câu T1 phương án a) | Một đề nghị Bị trả lại bỏ đó chặn cả loại cho mọi người; dùng trạng thái đã có, không thêm thao tác |
 | 13 | 04/12/2026 | Thêm thao tác "Thêm purpose" (mã và ít nhất một trường). Ở tab Purpose theo nghiệp vụ chỉ chọn mã có trên trang (gồm purpose mới trong giỏ), không gõ mã tự do | Vision đề xuất theo POC | Không để nghiệp vụ dùng purpose chưa có trường; gỡ purpose xong có đường thêm lại |
+| 14 | 09/12/2026 | **Bỏ luật 1 đề nghị mở theo loại và bỏ hạn 7 ngày của Bị trả lại.** Nhiều người gửi được đề nghị cho cùng một loại; nút Gửi không bị chặn vì loại đang có đề nghị mở. Bị trả lại chờ tới khi người gửi gửi lại hoặc rút. Khối "Đề nghị đang mở" vẫn liệt kê mọi đề nghị đang mở. Giỏ theo người × loại giữ | Lời anh 09/12/2026 22:31 (phiếu Jarvis 29, bảng 3 feedback v13): "Chốt toàn bộ theo đề xuất"; nguyên tắc phase 1 chỉ cải thiện UI/UX, bản gốc không có hai luật này (quét QC mục 3). PRD-C quyết định 44, 46 | Bản gốc có giỏ ở Thu thập thông tin nhưng không có luật 1 đề nghị mở hay hạn của Bị trả lại |
 
 ### A5. Nguyên mẫu đã chứng minh gì
+
+**MVP v17** (`2026-12-09_admin-portal-gop-day-du_mvp_v17.html`, nghiệm thu Đạt 09/12/2026, **chờ anh final check**; biên bản `04-ui-ux/2026-12-09_admin-portal-gop-day-du_mvp_v17_nghiem-thu.md`). Theo quyết định 14: trang Purpose & đồng ý gửi được khi loại đã có đề nghị của người khác đang chờ, không còn câu chặn gửi; khối Đề nghị đang mở liệt kê mọi đề nghị đang mở; đề nghị Bị trả lại quá 7 ngày vẫn Bị trả lại, ô Hạn trống.
 
 MVP v11 (`2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11.html`, Dum-E dựng, Vision nghiệm thu **Đạt** 04/12/2026, biên bản `04-ui-ux/2026-12-04_admin-portal-cau-hinh-dung-chung_mvp_v11_nghiem-thu.md`; **chờ anh duyệt**). 64 kịch bản B10 chạy trực tiếp, 0 lỗi JS, 0 request mạng. Nguyên mẫu chứng minh:
 - Menu trái có nhóm Cấu hình dùng chung (Purpose & đồng ý, Thu thập thông tin); mỗi trang có nhãn "Qua duyệt hai người" ngay dưới tiêu đề, rê chuột ra câu B11.1.
@@ -139,7 +142,7 @@ Trang Purpose & đồng ý quyết định trường hồ sơ nào được chia
 | Thay đổi đã áp có người duyệt khác người gửi | Chính | Số thay đổi đã áp ở trang "Qua duyệt hai người" có đề nghị Đã duyệt, người duyệt khác người gửi ÷ tổng số thay đổi đã áp ở các trang đó | Nhật ký hệ thống (nhóm Cấu hình tham số, Đề nghị & phê duyệt) | Purpose: 0% (lưu ngay); Thu thập thông tin: `[CHƯA CÓ]` | 100% | 4 tuần sau ra mắt | PO OneID | Chưa |
 | Thay đổi Purpose truy được | Chính | Số thay đổi Purpose có dòng lịch sử đủ người gửi, người duyệt, thời điểm, lý do, Hiện tại → Mới ÷ tổng số thay đổi Purpose | Lịch sử trang Purpose | 0% (không có lịch sử) | 100% | 4 tuần sau ra mắt | PO OneID | Chưa |
 | Thời gian chờ duyệt đề nghị cấu hình dùng chung | Guardrail | p50, p90 từ Gửi tới Đã duyệt | Hàng chờ | `[CHƯA CÓ]` | p90 ≤ 2 ngày làm việc `[GIẢ ĐỊNH]` | 4 tuần sau ra mắt | PO OneID | Chưa |
-| Đề nghị Bị trả lại hết hạn | Guardrail | Số đề nghị dùng chung Bị trả lại chuyển Đã hết hạn ÷ số đề nghị Bị trả lại | Hàng chờ | `[CHƯA CÓ]` | ≤ 10% `[GIẢ ĐỊNH]` | 4 tuần sau ra mắt | PO OneID | Chưa |
+| Đề nghị Bị trả lại để lâu | Guardrail | Số đề nghị dùng chung ở Bị trả lại quá 7 ngày ÷ số đề nghị Bị trả lại (đề nghị không tự hết hạn, quyết định 14) | Hàng chờ | `[CHƯA CÓ]` | ≤ 10% `[GIẢ ĐỊNH]` | 4 tuần sau ra mắt | PO OneID | Chưa |
 | Thay đổi Purpose phải đi đường ngoài portal | Guardrail | Số yêu cầu kỹ thuật sửa Purpose trực tiếp / tháng | Yêu cầu kỹ thuật | `[CHƯA CÓ]` | 0 | Hằng tháng | PO OneID | Chưa |
 
 Baseline và target chưa có số ghi vào Open Risks (B15 dòng 3). Cây KPI OneID: chỉ số chính gắn nhánh chất lượng "100% sự kiện consent có bản ghi".
@@ -175,12 +178,12 @@ flowchart TD
   I --> J{Người duyệt khác người gửi}
   J -->|Phê duyệt: kiểm lại; Purpose qua hộp xác nhận Rủi ro cao| K[Áp dụng]
   J -->|Kiểm lại không đạt| M2[Bị từ chối bởi Hệ thống]
-  J -->|Trả lại| L[Bị trả lại → Mở lại để sửa<br/>hết hạn sau 7 ngày]
+  J -->|Trả lại| L[Bị trả lại → Mở lại để sửa<br/>không hết hạn]
   J -->|Từ chối| M[Bị từ chối]
   K --> N[Lịch sử trang: một dòng, Mở đề nghị]
 ```
 
-**Vòng đời đề nghị** (theo PRD-C Quy tắc 2, với hai bổ sung cho loại dùng chung):
+**Vòng đời đề nghị** (theo PRD-C Quy tắc 2, với một bổ sung cho loại dùng chung):
 
 ```mermaid
 stateDiagram-v2
@@ -193,7 +196,6 @@ stateDiagram-v2
   ChoDuyet --> DaHetHan: Quá 7 ngày từ lúc gửi
   BiTraLai --> ChoDuyet: Gửi lại
   BiTraLai --> DaRut: Rút
-  BiTraLai --> DaHetHan: Quá 7 ngày từ lúc trả lại (loại dùng chung)
   DaDuyet --> [*]
   BiTuChoi --> [*]
   DaRut --> [*]
@@ -202,14 +204,14 @@ stateDiagram-v2
 
 - Tên trạng thái hiển thị: Chờ duyệt · Bị trả lại · Đã duyệt · Bị từ chối · Đã rút · Đã hết hạn (PRD-C B11.3). "Đã huỷ" không xảy ra với loại dùng chung (không gắn tenant).
 - Chuyển bị cấm: Đã duyệt, Bị từ chối, Đã rút, Đã hết hạn không quay lại trạng thái nào; người gửi không chuyển được đề nghị của mình sang Đã duyệt.
-- Hạn: 7 ngày `[ĐỐI CHIẾU]` từ lúc gửi hoặc gửi lại (Chờ duyệt), và từ lúc trả lại (Bị trả lại, quyết định 12). Hết hạn thì giỏ của người gửi không đổi; giỏ đang gắn với đề nghị đó được gỡ.
+- Hạn: 7 ngày `[ĐỐI CHIẾU]` từ lúc gửi hoặc gửi lại (Chờ duyệt). Bị trả lại không hết hạn (quyết định 14). Hết hạn thì giỏ của người gửi không đổi.
 
 ### B5. Product Scope
 
 | # | Tính năng | MoSCoW | Quy tắc | Kịch bản |
 |---|---|---|---|---|
 | 1 | Quy ước nhãn cơ chế; gắn cho Purpose & đồng ý, Thu thập thông tin | Must | 1 | B10.1 |
-| 2 | Giỏ dùng chung theo người × loại, thanh giỏ, khối Đề nghị đang mở, Mở lại để sửa, hạn Bị trả lại | Must | 2, 3 | B10.2, B10.3 |
+| 2 | Giỏ dùng chung theo người × loại, thanh giỏ, khối Đề nghị đang mở, Mở lại để sửa | Must | 2, 3 | B10.2, B10.3 |
 | 3 | Gửi giỏ: hộp gửi, kiểm lúc gửi, lỗi gửi | Must | 4 | B10.3 |
 | 4 | Thẻ loại cho Purpose và đồng ý, Thu thập chung, Danh sách giá trị | Must | 5 | B10.4 |
 | 5 | Khối "Nghiệp vụ bị ảnh hưởng" và nhãn "Mở rộng dữ liệu chia sẻ" trong hộp Purpose | Must | 6 | B10.4 |
@@ -254,19 +256,17 @@ stateDiagram-v2
 - Nguồn gốc: quyết định 4; PRD-B Quy tắc 2, 5 (S6); quét QC mục 3.2. Kịch bản: B10.2.1, B10.2.5, B10.2.6, B10.2.9–B10.2.12 (gồm 10.2.9b, 10.2.9c), B10.2.19.
 
 **Quy tắc 3 — Giỏ và đề nghị đang mở**
-- Mỗi loại dùng chung tối đa **1 đề nghị mở** (Chờ duyệt hoặc Bị trả lại) trên toàn hệ thống (quyết định 4).
-- Loại đang có đề nghị mở thì người dùng vẫn thêm vào giỏ được; **chỉ nút Gửi đề nghị của loại đó bị chặn**, hàng giỏ ghi câu B11.3 kèm "Xem" mở hộp đề nghị đang mở. Loại khác trên cùng trang không bị chặn.
-- Ở đầu trang, khối "Đề nghị đang mở" (S8) cho mỗi loại có đề nghị mở: loại, người gửi, Gửi lúc, hạn, Xem; Rút nếu là người gửi.
-- **Hạn của Bị trả lại (quyết định 12):** đề nghị loại dùng chung ở Bị trả lại quá 7 ngày kể từ lúc trả lại thì chuyển **Đã hết hạn**, người thực hiện "Hệ thống"; loại được mở lại cho mọi người. Hai ca:
-  - **Người gửi đã bấm "Mở lại để sửa"** (giỏ đang gắn với đề nghị): giỏ được gỡ khỏi đề nghị, các dòng vẫn còn trong giỏ, Gửi theo luật chung. Người gửi thấy câu B11.18 ở tab Của tôi và ở hàng giỏ.
-  - **Người gửi chưa mở lại:** giỏ của loại đó không chứa nội dung đề nghị (đã trống từ lúc gửi, Quy tắc 4). Nội dung chỉ còn trong đề nghị Đã hết hạn: mở hộp (tab Của tôi, Lịch sử) để xem, chỉ xem, không có nút đưa lại vào giỏ. Muốn đổi tiếp thì thêm lại vào giỏ. Người gửi thấy câu B11.21 ở tab Của tôi.
+- Một loại dùng chung có thể có nhiều đề nghị mở cùng lúc, của nhiều người (quyết định 14). Nút Gửi đề nghị không bị chặn vì loại đang có đề nghị mở.
+- Ở đầu trang, khối "Đề nghị đang mở" (S8) liệt kê mọi đề nghị mở của từng loại: loại, người gửi, Gửi lúc, hạn, Xem; Rút nếu là người gửi.
+- Bị trả lại không hết hạn (quyết định 14): đề nghị chờ tới khi người gửi gửi lại hoặc rút.
+- Hai đề nghị cùng đổi một trường: mỗi đề nghị lưu giá trị Hiện tại lúc gửi. Đề nghị duyệt sau áp giá trị Mới của nó. Hộp chi tiết của đề nghị duyệt sau có hiện "Hiện tại" đã đổi hay không: giữ hiện trạng `[ĐỐI CHIẾU]` (C1 dòng 12).
 - **"Mở lại để sửa" cho loại dùng chung** (mở rộng PRD-C Quy tắc 5, 8, vốn chỉ cho loại tenant):
   - Nút có ở chân hộp cho người gửi khi đề nghị Bị trả lại.
   - Đích: nội dung đề nghị vào giỏ của **chính loại đó** của người gửi; mở trang nguồn trong tab trình duyệt mới. Purpose và đồng ý mở trang Purpose & đồng ý, tab Trường theo purpose. Thu thập chung mở trang Thu thập thông tin, tab Thư viện trường. Danh sách giá trị mở tab Danh sách giá trị.
   - Giỏ của loại đó đã có dòng: hiện hộp gộp như PRD-B Quy tắc 15 (câu PRD-B B11.32; trường có ở cả hai giữ giá trị trong giỏ và đánh dấu dòng).
-  - Giỏ gắn với đề nghị Bị trả lại thì Gửi không bị chặn; gửi là gửi lại chính đề nghị đó; hàng giỏ ghi "Đang sửa đề nghị bị trả lại · Xem" (PRD-B B11.36). Giỏ được gỡ khi gửi lại thành công, Huỷ mọi thay đổi, đề nghị Rút hoặc hết hạn.
-- Hai người cùng có giỏ cho một loại: người gửi trước tạo đề nghị; người sau giữ giỏ, Gửi bị chặn tới khi đề nghị kia được xử lý.
-- Nguồn gốc: quyết định 4, 12; PRD-B Quy tắc 3, 15; PRD-C Quy tắc 5, 8. Kịch bản: B10.3.4–B10.3.6b, B10.3.10, B10.3.10b, B10.3.11.
+  - Giỏ gắn với đề nghị Bị trả lại thì gửi là gửi lại chính đề nghị đó; hàng giỏ ghi "Đang sửa đề nghị bị trả lại · Xem" (PRD-B B11.36). Giỏ được gỡ khi gửi lại thành công, Huỷ mọi thay đổi hoặc đề nghị Rút.
+- Hai người cùng có giỏ cho một loại: mỗi người gửi giỏ của mình thành một đề nghị riêng.
+- Nguồn gốc: quyết định 4, 14; PRD-B Quy tắc 3, 15; PRD-C Quy tắc 5, 8. Kịch bản: B10.3.4–B10.3.6b, B10.3.10, B10.3.11.
 
 **Quy tắc 4 — Gửi giỏ**
 - "Xem lại" hoặc "Gửi đề nghị" mở hộp gửi của loại: bảng Trường · Hiện tại · Mới · (Bỏ), nhóm theo tab; ô Lý do bắt buộc, tối đa 300 ký tự, có bộ đếm.
@@ -343,7 +343,7 @@ stateDiagram-v2
 - Nút Xoá chỉ hiện khi chưa app nào dùng trường (giữ hiện trạng, quét QC mục 3.2); kiểm lại lúc gửi và lúc duyệt theo Quy tắc 11. Trường gắn nhãn "Không dùng được" giữ hiện trạng `[ĐỐI CHIẾU]` ý nghĩa nhãn.
 - **Chuyển đổi lúc ra mắt** `[ĐỐI CHIẾU]` bản hiện tại gom theo người hay chung (C1.9):
   - Thay đổi đã gom ở tab Yêu cầu mà chưa gửi: chuyển thành dòng trong giỏ của người đã thêm, theo loại (Thu thập chung hoặc Danh sách giá trị). Lần đầu người đó mở trang thấy thông báo B11.20. Nếu bản hiện tại gom chung, không theo người: chuyển vào giỏ của người thêm dòng gần nhất `[GIẢ ĐỊNH]`.
-  - Đề nghị đang mở từ trước (Chờ duyệt, Bị trả lại): giữ nguyên, tính là đề nghị mở của loại. Có hơn một đề nghị mở cho một loại: tất cả giữ nguyên tới khi đóng; loại bị chặn gửi tới khi không còn đề nghị mở nào.
+  - Đề nghị đang mở từ trước (Chờ duyệt, Bị trả lại): giữ nguyên tới khi đóng; khối Đề nghị đang mở liệt kê đủ.
 - Nguồn gốc: quyết định 4, 8; quét QC mục 3.2, Q2. Kịch bản: B10.2.5, B10.2.6, B10.2.18, B10.7.
 
 **Quy tắc 10 — Lỗi ghi, hết phiên, nhật ký, hai người cùng làm**
@@ -375,7 +375,7 @@ stateDiagram-v2
 
 `[ĐỐI CHIẾU]` Epic chứa các trang Cấu hình dùng chung. Gói phụ thuộc hợp đồng đề nghị của PRD-C và giỏ của PRD-B (đã chốt ở Lab). Ảnh hưởng chéo (C1.6):
 - PRD-C Quy tắc 1: thay một dòng bằng ba dòng thẻ.
-- PRD-C Quy tắc 2: Bị trả lại có hạn 7 ngày với loại dùng chung; chuyển Chờ duyệt → Bị từ chối bởi "Hệ thống" cho Purpose và đồng ý, Thu thập chung.
+- PRD-C Quy tắc 2: chuyển Chờ duyệt → Bị từ chối bởi "Hệ thống" cho Purpose và đồng ý, Thu thập chung. (Hạn 7 ngày của Bị trả lại bỏ 09/12, quyết định 14.)
 - PRD-C Quy tắc 5, 8: "Mở lại để sửa" mở rộng cho loại dùng chung, đích là giỏ của loại và trang cấu hình.
 - TRANG-THAI S1, S2, S6, S9, S10.
 
@@ -452,16 +452,15 @@ Mã giả không có trên ECMP: SHARE_ADDRESS. Trường thư viện giả: "Ng
 | 10.3.1 | Happy | Giỏ Purpose: SHARE_EMAIL "+ Họ tên"; lý do "Đối tác cần họ tên khi chia sẻ email" | Anh Nam bấm Gửi đề nghị | Đề nghị "Cấu hình dùng chung · Purpose và đồng ý · 1 thay đổi", Chờ duyệt, Rủi ro cao; giỏ trống; câu B11.4 |
 | 10.3.2 | Error | Giỏ Purpose: Thêm purpose SHARE_ADDRESS (trường Địa chỉ email) | Anh Nam bấm Gửi đề nghị | Không tạo đề nghị; dòng SHARE_ADDRESS báo B11.5 và nút "Sửa"; giỏ giữ nguyên |
 | 10.3.3 | Error | ECMP không phản hồi; giỏ Purpose có 1 dòng, lý do đã nhập | Anh Nam bấm Gửi đề nghị | Không tạo đề nghị; câu B11.6; giỏ và lý do giữ nguyên |
-| 10.3.4 | Alt | Đề nghị Purpose của chị Lan Chờ duyệt | Anh Nam thêm một dòng vào giỏ Purpose | Vào giỏ được; hàng giỏ ghi B11.3 kèm "Xem"; Gửi đề nghị tắt |
-| 10.3.5 | Alt | Như 10.3.4; giỏ Danh sách giá trị của anh Nam có 1 dòng | Anh Nam bấm Gửi ở hàng Danh sách giá trị | Gửi được (loại khác không bị chặn) |
+| 10.3.4 | Alt | Đề nghị Purpose của chị Lan Chờ duyệt | Anh Nam thêm một dòng vào giỏ Purpose rồi bấm Gửi đề nghị | Gửi được; hàng chờ có hai đề nghị Purpose Chờ duyệt; khối Đề nghị đang mở liệt kê cả hai (quyết định 14) |
+| 10.3.5 | Alt | Như 10.3.4; giỏ Danh sách giá trị của anh Nam có 1 dòng | Anh Nam bấm Gửi ở hàng Danh sách giá trị | Gửi được |
 | 10.3.6 | Happy | Đề nghị Purpose của anh Nam Bị trả lại; giỏ Purpose của anh Nam trống | Anh Nam bấm "Mở lại để sửa" trong hộp | Tab mới mở Purpose & đồng ý, tab Trường theo purpose; nội dung đề nghị vào giỏ Purpose; hàng giỏ ghi "Đang sửa đề nghị bị trả lại · Xem" |
 | 10.3.6b | Happy | Sau 10.3.6, đã sửa một dòng, lý do đã nhập | Anh Nam bấm Gửi đề nghị | Gửi lại chính đề nghị đó, về Chờ duyệt; lịch sử đề nghị có "Gửi lại" |
 | 10.3.7 | Error | Giỏ có 1 dòng, mất kết nối | Anh Nam bấm Gửi đề nghị | Không tạo đề nghị; câu PRD-B B11.30; giỏ và lý do còn nguyên |
 | 10.3.8 | Error | Giỏ Purpose của anh Nam: SHARE_EMAIL "+ Họ tên". Sau đó đề nghị của anh Hùng thêm Họ tên vào SHARE_EMAIL được duyệt; anh Nam đã chọn "Giữ giá trị mới" ở hộp gửi (Đang hiệu lực "Email, Họ tên", Mới "Email, Họ tên") | Anh Nam xem nút Gửi đề nghị | Nút Gửi tắt, không tạo được đề nghị; câu PRD-C B11.12 |
 | 10.3.9 | Error | Giỏ Thu thập chung: Xoá "Nghề nghiệp"; sau khi thêm vào giỏ, một tenant được duyệt gắn "Nghề nghiệp" | Anh Nam bấm Gửi đề nghị | Không tạo đề nghị; dòng báo B11.17 và nút "Bỏ" |
-| 10.3.10 | Edge | Đề nghị Purpose của anh Nam Bị trả lại lúc 09:00 ngày 01/12; anh Nam chưa bấm "Mở lại để sửa"; giỏ Purpose của anh Nam trống | Hệ thống chạy lúc 09:01 ngày 08/12 | Đề nghị Đã hết hạn, người thực hiện "Hệ thống"; anh Nam thấy B11.21 ở tab Của tôi; giỏ vẫn trống; mở hộp đề nghị thấy nội dung, không có nút quyết định hay đưa vào giỏ |
-| 10.3.10b | Edge | Như 10.3.10 nhưng anh Nam đã bấm "Mở lại để sửa" lúc 10:00 ngày 01/12 (giỏ gắn, 1 dòng) và chưa gửi lại | Hệ thống chạy lúc 09:01 ngày 08/12 | Đề nghị Đã hết hạn; giỏ được gỡ khỏi đề nghị, vẫn còn 1 dòng; hàng giỏ bỏ dòng "Đang sửa đề nghị bị trả lại"; anh Nam thấy B11.18 |
-| 10.3.11 | Alt | Sau 10.3.10; giỏ Purpose của chị Lan có 1 dòng | Chị Lan bấm Gửi đề nghị | Gửi được; đề nghị mới Chờ duyệt |
+| 10.3.10 | Edge | Đề nghị Purpose của anh Nam Bị trả lại lúc 09:00 ngày 01/12; anh Nam chưa gửi lại | Mở hộp lúc 09:01 ngày 08/12 | Đề nghị vẫn Bị trả lại, không chuyển Đã hết hạn (quyết định 14); ô Hạn để trống |
+| 10.3.11 | Alt | Như 10.3.10; giỏ Purpose của chị Lan có 1 dòng | Chị Lan bấm Gửi đề nghị | Gửi được; đề nghị mới Chờ duyệt; đề nghị Bị trả lại của anh Nam giữ nguyên |
 | 10.3.12 | Edge | Dữ liệu riêng cho ca này: Đăng nhập SSO có LINK_ACCOUNT, SHARE_EMAIL. Giỏ của anh Nam: Đăng nhập SSO "− SHARE_EMAIL" (hợp lệ lúc thêm). Sau đó đề nghị của anh Hùng bỏ LINK_ACCOUNT khỏi Đăng nhập SSO được duyệt; anh Nam đã chọn "Giữ giá trị mới" ở hộp gửi (Đang hiệu lực "SHARE_EMAIL", Mới trống) | Anh Nam bấm Gửi đề nghị | Không tạo đề nghị; dòng Đăng nhập SSO báo B11.12 (kiểm trên cả tập lúc gửi) |
 | 10.3.13 | Error | Giỏ có 1 dòng; phiên đăng nhập đã hết | Anh Nam bấm Gửi đề nghị | Không tạo đề nghị; câu PRD-B B11.31; đăng nhập lại thấy giỏ còn 1 dòng |
 | 10.3.14 | Edge | Hộp gửi hợp lệ | Anh Nam bấm Gửi đề nghị hai lần liên tiếp | Chỉ một đề nghị được tạo; nút Gửi tắt sau lần bấm đầu |
@@ -509,7 +508,7 @@ Mã giả không có trên ECMP: SHARE_ADDRESS. Trường thư viện giả: "Ng
 | # | Nhãn | Bối cảnh | Hành động | Kết quả |
 |---|---|---|---|---|
 | 10.7.1 | Edge | Trước ra mắt, anh Nam có 2 thay đổi Thư viện trường chưa gửi ở tab Yêu cầu | Sau ra mắt, anh Nam mở Thu thập thông tin lần đầu | Thông báo B11.20; hàng giỏ "Thu thập chung: 2 thay đổi chưa gửi" |
-| 10.7.2 | Edge | Trước ra mắt, có hai đề nghị Thu thập chung Chờ duyệt | Sau ra mắt, anh Nam bấm Gửi ở hàng Thu thập chung | Gửi bị chặn, câu B11.3; khối Đề nghị đang mở hiện cả hai đề nghị |
+| 10.7.2 | Edge | Trước ra mắt, có hai đề nghị Thu thập chung Chờ duyệt | Sau ra mắt, anh Nam bấm Gửi ở hàng Thu thập chung | Gửi được; khối Đề nghị đang mở hiện ba đề nghị |
 
 ### B11. Câu chữ hiển thị (nháp, Vision đặt theo 6 nguyên tắc rà câu chữ; Jarvis cho đi theo POC, chờ anh xác nhận)
 
@@ -517,7 +516,7 @@ Mã giả không có trên ECMP: SHARE_ADDRESS. Trường thư viện giả: "Ng
 |---|---|---|---|
 | 11.1 | Nhãn cơ chế và câu khi rê chuột | "Qua duyệt hai người": "Thay đổi ở trang này vào danh sách chưa gửi, rồi gửi đề nghị. Người khác duyệt thì mới có hiệu lực." · "Qua yêu cầu kỹ thuật": "Trang này chỉ xem. Muốn đổi, gửi yêu cầu cho đội kỹ thuật." · "Chỉ xem": "Trang này không có thay đổi." | 10.1.1 |
 | 11.2 | Hàng giỏ | "<Tên loại>: N thay đổi chưa gửi" · "Xem lại" · "Gửi đề nghị" · "Huỷ mọi thay đổi" | 10.2.1, 10.2.6 |
-| 11.3 | Loại đang có đề nghị mở | "<Tên loại> đang có một đề nghị chờ xử lý. Xử lý đề nghị đó trước khi gửi thay đổi mới. · Xem" | 10.3.4, 10.7.2 |
+| ~~11.3~~ | Loại đang có đề nghị mở | "<Tên loại> đang có một đề nghị chờ xử lý. Xử lý đề nghị đó trước khi gửi thay đổi mới. · Xem" | 10.3.4, 10.7.2 (bỏ 09/12, quyết định 14) |
 | 11.4 | Gửi thành công | "Đã gửi đề nghị gồm N thay đổi. Thay đổi có hiệu lực sau khi được duyệt." (như PRD-B B11.1) | 10.3.1 |
 | 11.5 | Mã purpose không có trên ECMP | "Mã <mã> không có trên ECMP. Tạo mã trên ECMP trước, hoặc bỏ dòng này." | 10.3.2 |
 | 11.6 | ECMP không phản hồi | "Chưa gửi được vì không kết nối được ECMP. Thay đổi vẫn được giữ lại. Thử gửi lại sau." (như PRD-B B11.6) | 10.3.3 |
@@ -532,10 +531,10 @@ Mã giả không có trên ECMP: SHARE_ADDRESS. Trường thư viện giả: "Ng
 | 11.15 | Hệ thống từ chối lúc Phê duyệt | "Không phê duyệt được: <lý do>. Đề nghị đã chuyển Bị từ chối." | 10.6.4, 10.6.8 |
 | 11.16 | Nhãn | "Qua duyệt hai người" · "Qua yêu cầu kỹ thuật" · "Chỉ xem" · "Mở rộng dữ liệu chia sẻ" · "Nghiệp vụ bị ảnh hưởng" · tab "Lịch sử" · "Mở đề nghị" · "Thêm purpose" · "Chưa có" · "Gỡ purpose" | 10.1.1, 10.4.1, 10.4.7 |
 | 11.17 | Trường đã có app dùng lúc gửi | "Trường <tên> đang được <N> app dùng nên không xoá được. Bỏ dòng này rồi gửi." | 10.3.9 |
-| 11.18 | Bị trả lại hết hạn, người gửi đã mở lại để sửa | "Đề nghị bị trả lại đã hết hạn vì không được gửi lại trong 7 ngày. Các thay đổi vẫn còn trong danh sách chưa gửi của anh." | 10.3.10b |
+| ~~11.18~~ | Bị trả lại hết hạn, người gửi đã mở lại để sửa | "Đề nghị bị trả lại đã hết hạn vì không được gửi lại trong 7 ngày. Các thay đổi vẫn còn trong danh sách chưa gửi của anh." | 10.3.10b (bỏ 09/12, quyết định 14) |
 | 11.19 | Thêm purpose trùng mã | "Purpose <mã> đã có trên trang. Dùng Thêm trường ở dòng purpose đó." | 10.2.17 |
 | 11.20 | Chuyển đổi lúc ra mắt | "Các thay đổi chưa gửi ở tab Yêu cầu cũ đã chuyển vào danh sách thay đổi chưa gửi của anh." | 10.7.1 |
-| 11.21 | Bị trả lại hết hạn, người gửi chưa mở lại | "Đề nghị bị trả lại đã hết hạn vì không được gửi lại trong 7 ngày. Nội dung vẫn xem được trong đề nghị. Muốn đổi tiếp, thêm lại vào danh sách chưa gửi." | 10.3.10 |
+| ~~11.21~~ | Bị trả lại hết hạn, người gửi chưa mở lại | "Đề nghị bị trả lại đã hết hạn vì không được gửi lại trong 7 ngày. Nội dung vẫn xem được trong đề nghị. Muốn đổi tiếp, thêm lại vào danh sách chưa gửi." | 10.3.10 (bỏ 09/12, quyết định 14) |
 | 11.22 | Nghiệp vụ chọn purpose không có trên trang | "Nghiệp vụ <tên> đang chọn purpose <mã> nhưng purpose này không có trên trang. Bỏ mã khỏi nghiệp vụ trước." | 10.3.15 |
 
 Câu kế thừa: PRD-B B11.3, B11.4, B11.7, B11.8, B11.30, B11.31, B11.32, B11.36; PRD-C B11.3, B11.5, B11.7, B11.9, B11.12, B11.13, B11.30.
@@ -596,7 +595,7 @@ Cấu hình hệ thống (gửi, duyệt), Chỉ đọc. PERSONA hiện có: `[�
 | 1 | "Lưu ngay, không qua duyệt" ở Purpose là hiện trạng, không phải lỗi hiển thị | 28/11 | QC, repo | Quyết định 1, toàn gói |
 | 2 | Backend giữ được giỏ, đề nghị cho cấu hình dùng chung | — | Tech lead, SAD | Quy tắc 2–4 |
 | 3 | Vai trò gửi, duyệt của hai trang là Cấu hình hệ thống; mọi vai trò xem được hai trang và Lịch sử | 27/11 | Repo (PERSONA, BR-014) | B6.4, quyết định 5 |
-| 4 | Hạn 7 ngày cho Chờ duyệt và Bị trả lại của ba loại | — | Repo | Quy tắc 3, 5 |
+| 4 | Hạn 7 ngày cho Chờ duyệt của ba loại; Bị trả lại không hết hạn (quyết định 14) | — | Repo | Quy tắc 3, 5 |
 | 5 | Tab Cấu hình của Thu thập thông tin thuộc loại Thu thập chung; ý nghĩa nhãn "Không dùng được" | 28/11 | QC, repo | Quy tắc 9 |
 | 6 | Ảnh hưởng chéo: PRD-C Quy tắc 1 (ba dòng thẻ), Quy tắc 2 (hạn Bị trả lại, Bị từ chối bởi Hệ thống), Quy tắc 5, 8 (Mở lại để sửa cho loại dùng chung); S1, S2, S6, S9, S10 | 04/12 (Lab) | Gói PRD-C, PRD-B khi chép | Quy tắc 1, 2, 3, 5, 7, 8, 11 |
 | 7 | Loại "Purpose và đồng ý" chưa có trong 20 loại hiện tại | 28/11 | Repo | Quy tắc 5 |
@@ -604,6 +603,7 @@ Cấu hình hệ thống (gửi, duyệt), Chỉ đọc. PERSONA hiện có: `[�
 | 9 | Tab Yêu cầu cũ gom thay đổi theo người hay chung; số đề nghị mở mỗi loại lúc ra mắt | 28/11 | Repo, QC | Quy tắc 9 chuyển đổi |
 | 10 | Bản hiện tại có gỡ từng trường khỏi purpose không; có thêm purpose mới không | 28/11 (chỉ thấy Thêm trường, Gỡ purpose) | QC, repo | Quy tắc 8, quyết định 13 |
 | 11 | Nhật ký hệ thống ghi cùng lúc với đề nghị hay ghi sau | — | Tech lead | Quy tắc 10 |
+| 12 | Bỏ luật 1 đề nghị mở (quyết định 14): bản hiện tại xử lý thế nào khi hai đề nghị cùng đổi một trường, đề nghị duyệt sau có báo "Hiện tại" đã đổi không | 09/12 (Lab) | Repo, QC | Quy tắc 3 |
 
 ### C2. Ký hiệu cần thay
 
@@ -649,9 +649,11 @@ Không dùng ký hiệu tenant. Tên người (anh Nam, chị Lan, anh Hùng, an
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 04/12/2026 | v1.1 | Bản chốt từ nháp v0.5 (thêm A5 MVP v11); thay v1.0 |
+| 09/12/2026 | v0.7 | Bảng 3 feedback v13 (phiếu Jarvis 29, lời anh 22:31): quyết định 14 bỏ luật 1 đề nghị mở theo loại và hạn Bị trả lại (gạch quyết định 4 phần luật, 12); mục 0, S2, KPI guardrail, sơ đồ, vòng đời, B5 dòng 2, Quy tắc 3, 9, B7; B10.3.4, 10.3.5, 10.3.10, 10.3.11, 10.7.2 (bỏ 10.3.10b); B11.3, 11.18, 11.21 bỏ; C1 dòng 4, thêm dòng 12; A5 thêm MVP v17 (Đạt, chờ anh final check). Bản chốt |
+| 04/12/2026 | v0.6 | Anh duyệt 04/12 (phiếu Jarvis 13): ghi ở A4; nhãn chờ xác nhận bỏ ở bản chốt kế tiếp |
 | 04/12/2026 | v0.5 | A5 theo nghiệm thu MVP v11 (Đạt); không đổi quy tắc, không chấm lại (cùng cách "ghi A5 không chấm lại" anh duyệt 04/12 ở review cuối hai section). Bản chốt v1.1 |
 | 04/12/2026 | v0.4 | Thêm khung nổi bật quyết định 1 và PA2 lùi ở mục 0; nhãn chờ xác nhận cho A4, B11 (phiếu Jarvis 07). Không đổi quy tắc, kịch bản. Tạo bản chốt v1.0 |
+| 04/12/2026 | v0.4 | Anh duyệt 04/12 (phiếu Jarvis 13): ghi ở A4; nhãn chờ xác nhận bỏ ở bản chốt kế tiếp |
 | 04/12/2026 | v0.3 | Chấm vòng 3 ĐẠT 100/100; sửa chữ "Cả ba luật" thành "Cả bốn luật" theo ghi chú. Sửa theo chấm vòng 2 (70/100, 5 lỗi): luật thứ tư "mã của nghiệp vụ phải là purpose có trên trang", chặn bỏ dòng Thêm purpose còn được chọn, B11.22, 10.3.15 (C1); tách hai ca hết hạn Bị trả lại, B11.21, 10.3.10b (D1); B11.17 đi với nút Bỏ (D2); tách 10.2.9 thành 10.2.9, 10.2.9b, 10.2.9c (G1); luật đảo thay đổi chưa gửi trong Quy tắc 2, 10.2.19, đổi 10.3.8 sang ca dựng được (G2) |
 | 04/12/2026 | v0.2 | Sửa theo chấm vòng 1 Happy Hogan (50/100, 15 lỗi): luật giữ cấu hình hợp lệ tính trên cả tập, chạy lúc thêm, gửi, duyệt (R1); Quy tắc 11 lên Must, kiểm lúc gửi (R2); A3 thêm dòng Thu thập thông tin, quyết định 9 (R3, Jarvis giữ Rủi ro thường); Mở lại để sửa cho loại dùng chung, ảnh hưởng chéo PRD-C Quy tắc 5, 8 (N1); sửa tên nguồn BRD-BR-006, ghi "em suy luận" (N2); nguồn quyền xem (N3); Quy tắc 1 theo lát, quyết định 11 cho S1 (N4); Bị trả lại hết hạn 7 ngày, sơ đồ trạng thái (T1, quyết định 12); Thêm purpose, cấm gõ mã tự do (T2, quyết định 13); hết phiên dùng PRD-B B11.30, B11.31 (E1); chuyển đổi tab Yêu cầu (E2); nhật ký không ghi được (E3); thêm kịch bản cho mọi luật, tách kịch bản gộp, khai dữ liệu SHARE_* (K1–K3) |
 | 04/12/2026 | v0.1 | Vision viết theo phiếu Jarvis 03 (Jarvis quyết lô 7 câu theo POC, chờ anh xác nhận) |

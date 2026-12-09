@@ -2,10 +2,10 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-F lát 2 Cấu hình dùng chung: Đăng nhập AuthOM, Đăng nhập & phiên — OneID Admin Portal revamp"
-phien_ban: v1.0
+phien_ban: v1.1
 ngay: 2026-12-04
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo POC (Jarvis, phiếu 07), chờ anh xác nhận"
+trang_thai: "Đã chốt ở Lab theo lời anh 09/12/2026 22:31 (phiếu Jarvis 29), chờ anh final check MVP v17"
 anh_chup_nguon: "quét QC 28/11/2026 mục 3.3, 3.4, 5, 6 (01-feature-inventory/admin-portal_quet-qc_28-11-2026.md); inventory v1 UD-09, UD-10 (UI QC 27/11/2026); TRANG-THAI.md mục 5, 8 (đọc 04/12/2026); gói đã chốt ở Lab PRD-F lát 1 v1.0, PRD-B v1.5, PRD-C v1.4; kiến thức nền v0.3-lab"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
 nguyen_mau: "chưa có"
@@ -21,7 +21,7 @@ nguyen_mau: "chưa có"
 - **Giải pháp:** áp khung lát 1 cho hai trang.
   - Nhãn "Qua duyệt hai người"; ô nào chỉ đổi được qua kỹ thuật thì ghi ngay dưới ô.
   - Một giỏ "Đăng nhập và phiên" cho cả trang Đăng nhập & phiên; một giỏ "Client AuthOM" cho thông tin chung của mỗi connection.
-  - Xoay secret là đề nghị riêng, có **thi hành** (đẩy secret sang AuthOM), Rủi ro cao.
+  - Xoay secret là đề nghị riêng, Rủi ro cao. Từ 09/12 (quyết định 9): không có bước thi hành, Phê duyệt là áp ngay như bản gốc; không giới hạn số đề nghị mở.
   - Thay đổi nới lỏng an toàn (tắt công tắc, tăng hạn token, tăng cửa sổ DPoP, tăng giới hạn) là Rủi ro cao.
   - Hộp duyệt cho biết **ứng dụng đặt riêng** giữ giá trị riêng, không bị ảnh hưởng.
 - **KPI chính:** 100% thay đổi đã áp ở hai trang có người duyệt khác người gửi. Chưa đo được.
@@ -35,12 +35,12 @@ nguyen_mau: "chưa có"
 | PRD-F lát 1 Quy tắc 2–4 (giỏ, đề nghị mở, gửi) | Kế thừa | Thêm loại "Đăng nhập và phiên", "Client AuthOM" |
 | PRD-F lát 1 Quy tắc 7 (lịch sử), 10 (lỗi) | Kế thừa | — |
 | S1 Duyệt hai người | Kế thừa (câu chữ theo lát 1 quyết định 11) | Hai trang mang nhãn "Qua duyệt hai người" |
-| S2 Một đề nghị mở | Mở rộng | Client AuthOM, Secret client AuthOM: tối đa 1 đề nghị mở **mỗi loại × mỗi connection** (quyết định 4) |
+| S2 Một đề nghị mở | Không áp | Loại dùng chung không giới hạn số đề nghị mở (quyết định 9; PRD-C quyết định 46) |
 | S4 Thẻ loại | Mở rộng | Ba dòng thẻ (Quy tắc 6) |
 | S5 Lý do | Kế thừa | — |
 | S6 Giỏ | Kế thừa | Theo lát 1 |
 | S9 Hộp chung | Kế thừa | Khối đặc thù "Ứng dụng đặt riêng", "Kết nối bị ảnh hưởng" |
-| S10 Nhật ký | Mở rộng | Sự kiện thi hành của Xoay secret theo PRD-C Quy tắc 11 |
+| S10 Nhật ký | Kế thừa | Xoay secret không có sự kiện thi hành (quyết định 9) |
 | S12 Hướng thiết kế | Kế thừa | Giữ tên biến môi trường và khoảng giá trị ở dòng phụ |
 | S3, S7, S8, S11, S13, S14 | Không áp hoặc kế thừa nguyên | — |
 | PRD-B Quy tắc 17 (UD-10) | Giữ ranh giới | Đăng ký client OIDC vẫn ở trang tenant; thẻ Application trên AuthOM chỉ xem, liên kết "Quản lý ở Đăng nhập AuthOM" mở trang của gói này |
@@ -75,7 +75,7 @@ nguyen_mau: "chưa có"
 | Consent ở đâu, theo mục đích nào | Pass | Không đổi consent. Purpose của Đăng nhập SSO thuộc lát 1 |
 | Khách rút lại thế nào | Pass | Không đổi |
 | Chuyển giữa pháp nhân | Pass | Không đổi |
-| Phụ thuộc hệ thống và khi nó lỗi | Có điều kiện | AuthOM: Xoay secret thi hành lỗi thì giữ secret cũ, Thi hành lỗi, Thử lại (Quy tắc 5). VNeID: công tắc tắt thì khách không xác thực VNeID được; Rủi ro cao kèm câu tác động. Vault: secret VNeID chỉ xem |
+| Phụ thuộc hệ thống và khi nó lỗi | Có điều kiện | AuthOM: Phê duyệt Xoay secret không ghi được thì đề nghị vẫn Chờ duyệt (Quy tắc 5, quyết định 9); cách bản gốc giữ secret cũ `[ĐỐI CHIẾU]`. VNeID: công tắc tắt thì khách không xác thực VNeID được; Rủi ro cao kèm câu tác động. Vault: secret VNeID chỉ xem |
 | Lộ tài khoản ở app khác | Pass | Không hiện dữ liệu khách |
 | KPI | Có, chưa đo được | B3 |
 
@@ -84,29 +84,34 @@ nguyen_mau: "chưa có"
 | Người vận hành | Đổi timeout khi sự cố phải chờ duyệt | Giảm timeout, giảm hạn là Rủi ro thường, Phê duyệt trên dòng | Hỏi tần suất sự cố cần đổi gấp (C3.3) |
 | Kỹ thuật | Ô gắn biến môi trường có thể cần khởi động lại | Ô nào không áp lúc chạy được thì ghi "Đổi qua đội kỹ thuật" (Quy tắc 2) | Tech lead (C3.1) |
 | Pháp lý | Tắt VNeID ảnh hưởng app bắt buộc CCCD (BRD-BR-007) | Rủi ro cao, câu tác động | — |
-| Vận hành | Secret cũ hết hiệu lực trước khi AuthOM nhận secret mới | Thi hành có trạng thái; secret cũ giữ tới khi Đã áp dụng `[ĐỐI CHIẾU]` | Tech lead (C3.2) |
+| Vận hành | Secret cũ hết hiệu lực trước khi AuthOM nhận secret mới | Giữ cách bản gốc đẩy secret khi Phê duyệt (quyết định 9); hỏi cách xử lý khi AuthOM lỗi `[ĐỐI CHIẾU]` | Tech lead (C3.2) |
 | Chi phí và thời gian | Hai trang, nhiều ô | Dùng lại khung lát 1 | Ước lượng 2 phiên gồm nguyên mẫu (em suy luận) |
 
 **Kết luận: Khả thi có điều kiện.** Điều kiện: anh xác nhận khung lát 1; C3.1, C3.2 có câu trả lời trước khi chốt brief ở công ty.
 
 ### A4. Quyết định ở Lab
 
-Kế thừa quyết định lát 1 (A4 của gói lát 1 v1.0), đặc biệt quyết định 3 (ô số qua duyệt, `[ĐỐI CHIẾU]`), 4, 5, 11, 12. Quyết định riêng của lát 2 dưới đây **chờ anh xác nhận**; người chốt ghi từng dòng.
+Kế thừa quyết định lát 1 (A4 của gói lát 1 v1.0), đặc biệt quyết định 3 (ô số qua duyệt, `[ĐỐI CHIẾU]`), 4, 5, 11, 12. > **Anh duyệt 04/12/2026** (lời anh: "Duyệt, xác nhận các quyết định", Jarvis chuyển, phiếu Jarvis 13). Cả bảng dưới đây (gồm quyết định 1) và câu chữ B11 đã duyệt; cột Người chốt giữ để biết ai đề xuất. Nhãn [ĐỐI CHIẾU] vẫn giữ.
 
 | # | Ngày | Quyết định | Người chốt | Lý do |
 |---|---|---|---|---|
 | 1 | 04/12/2026 | Một loại "Đăng nhập và phiên" và một giỏ cho cả trang Đăng nhập & phiên (bốn tab sửa được) | Vision đề xuất theo POC | Một trang một miền; A2 phương án 2 loại |
 | 2 | 04/12/2026 | Rủi ro theo hướng thay đổi: đề nghị là Cao khi có ít nhất một dòng nới lỏng (bảng Quy tắc 4); còn lại Thường | Vision đề xuất theo POC | Người duyệt chú ý đúng chỗ; giảm duyệt lướt |
-| 3 | 04/12/2026 | Xoay secret client AuthOM là đề nghị riêng, không qua giỏ, có thi hành (đẩy secret sang AuthOM), luôn Rủi ro cao | Vision đề xuất theo POC | Thao tác một bước có tác động ngoài hệ thống; cùng mẫu thi hành PRD-C Quy tắc 11 |
-| 4 | 04/12/2026 | Client AuthOM, Secret client AuthOM: tối đa 1 đề nghị mở mỗi loại × mỗi connection | Vision đề xuất theo POC | Nhiều connection không chặn nhau; hiện có 1 connection |
+| 3 | 04/12/2026 | Xoay secret client AuthOM là đề nghị riêng, không qua giỏ, ~~có thi hành (đẩy secret sang AuthOM)~~, luôn Rủi ro cao (phần thi hành bỏ 09/12, quyết định 9) | Vision đề xuất theo POC | Thao tác một bước có tác động ngoài hệ thống; cùng mẫu thi hành PRD-C Quy tắc 11 |
+| 4 | 04/12/2026 | ~~Client AuthOM, Secret client AuthOM: tối đa 1 đề nghị mở mỗi loại × mỗi connection~~ (bỏ 09/12, quyết định 9) | Vision đề xuất theo POC | Nhiều connection không chặn nhau; hiện có 1 connection |
 | 5 | 04/12/2026 | "OneID trên AuthOM" (khai application cho từng app) giữ hiện trạng ở lát này, chờ đối chiếu theo tenant hay dùng chung | Vision đề xuất theo POC | PRD-C Quy tắc 1 để `[ĐỐI CHIẾU]`; Lab không thấy luồng khai |
 | 6 | 04/12/2026 | Ô chỉ xem (URL callback VNeID, secret VNeID ở Vault) và ô không áp lúc chạy được ghi "Đổi qua đội kỹ thuật" ngay dưới ô | Vision đề xuất theo POC | Nhãn trang không đủ cho trang có ô hỗn hợp |
-| 7 | 04/12/2026 | "Thử lại thi hành" Xoay secret: mọi người có vai trò Cấu hình hệ thống bấm được, kể cả người gửi (giới hạn 3 lần lấy từ PRD-C Quy tắc 11, không thuộc quyết định này) | Jarvis quyết theo POC, chọn (a) (phiếu Jarvis 10, lỗi C2) | Thử lại không đổi nội dung đã duyệt; tránh kẹt khi người duyệt vắng; cùng mẫu theo vai trò của PRD-C Quy tắc 11 |
-| 8 | 04/12/2026 | Đề nghị Xoay secret Thi hành lỗi có lối ra: gửi đề nghị xoay mới cho cùng connection, đề nghị cũ chuyển "Đã thay thế" | Vision đề xuất theo POC | Cùng mẫu PRD-C quyết định 20; không để đề nghị nằm mãi ở Thi hành lỗi |
+| 7 | 04/12/2026 | ~~"Thử lại thi hành" Xoay secret: mọi người có vai trò Cấu hình hệ thống bấm được, kể cả người gửi (giới hạn 3 lần lấy từ PRD-C Quy tắc 11, không thuộc quyết định này)~~ (bỏ 09/12, quyết định 9) | Jarvis quyết theo POC, chọn (a) (phiếu Jarvis 10, lỗi C2) | Thử lại không đổi nội dung đã duyệt; tránh kẹt khi người duyệt vắng; cùng mẫu theo vai trò của PRD-C Quy tắc 11 |
+| 8 | 04/12/2026 | ~~Đề nghị Xoay secret Thi hành lỗi có lối ra: gửi đề nghị xoay mới cho cùng connection, đề nghị cũ chuyển "Đã thay thế"~~ (bỏ 09/12, quyết định 9) | Vision đề xuất theo POC | Cùng mẫu PRD-C quyết định 20; không để đề nghị nằm mãi ở Thi hành lỗi |
+| 9 | 09/12/2026 | **Xoay secret không có bước thi hành; bỏ luật 1 đề nghị mở cho Client AuthOM, Secret client AuthOM.** Phê duyệt là áp ngay như bản gốc: hệ thống cấp secret mới, dòng connection hiện mã rút gọn mới. Không có Đang thi hành, Thi hành lỗi, Đã thay thế, Thử lại thi hành. Nút "Xoay secret" và nút Gửi không bị chặn vì connection đang có đề nghị mở. Luật nới lỏng là Rủi ro cao, hộp xác nhận, giỏ giữ | Lời anh 09/12/2026 22:31 (phiếu Jarvis 29, bảng 3 feedback v13): "Chốt toàn bộ theo đề xuất"; nguyên tắc phase 1 chỉ cải thiện UI/UX. Bản gốc không có bước thi hành cho loại này (quét QC 3.3) và không có luật 1 đề nghị mở. PRD-C quyết định 43, 46 | Thay quyết định 3 (phần thi hành), 4, 7, 8 |
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-Chưa có nguyên mẫu.
+**MVP v17** (`2026-12-09_admin-portal-gop-day-du_mvp_v17.html`, nghiệm thu Đạt 09/12/2026, **chờ anh final check**; biên bản `04-ui-ux/2026-12-09_admin-portal-gop-day-du_mvp_v17_nghiem-thu.md`). Theo quyết định 9, trang Đăng nhập AuthOM, tab Connection OIDC:
+- Nút "Xoay secret" mở hộp có tên connection, mã rút gọn "…a91f", ngày cấp, ô Lý do. Gửi hai đề nghị liền nhau cho cùng connection được; nút không bị chặn.
+- Hàng chờ có hai dòng Loại "Cấu hình", cột Thay đổi "Xoay secret", Rủi ro cao. Đầu hộp "Cấu hình · Secret client AuthOM"; chân hộp chỉ Từ chối · Phê duyệt.
+- Phê duyệt qua hộp xác nhận (câu tác động B11.8) là áp ngay: câu "Đã phê duyệt. Thay đổi đã có hiệu lực."; dòng connection đổi sang mã rút gọn mới và ngày cấp mới. Không có trạng thái hay chữ thi hành.
+- Phê duyệt không ghi được (giả lập mất mạng): đề nghị vẫn Chờ duyệt, câu PRD-C B11.30 (theo Dum-E).
 
 ## B. Nháp gần solution brief (khung v0.2)
 
@@ -123,7 +128,7 @@ Trang Đăng nhập & phiên và Đăng nhập AuthOM giữ các giá trị ản
 | Chỉ số | Loại | Cách tính | Nguồn | Baseline | Target | Mốc | Người đo | Đã đo được chưa |
 |---|---|---|---|---|---|---|---|---|
 | Thay đổi đã áp có người duyệt khác người gửi | Chính | Số thay đổi đã áp ở hai trang có đề nghị Đã duyệt, người duyệt khác người gửi ÷ tổng số thay đổi đã áp ở hai trang | Nhật ký hệ thống | `[CHƯA CÓ]` (ô số chưa rõ đường) | 100% | 4 tuần sau ra mắt | PO OneID | Chưa |
-| Xoay secret thành công lần đầu | Guardrail | Đề nghị Xoay secret Đã áp dụng không qua Thi hành lỗi ÷ đề nghị Xoay secret Đã duyệt | Hàng chờ | `[CHƯA CÓ]` | ≥ 95% `[GIẢ ĐỊNH]` | 3 tháng | PO OneID | Chưa |
+| Xoay secret không áp được | Guardrail | Số lần Phê duyệt đề nghị Xoay secret không ghi được vì AuthOM lỗi ÷ số lần Phê duyệt đề nghị Xoay secret | Nhật ký hệ thống | `[CHƯA CÓ]` | ≤ 5% `[GIẢ ĐỊNH]` | 3 tháng | PO OneID | Chưa |
 | SSO p95 | Guardrail | Theo cây KPI OneID (SSO ≤ 3 giây p95) | Giám sát hệ thống | `[CHƯA CÓ]` | Không tăng sau thay đổi timeout | Mỗi thay đổi | Tech lead | Chưa |
 
 Số nền chưa có: B15 dòng 3.
@@ -142,18 +147,11 @@ flowchart TD
   G --> I[Áp dụng]
   H --> I
   J[Đăng nhập AuthOM: Xoay secret] --> K[Đề nghị Secret client AuthOM<br/>Rủi ro cao]
-  K --> L[Phê duyệt] --> M[Đang thi hành: đẩy secret sang AuthOM]
-  M -->|Thành công| N[Đã áp dụng: mã rút gọn mới]
-  M -->|AuthOM từ chối| O[Thi hành lỗi: secret cũ còn dùng<br/>Thử lại tối đa 3]
-  M -->|Hết thời gian chờ| O2[Thi hành lỗi: chưa biết kết quả<br/>Thử lại gửi lại cùng secret]
-  O --> M
-  O2 --> M
-  O2 -->|Phản hồi muộn thành công| N
-  O --> P[Đề nghị xoay mới → Đã thay thế]
-  O2 --> P
+  K --> L[Phê duyệt qua hộp xác nhận] --> N[Áp ngay: secret mới,<br/>dòng connection hiện mã rút gọn mới]
+  L -->|AuthOM không nhận| Q[Quyết định không ghi được:<br/>vẫn Chờ duyệt, PRD-C B11.30]
 ```
 
-**Vòng đời:** theo lát 1 B4 (gồm Bị trả lại hết hạn 7 ngày). Secret client AuthOM thêm trạng thái thi hành theo PRD-C Quy tắc 2, 11: Đang thi hành · Đã áp dụng · Thi hành lỗi · Đã thay thế. Chuyển: Đã duyệt → Đang thi hành; Đang thi hành → Đã áp dụng | Thi hành lỗi; Thi hành lỗi → Đang thi hành (Thử lại, tối đa 3) | Đã áp dụng (phản hồi muộn) | Đã thay thế (đề nghị xoay mới). Chuyển bị cấm: Thi hành lỗi không quay lại Chờ duyệt; Đã áp dụng, Đã thay thế là trạng thái cuối. Không có Trả lại.
+**Vòng đời:** theo lát 1 B4 (Bị trả lại không hết hạn, lát 1 quyết định 14). Secret client AuthOM không có trạng thái thi hành (quyết định 9).
 
 ### B5. Product Scope
 
@@ -164,7 +162,7 @@ flowchart TD
 | 3 | Rủi ro theo hướng thay đổi, câu tác động | Must | 4 | B10.3 |
 | 4 | Khối "Ứng dụng đặt riêng" | Must | 4 | B10.3 |
 | 5 | Đăng nhập AuthOM: sửa thông tin chung connection qua giỏ | Must | 5 | B10.4 |
-| 6 | Xoay secret: đề nghị riêng, thi hành, thử lại | Must | 5 | B10.5 |
+| 6 | Xoay secret: đề nghị riêng, Phê duyệt là áp ngay | Must | 5 | B10.5 |
 | 7 | Thẻ loại | Must | 6 | B10.3, B10.4, B10.5 |
 | 8 | Lịch sử một mẫu ở hai trang | Must | 7 | B10.6 |
 | 9 | Chuyển đổi lúc ra mắt | Must | 8 | B10.7 |
@@ -239,21 +237,16 @@ flowchart TD
 **Quy tắc 5 — Đăng nhập AuthOM**
 - Tab: Tổng quan (chỉ xem) · Connection OIDC · Lịch sử.
 - Connection OIDC, mỗi connection một dòng: Client OneID cấp cho AuthOM · Secret (mã rút gọn, ngày cấp) · Ứng dụng · Trạng thái · Mở.
-- **Thông tin chung connection:** "Mở" → "Sửa" mở hộp sửa, giá trị vào giỏ "Client AuthOM" của connection đó (quyết định 4); theo lát 1 Quy tắc 2–4. Rủi ro thường. Trường cụ thể của thông tin chung `[ĐỐI CHIẾU]` (C1.3); nguyên mẫu dựng hai trường giả: "Tên hiển thị" (bắt buộc, ≤ 100 ký tự) và "Ghi chú vận hành" (không bắt buộc, ≤ 500 ký tự) `[GIẢ ĐỊNH]`. Sai thì không vào giỏ, câu B11.12. Đích "Mở lại để sửa" ở Quy tắc 6.
+- **Thông tin chung connection:** "Mở" → "Sửa" mở hộp sửa, giá trị vào giỏ "Client AuthOM" của connection đó; theo lát 1 Quy tắc 2–4. Rủi ro thường. Trường cụ thể của thông tin chung `[ĐỐI CHIẾU]` (C1.3); nguyên mẫu dựng hai trường giả: "Tên hiển thị" (bắt buộc, ≤ 100 ký tự) và "Ghi chú vận hành" (không bắt buộc, ≤ 500 ký tự) `[GIẢ ĐỊNH]`. Sai thì không vào giỏ, câu B11.12. Đích "Mở lại để sửa" ở Quy tắc 6.
 - **Em suy luận** cách nối ba kiểu thay đổi trong lịch sử với ba loại ở hàng chờ: "Thông tin chung của connection" → Client AuthOM; "Cấp / xoay secret client AuthOM" → Secret client AuthOM; "Client AuthOM (OIDC connection)" là tạo connection mới, ngoài phạm vi (B5); loại "OneID trên AuthOM" là khai application cho từng app (quyết định 5). Nguồn không nối các kiểu này; `[ĐỐI CHIẾU]` C1.2.
-- **Xoay secret** (quyết định 3):
+- **Xoay secret** (quyết định 3, 9):
   - Nút "Xoay secret" trên dòng connection mở hộp: tên connection, mã rút gọn secret hiện tại, ngày cấp, ô Lý do bắt buộc ≤ 300, nút "Gửi đề nghị".
-  - Gửi tạo đề nghị "Secret client AuthOM", Rủi ro cao; không qua giỏ.
-  - Connection có đề nghị Xoay secret **chưa xong** (Chờ duyệt, Đang thi hành): nút "Xoay secret" tắt, tooltip B11.7. Chặn cả Đang thi hành để không có hai lượt đẩy secret chồng nhau.
-  - Connection có đề nghị Xoay secret **Thi hành lỗi**: nút "Xoay secret" bật; hộp ghi thêm câu B11.13. Gửi đề nghị mới thì đề nghị cũ chuyển "Đã thay thế", hết nút Thử lại; lịch sử đề nghị cũ thêm sự kiện "Thay thế" (quyết định 8). Đề nghị mới bị Từ chối hoặc Rút thì đề nghị cũ vẫn Đã thay thế.
-  - Phê duyệt (qua hộp xác nhận, câu tác động B11.8): Đang thi hành. Hệ thống cấp secret mới và đẩy sang AuthOM.
-  - Thành công: Đã áp dụng; dòng connection hiện mã rút gọn và ngày cấp mới. Secret đầy đủ **không hiện** ở bất kỳ đâu trên portal.
-  - **AuthOM trả lỗi rõ** (từ chối secret mới): Thi hành lỗi; secret cũ còn hiệu lực `[ĐỐI CHIẾU]`; câu PRD-C B11.15 với lý do B11.9.
-  - **Hết thời gian chờ, chưa biết kết quả** (quá 2 phút không phản hồi, B9): Thi hành lỗi với lý do B11.14; **không** khẳng định secret cũ còn dùng được.
-  - Phản hồi thành công tới muộn (sau khi đã Thi hành lỗi do hết thời gian chờ): đề nghị chuyển Đã áp dụng; lịch sử ghi "Đã áp dụng" kèm thời điểm phản hồi; nút Thử lại biến mất. Phản hồi tới muộn cho đề nghị đã Đã thay thế: bỏ qua, ghi vào nhật ký hệ thống `[ĐỐI CHIẾU]`.
-  - "Thử lại thi hành" (quyết định 7): mọi người có vai trò Cấu hình hệ thống bấm được, kể cả người gửi, không cần là người duyệt. Thử lại **gửi lại cùng secret mới** đã cấp ở lần đầu, không cấp secret khác; yêu cầu AuthOM nhận lại cùng secret an toàn (không lỗi khi đã nhận) `[ĐỐI CHIẾU]` C3.2. Tối đa 3 lần (PRD-C Quy tắc 11); lần thứ 3 không thành thì nút Thử lại tắt, câu B11.15; lối ra là gửi đề nghị xoay mới (quyết định 8). Thử lại chỉ nhận khi đang Thi hành lỗi; bấm trùng thì PRD-C B11.13.
+  - Gửi tạo đề nghị "Secret client AuthOM", Rủi ro cao; không qua giỏ. Nút "Xoay secret" không bị chặn khi connection đã có đề nghị xoay đang chờ (quyết định 9).
+  - Phê duyệt (qua hộp xác nhận, câu tác động B11.8) là **áp ngay**, như bản gốc: hệ thống cấp secret mới; đề nghị Đã duyệt; câu PRD-C B11.9 dòng đầu; dòng connection hiện mã rút gọn và ngày cấp mới. Secret đầy đủ **không hiện** ở bất kỳ đâu trên portal.
+  - Cách bản gốc đẩy secret sang AuthOM và giữ secret cũ: giữ hiện trạng `[ĐỐI CHIẾU]` (C3.2). Nếu Phê duyệt không ghi được (mất kết nối, AuthOM không nhận) thì đề nghị vẫn Chờ duyệt, câu PRD-C B11.30 (PRD-C Quy tắc 9b).
+  - Hai đề nghị xoay cùng chờ cho một connection: duyệt đề nghị nào thì secret đổi theo đề nghị đó; duyệt đề nghị còn lại thì secret đổi thêm lần nữa. Hộp của mỗi đề nghị ghi mã rút gọn lúc gửi.
   - Gửi đề nghị không ghi được, hết phiên: như lát 1 Quy tắc 4, 10.
-- Nguồn gốc: quyết định 3, 4, 7, 8; quét QC mục 3.3; PRD-C Quy tắc 11, quyết định 20. Kịch bản: B10.4, B10.5.
+- Nguồn gốc: quyết định 3, 9; quét QC mục 3.3; PRD-C quyết định 43. Kịch bản: B10.4, B10.5.
 
 **Quy tắc 6 — Thẻ loại** (thêm ba dòng vào bảng thẻ PRD-C Quy tắc 1, nhóm Cấu hình dùng chung)
 
@@ -263,27 +256,26 @@ flowchart TD
 | Gửi · Duyệt | Cấu hình hệ thống · Cấu hình hệ thống, khác người gửi `[ĐỐI CHIẾU]` | Như bên trái | Như bên trái |
 | Thao tác người duyệt | Phê duyệt · Trả lại · Từ chối | Như bên trái | Phê duyệt · Từ chối (không Trả lại: không có gì để sửa) |
 | Thao tác người gửi | Rút; Mở lại để sửa (lát 1 Quy tắc 3) | Như bên trái | Rút (khi Chờ duyệt) |
-| Thử lại thi hành | — | — | Mọi Cấu hình hệ thống, tối đa 3 lần (quyết định 7) |
 | Rủi ro | Cao khi có dòng nới lỏng; còn lại Thường | Thường | **Cao** |
-| Hạn | 7 ngày `[ĐỐI CHIẾU]`; Bị trả lại 7 ngày | Như bên trái | 7 ngày `[ĐỐI CHIẾU]` |
-| 1 đề nghị mở | Có, toàn hệ thống | Có, mỗi connection | Có, mỗi connection; tính cả Đang thi hành; Thi hành lỗi không chặn mà bị thay thế (Quy tắc 5) |
-| Thi hành | Không | Không | **Có** (đẩy secret sang AuthOM) |
+| Hạn | 7 ngày `[ĐỐI CHIẾU]` | Như bên trái | 7 ngày `[ĐỐI CHIẾU]` |
+| 1 đề nghị mở | Không (quyết định 9) | Không | Không |
+| Thi hành | Không | Không | Không (quyết định 9) |
 | Khối đặc thù | "Ứng dụng đặt riêng"; nhãn "Nới lỏng an toàn" | "Ứng dụng dùng connection" | "Ứng dụng dùng connection" |
 | Ai xem | Mọi vai trò mở được hàng chờ | Như bên trái | Như bên trái |
 
 - Đích của "Mở lại để sửa" (lát 1 Quy tắc 3): Đăng nhập và phiên → giỏ Đăng nhập và phiên của người gửi, mở trang Đăng nhập & phiên ở tab chứa dòng đầu tiên của bảng thay đổi; Client AuthOM → giỏ Client AuthOM của connection đó, mở Đăng nhập AuthOM tab Connection OIDC. Giỏ đã có dòng thì hộp gộp PRD-B B11.32.
 - Ánh xạ với loại hiện có (đề xuất, `[ĐỐI CHIẾU]` C1.2): Client AuthOM, Secret client AuthOM giữ tên loại hiện có. "Đăng nhập và phiên" có thể là loại hiện có "Cấu hình kết nối dịch vụ" hoặc "Thông số hệ thống".
-- Nguồn gốc: quyết định 1–4; PRD-C Quy tắc 1, 2, 11. Kịch bản: B10.3–B10.5.
+- Nguồn gốc: quyết định 1–4, 9; PRD-C Quy tắc 1, 2. Kịch bản: B10.3–B10.5.
 
 **Quy tắc 7 — Lịch sử**
-- Theo lát 1 Quy tắc 7. Cột Người duyệt ghi tên. Với Secret client AuthOM, cột Trạng thái hiện thêm huy hiệu thi hành (Đang thi hành, Đã áp dụng, Thi hành lỗi, Đã thay thế).
+- Theo lát 1 Quy tắc 7. Cột Người duyệt ghi tên. Secret client AuthOM không có huy hiệu thi hành (quyết định 9).
 - Lô cũ (bảng 7 cột hiện có) hiện thành dòng bảng mới `[ĐỐI CHIẾU]` dữ liệu đủ cột (C1.5). Lịch sử cũ của Đăng nhập & phiên có cả thay đổi theo app ("Cho phép đăng nhập qua OneID") `[ĐỐI CHIẾU]` vì sao nằm ở đây (C1.6).
 - Nguồn gốc: quét QC mục 3.3, 3.4. Kịch bản: B10.6.
 
 **Quy tắc 8 — Chuyển đổi lúc ra mắt**
-- Đề nghị đang mở từ trước (Chờ duyệt, Bị trả lại) của các loại cũ ứng với ba loại mới (ánh xạ C1.2): giữ nguyên, tính là đề nghị mở của loại mới. Có hơn một đề nghị mở cho cùng loại (cùng connection với hai loại AuthOM): tất cả giữ nguyên tới khi đóng; loại bị chặn gửi tới khi không còn đề nghị mở nào (như lát 1 Quy tắc 9).
+- Đề nghị đang mở từ trước (Chờ duyệt, Bị trả lại) của các loại cũ ứng với ba loại mới (ánh xạ C1.2): giữ nguyên tới khi đóng (như lát 1 Quy tắc 9).
 - Thay đổi dở theo cách gửi cũ (nếu bản hiện tại có gom chưa gửi) chuyển thành dòng trong giỏ của người đã thêm; lần đầu mở trang thấy lát 1 B11.20 `[ĐỐI CHIẾU]` bản hiện tại có gom không (C1.11).
-- Đề nghị xoay secret đang Đang thi hành hoặc Thi hành lỗi lúc ra mắt: giữ trạng thái, có Thử lại theo Quy tắc 5.
+- Đề nghị xoay secret đang dở lúc ra mắt: theo cách bản gốc `[ĐỐI CHIẾU]` (C1 dòng 11).
 - Nguồn gốc: cùng mẫu lát 1 Quy tắc 9. Kịch bản: B10.7.
 
 **B6.4 Quyền theo vai trò × hành động** (`[ĐỐI CHIẾU]`, C1.7)
@@ -293,18 +285,17 @@ flowchart TD
 | Mọi vai trò | Xem hai trang, Lịch sử, mở hộp đề nghị | Không | Vision đề xuất, `[ĐỐI CHIẾU]` |
 | Cấu hình hệ thống | Thêm vào giỏ, gửi; Xoay secret; Rút | Người duyệt khác người gửi | Lát 1 quyết định 5; BR-014 (theo ảnh chụp 14/11) |
 | Cấu hình hệ thống, không phải người gửi | Phê duyệt, Trả lại, Từ chối | — | Lát 1 quyết định 5 |
-| Cấu hình hệ thống (mọi người, kể cả người gửi) | Thử lại thi hành Xoay secret; gửi đề nghị xoay mới thay đề nghị Thi hành lỗi | — | Quyết định 7 (Jarvis quyết theo POC), 8; khác bảng quyền PRD-C (Cấu hình hệ thống "Không" Thử lại, vì PRD-C chỉ xét đề nghị của ca) |
 | Vai trò khác | Không thấy nút sửa, Xoay secret | — | Vision đề xuất, `[ĐỐI CHIẾU]` |
 
 ### B7. Phụ thuộc giữa Epic
 
-`[ĐỐI CHIẾU]` Epic chứa hai trang. Phụ thuộc gói lát 1 (khung), PRD-C (thẻ, thi hành), PRD-B Quy tắc 17 và UD-09 (ranh giới). Ảnh hưởng chéo: PRD-C Quy tắc 1 thêm ba dòng thẻ; PRD-C Quy tắc 11 và bảng quyền vai trò × hành động (dòng Thử lại thi hành) áp cho loại dùng chung có thi hành, với Cấu hình hệ thống được Thử lại (C1.8).
+`[ĐỐI CHIẾU]` Epic chứa hai trang. Phụ thuộc gói lát 1 (khung), PRD-C (thẻ), PRD-B Quy tắc 17 và UD-09 (ranh giới). Ảnh hưởng chéo: PRD-C Quy tắc 1 thêm ba dòng thẻ, không có thi hành, không có luật 1 đề nghị mở (quyết định 9; C1.8).
 
 ### B8. Dependencies & Integrations
 
 | Hệ thống | Dùng để | Khi lỗi |
 |---|---|---|
-| AuthOM | Nhận secret mới khi Xoay secret | Từ chối rõ: Thi hành lỗi, secret cũ còn dùng (B11.9). Hết thời gian chờ: Thi hành lỗi, chưa biết kết quả (B11.14), phản hồi muộn thành công thì Đã áp dụng. Thử lại tối đa 3 lần; lối ra Đã thay thế (Quy tắc 5) |
+| AuthOM | Nhận secret mới khi Phê duyệt Xoay secret | Giữ hiện trạng `[ĐỐI CHIẾU]` (C3.2). Phê duyệt không ghi được thì đề nghị vẫn Chờ duyệt, PRD-C B11.30 |
 | VNeID | Bị ảnh hưởng khi tắt công tắc | Không gọi lúc duyệt; câu tác động B11.6 |
 | Vault | Giữ secret VNeID | Chỉ xem trên portal |
 | OneID Core | Lưu giá trị, giỏ, đề nghị | Như lát 1 Quy tắc 10 |
@@ -313,7 +304,7 @@ flowchart TD
 ### B9. Non-Functional Requirements
 
 - NFR đã duyệt `[ĐỐI CHIẾU]`. KPI SSO ≤ 3 giây p95 (cây KPI OneID).
-- Đề xuất: giá trị đã duyệt có hiệu lực trong 1 phút `[GIẢ ĐỊNH]`; thi hành Xoay secret có kết quả trong 2 phút, quá thì Thi hành lỗi `[GIẢ ĐỊNH]`; secret đầy đủ không hiện, không ghi vào nhật ký (100%).
+- Đề xuất: giá trị đã duyệt có hiệu lực trong 1 phút `[GIẢ ĐỊNH]`; secret đầy đủ không hiện, không ghi vào nhật ký (100%).
 
 ### B10. Kịch bản nghiệm thu nghiệp vụ
 
@@ -374,21 +365,13 @@ flowchart TD
 | # | Nhãn | Bối cảnh | Hành động | Kết quả |
 |---|---|---|---|---|
 | 10.5.1 | Happy | Dòng Kết nối AuthOM chính | Anh Nam bấm "Xoay secret" | Hộp: tên connection, "…a91f", 01/10/2026, ô Lý do, "Gửi đề nghị" |
-| 10.5.2 | Happy | Hộp 10.5.1, lý do "Xoay định kỳ" | Anh Nam bấm Gửi đề nghị | Đề nghị Secret client AuthOM, Rủi ro cao; nút Xoay secret tắt, tooltip B11.7 |
+| 10.5.2 | Happy | Hộp 10.5.1, lý do "Xoay định kỳ" | Anh Nam bấm Gửi đề nghị | Đề nghị Secret client AuthOM, Rủi ro cao, Chờ duyệt; nút Xoay secret vẫn bật |
 | 10.5.3 | Error | Hộp 10.5.1, lý do trống | Anh Nam xem nút Gửi đề nghị | Nút tắt |
 | 10.5.4 | Happy | Đề nghị 10.5.2 | Chị Lan bấm Phê duyệt | Hộp xác nhận, câu tác động B11.8 |
-| 10.5.5 | Happy | Hộp xác nhận 10.5.4 | Chị Lan bấm Phê duyệt | Đang thi hành; PRD-C B11.9 (bản có thi hành) |
-| 10.5.6 | Happy | Đang thi hành, AuthOM nhận secret | Hệ thống báo thi hành xong | Đã áp dụng; dòng connection hiện mã rút gọn mới, ngày cấp hôm nay; không hiện secret đầy đủ |
-| 10.5.7 | Error | Đang thi hành, AuthOM không phản hồi | Quá 2 phút | Thi hành lỗi; PRD-C B11.15 với lý do B11.14; dòng connection vẫn ghi "…a91f" |
-| 10.5.7b | Error | Đang thi hành | AuthOM trả lỗi từ chối secret | Thi hành lỗi; PRD-C B11.15 với lý do B11.9; secret vẫn "…a91f" |
-| 10.5.7c | Edge | Thi hành lỗi do hết thời gian chờ (10.5.7) | AuthOM phản hồi thành công muộn | Đã áp dụng; dòng connection hiện mã rút gọn mới; nút Thử lại biến mất |
-| 10.5.8 | Happy | Đề nghị Thi hành lỗi (10.5.7) | Anh Nam (người gửi) bấm "Thử lại thi hành" | Đang thi hành; lịch sử "Thử lại thi hành · Nam"; gửi lại cùng secret mới |
-| 10.5.8b | Alt | Đề nghị Thi hành lỗi; chị Lan, anh Nam vắng | Anh Hùng bấm "Thử lại thi hành" | Đang thi hành |
-| 10.5.10 | Error | Thử lại lần 1 | AuthOM vẫn không phản hồi quá 2 phút | Thi hành lỗi; lý do B11.14; còn 2 lượt |
-| 10.5.11 | Happy | Đề nghị Thi hành lỗi; hộp Xoay secret mới đã có lý do | Anh Hùng bấm Gửi đề nghị | Đề nghị mới Chờ duyệt; đề nghị cũ "Đã thay thế", hết nút Thử lại; hộp trước khi gửi có câu B11.13 |
-| 10.5.12 | Error | Đề nghị đã Thử lại 3 lần, lần 3 Thi hành lỗi | Chị Lan mở hộp | Nút Thử lại tắt; câu B11.15 |
-| 10.5.13 | Error | Đề nghị Xoay secret Đang thi hành | Anh Hùng xem nút "Xoay secret" trên dòng connection | Nút tắt; tooltip B11.7 |
-| 10.5.14 | Happy | Đề nghị Xoay secret Chờ duyệt | Chị Lan bấm Từ chối, lý do 15 ký tự | Bị từ chối; secret không đổi; nút Xoay secret bật lại |
+| 10.5.5 | Happy | Hộp xác nhận 10.5.4 | Chị Lan bấm Phê duyệt | Đã duyệt, câu PRD-C B11.9 "Đã phê duyệt. Thay đổi đã có hiệu lực."; không có huy hiệu thi hành; dòng connection hiện mã rút gọn mới, ngày cấp hôm nay; không hiện secret đầy đủ |
+| 10.5.6 | Error | Hộp xác nhận 10.5.4; AuthOM không nhận hoặc mất kết nối | Chị Lan bấm Phê duyệt | Đề nghị vẫn Chờ duyệt; câu PRD-C B11.30; dòng connection vẫn "…a91f" |
+| 10.5.7 | Alt | Đề nghị 10.5.2 Chờ duyệt | Anh Hùng bấm "Xoay secret" cùng connection, gửi lý do "Nghi lộ secret" | Gửi được; hàng chờ có hai đề nghị Secret client AuthOM Chờ duyệt (quyết định 9) |
+| 10.5.14 | Happy | Đề nghị Xoay secret Chờ duyệt | Chị Lan bấm Từ chối, lý do 15 ký tự | Bị từ chối; secret không đổi |
 | 10.5.9 | Error | Đề nghị Secret client AuthOM Chờ duyệt | Chị Lan xem chân hộp | Chỉ "Từ chối", "Phê duyệt"; không có Trả lại |
 
 **10.6 Lịch sử**
@@ -403,8 +386,7 @@ flowchart TD
 
 | # | Nhãn | Bối cảnh | Hành động | Kết quả |
 |---|---|---|---|---|
-| 10.7.1 | Edge | Trước ra mắt có hai đề nghị loại cũ ứng với Đăng nhập và phiên đang Chờ duyệt; giỏ Đăng nhập và phiên của anh Nam có 1 dòng | Sau ra mắt, anh Nam xem hàng giỏ | Gửi tắt; lát 1 B11.3; khối Đề nghị đang mở hiện cả hai đề nghị |
-| 10.7.2 | Edge | Trước ra mắt có đề nghị xoay secret Thi hành lỗi | Sau ra mắt, chị Lan mở hộp | Vẫn Thi hành lỗi; nút "Thử lại thi hành" bật |
+| 10.7.1 | Edge | Trước ra mắt có hai đề nghị loại cũ ứng với Đăng nhập và phiên đang Chờ duyệt; giỏ Đăng nhập và phiên của anh Nam có 1 dòng | Sau ra mắt, anh Nam bấm Gửi ở hàng giỏ | Gửi được; khối Đề nghị đang mở hiện ba đề nghị |
 
 ### B11. Câu chữ hiển thị (nháp, Vision đặt; chờ anh xác nhận)
 
@@ -416,16 +398,16 @@ flowchart TD
 | 11.4 | Câu tác động, nới lỏng | "Đề nghị này nới lỏng an toàn đăng nhập cho mọi app không đặt riêng: <danh sách dòng nới lỏng>." | 10.3.2 |
 | 11.5 | Ứng dụng đặt riêng | "Các app dưới đây đặt giá trị riêng và không bị đổi." | 10.3.1 |
 | 11.6 | Tắt VNeID | "Khi tắt, khách không xác thực VNeID được ở mọi app; app bắt buộc CCCD sẽ không nâng được mức đảm bảo." | 10.3.5 |
-| 11.7 | Xoay secret đang chờ | "Connection này đang có một đề nghị xoay secret chờ xử lý." | 10.5.2 |
+| ~~11.7~~ | Xoay secret đang chờ | "Connection này đang có một đề nghị xoay secret chờ xử lý." | 10.5.2 (bỏ 09/12, quyết định 9) |
 | 11.8 | Câu tác động Xoay secret | "Secret mới sẽ được cấp và gửi sang AuthOM. Đăng nhập qua <tên connection> có thể gián đoạn nếu AuthOM chưa nhận secret mới." | 10.5.4 |
-| 11.9 | Lý do thi hành lỗi, AuthOM từ chối | "AuthOM từ chối secret mới. Secret cũ vẫn dùng được." | 10.5.7b |
+| ~~11.9~~ | Lý do thi hành lỗi, AuthOM từ chối | "AuthOM từ chối secret mới. Secret cũ vẫn dùng được." | 10.5.7b (bỏ 09/12, quyết định 9) |
 | 11.10 | Nhãn | "Nới lỏng an toàn" · "Ứng dụng đặt riêng" · "Ứng dụng dùng connection" · "Xoay secret" | 10.3.1, 10.5.1 |
 | 11.12 | Thông tin chung sai | "Tên hiển thị bắt buộc, tối đa 100 ký tự." · "Ghi chú vận hành tối đa 500 ký tự." | 10.4.4 |
-| 11.13 | Hộp Xoay secret khi đề nghị trước Thi hành lỗi | "Đề nghị xoay secret trước đang lỗi thi hành. Gửi đề nghị này thì đề nghị trước sẽ chuyển Đã thay thế." | 10.5.11 |
-| 11.14 | Lý do thi hành lỗi, hết thời gian chờ | "AuthOM chưa phản hồi nên chưa biết đã nhận secret mới chưa. Thử lại để gửi lại cùng secret, hoặc báo đội kỹ thuật kiểm tra." | 10.5.7 |
-| 11.15 | Hết lượt Thử lại | "Đã thử lại 3 lần nhưng chưa thi hành được. Báo đội kỹ thuật, hoặc gửi đề nghị xoay secret mới." | 10.5.12 |
+| ~~11.13~~ | Hộp Xoay secret khi đề nghị trước Thi hành lỗi | "Đề nghị xoay secret trước đang lỗi thi hành. Gửi đề nghị này thì đề nghị trước sẽ chuyển Đã thay thế." | 10.5.11 (bỏ 09/12, quyết định 9) |
+| ~~11.14~~ | Lý do thi hành lỗi, hết thời gian chờ | "AuthOM chưa phản hồi nên chưa biết đã nhận secret mới chưa. Thử lại để gửi lại cùng secret, hoặc báo đội kỹ thuật kiểm tra." | 10.5.7 (bỏ 09/12, quyết định 9) |
+| ~~11.15~~ | Hết lượt Thử lại | "Đã thử lại 3 lần nhưng chưa thi hành được. Báo đội kỹ thuật, hoặc gửi đề nghị xoay secret mới." | 10.5.12 (bỏ 09/12, quyết định 9) |
 
-Câu kế thừa: lát 1 B11.1–B11.4, B11.11, B11.15; PRD-B B11.7, B11.30, B11.31; PRD-C B11.5, B11.7, B11.9, B11.13, B11.15, B11.30.
+Câu kế thừa: lát 1 B11.1–B11.4, B11.11, B11.15; PRD-B B11.7, B11.30, B11.31; PRD-C B11.5, B11.7, B11.9, B11.13, B11.30.
 
 ### B12. Từ dùng trong tài liệu
 
@@ -482,7 +464,7 @@ Như lát 1; PERSONA `[ĐỐI CHIẾU]`. Dữ liệu ở B10.
 | 5 | Lô lịch sử cũ đủ cột cho bảng mới | 28/11 | Repo | Quy tắc 7 |
 | 6 | Vì sao lịch sử Đăng nhập & phiên có "Cho phép đăng nhập qua OneID" (theo app); "Tin cậy khóa app chia sẻ khi thiết lập OneID" là ô dùng chung ở tab nào, hướng nào là nới lỏng | 28/11 | Repo, QC | Quy tắc 3, 4, 7; ranh giới với PRD-B UD-09 |
 | 7 | Vai trò gửi, duyệt, xem hai trang | 27/11 | Repo | B6.4 |
-| 8 | Ảnh hưởng chéo: PRD-C Quy tắc 1 thêm ba dòng; Quy tắc 11 và bảng quyền (Cấu hình hệ thống Thử lại thi hành, Đã thay thế cho đề nghị xoay) cho loại dùng chung có thi hành | 04/12 (Lab) | Gói PRD-C | Quy tắc 5, 6, B6.4 |
+| 8 | Ảnh hưởng chéo: PRD-C Quy tắc 1 thêm ba dòng (từ 09/12 không có thi hành, không có luật 1 đề nghị mở; PRD-C quyết định 43, 46) | 09/12 (Lab) | Gói PRD-C | Quy tắc 5, 6 |
 | 9 | Khoảng của giới hạn "mỗi khách tại một ứng dụng"; kiểu ô "Trang VNeID dự phòng trên web"; "Số lần làm mới token" (UD-09) có phải ô "mỗi khách tại một ứng dụng" | 28/11 | QC | Quy tắc 3, 4 |
 | 10 | Tab Tổng quan AuthOM chỉ xem; khai application cho app nằm ở đâu | 28/11 | QC, repo | Quy tắc 1, quyết định 5 |
 | 11 | Bản hiện tại của hai trang có gom thay đổi chưa gửi không; đề nghị đang mở lúc ra mắt | 28/11 | Repo, QC | Quy tắc 8 |
@@ -496,7 +478,7 @@ Không dùng ký hiệu tenant. Người, connection "Kết nối AuthOM chính"
 | # | Câu hỏi | Hỏi ai | Chặn gì |
 |---|---|---|---|
 | 1 | Ô nào ở Đăng nhập & phiên áp lúc chạy, ô nào cần khởi động lại | Tech lead | Chặn sprint |
-| 2 | Xoay secret AuthOM: có thời gian chồng lấn secret cũ, mới không; bao lâu. AuthOM nhận lại cùng secret có an toàn không. Phản hồi thành công tới muộn cho đề nghị đã "Đã thay thế" thì xử lý thế nào để hai bên không giữ hai secret khác nhau | Tech lead, AuthOM | Chặn sprint |
+| 2 | Xoay secret AuthOM (từ 09/12 không có bước thi hành, quyết định 9): bản gốc đẩy secret sang AuthOM lúc Phê duyệt thế nào; có thời gian chồng lấn secret cũ, mới không; AuthOM không nhận thì portal báo gì, secret cũ còn dùng không | Tech lead, AuthOM | Chặn sprint |
 | 3 | Tần suất phải đổi timeout gấp khi sự cố | Người vận hành | Guardrail |
 
 ### C4. Bước tiếp theo ở công ty
@@ -524,7 +506,8 @@ Không dùng ký hiệu tenant. Người, connection "Kết nối AuthOM chính"
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 04/12/2026 | v1.0 | Bản chốt từ nháp v0.3; Happy Hogan ĐẠT 100/100 (vòng 2); chờ anh xác nhận |
+| 09/12/2026 | v0.5 | Bảng 3 feedback v13 (phiếu Jarvis 29, lời anh 22:31): quyết định 9, Xoay secret không có thi hành, bỏ luật 1 đề nghị mở (gạch quyết định 4, 7, 8 và phần thi hành của 3); mục 0, S2, S10, phản biện, KPI guardrail, sơ đồ, vòng đời, B5 dòng 6, Quy tắc 5, 6, 7, 8, bảng quyền, B7, B8, B9; B10.5 viết lại (10.5.1–10.5.7, 10.5.9, 10.5.14), B10.7.1, bỏ 10.7.2; B11.7, 11.9, 11.13, 11.14, 11.15 bỏ; C1 dòng 8; A5 thêm MVP v17 (Đạt, chờ anh final check). Bản chốt |
+| 04/12/2026 | v0.4 | Anh duyệt 04/12 (phiếu Jarvis 13): ghi ở A4; nhãn chờ xác nhận bỏ ở bản chốt kế tiếp |
 | 04/12/2026 | v0.3 | Chấm vòng 2 ĐẠT 100/100. Áp 4 ghi chú không tính điểm: C3.2 thêm ca phản hồi muộn cho đề nghị Đã thay thế; tách nguồn "3 lần" khỏi quyết định 7; đủ huy hiệu thi hành ở Lịch sử; sơ đồ B4 và B8 theo hai nhánh lỗi. Không đổi luật. Tạo bản chốt v1.0 |
 | 04/12/2026 | v0.2 | Sửa theo chấm vòng 1 Happy Hogan (50/100, 10 lỗi): chặn xoay khi Chờ duyệt, Đang thi hành (C1); quyền Thử lại theo vai trò, quyết định 7 Jarvis quyết (a) (C2); "Tin cậy khóa app chia sẻ" (A1); nhãn em suy luận cho cách nối kiểu thay đổi AuthOM, C1.2 (A2); ba ô đặt riêng theo UD-09, Tổng quan [ĐỐI CHIẾU] (A3); Đã thay thế, tối đa 3 lần Thử lại, quyết định 8 (T1); tách AuthOM từ chối và hết thời gian chờ, phản hồi muộn, Thử lại gửi lại cùng secret (D1); Quy tắc 8 chuyển đổi (D2); thêm kịch bản (K1) |
 | 04/12/2026 | v0.1 | Vision viết theo phiếu Jarvis 07 (sang lát 2 song song nguyên mẫu) |
