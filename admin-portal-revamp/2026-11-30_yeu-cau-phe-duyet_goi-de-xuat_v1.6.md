@@ -2,14 +2,14 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-C Yêu cầu phê duyệt (mã liên quan theo ảnh chụp: SCREEN-044, FR-032, US-049, BR-014)"
-phien_ban: v1.5
+phien_ban: v1.6
 ngay: 2026-12-09
 nguoi_chot: Hoàng Hải
-trang_thai: Đã chốt ở Lab (sửa 9 điểm feedback MVP v13 theo lời anh 09/12/2026 trao quyền; quyết định 23–29 chờ anh final check)
+trang_thai: Đã chốt ở Lab (sửa 9 điểm feedback MVP v13 và góp ý final check v14 theo lời anh 09/12/2026 trao quyền; quyết định 23–31 chờ anh final check)
 anh_chup_nguon: "feedback so sánh MVP v13 với portal QC (ảnh chụp 08/12/2026); feature-inventory v1 (UI QC ngày 27/11/2026); quét QC chỉ đọc 28/11/2026; kiểm QC 02/12/2026 (lát 2); enhancement yêu cầu phê duyệt (bước 1–4 chốt 27–30/11/2026); gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-D v1.0 (99_ban-giao); TRANG-THAI mục 5 (02/12/2026); rà câu chữ 02/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
 ban_nhap_goc: "admin-portal-revamp/03-prd/2026-11-30_yeu-cau-phe-duyet_goi-de-xuat_NHAP.md"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-09_admin-portal-gop-day-du_mvp_v14.html (sửa 9 điểm feedback v13, nghiệm thu Đạt 09/12/2026, chờ anh final check); 2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-09_admin-portal-gop-day-du_mvp_v15.html (khung danh sách cố định, vùng công cụ gọn; nghiệm thu Đạt 09/12/2026, chờ anh final check); 2026-12-09_admin-portal-gop-day-du_mvp_v14.html (sửa 9 điểm feedback v13, nghiệm thu Đạt 09/12/2026, chờ anh final check); 2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
 ---
 
 # Gói đề xuất — Yêu cầu phê duyệt (PRD-C)
@@ -156,6 +156,20 @@ Quyết định 23–29: Vision quyết theo lời anh 09/12/2026 14:17 (phiếu
 - Ô ngày dd/mm/yyyy áp cả Nhật ký hệ thống và Đối soát IDRS.
 - Không làm bản chốt mới cho các gói khác chỉ để đổi kiểu ngày giờ; rà ở công ty (C1 dòng 14).
 
+| # | Ngày | Quyết định | Lý do |
+|---|---|---|---|
+| 30 | 09/12/2026 | **Khung màn danh sách cho cả portal.** Màn có công cụ lọc, tìm hoặc tab lọc ở trên và danh sách ở dưới: vùng tiêu đề trang, tab và công cụ cố định; chỉ danh sách cuộn; hàng tiêu đề cột dính trên đầu danh sách; phân trang dính đáy vùng danh sách | Lời anh 09/12/2026 15:18 khi final check MVP v14 (phiếu Jarvis 05): "anh chỉ muốn danh sách item scroll và view chứa các công cụ filter, search phải giữ cố định" |
+| 31 | 09/12/2026 | **Vùng công cụ gọn.** Ba tab Chờ duyệt · Của tôi · Tất cả gộp thành một nút chọn một (segmented) đặt cùng hàng với tiêu đề trang. Nhãn bộ lọc đặt trong ô ("Nhóm: Tất cả"), không đặt trên ô. Hai ô ngày gộp thành một ô "Ngày gửi" mở khung chọn có "Gửi từ ngày", "Đến ngày". Ô tìm, các ô lọc, ô Sắp xếp chung một hàng; màn hẹp mới xuống hàng thứ hai | Lời anh cùng lúc: "gộp tab Chờ duyệt, của tôi, tất cả vào thành 1 filter, hoặc 1 dạng toogle gì đó để giảm bớt độ cao của view container" |
+
+Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu Jarvis 05; anh trao quyền cho Jarvis quyết để hoàn thành); chờ anh final check. Chi tiết Vision đề xuất, Jarvis chốt 09/12/2026 theo quyền anh trao:
+- Ba tab thành nút chọn một cùng hàng tiêu đề, không làm ô thả xuống "Phạm vi".
+- Nhãn bộ lọc nằm trong ô; chữ nhãn giữ B11.23.
+- Hai ô ngày gộp thành ô "Ngày gửi" (B11.37).
+- Tab của trang mà mỗi tab là một nội dung khác giữ dạng tab, thấp, nằm trong vùng cố định; chỉ tab lọc cùng một danh sách đổi sang nút chọn một.
+- "Màn danh sách" gồm mọi màn có ô lọc, ô tìm hoặc tab lọc trên một danh sách, kể cả tab Lịch sử của trang cấu hình; không gồm bảng cấu hình không có lọc.
+- Phân trang dính đáy vùng danh sách.
+- Chỉ ghi ở gói này; gói khác rà ở công ty (C1 dòng 15).
+
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
 | # | Điểm | Jarvis quyết | Căn cứ |
@@ -163,6 +177,16 @@ Quyết định 23–29: Vision quyết theo lời anh 09/12/2026 14:17 (phiếu
 | J3 | Giới hạn Thử lại thi hành | Tối đa 3 lần, rồi nút tắt (Quy tắc 11). Giả định, chưa có nguồn; `[ĐỐI CHIẾU]` đội OneID Core | Chấm Happy Hogan 03/12 lỗi C3; giữ quyết định 13 |
 
 ### A5. Nguyên mẫu đã chứng minh gì
+
+**MVP v15** (`2026-12-09_admin-portal-gop-day-du_mvp_v15.html`, nghiệm thu Đạt 09/12/2026, chờ anh final check). Theo góp ý của anh khi final check v14 (quyết định 30, 31). Đã chứng minh:
+- Mọi màn danh sách có vùng đầu cố định (tiêu đề, tab, thanh công cụ). Chỉ vùng danh sách cuộn; ô tiêu đề cột dính ở đỉnh; phân trang dính đáy; trang không còn thanh cuộn chung.
+- Yêu cầu phê duyệt:
+  - Nút chọn một "Chờ duyệt · Của tôi · Tất cả" đặt cùng hàng tiêu đề.
+  - Thanh công cụ một hàng ở 1440: ô tìm · Nhóm · Loại · Trạng thái · Rủi ro · Ngày gửi · Sắp xếp. Nhãn nằm trong ô.
+  - Vùng đầu 78 px ở 1440, 118 px ở 1366 (v14: 226). Ở 1366 ô tìm xuống hàng hai.
+- Ô "Ngày gửi" gộp hai ô ngày, bấm mở khung "Gửi từ ngày", "Đến ngày"; ô hiện khoảng đã chọn, ví dụ "Ngày gửi: 30/11/2026 – 30/11/2026".
+- Màn khác dùng cùng khuôn. Ô ngày gộp ở Nhật ký hệ thống, Đối soát IDRS, Nhật ký thay đổi của tenant mang nhãn "Thời gian". Tab của trang mà mỗi tab là một nội dung khác giữ dạng tab. Khối tóm tắt trang nằm đầu vùng cuộn.
+- Khi lọc ra trống có nút "Xoá bộ lọc" ở cả thanh công cụ và dòng trống.
 
 **MVP v14** (`2026-12-09_admin-portal-gop-day-du_mvp_v14.html`, nghiệm thu Đạt 09/12/2026, chờ anh final check). Sửa 9 điểm feedback MVP v13 theo quyết định 23–29; phần khác giữ như v13. Đã chứng minh:
 - Danh sách trống có bốn câu theo tình huống (B11.2, B11.33, B11.34, B11.20). Chỉ câu "trống vì đang lọc" có nút "Xoá bộ lọc"; nút đưa mọi ô lọc về mặc định, giữ tab và cách sắp.
@@ -415,7 +439,7 @@ stateDiagram-v2
 
 **Quy tắc 3 — Hàng chờ và ba tab**
 - Phát biểu:
-  - Ba tab: **Chờ duyệt** · **Của tôi** · **Tất cả**.
+  - Ba tab: **Chờ duyệt** · **Của tôi** · **Tất cả**, hiện bằng một nút chọn một (segmented) cùng hàng với tiêu đề trang (quyết định 31). Vùng tiêu đề, nút chọn tab và thanh công cụ cố định; chỉ danh sách cuộn (quyết định 30).
   - Tab mở sẵn (quyết định 28): người có vai trò duyệt ít nhất một thẻ vào Chờ duyệt; người gửi được đề nghị nhưng không duyệt vào Của tôi; vai trò Chỉ đọc vào Tất cả.
   - **Chờ duyệt:** đề nghị ở trạng thái Chờ duyệt, thuộc thẻ mà người đăng nhập có vai trò duyệt, và **không** do chính họ gửi (quyết định 10). Đề nghị do chính mình gửi không nằm ở tab này.
   - **Của tôi:** đề nghị do người đăng nhập gửi, mọi trạng thái.
@@ -450,11 +474,12 @@ stateDiagram-v2
   - Tab Chờ duyệt mặc định "Ưu tiên (rủi ro, hạn)".
   - Tab Của tôi và Tất cả mặc định "Mới nhất trước".
   - Lựa chọn giữ nguyên khi chuyển trang trong phân trang, đổi bộ lọc hoặc quay lại từ hộp.
+- Bố cục thanh công cụ (quyết định 31): một hàng gồm ô tìm, các ô lọc (nhãn nằm trong ô, ví dụ "Nhóm: Tất cả"), ô "Ngày gửi", ô Sắp xếp, và "Xoá bộ lọc" khi đang lọc. Màn hẹp thì xuống tối đa hai hàng.
 - Lọc:
   - **Nhóm** (Tenant · Nội dung · Ca xung đột · Cấu hình dùng chung) rồi **Loại**. Hai danh sách sinh từ bảng thẻ, chỉ gồm loại người dùng được xem.
   - **Trạng thái:** 7 trạng thái của Quy tắc 2. Lát 2 thêm "Thi hành lỗi".
   - **Rủi ro:** Tất cả · Rủi ro cao.
-  - **Ngày gửi:** từ ngày, đến ngày, tính cả ngày cuối. Hai ô luôn hiện và nhận "dd/mm/yyyy", không theo ngôn ngữ của máy; gõ tay hoặc chọn trên lịch. Gõ sai kiểu thì ô viền đỏ, câu B11.35, chưa lọc (quyết định 26).
+  - **Ngày gửi:** một ô "Ngày gửi" (hiện "Tất cả" hoặc khoảng đã chọn, ví dụ "30/11/2026 – 30/11/2026"); bấm thì mở khung có "Gửi từ ngày", "Đến ngày"; từ ngày, đến ngày, tính cả ngày cuối. Hai ô luôn hiện và nhận "dd/mm/yyyy", không theo ngôn ngữ của máy; gõ tay hoặc chọn trên lịch. Gõ sai kiểu thì ô viền đỏ, câu B11.35, chưa lọc (quyết định 26).
   - Should: **Nhóm cấu hình thay đổi**, cho loại Đề nghị cấu hình. Dùng đúng tên nhóm của tab Khởi chạy & kết nối và tên mục của tab Trải nghiệm khách, không gộp. Ví dụ chọn "Liên kết & IDRS" ra các đề nghị có đổi Hộp IDRS; chọn "Nhận liên kết" (mục của tab Trải nghiệm khách) ra các đề nghị có đổi Nhận liên kết.
 - Tìm: theo tên hoặc mã tenant, mã ca, tên người gửi.
 - Hạn:
@@ -681,6 +706,8 @@ Dữ liệu mẫu (giả):
 | 10.2.17 | Edge | Máy cài tiếng Anh | Mở ô "Gửi từ ngày", chọn ngày 30 tháng 11 trên lịch | Ô hiện "30/11/2026", không hiện "11/30/2026" |
 | 10.2.18 | Error | Tab Tất cả | Gõ "31/02/2026" vào "Gửi từ ngày" | Ô viền đỏ, câu B11.35; danh sách chưa lọc |
 | 10.2.19 | Happy | Dữ liệu mẫu | Xem cột Gửi lúc của (a) và đầu hộp (a) | Cùng một kiểu "30/11/2026 09:00" |
+| 10.2.20 | Happy | Tab Tất cả, 16 đề nghị, màn 1366 × 768 | Cuộn danh sách xuống cuối | Tiêu đề trang, nút chọn tab, thanh công cụ và hàng tiêu đề cột đứng yên; chỉ các dòng cuộn |
+| 10.2.21 | Happy | Như trên | Bấm "Của tôi" trên nút chọn tab | Danh sách đổi sang tab Của tôi; thanh công cụ vẫn một hàng ở 1440 |
 | 10.2.13 | Error | Backend hàng chờ không phản hồi | Chị Lan mở Yêu cầu phê duyệt | Câu B11.14, nút "Thử lại"; bấm khi backend đã phản hồi thì danh sách hiện |
 
 **B10.3 Hộp chi tiết**
@@ -775,6 +802,7 @@ Dữ liệu mẫu (giả):
 | 11.34 | Tab Tất cả trống (không lọc) | "Chưa có đề nghị nào." | — |
 | 11.35 | Ô ngày gõ sai kiểu | "Nhập ngày theo dd/mm/yyyy." | 10.2.18 |
 | 11.36 | Đề nghị của chính mình ở tab Tất cả | "<tên> (bạn)" | 10.1.13 |
+| 11.37 | Ô ngày gộp trên thanh công cụ | "Ngày gửi: Tất cả" · "Ngày gửi: dd/mm/yyyy – dd/mm/yyyy"; trong khung: "Gửi từ ngày" · "Đến ngày" | 10.2.11 |
 | 11.25 | Tiêu đề cột hàng chờ | "Nhóm" · "Loại" · "Đối tượng" · "Quy mô" · "Người gửi" · "Gửi lúc" · "Hạn" · "Trạng thái" · "Hành động" | 10.1.1 |
 | 11.26 | Phân trang | "N đề nghị" · "Trang trước" · "Trang N/M" · "Trang sau" | — |
 | 11.27 | Nhãn trong hộp | "Người gửi" · "Gửi lúc" · "Hết hạn" · "Lý do gửi" · "Thay đổi" · "Lịch sử đề nghị" · "Đóng" | 10.3.1 |
@@ -872,6 +900,7 @@ GLOSS hiện có cho các từ này: `[ĐỐI CHIẾU]`.
 | 12 | Khi hết phiên đăng nhập, lý do đã gõ có giữ lại được không | — | Repo, kỹ thuật | Quy tắc 9b |
 | 13 | Giới hạn Thử lại thi hành 3 lần (giả định, Jarvis quyết theo uỷ quyền POC) | Lab 03/12 | Đội OneID Core | Quy tắc 11, B11.32, B10.6.12 |
 | 14 | Kiểu ngày giờ "dd/mm/yyyy HH:mm" cho cả portal (quyết định 25) chưa áp vào câu chữ và kịch bản của các gói khác đã chốt (PRD-A, B, D, E, F, G) còn ghi "HH:mm dd/mm/yyyy" hay "lúc HH:mm"; ở công ty rà một lượt theo quy ước này | Lab 09/12 | Các gói đã chốt, portal hiện tại (bản cũ dùng ngày trước giờ) | B11 các gói |
+| 15 | Khung màn danh sách cố định và vùng công cụ gọn (quyết định 30, 31) áp mọi màn danh sách của nguyên mẫu, nhưng chỉ ghi ở gói này; các gói khác (PRD-A, B, D, E, F, G) chưa ghi bằng chữ. Ở công ty đưa thành quy ước giao diện chung hoặc ghi vào từng gói | Lab 09/12 | Design system portal, các gói đã chốt | Bố cục các màn danh sách |
 
 ### C2. Ký hiệu cần thay bằng định danh thật
 
@@ -900,7 +929,7 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 - [x] Phần A có vấn đề gốc, ≥ 2 phương án, checklist, phản biện 5 góc, kết luận khả thi
 - [x] KPI có công thức, nguồn đo, và ghi rõ đã đo được chưa
 - [x] Mỗi tính năng Must có ≥ 1 kịch bản Happy và kịch bản Error cho đầu vào sai
-- [x] A5 mô tả đủ những gì nguyên mẫu chứng minh (lát 1 ở MVP v4, v5, câu chữ đã duyệt 02/12/2026; lát 2 ở MVP v6, nghiệm thu Đạt 02/12/2026); sửa feedback v13 ở MVP v14, nghiệm thu Đạt 09/12/2026
+- [x] A5 mô tả đủ những gì nguyên mẫu chứng minh (lát 1 ở MVP v4, v5, câu chữ đã duyệt 02/12/2026; lát 2 ở MVP v6, nghiệm thu Đạt 02/12/2026); sửa feedback v13 ở MVP v14, khung danh sách ở MVP v15, nghiệm thu Đạt 09/12/2026
 - [x] Không còn "chờ SA / chờ ECMP" trong kịch bản; chỗ đó nằm ở B15 hoặc C3
 - [x] File tự đứng được: không "như đã bàn", sơ đồ mermaid, không nhúng ảnh
 
@@ -917,7 +946,9 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 09/12/2026 | v1.5 | Bản chốt từ nháp v0.14: sửa 9 điểm feedback MVP v13 (quyết định 23–29), A5 MVP v14; thay v1.4 (chuyển `_cu/`). Chờ anh final check |
+| 09/12/2026 | v1.6 | Bản chốt từ nháp v0.16: quyết định 30, 31 (khung danh sách cố định, vùng công cụ gọn), A5 MVP v15; thay v1.5 (chuyển `_cu/`). Chờ anh final check |
+| 09/12/2026 | v0.16 | A5 thêm MVP v15 (nghiệm thu Đạt 09/12/2026); A4 thêm 7 chi tiết Jarvis chốt cho quyết định 30, 31 |
+| 09/12/2026 | v0.15 | Final check MVP v14 (phiếu Jarvis 05): quyết định 30 (khung màn danh sách cố định), 31 (vùng công cụ gọn, tab thành nút chọn một, ô Ngày gửi gộp); Quy tắc 3, 4; B10.2.20–21; B11.37; C1 dòng 15 |
 | 09/12/2026 | v0.14 | A5 thêm MVP v14 (nghiệm thu Đạt 09/12/2026); A4 bổ sung chi tiết Jarvis chốt (dưới quyết định 23–29) |
 | 09/12/2026 | v0.13 | Sửa theo feedback MVP v13 (anh giao 09/12, phiếu Jarvis 01): quyết định 23–29; Quy tắc 3 (tab mở sẵn, cột theo tab, câu trống theo tình huống, Xoá bộ lọc), Quy tắc 4 (Ưu tiên, ô ngày dd/mm/yyyy, ngày giờ toàn portal), Quy tắc 5 (B11.5 chỉ khi Chờ duyệt); B10 thêm 10.1.11–14, 10.2.14–19, 10.3.7–8; B11.2, 11.4, 11.20 sửa, 11.33–11.36 thêm; C1 dòng 14 |
 | 03/12/2026 | v0.12 | Câu chữ rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối): sửa B11.32; các câu lát 2 và B11.30–11.32 đã rà |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v14</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v15</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -742,6 +742,84 @@ body.nt-on .pf-gd{display:inline-block;background:#0F766E;color:#fff;font-size:1
 .pf-todo{display:inline-block;background:var(--wait-soft);color:#5C3A06;border:1px dashed #E3B964;border-radius:6px;padding:3px 10px;font-size:13px}
 .pf13-todo-tbl td{vertical-align:top}
 .pf13-guide{background:var(--accent-soft);border:1px solid #C7D2FE;border-radius:8px;padding:12px 14px;margin:0 0 14px}
+
+/* =========================================================
+   v15 — Khung màn danh sách cố định + vùng công cụ gọn (quyết định 30, 31)
+   ========================================================= */
+.uw{display:contents}
+body.lf-on{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+body.lf-on .proto{flex:none}
+body.lf-on .shell{flex:1 1 auto;min-height:0;height:auto;grid-template-rows:minmax(0,1fr)}
+body.lf-on .side{position:static;height:auto;min-height:0}
+body.lf-on .shell>.main{min-height:0;height:100%;overflow:hidden}
+body.lf-on #view{flex:1 1 auto;min-height:0;overflow:hidden}
+body.lf-on .top{flex:none}
+.content.lf{display:flex;flex-direction:column;height:100%;min-height:0;padding:14px 24px 16px;overflow:hidden}
+.content.lf>*{flex:none}
+.content.lf>.lz{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;border-radius:8px}
+.content.lf>.lz>.card{border-radius:8px}
+.content.lf>.lz>.banner:last-child{margin-bottom:0}
+.content.lf .lz thead th{position:sticky;top:0;z-index:3;background:var(--surface);box-shadow:inset 0 -1px 0 var(--border)}
+.content.lf .lz .qpage{position:sticky;bottom:0;z-index:3;background:var(--surface)}
+.content.lf .lz .qpage .qpg{margin-left:auto}
+/* vùng đầu: đứng trên vùng cuộn để khung ngày, gợi ý, menu thả xuống không bị cắt */
+.content.lf>:not(.lz){position:relative;z-index:6}
+/* gọn hơn trong khung */
+.content.lf .qhead,.content.lf .ct-head{margin-bottom:8px}
+.content.lf .ct-sub{margin:2px 0 6px}
+.content.lf .tabs{margin-bottom:8px}
+.content.lf .lbar,.content.lf .qbar,.content.lf .pf12-flt,.content.lf .pf-flt,.content.lf .pf-tools,.content.lf .pf12-chips{margin-bottom:8px}
+.content.lf .banner{margin-bottom:8px}
+/* nút chọn một (M1) */
+.qh1{justify-content:flex-start;align-items:center;gap:16px;flex-wrap:wrap}
+.sw{display:inline-flex;height:32px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);overflow:hidden}
+.sw-b{border:0;border-left:1px solid var(--border-strong);background:none;padding:0 14px;font-size:13px;font-weight:500;color:var(--text-2);cursor:pointer;min-width:84px}
+.sw-b:first-child{border-left:0}
+.sw-b:hover{background:var(--surface-2);color:var(--text)}
+.sw-b[aria-checked="true"]{background:var(--accent);color:#fff;font-weight:600}
+.sw-b:focus-visible{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px rgba(29,78,216,.55)}
+/* thanh công cụ gọn: nhãn nằm trong ô */
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tb label{flex-direction:row}
+.sec-h.tb{padding:0;margin:0 0 8px;border:0}
+.fl{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 0 0 10px;border:1px solid var(--border-strong);border-radius:var(--r);background:var(--surface);font-size:13px;color:var(--text-2);white-space:nowrap}
+.fl:hover{background:var(--surface-2)}
+.fl:focus-within{box-shadow:var(--focus);border-color:var(--accent)}
+.fl .fk{color:var(--text-3);padding:0;line-height:1}
+.tb .fl select,.tb .fl select[data-qf],.fl select{-webkit-appearance:none;appearance:none;background-image:var(--dd-chev);background-repeat:no-repeat;background-size:5px 6px,5px 6px;background-position:right 17px center,right 12px center;cursor:pointer;overflow:hidden;text-overflow:ellipsis;min-width:0;height:30px;min-height:30px;border:0;background-color:transparent;padding:0 32px 0 2px;font-size:13px;color:var(--text);box-shadow:none;width:auto;max-width:240px}
+.tb .fl select:focus,.fl select:focus{box-shadow:none;border:0}
+.tb .fl select.on{background-color:transparent;border:0;color:var(--accent);font-weight:600}
+.fl:has(select.on){border-color:var(--accent);background:var(--accent-soft)}
+.tb .fl.fs{flex:1 1 180px;min-width:150px;padding:0}
+.tb .fl.fs:has(.fk){padding-left:10px}
+.tb .fl{font-size:13px;color:var(--text-2)}
+.sec-h.tb{justify-content:flex-start}
+.content.lf .ct-head>div:has(>.pf-mechrow){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.content.lf .ct-head>div>.pf-mechrow{margin:0}
+.tb .fl.fs input,.tb .fl input{border:0;height:30px;min-height:30px;width:100%;background:transparent;padding:0 10px;font-size:13px}
+.tb .fl.fs:focus-within{box-shadow:var(--focus);border-color:var(--accent)}
+.tb .btn.sm{height:32px}
+.fl{position:relative}
+.tb .fl .pf12-sug{top:calc(100% + 2px);left:0}
+.tb .fl:has(input:not(.fs input)){padding-right:0}
+/* ô ngày gộp */
+.dr{position:relative;display:inline-flex}
+.dr-btn{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 28px 0 10px;border:1px solid var(--border-strong);border-radius:var(--r);background:var(--surface);font-size:13px;color:var(--text);cursor:pointer;white-space:nowrap;position:relative}
+.dr-btn::after{content:"";position:absolute;right:11px;top:11px;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg)}
+.dr-btn:hover{background:var(--surface-2)}
+.dr-btn .fk{color:var(--text-3)}
+.dr-btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.dr-btn.on .fk{color:var(--accent)}
+.dr-btn:focus-visible{box-shadow:var(--focus);border-color:var(--accent)}
+.dr-pop{position:absolute;top:calc(100% + 4px);left:0;z-index:70;display:flex;gap:12px;padding:12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;box-shadow:0 8px 24px rgba(17,24,39,.16);min-width:max-content}
+.dr-pop.r{left:auto;right:0}
+.dr-pop .dr-l:last-child .df-cal{left:auto;right:0}
+.dr-l{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-3)}
+.dr-l .df{display:inline-flex}
+.dr-pop .df-err{position:static;margin-top:2px}
+body.nt-on .sw{overflow:visible}
+@media (max-width:1400px){.qbar.tb .fl.fs{order:2;flex:1 1 100%}}   /* 1366: ô Tìm xuống hàng hai trước */
+@media (max-width:1100px){.content.lf{padding:12px 16px 12px}}
 </style>
 </head>
 <body>
@@ -1136,7 +1214,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v14</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v15</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -1194,7 +1272,7 @@ function render(){
   else { setCrumb([{t:'Ứng dụng'},{t:'Danh sách ứng dụng',act:'to-list'},{t:S.T.cfg.name}]); v.innerHTML=viewTenant(); }
   document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
   const navOn=document.querySelector(S.screen==='Q'?'.side .nav[data-act=to-queue]':(S.screen==='C'||S.screen==='K')?'.side .nav[data-act=to-cases]':(S.screen==='N'||S.screen==='NA'||S.screen==='NE'||S.screen==='HA'||S.screen==='HE')?'.side .nav[data-act=to-content]':S.screen==='U'?'.side .nav[data-act=to-offers]':(S.screen==='AL'||S.screen==='BD'||S.screen==='CL')?'.side .nav[data-act=none]':'.side .nav[data-act=to-list]'); if(navOn) navOn.setAttribute('aria-current','page');
-  saveState(); renderRunner();
+  lfFrame(); saveState(); renderRunner();
 }
 
 /* =========================================================
@@ -1711,7 +1789,7 @@ function logTable(items){
 
 /* ---- Nhật ký ---- */
 function tabHistory(){
-  return `<div class="card"><div class="sec-h"><div style="display:flex;gap:8px;flex:1"><input class="inp" style="max-width:280px" placeholder="Tìm theo người sửa, lý do" aria-label="Tìm"><input class="inp" style="max-width:150px" value="01/11/2026" aria-label="Từ ngày"><input class="inp" style="max-width:150px" value="${NOW.slice(0,10)}" aria-label="Đến ngày"></div></div>
+  return `<div class="card"><div class="sec-h tb"><label class="fl fs" style="max-width:320px"><span class="sr">Tìm</span><input class="inp" placeholder="Tìm theo người sửa, lý do" aria-label="Tìm"></label>${dateRange('tl','tl:from','tl:to','Thời gian','Từ ngày','Đến ngày')}</div>
    <table><thead><tr><th style="width:130px">Thời gian</th><th style="width:120px">Sự kiện</th><th style="width:170px">Người thực hiện</th><th>Nội dung thay đổi</th><th style="width:230px">Lý do nghiệp vụ</th></tr></thead><tbody>
    ${S.log.map((r,idx)=>{ const open=(S.logOpen||[]).includes(idx);
      return `<tr class="${open?'log-on':''}"><td class="small">${r.at}</td><td><span class="pill ${evCls(r.ev)}">${r.ev}</span></td>
@@ -1958,7 +2036,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v14';
+const STORE_KEY='oneid-lab-mvp-v15';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2077,7 +2155,68 @@ function toast(msg){
   el.className='toast'; el.innerHTML=`<span style="flex:1">${esc(msg)}</span><button class="x" aria-label="Đóng thông báo">${I.x}</button>`;
   el.querySelector('button').onclick=()=>el.remove(); box.appendChild(el); while(box.children.length>3) box.firstChild.remove(); setTimeout(()=>el.remove(),7000);
 }
-function rerenderKeepScroll(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
+function rerenderKeepScroll(){ const y=window.scrollY, z=document.querySelector('.lz'), zt=z?z.scrollTop:0, zl=z?z.scrollLeft:0; render(); window.scrollTo(0,y); const n=document.querySelector('.lz'); if(n){ n.scrollTop=zt; n.scrollLeft=zl; } lfPlaceMenu(); }
+
+/* =========================================================
+   v15 — Khung màn danh sách: vùng đầu (tiêu đề, tab, thanh công cụ) đứng yên, chỉ danh sách cuộn (quyết định 30)
+   Dựng sau mỗi lần render(): gom phần sau thanh công cụ vào một vùng .lz cuộn riêng; hàng tiêu đề cột và phân trang dính.
+   ========================================================= */
+const LF_HEAD='.qhead,.ct-head,.thead,.tabs,.lbar,.qbar,.pf12-flt,.pf-flt,.pf-tools,.pf12-chips,.pf12-chip,.sw';
+const LF_TOOL='.lbar,.qbar,.pf12-flt,.pf-flt,.pf-tools';
+function lfFrame(){
+  const body=document.body; body.classList.remove('lf-on');
+  const c=document.querySelector('#view > .content'); if(!c) return;
+  c.classList.remove('lf');
+  if(S.drOpen && !document.querySelector(`.dr[data-dr="${S.drOpen}"]`)) S.drOpen=null;
+  [...c.children].forEach(k=>{ if(k.tagName==='DIV' && !k.className && !k.getAttribute('style') && k.querySelector(':scope > .card, :scope > .pf-flt, :scope > .banner, :scope > .pf12-flt')) k.classList.add('uw'); });
+  const flat=[]; (function walk(n){ [...n.children].forEach(k=>{ if(k.classList.contains('uw')) walk(k); else flat.push(k); }); })(c);
+  const hasTool=flat.some(k=>k.matches(LF_TOOL)), hasTbl=!!c.querySelector('.card table thead');
+  const on = ['Q','C','M1','N','CL'].includes(S.screen) || (S.screen==='T' && S.tab==='history') || (['U','NA','HA'].includes(S.screen) && hasTbl) || (hasTool && hasTbl);
+  if(!on) return;
+  let anchor=-1; flat.forEach((k,i)=>{ if(k.matches(LF_HEAD)) anchor=i; });
+  const pre=flat.slice(0,anchor+1).filter(k=>k.matches('.ct-two,.card'));   // khối tóm tắt (Đang chạy · Bản nháp) cuộn cùng danh sách, không chiếm vùng đầu
+  const rest=flat.slice(anchor+1); if(!rest.length) return;
+  const lz=document.createElement('div'); lz.className='lz'; lz.setAttribute('role','region'); lz.setAttribute('aria-label','Danh sách');
+  pre.forEach(k=>lz.appendChild(k));
+  const sh=rest[0].matches('.card') && rest[0].querySelector(':scope > .sec-h');   // thanh lọc nằm trong thẻ (Nhật ký thay đổi của tenant): đưa lên vùng đầu
+  if(sh){ sh.classList.add('lf-sech'); c.appendChild(sh); }
+  rest.forEach(k=>lz.appendChild(k)); c.appendChild(lz);
+  c.classList.add('lf'); body.classList.add('lf-on');
+  lfFitSelects(c); drPlace();
+}
+/* Ô lọc có nhãn trong ô: cho select rộng vừa chữ đang chọn (select gốc chỉ biết bề rộng của lựa chọn dài nhất) */
+function lfFitSelects(c){
+  const cv=lfFitSelects.cv || (lfFitSelects.cv=document.createElement('canvas').getContext('2d'));
+  c.querySelectorAll('.fl select').forEach(sel=>{
+    const cs=getComputedStyle(sel); cv.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const t=sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+    sel.style.width=Math.min(Math.ceil(cv.measureText(t).width)+38, 240)+'px';
+  });
+}
+/* Chú thích nổi (tooltip) và menu ⋯ trong vùng cuộn: vẽ theo toạ độ cửa sổ để không bị vùng cuộn cắt */
+function lfFloat(trig, tip){
+  if(!tip || !trig.closest('.lz')) return;
+  const r=trig.getBoundingClientRect(); tip.style.position='fixed'; tip.style.right='auto'; tip.style.bottom='auto';
+  tip.style.maxWidth=Math.min(320, innerWidth-16)+'px';
+  const w=tip.offsetWidth||260, h=tip.offsetHeight||40;
+  let left=Math.max(8, Math.min(r.left, innerWidth-w-8)), top=r.bottom+4; if(top+h>innerHeight-8) top=Math.max(8, r.top-h-4);
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+document.addEventListener('mouseover', e=>{ const w=e.target.closest && e.target.closest('.lz .dl-w, .lz .dsc-w, .lz .th-tip'); if(w) lfFloat(w, w.querySelector('.tip')); });
+document.addEventListener('focusin', e=>{ const w=e.target.closest && e.target.closest('.lz .dl-w, .lz .dsc-w, .lz .th-tip'); if(w) lfFloat(w, w.querySelector('.tip')); });
+function lfPlaceMenu(){
+  const m=document.querySelector('.lz .rmenu'); if(!m) return; const b=m.parentElement.querySelector('.kebab'); if(!b) return;
+  const r=b.getBoundingClientRect(); m.style.position='fixed'; m.style.right='auto'; m.style.top='auto';
+  const w=m.offsetWidth, h=m.offsetHeight; let top=r.bottom+4; if(top+h>innerHeight-8) top=Math.max(8, r.top-h-4);
+  m.style.left=Math.max(8, r.right-w)+'px'; m.style.top=top+'px';
+}
+document.addEventListener('keydown', e=>{   // nút chọn một: mũi tên đổi lựa chọn (radiogroup)
+  const b=e.target.closest && e.target.closest('.sw-b'); if(!b || !/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+  const all=[...b.parentElement.querySelectorAll('.sw-b')], i=all.indexOf(b), d=/Left|Up/.test(e.key)?-1:1, n=all[(i+d+all.length)%all.length];
+  e.preventDefault(); n.click();
+});
+window.addEventListener('scroll', ()=>{ document.querySelectorAll('.lz .tip').forEach(t=>{ t.style.position=''; t.style.left=''; t.style.top=''; }); lfPlaceMenu(); }, true);
+
 function gotoSection(tab, secId){
   closeModal(true);
   if(tab!=='overview' && secId && !visibleSections(tab).some(s=>s.id===secId)) secId=null;
@@ -2171,7 +2310,8 @@ document.addEventListener('click', e=>{
     case 'sp-withdraw': openReasonFor('qsp','withdraw', document.getElementById('modalRoot').innerHTML?'box':'row'); break;
     case 'to-queue': leaveTenantTo(()=>{ closeModal(true); S.screen='Q'; qInit(); render(); window.scrollTo(0,0); }); break;
     case 'q-open': openReq(t.dataset.id); break;
-    case 'q-tab': S.qTab=t.dataset.tab; S.qPage=1; render(); break;
+    case 'q-tab': S.qTab=t.dataset.tab; S.qPage=1; render(); { const el=document.querySelector('.sw-b[aria-checked="true"]'); if(el && e.detail===0) el.focus(); } break;
+    case 'dr-toggle': drToggle(t.dataset.dr); break;
     case 'q-page': S.qPage=Number(t.dataset.p); render(); break;
     case 'q-retry': S.qErr=false; render(); break;
     case 'q-clear': S.qf=blankQf(); S.qPage=1; render(); { const el=document.querySelector('[data-qf="grp"]'); if(el) el.focus(); } break;
@@ -2347,10 +2487,13 @@ const DF = {
   'nl:from':{live:true, get:()=>PFS().nlf.from, set:v=>{ PFS().nlf.from=v; PFS().nlf.page=1; }},
   'nl:to':{live:true, get:()=>PFS().nlf.to, set:v=>{ PFS().nlf.to=v; PFS().nlf.page=1; }},
   'rc:from':{live:false, get:()=>PFS().rcf.from, set:()=>{}},
-  'rc:to':{live:false, get:()=>PFS().rcf.to, set:()=>{}}
+  'rc:to':{live:false, get:()=>PFS().rcf.to, set:()=>{}},
+  /* v15: Nhật ký thay đổi của tenant (v14 là hai ô chữ không lọc): giữ không lọc, chỉ gộp thành một ô */
+  'tl:from':{live:false, get:()=>'2026-11-01', set:()=>{}},
+  'tl:to':{live:false, get:()=>dmyToIso(NOW.slice(0,10))||'', set:()=>{}}
 };
 const dfStore = () => (S.dft = S.dft || {});
-function dfClear(pre){ const m=dfStore(); Object.keys(m).forEach(k=>{ if(k.startsWith(pre)) delete m[k]; }); if(S.dfCal && S.dfCal.id.startsWith(pre)) S.dfCal=null; }
+function dfClear(pre){ if(S.drOpen && S.drOpen+':'===pre) S.drOpen=null; const m=dfStore(); Object.keys(m).forEach(k=>{ if(k.startsWith(pre)) delete m[k]; }); if(S.dfCal && S.dfCal.id.startsWith(pre)) S.dfCal=null; }
 const isoToDmy = iso => { const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
 const dmyToIso = t => { const m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(t||''); if(!m) return null; const d=+m[1], mo=+m[2], y=+m[3], dt=new Date(y,mo-1,d);
   return (y>=1000 && dt.getFullYear()===y && dt.getMonth()===mo-1 && dt.getDate()===d) ? `${m[3]}-${m[2]}-${m[1]}` : null; };
@@ -2371,6 +2514,33 @@ function dateField(id){
   return `<span class="df"><span class="df-box"><input type="text" class="df-in${st.bad?' has-err':''}" data-df="${id}" value="${esc(st.t)}" placeholder="dd/mm/yyyy" maxlength="10" inputmode="numeric" autocomplete="off"${st.bad?` aria-invalid="true" aria-describedby="${eid}"`:''}><button type="button" class="df-btn" data-act="df-cal" data-df="${id}" aria-label="Mở lịch" aria-expanded="${open?'true':'false'}">${DF_ICON}</button></span>${open?dfCalHtml(id):''}${st.bad?`<span class="df-err" id="${eid}" role="alert">Nhập ngày theo dd/mm/yyyy.</span>`:''}</span>`;
 }
 const dfInput = id => document.querySelector(`.df-in[data-df="${id}"]`);
+/* v15 (B11.37): hai ô ngày gộp thành một ô; bấm mở khung nổi chứa hai ô chữ dd/mm/yyyy và lịch nhỏ của v14 */
+function drText(idFrom, idTo){
+  const f=dfState(idFrom).iso, t=dfState(idTo).iso, a=isoToDmy(f), b=isoToDmy(t);
+  return a&&b ? `${a} – ${b}` : a ? `từ ${a}` : b ? `đến ${b}` : 'Tất cả';
+}
+function dateRange(rid, idFrom, idTo, label, labFrom, labTo){
+  const open=S.drOpen===rid, val=drText(idFrom,idTo), on=val!=='Tất cả';
+  return `<span class="dr" ${rid==='q'?'data-nt="NT-4" ':''}data-dr="${rid}" data-from="${idFrom}" data-to="${idTo}"><button type="button" class="dr-btn${on?' on':''}" data-act="dr-toggle" data-dr="${rid}" aria-haspopup="dialog" aria-expanded="${open}" aria-label="${esc(label)}: ${esc(val)}"><span class="fk">${esc(label)}:</span><span class="dr-v">${esc(val)}</span></button>${open?`<div class="dr-pop" role="dialog" aria-label="${esc(label)}"><label class="dr-l"><span>${esc(labFrom)}</span>${dateField(idFrom)}</label><label class="dr-l"><span>${esc(labTo)}</span>${dateField(idTo)}</label></div>`:''}</span>`;
+}
+function drSync(){   // đổi chữ trên ô gộp mà không dựng lại màn
+  document.querySelectorAll('.dr').forEach(w=>{ const v=drText(w.dataset.from,w.dataset.to), b=w.querySelector('.dr-btn'); if(!b) return;
+    b.querySelector('.dr-v').textContent=v; b.classList.toggle('on', v!=='Tất cả'); b.setAttribute('aria-label', `${b.querySelector('.fk').textContent.replace(/:$/,'')}: ${v}`); });
+}
+function drPlace(){   // khung ngày sát mép phải thì mở lệch sang trái để không tràn cửa sổ
+  const p=document.querySelector('.dr-pop'); if(!p) return; p.classList.remove('r');
+  if(p.getBoundingClientRect().right>innerWidth-8) p.classList.add('r');
+}
+function drClose(focus){
+  if(!S.drOpen) return; const rid=S.drOpen; S.drOpen=null; dfClose();
+  document.querySelectorAll('.dr-pop').forEach(n=>n.remove()); document.querySelectorAll('.dr-btn[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false')); drSync();
+  if(focus){ const b=document.querySelector(`.dr-btn[data-dr="${rid}"]`); if(b) b.focus(); }
+}
+function drToggle(rid){
+  if(S.drOpen===rid){ drClose(true); return; }
+  drClose(false); S.drOpen=rid; const y=document.querySelector('.lz'); const top=y?y.scrollTop:0; render(); const z=document.querySelector('.lz'); if(z) z.scrollTop=top;
+  const w=document.querySelector(`.dr[data-dr="${rid}"]`), inp=w&&w.querySelector('.df-in'); if(inp) inp.focus();
+}
 function dfClose(){ document.querySelectorAll('.df-cal').forEach(n=>n.remove()); document.querySelectorAll('.df-btn[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false')); S.dfCal=null; }
 function dfDraw(id){
   document.querySelectorAll('.df-cal').forEach(n=>n.remove());
@@ -2379,7 +2549,7 @@ function dfDraw(id){
 }
 function dfPaint(id){   // ô không lọc ngay (Đối soát IDRS): chỉ vẽ lại viền và câu lỗi, không dựng lại cả màn
   const inp=dfInput(id); if(!inp) return; const st=dfState(id), w=inp.closest('.df'), old=w.querySelector('.df-err'); if(old) old.remove(); if(inp.value!==st.t) inp.value=st.t;
-  inp.classList.toggle('has-err', !!st.bad); if(st.bad){ inp.setAttribute('aria-invalid','true'); w.insertAdjacentHTML('beforeend', `<span class="df-err" role="alert">Nhập ngày theo dd/mm/yyyy.</span>`); } else inp.removeAttribute('aria-invalid');
+  drSync(); inp.classList.toggle('has-err', !!st.bad); if(st.bad){ inp.setAttribute('aria-invalid','true'); w.insertAdjacentHTML('beforeend', `<span class="df-err" role="alert">Nhập ngày theo dd/mm/yyyy.</span>`); } else inp.removeAttribute('aria-invalid');
 }
 function dfAfter(id){   // ô lọc ngay thì dựng lại màn rồi trả tiêu điểm; ô không lọc ngay thì chỉ vẽ lại ô
   if(DF[id].live){ render(); const el=dfInput(id); if(el){ el.focus(); const n=el.value.length; el.setSelectionRange(n,n); } } else dfPaint(id);
@@ -2404,8 +2574,10 @@ document.addEventListener('focusout', e=>{   // rời ô: chữ chưa đủ dd/m
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && S.dfCal){ const id=S.dfCal.id; dfClose(); const b=document.querySelector(`.df-btn[data-df="${id}"]`); if(b) b.focus(); }
+  else if(e.key==='Escape' && S.drOpen){ drClose(true); }
 });
 document.addEventListener('click', e=>{ if(S.dfCal && !(e.target.closest && e.target.closest('.df'))) dfClose(); });
+document.addEventListener('click', e=>{ if(S.drOpen && !(e.target.closest && e.target.closest('.dr'))) drClose(false); });
 
 /* Đề nghị thật của Cafe Demo (S.P, S.SP của v3) đọc qua cùng một khuôn */
 function phist(p){ if(!p.hist) p.hist=[H('Gửi đề nghị', p.by, p.at)]; return p.hist; }
@@ -2477,9 +2649,10 @@ function rowActs(r){
 }
 function viewQueue(){
   if(!S.qf) S.qf=blankQf();
-  const tabs=`<div class="tabs" role="tablist">${QTABS.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${S.qTab===k}" data-act="q-tab" data-tab="${k}">${l}</button>`).join('')}</div>`;
-  const head=`<div class="qhead"><h1>Yêu cầu phê duyệt</h1></div>`;
-  if(S.qErr) return `<div class="content">${head}${tabs}<div class="banner err" role="alert">${I.bad}<div class="grow">Chưa tải được danh sách đề nghị. Thử lại.</div><button class="btn sm" data-act="q-retry">Thử lại</button></div></div>`;
+  /* v15 (quyết định 31): ba tab gạch chân thành nút chọn một cùng hàng với tiêu đề; ARIA radiogroup */
+  const tabs=`<div class="sw" data-nt="NT-2" role="radiogroup" aria-label="Danh sách đề nghị">${QTABS.map(([k,l])=>`<button type="button" class="sw-b" role="radio" aria-checked="${S.qTab===k}" tabindex="${S.qTab===k?0:-1}" data-act="q-tab" data-tab="${k}">${l}</button>`).join('')}</div>`;
+  const head=`<div class="qhead qh1" data-nt="NT-1"><h1>Yêu cầu phê duyệt</h1>${tabs}</div>`;
+  if(S.qErr) return `<div class="content">${head}<div class="banner err" role="alert">${I.bad}<div class="grow">Chưa tải được danh sách đề nghị. Thử lại.</div><button class="btn sm" data-act="q-retry">Thử lại</button></div></div>`;
   const f=S.qf; if(!isCaseRole() && (f.grp==='Ca xung đột' || f.status==='execfail' || (f.type && CARDS[f.type].grp==='Ca xung đột'))){ if(f.grp==='Ca xung đột') f.grp=''; if(f.status==='execfail') f.status=''; if(f.type && CARDS[f.type].grp==='Ca xung đột') f.type=''; }
   const all=qRows(), pages=Math.max(1,Math.ceil(all.length/PER_PAGE));
   if(S.qPage>pages) S.qPage=pages;
@@ -2490,17 +2663,20 @@ function viewQueue(){
   const types=Object.entries(CARDS).filter(seen).filter(([,c])=>!f.grp || c.grp===f.grp);
   const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
   /* Lần sửa 01/12: dropdown lọc mang .on khi đang lọc và title là lựa chọn đang hiện (chữ dài bị cắt "…") */
-  const qsel=(k,pairs)=>{ const cur=f[k]||'', hit=pairs.find(x=>x[0]===cur)||pairs[0]; return `<select data-qf="${k}" class="${cur?'on':''}" title="${esc(hit[1])}">${pairs.map(([v,l])=>opt(v,l,cur)).join('')}</select>`; };
-  const bar=`<div class="qbar">
-    <label><span>Nhóm</span>${qsel('grp',[['','Tất cả'],...grps.map(g=>[g,g])])}</label>
-    <label><span>Loại</span>${qsel('type',[['','Tất cả'],...types.map(([k,c])=>[k,c.type])])}</label>
-    ${f.type && CARDS[f.type].scale ? `<label><span>Nhóm cấu hình thay đổi</span>${qsel('cfgGrp',[['','Tất cả'],...CFG_GROUPS().map(g=>[g,g])])}</label>` : ''}
-    <label><span>Trạng thái</span>${qsel('status',[['','Tất cả'],...Object.entries(ST_L),...(caseU?[['execfail','Thi hành lỗi']]:[])])}</label>
-    <label><span>Rủi ro</span>${qsel('risk',[['','Tất cả'],['high','Rủi ro cao']])}</label>
-    <label><span>Gửi từ ngày</span>${dateField('q:from')}</label>
-    <label><span>Đến ngày</span>${dateField('q:to')}</label>
-    <label class="grow"><span>Tìm</span><input type="search" data-qf="q" value="${esc(f.q)}" placeholder="${caseU?'Tên, mã tenant, mã ca hoặc người gửi':'Tên, mã tenant hoặc người gửi'}" autocomplete="off"></label>
-    <label><span>Sắp xếp</span><select id="qSort" title="${esc((SORTS.find(x=>x[0]===S.qSort[S.qTab])||SORTS[0])[1])}">${SORTS.map(([k,l])=>opt(k,l,S.qSort[S.qTab])).join('')}</select></label></div>`;
+  const qsel=(k,pairs,lab)=>{ const cur=f[k]||'', hit=pairs.find(x=>x[0]===cur)||pairs[0]; return `<select data-qf="${k}" aria-label="${esc(lab)}" class="${cur?'on':''}" title="${esc(hit[1])}">${pairs.map(([v,l])=>opt(v,l,cur)).join('')}</select>`; };
+  /* v15: thanh công cụ một hàng, nhãn nằm trong ô ("Nhóm: Tất cả"), ô Ngày gửi gộp (B11.37), ô cao gọn */
+  const fl=(lab,inner)=>`<label class="fl"><span class="fk">${lab}:</span>${inner}</label>`;
+  const filteringNow = ['grp','type','cfgGrp','status','risk','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
+  const bar=`<div class="qbar tb" data-nt="NT-3">
+    <label class="fl fs"><span class="sr">Tìm</span><input type="search" data-qf="q" aria-label="Tìm" value="${esc(f.q)}" placeholder="${caseU?'Tên, mã tenant, mã ca hoặc người gửi':'Tên, mã tenant hoặc người gửi'}" title="${caseU?'Tên, mã tenant, mã ca hoặc người gửi':'Tên, mã tenant hoặc người gửi'}" autocomplete="off"></label>
+    ${fl('Nhóm',qsel('grp',[['','Tất cả'],...grps.map(g=>[g,g])],'Nhóm'))}
+    ${fl('Loại',qsel('type',[['','Tất cả'],...types.map(([k,c])=>[k,c.type])],'Loại'))}
+    ${f.type && CARDS[f.type].scale ? fl('Nhóm cấu hình thay đổi',qsel('cfgGrp',[['','Tất cả'],...CFG_GROUPS().map(g=>[g,g])],'Nhóm cấu hình thay đổi')) : ''}
+    ${fl('Trạng thái',qsel('status',[['','Tất cả'],...Object.entries(ST_L),...(caseU?[['execfail','Thi hành lỗi']]:[])],'Trạng thái'))}
+    ${fl('Rủi ro',qsel('risk',[['','Tất cả'],['high','Rủi ro cao']],'Rủi ro'))}
+    ${dateRange('q','q:from','q:to','Ngày gửi','Gửi từ ngày','Đến ngày')}
+    ${fl('Sắp xếp',`<select id="qSort" aria-label="Sắp xếp" title="${esc((SORTS.find(x=>x[0]===S.qSort[S.qTab])||SORTS[0])[1])}">${SORTS.map(([k,l])=>opt(k,l,S.qSort[S.qTab])).join('')}</select>`)}
+    ${filteringNow ? `<button type="button" class="btn sm" data-act="q-clear">Xoá bộ lọc</button>` : ''}</div>`;
   /* v14 (D1): "đang lọc" = có ô lọc khác "Tất cả", hoặc ô tìm, ô ngày có giá trị */
   const filtering = ['grp','type','cfgGrp','status','risk','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
   const body = rows.length ? rows.map(r=>{ const c=CARDS[r.card], st=eff(r);
@@ -2516,7 +2692,7 @@ function viewQueue(){
     <button class="btn sm" data-act="q-page" data-p="${S.qPage-1}" ${S.qPage<=1?'aria-disabled="true"':''}>Trang trước</button>
     <span>Trang ${S.qPage}/${pages}</span>
     <button class="btn sm" data-act="q-page" data-p="${S.qPage+1}" ${S.qPage>=pages?'aria-disabled="true"':''}>Trang sau</button></div></div>`;
-  return `<div class="content">${head}${tabs}${bar}<div class="card qtbl"><table class="q"><thead><tr>
+  return `<div class="content">${head}${bar}<div class="card qtbl"><table class="q"><thead><tr>
     <th class="c-risk"><span class="sr">Rủi ro</span></th><th>Nhóm</th><th>Loại</th><th>Đối tượng</th><th>Quy mô</th>${S.qTab==='mine'?'':'<th>Người gửi</th>'}<th>Gửi lúc</th><th>Hạn</th><th>Trạng thái</th><th class="q-act">Hành động</th>
     </tr></thead><tbody>${body}</tbody></table>${pager}</div></div>`;
 }
@@ -4682,8 +4858,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v14-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v14-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v15-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v15-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -5997,8 +6173,8 @@ function pfHistTab(page){
   if(f.st) rows=rows.filter(r=>eff(r)===f.st);
   rows=rows.sort((a,b)=>pT(b.at)-pT(a.at));
   const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
-  const flt=`<div class="pf-flt"><label><span>Loại</span><select data-pfh="type">${opt('','Tất cả',f.type)}${cards.map(c=>opt(c,PF_CARD[c],f.type)).join('')}</select></label>
-    <label><span>Trạng thái</span><select data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
+  const flt=`<div class="pf-flt tb"><label class="fl"><span class="fk">Loại:</span><select aria-label="Loại" data-pfh="type">${opt('','Tất cả',f.type)}${cards.map(c=>opt(c,PF_CARD[c],f.type)).join('')}</select></label>
+    <label class="fl"><span class="fk">Trạng thái:</span><select aria-label="Trạng thái" data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
   const body=rows.map(r=>{ const st=eff(r), dec=pfDecider(r);
     return `<tr data-pf-hist="${r.id}"><td class="nw">${fT(r.at)}</td><td>${esc(PF_CARD[r.card])}${r.legacy?'<span class="pf-gd">Giả định (chờ đối chiếu)</span>':''}</td><td>${r.items.length} thay đổi</td><td>${uname(r.by)}</td><td>${dec?uname2(dec):''}</td><td>${stPill(st)}</td>
       <td class="small">${esc((r.reason||'').length>60?r.reason.slice(0,60)+'…':r.reason||'')}</td><td class="act"><button class="btn sm" data-act="pf12-view" data-id="${r.id}">Mở đề nghị</button></td></tr>`; }).join('');
@@ -6061,7 +6237,7 @@ render = function(){
   document.getElementById('view').innerHTML = pg==='purpose' ? pfViewPurpose() : pfViewThuthap();
   document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
   const nv=document.querySelector(`.side .nav[data-act=pf-go-${pg}]`); if(nv) nv.setAttribute('aria-current','page');
-  saveState(); renderRunner();
+  lfFrame(); saveState(); renderRunner();
 };
 
 /* =========================================================
@@ -6750,7 +6926,7 @@ function sysTable(){
       <td class="small">${fT(last.at)} · ${esc(who)}<div class="pf-sub">${esc(last.reason||'')}</div>${last.req?`<button class="btn link sm" data-act="pf12-view" data-id="${esc(last.req)}">Mở đề nghị</button>`:''}</td>
       <td class="act">${ed && m.runtime?`<button class="btn sm" data-act="pf12-sysed" data-k="${m.key}">Sửa</button>`:''}</td></tr>`; }).join('');
   return `<div class="pf12-chips" role="group" aria-label="Nhóm thông số"><button data-act="pf12-chip" data-g="" aria-pressed="${!P.sysChip}">Tất cả</button>${SYS_GROUPS.map(g=>`<button data-act="pf12-chip" data-g="${esc(g)}" aria-pressed="${P.sysChip===g}">${esc(g)}</button>`).join('')}</div>
-    <div class="pf12-flt"><label>Tìm thông số<input type="search" data-pf12="sysq" value="${esc(P.sysQ||'')}" placeholder="Tên hoặc tên biến" autocomplete="off"></label></div>
+    <div class="pf12-flt tb"><label class="fl fs" style="max-width:360px"><span class="fk">Tìm thông số:</span><input type="search" data-pf12="sysq" aria-label="Tìm thông số" value="${esc(P.sysQ||'')}" placeholder="Tên hoặc tên biến" autocomplete="off"></label></div>
     <div class="card"><table class="pf-tbl pf12-tbl"><thead><tr><th>Thông số</th><th>Giá trị chung</th><th>Ứng dụng đặt riêng</th><th>Cập nhật lần cuối</th><th><span class="sr">Sửa</span></th></tr></thead><tbody>${body||`<tr><td colspan="5" class="pf12-empty">${P12.empty}</td></tr>`}</tbody></table></div>`;
 }
 function sysHist(){
@@ -6760,7 +6936,7 @@ function sysHist(){
   rows=rows.sort((a,b)=>pT(b.at)-pT(a.at));
   const dba=f.st?[]:P.dba;
   const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
-  const flt=`<div class="pf-flt"><label><span>Loại</span><select data-pfh="type"><option value="">Tất cả</option><option value="sys">Thông số hệ thống</option></select></label><label><span>Trạng thái</span><select data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
+  const flt=`<div class="pf-flt tb"><label class="fl"><span class="fk">Loại:</span><select aria-label="Loại" data-pfh="type"><option value="">Tất cả</option><option value="sys">Thông số hệ thống</option></select></label><label class="fl"><span class="fk">Trạng thái:</span><select aria-label="Trạng thái" data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
   const body=rows.map(r=>{ const st=eff(r), dec=pfDecider(r);
     return `<tr data-pf-hist="${esc(r.id)}"><td class="nw">${fT(r.at)}</td><td>Thông số hệ thống</td><td>${r.items.length} thay đổi</td><td>${uname(r.by)}</td><td>${dec?uname2(dec):''}</td><td>${stPill(st)}</td><td class="small">${esc(r.reason||'')}</td><td class="act"><button class="btn sm" data-act="pf12-view" data-id="${esc(r.id)}">Mở đề nghị</button></td></tr>`; }).join('')
    + dba.map(d=>`<tr data-pf-dba="1"><td class="nw">${fT(d.at)}</td><td>Thông số hệ thống</td><td>${d.n} thay đổi</td><td>${uname(d.by)}</td><td>—</td><td><span class="pill off">Đổi qua DBA</span></td><td class="small">${esc(d.reason)}</td><td></td></tr>`).join('');
@@ -6810,22 +6986,22 @@ function pf12ViewNl(){
 function pf12NlFilters(){
   const P=PFS(), f=P.nlf, opt=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
   return `${f.req?`<div class="pf12-chip" data-chip-req="1">Đề nghị: ${esc(f.req)}<button data-act="pf12-chipx" aria-label="Bỏ lọc đề nghị">×</button></div>`:''}
-  <div class="pf12-flt"><label style="position:relative">Người thao tác<input id="nlUser" data-pf12="nluser" value="${esc(f.uq||'')}" placeholder="Tên hoặc email" autocomplete="off"><div id="nlSug" class="pf12-sug" hidden></div></label>
-    <label>Nhóm<select data-pf12="grp">${opt('','Tất cả',f.grp)}${NL_GROUPS.map(g=>opt(g,g,f.grp)).join('')}</select></label>
-    <label>Kết quả<select data-pf12="res">${opt('','Tất cả',f.res)}${opt('Thành công','Thành công',f.res)}${opt('Lỗi','Lỗi',f.res)}</select></label>
-    <label>Phạm vi / App<select data-pf12="scope">${opt('','Tất cả',f.scope)}${['Hệ thống','Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.scope)).join('')}</select></label>
-    <label>Từ ngày${dateField('nl:from')}</label><label>Đến ngày${dateField('nl:to')}</label>
-    <label>Loại thao tác<select data-pf12="kind">${opt('','Tất cả',f.kind)}${['Thay đổi','Đọc','Phiên đăng nhập'].map(g=>opt(g,g,f.kind)).join('')}</select></label>
-    <button class="btn" data-act="pf12-nlreset">Đặt lại</button></div>`;
+  <div class="pf12-flt tb"><label class="fl fs"><span class="fk">Người thao tác:</span><input id="nlUser" data-pf12="nluser" aria-label="Người thao tác" value="${esc(f.uq||'')}" placeholder="Tên hoặc email" autocomplete="off"><div id="nlSug" class="pf12-sug" hidden></div></label>
+    <label class="fl"><span class="fk">Nhóm:</span><select data-pf12="grp" aria-label="Nhóm">${opt('','Tất cả',f.grp)}${NL_GROUPS.map(g=>opt(g,g,f.grp)).join('')}</select></label>
+    <label class="fl"><span class="fk">Kết quả:</span><select data-pf12="res" aria-label="Kết quả">${opt('','Tất cả',f.res)}${opt('Thành công','Thành công',f.res)}${opt('Lỗi','Lỗi',f.res)}</select></label>
+    <label class="fl"><span class="fk">Phạm vi / App:</span><select data-pf12="scope" aria-label="Phạm vi / App">${opt('','Tất cả',f.scope)}${['Hệ thống','Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.scope)).join('')}</select></label>
+    ${dateRange('nl','nl:from','nl:to','Thời gian','Từ ngày','Đến ngày')}
+    <label class="fl"><span class="fk">Loại thao tác:</span><select data-pf12="kind" aria-label="Loại thao tác">${opt('','Tất cả',f.kind)}${['Thay đổi','Đọc','Phiên đăng nhập'].map(g=>opt(g,g,f.kind)).join('')}</select></label>
+    <button class="btn sm" data-act="pf12-nlreset">Đặt lại</button></div>`;
 }
 /* ---- Đối soát IDRS ---- */
 function pf12ViewRc(){
   const P=PFS(), f=P.rcf, caseU=isCaseRole(), opt=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
   const head=pf12Head('Đối soát IDRS','Chỉ xem',P12.ro,null,'','NT-1','Chờ anh xác nhận · che mã người dùng');
-  const flt=`<div class="pf12-flt"><label>Từ${dateField('rc:from')}</label><label>Đến${dateField('rc:to')}</label>
-    <label>Tenant<select id="rcTn">${opt('','Tất cả',f.tn)}${['Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.tn)).join('')}</select></label>
-    <label>Kết quả<select id="rcRes">${opt('','Tất cả',f.res)}${RC_RES.map(g=>opt(g,g,f.res)).join('')}</select></label>
-    <button class="btn primary" data-act="pf12-rcfilter">Lọc</button><button class="btn" data-act="pf12-rcreset">Đặt lại</button></div>`;
+  const flt=`<div class="pf12-flt tb">${dateRange('rc','rc:from','rc:to','Thời gian','Từ','Đến')}
+    <label class="fl"><span class="fk">Tenant:</span><select id="rcTn" aria-label="Tenant">${opt('','Tất cả',f.tn)}${['Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.tn)).join('')}</select></label>
+    <label class="fl"><span class="fk">Kết quả:</span><select id="rcRes" aria-label="Kết quả">${opt('','Tất cả',f.res)}${RC_RES.map(g=>opt(g,g,f.res)).join('')}</select></label>
+    <button class="btn sm primary" data-act="pf12-rcfilter">Lọc</button><button class="btn sm" data-act="pf12-rcreset">Đặt lại</button></div>`;
   if(P.rcFail) return `<div class="content">${head}${flt}<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(P12.loadFail.replace(' Thử lại.',''))}</div><button class="btn sm" data-act="pf12-retry">Thử lại</button></div></div>`;
   let rows=RC0();
   if(f.tn) rows=rows.filter(x=>x.tn===f.tn); if(f.res) rows=rows.filter(x=>x.res===f.res); if(f.from) rows=rows.filter(x=>dayKey(x.at)>=f.from); if(f.to) rows=rows.filter(x=>dayKey(x.at)<=f.to);
@@ -6858,7 +7034,7 @@ render = function(){
   document.getElementById('view').innerHTML = T[1]();
   document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
   const nv=document.querySelector(`.side .nav[data-act=pf12-go-${{PS:'sys',PN:'nl',PR:'rc'}[S.screen]}]`); if(nv) nv.setAttribute('aria-current','page');
-  saveState(); renderRunner();
+  lfFrame(); saveState(); renderRunner();
 };
 /* ---- openReq: chỉ xem + liên kết ngược (lát 1 Quy tắc 3, 4) ---- */
 const _openReq12 = openReq;
@@ -7447,7 +7623,7 @@ function pf13Hist(cards, key, extra){
   if(f.st) rows=rows.filter(r=>eff(r)===f.st);
   rows=rows.sort((a,b)=>pT(b.at)-pT(a.at));
   const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
-  const flt=`<div class="pf-flt"><label><span>Trạng thái</span><select data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
+  const flt=`<div class="pf-flt tb"><label class="fl"><span class="fk">Trạng thái:</span><select aria-label="Trạng thái" data-pfh="st">${opt('','Tất cả',f.st)}${Object.entries(ST_L).filter(([k])=>k!=='cancelled').map(([k,l])=>opt(k,l,f.st)).join('')}</select></label></div>`;
   const body=rows.map(r=>{ const st=eff(r), dec=pfDecider(r), ex=execOf(r);
     return `<tr data-pf-hist="${esc(r.id)}"><td class="nw">${fT(r.at)}</td><td>${esc(CARDS[r.card].type)}${/:/.test(r.card)?`<div class="pf-sub">${esc(PF_TGT[r.card])}</div>`:''}${r.legacy?'<span class="pf-gd">Giả định (chờ đối chiếu)</span>':''}</td><td>${r.items.length} thay đổi</td><td>${uname(r.by)}</td><td>${dec?uname2(dec):''}</td><td>${stPill(st)}${ex?' '+execPill(r):(r.exec==='replaced'?' <span class="pill off">Đã thay thế</span>':'')}</td><td class="small">${esc(r.reason||'')}</td><td class="act"><button class="btn sm" data-act="pf12-view" data-id="${esc(r.id)}">Mở đề nghị</button></td></tr>`; }).join('');
   if(P.histFail) return `<div class="banner err" role="alert" data-nt="NT-4">${I.bad}<div class="grow">${esc(PFM.histFail.replace(/ Thử lại\.$/,''))}</div><button class="btn sm" data-act="pf-hist-retry">Thử lại</button></div>`;
@@ -7496,7 +7672,7 @@ render = function(){
   document.getElementById('view').innerHTML=T[1]();
   document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
   const nv=document.querySelector(`.side .nav[data-act=pf13-go-${{PD:'dnp',PA:'authom',PX:'rot'}[S.screen]}]`); if(nv) nv.setAttribute('aria-current','page');
-  saveState(); renderRunner();
+  lfFrame(); saveState(); renderRunner();
 };
 /* hàng chờ: một dòng "Client AuthOM", "Secret client AuthOM" trong bộ lọc Loại (hai connection dùng chung loại) */
 const _viewQueue13 = viewQueue;
