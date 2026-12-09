@@ -2,14 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-C Yêu cầu phê duyệt (mã liên quan theo ảnh chụp: SCREEN-044, FR-032, US-049, BR-014)"
-phien_ban: v1.6
+phien_ban: v0.18
 ngay: 2026-12-09
 nguoi_chot: Hoàng Hải
-trang_thai: Đã chốt ở Lab (sửa 9 điểm feedback MVP v13 và góp ý final check v14 theo lời anh 09/12/2026 trao quyền; quyết định 23–31 chờ anh final check)
+trang_thai: Nháp
 anh_chup_nguon: "feedback so sánh MVP v13 với portal QC (ảnh chụp 08/12/2026); feature-inventory v1 (UI QC ngày 27/11/2026); quét QC chỉ đọc 28/11/2026; kiểm QC 02/12/2026 (lát 2); enhancement yêu cầu phê duyệt (bước 1–4 chốt 27–30/11/2026); gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-D v1.0 (99_ban-giao); TRANG-THAI mục 5 (02/12/2026); rà câu chữ 02/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-ban_nhap_goc: "admin-portal-revamp/03-prd/2026-11-30_yeu-cau-phe-duyet_goi-de-xuat_NHAP.md"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-09_admin-portal-gop-day-du_mvp_v15.html (khung danh sách cố định, vùng công cụ gọn; nghiệm thu Đạt 09/12/2026, chờ anh final check); 2026-12-09_admin-portal-gop-day-du_mvp_v14.html (sửa 9 điểm feedback v13, nghiệm thu Đạt 09/12/2026, chờ anh final check); 2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-09_admin-portal-gop-day-du_mvp_v16.html (bảng 2 feedback v13: nhóm theo menu, ô tìm đứng đầu, tô đỏ theo ngày làm việc, bộ nút theo loại, ca gắn Phase sau; nghiệm thu Đạt 09/12/2026, chờ anh final check); 2026-12-09_admin-portal-gop-day-du_mvp_v15.html (khung danh sách cố định, vùng công cụ gọn; nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01); 2026-12-09_admin-portal-gop-day-du_mvp_v14.html (sửa 9 điểm feedback v13, nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01); 2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
 ---
 
 # Gói đề xuất — Yêu cầu phê duyệt (PRD-C)
@@ -118,7 +117,7 @@ Tham khảo sản phẩm tương tự theo hiểu biết chung, chưa tra lại 
 | # | Ngày | Quyết định | Lý do |
 |---|---|---|---|
 | 1 | 27/11/2026 | Vấn đề gốc là thiếu hợp đồng chung cho đề nghị | Anh Hải xác nhận |
-| 2 | 27/11/2026 | Đề nghị của ca (vai trò Duyệt ca) đi vào hàng chờ chung | Một nơi duyệt cho mục Việc cần xử lý |
+| 2 | 27/11/2026 | Đề nghị của ca (vai trò Duyệt ca) đi vào hàng chờ chung (từ 09/12: phase sau, quyết định 40) | Một nơi duyệt cho mục Việc cần xử lý |
 | 3 | 27/11/2026 | Baseline KPI ghi `[CHƯA CÓ]`; KPI đo từ khi phát hành | Sản phẩm mới |
 | 4 | 27/11/2026 | Yêu cầu phê duyệt và Ca xung đột làm ở hai thread, hai file | Mỗi thread một chủ đề |
 | 5 | 30/11/2026 | Chọn PA1, kèm nút "Mở trong trang nguồn" mượn từ PA3 | Giải đủ hợp đồng; khớp hộp duyệt PRD-A, PRD-B |
@@ -127,7 +126,7 @@ Tham khảo sản phẩm tương tự theo hiểu biết chung, chưa tra lại 
 | 8 | 30/11/2026 | Mỗi PRD tính năng tự quyết dòng của loại đề nghị mình, nhưng ghi vào bảng thẻ loại chung do PRD-C giữ | Cách hiểu quyết định 27/11 cho P-01 |
 | 9 | 30/11/2026 | PA1 Khả thi có điều kiện; sang bước viết gói | Anh Hải chốt |
 | 10 | 30/11/2026 | Tab Chờ duyệt mặc định chỉ hiện đề nghị người đăng nhập có quyền duyệt. Đề nghị của ca chỉ hiện với Xử lý ca và Duyệt ca; trong hộp, số điện thoại và căn cước che một phần; mỗi lần mở hộp ghi nhật ký truy cập | Điều kiện dữ liệu cá nhân |
-| 11 | 30/11/2026 | Chia hai lát: lát 1 đề nghị tenant và phát hành nội dung; lát 2 đề nghị của ca và thi hành. Hợp đồng khai báo đủ loại của ca từ lát 1. Nguyên mẫu lát 2 làm cùng Ca xung đột | Hợp ưu tiên 30/11 |
+| 11 | 30/11/2026 | (Từ 09/12: lát 2 phần của ca là phase sau, quyết định 40.) Chia hai lát: lát 1 đề nghị tenant và phát hành nội dung; lát 2 đề nghị của ca và thi hành. Hợp đồng khai báo đủ loại của ca từ lát 1. Nguyên mẫu lát 2 làm cùng Ca xung đột | Hợp ưu tiên 30/11 |
 | 12 | 30/11/2026 | Phê duyệt đề nghị Rủi ro cao: hộp xác nhận một bước có câu tóm tắt tác động, không bắt gõ lại | Giải E7, không làm chậm loại thường |
 | 13 | 30/11/2026 | "Thử lại thi hành": người có vai trò Duyệt ca bấm được, không cần đúng người đã duyệt | Tránh đề nghị kẹt khi người duyệt vắng |
 | 14 | 30/11/2026 | Tab Chờ duyệt: "Phê duyệt" và "Từ chối" nằm ngay trên dòng; "Trả lại" chỉ có trong hộp chi tiết, với loại thẻ cho phép. Phê duyệt trên dòng với đề nghị Rủi ro cao vẫn qua hộp xác nhận; Từ chối trên dòng vẫn qua hộp lý do | Anh Hải ưu tiên tốc độ duyệt. Hai lớp chặn giữ lại cho việc rủi ro |
@@ -148,7 +147,7 @@ Tham khảo sản phẩm tương tự theo hiểu biết chung, chưa tra lại 
 | 28 | 09/12/2026 | Tab mở sẵn: người có vai trò duyệt → Chờ duyệt; người gửi được đề nghị nhưng không duyệt → Của tôi; vai trò Chỉ đọc → Tất cả | Feedback dòng 10: Chỉ đọc không gửi được nên tab Của tôi luôn trống |
 | 29 | 09/12/2026 | Sắp xếp "Ưu tiên (rủi ro, hạn)" ở mọi tab: đề nghị Chờ duyệt lên trước đề nghị ở trạng thái khác; trong mỗi phần: Rủi ro cao trước, rồi hạn gần nhất, rồi mới nhất | Feedback dòng 9: ở tab Tất cả, đề nghị Rủi ro cao đã đóng đứng trên đề nghị thường đang chờ |
 
-Quyết định 23–29: Vision quyết theo lời anh 09/12/2026 14:17 (phiếu Jarvis 01): "Anh trao quyền cho em quyết định hoàn thành các đề xuất ở bảng này"; chờ anh final check. Chi tiết Vision đề xuất, Jarvis chốt 09/12/2026 theo quyền anh trao:
+Quyết định 23–29: Vision quyết theo lời anh 09/12/2026 14:17 (phiếu Jarvis 01): "Anh trao quyền cho em quyết định hoàn thành các đề xuất ở bảng này"; anh duyệt 09/12/2026 16:01 ("Đạt, đóng việc"). Chi tiết Vision đề xuất, Jarvis chốt 09/12/2026 theo quyền anh trao:
 - Bị trả lại không hiện B11.5 (đã có B11.10).
 - "Đang chờ" trong sắp Ưu tiên chỉ là Chờ duyệt.
 - Câu ô ngày sai kiểu B11.35.
@@ -161,7 +160,7 @@ Quyết định 23–29: Vision quyết theo lời anh 09/12/2026 14:17 (phiếu
 | 30 | 09/12/2026 | **Khung màn danh sách cho cả portal.** Màn có công cụ lọc, tìm hoặc tab lọc ở trên và danh sách ở dưới: vùng tiêu đề trang, tab và công cụ cố định; chỉ danh sách cuộn; hàng tiêu đề cột dính trên đầu danh sách; phân trang dính đáy vùng danh sách | Lời anh 09/12/2026 15:18 khi final check MVP v14 (phiếu Jarvis 05): "anh chỉ muốn danh sách item scroll và view chứa các công cụ filter, search phải giữ cố định" |
 | 31 | 09/12/2026 | **Vùng công cụ gọn.** Ba tab Chờ duyệt · Của tôi · Tất cả gộp thành một nút chọn một (segmented) đặt cùng hàng với tiêu đề trang. Nhãn bộ lọc đặt trong ô ("Nhóm: Tất cả"), không đặt trên ô. Hai ô ngày gộp thành một ô "Ngày gửi" mở khung chọn có "Gửi từ ngày", "Đến ngày". Ô tìm, các ô lọc, ô Sắp xếp chung một hàng; màn hẹp mới xuống hàng thứ hai | Lời anh cùng lúc: "gộp tab Chờ duyệt, của tôi, tất cả vào thành 1 filter, hoặc 1 dạng toogle gì đó để giảm bớt độ cao của view container" |
 
-Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu Jarvis 05; anh trao quyền cho Jarvis quyết để hoàn thành); chờ anh final check. Chi tiết Vision đề xuất, Jarvis chốt 09/12/2026 theo quyền anh trao:
+Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu Jarvis 05; anh trao quyền cho Jarvis quyết để hoàn thành); anh duyệt 09/12/2026 16:01 ("Đạt, đóng việc"). Chi tiết Vision đề xuất, Jarvis chốt 09/12/2026 theo quyền anh trao:
 - Ba tab thành nút chọn một cùng hàng tiêu đề, không làm ô thả xuống "Phạm vi".
 - Nhãn bộ lọc nằm trong ô; chữ nhãn giữ B11.23.
 - Hai ô ngày gộp thành ô "Ngày gửi" (B11.37).
@@ -169,6 +168,24 @@ Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu
 - "Màn danh sách" gồm mọi màn có ô lọc, ô tìm hoặc tab lọc trên một danh sách, kể cả tab Lịch sử của trang cấu hình; không gồm bảng cấu hình không có lọc.
 - Phân trang dính đáy vùng danh sách.
 - Chỉ ghi ở gói này; gói khác rà ở công ty (C1 dòng 15).
+
+| # | Ngày | Quyết định | Lý do |
+|---|---|---|---|
+| 32 | 09/12/2026 | **Danh sách loại Rủi ro cao giữ như hiện có** (cột Rủi ro của bảng thẻ, Quy tắc 1): luôn Cao với Ngưng sử dụng, Purpose và đồng ý, Secret client AuthOM, Tách, Gộp; Cao theo nội dung với Cấu hình khởi chạy và Đề nghị cấu hình (dòng chấm điểm IDRS), nội dung Mini App (chữ ở màn đồng ý chia sẻ dữ liệu, điều khoản), màn giới thiệu host app (đoạn về chia sẻ dữ liệu, lần phát hành đầu), Đăng nhập và phiên, Thông số hệ thống (dòng nới lỏng, đầu số). Không thêm, không bớt | Feedback MVP v13 dòng 25. Lời anh 09/12/2026 (bảng 2 điểm 5, phiếu Jarvis 13): "Chốt theo danh sách hiện có" |
+| 33 | 09/12/2026 | **Từ chối, Phê duyệt, Trả lại là ba thao tác khác nhau, cùng vào phase 1.** Từ chối đóng hẳn đề nghị. Trả lại để người gửi sửa rồi gửi lại chính đề nghị đó. Mọi loại có Từ chối và Phê duyệt; Trả lại chỉ có ở loại mà thẻ cho phép. **PRD của từng luồng phải ghi rõ mỗi loại đề nghị của mình có những nút nào** (Phê duyệt, Từ chối, Trả lại) | Feedback dòng 11, 18, 26. Lời anh 09/12/2026 (bảng 2 điểm 6): "Phân biệt rõ: Từ chối, Phê duyệt và Trả lại. Như anh mô tả trong tài liệu. Việc trả lại sẽ hiển thị tuỳ từng case phê duyêt. không phải tất cả. và khi PO làm PRD cho từng luồng thì sẽ cần note rõ từng loại phê duyệt có những button nào" |
+| 34 | 09/12/2026 | **Trạng thái "Đã huỷ" vào phase 1** (Quy tắc 2: hệ thống tự huỷ đề nghị đang mở của tenant khi Ngưng sử dụng được duyệt) | Feedback dòng 27. Lời anh 09/12/2026 (bảng 2 điểm 7): "Theo đề xuất của em" |
+
+| 35 | 09/12/2026 | **Nhóm đề nghị dùng đúng tên nhóm trên menu trái:** Ứng dụng (Cấu hình khởi chạy, Đề nghị cấu hình, Kích hoạt, Ngưng sử dụng, ba loại phát hành: nội dung Mini App, màn giới thiệu host app, cấu hình ưu đãi) · Cấu hình dùng chung · Tra cứu & nhật ký (Thông số hệ thống) · Ca xung đột. Bỏ nhóm "Tenant", "Nội dung". Thứ tự trong ô lọc theo thứ tự trên. Áp cho ô lọc Nhóm, cột Nhóm trên dòng, "Nhóm · Loại" ở đầu hộp | Feedback dòng 1. Lời anh (bảng 2 điểm 1): "Đồng ý đổi nhãn nhóm theo menu. Việc hiển thị wording đồng nhất rất quan trọng với team vận hành" |
+| 36 | 09/12/2026 | **Thêm hai loại vào bảng thẻ và ô lọc Loại:** Xoay khoá định danh, OneID trên AuthOM, nhóm Cấu hình dùng chung (trên menu, Xoay khoá định danh và Đăng nhập AuthOM nằm ở nhóm này). Gửi, duyệt, nút, rủi ro, hạn ghi "Giữ hiện trạng `[ĐỐI CHIẾU]`", không đặt bộ nút khi chưa có nguồn. Nguyên mẫu không có đề nghị mẫu của hai loại | Feedback dòng 2. Lời anh (bảng 2 điểm 2): "ĐỒng ý bổ sung" |
+| 37 | 09/12/2026 | **Bảng thẻ ghi bộ nút ở hai cột:** "Nút trong hộp (người duyệt)" và "Nút trên dòng (tab Chờ duyệt)", mọi loại có nguồn. Ba loại phát hành (nội dung Mini App, host app, ưu đãi) trên dòng chỉ Xem, Từ chối (PRD-E2 J1). Đề nghị của ca giữ Phê duyệt trên dòng như Quy tắc 3 | Cách ghi yêu cầu của quyết định 33 |
+| 38 | 09/12/2026 | **Ô tìm đứng đầu thanh công cụ ở mọi màn danh sách**, kể cả khi màn hẹp xuống hai hàng (ô cuối hàng xuống trước). Giữ trần vùng đầu của quyết định 31 | Feedback dòng 8. Lời anh (bảng 2 điểm 3): "Nếu trải nghiệm vẫn đảm bảo thì em có thể đưa lên đầu" |
+| 39 | 09/12/2026 | **Hạn tô đỏ theo ngày làm việc:** đỏ khi phần thời gian còn lại rơi vào thứ Hai đến thứ Sáu ≤ 24 giờ (còn 1 ngày làm việc). Chữ vẫn theo lịch thường ("Còn N ngày" / "Còn N giờ"); hạn 7 ngày của thẻ vẫn tính theo lịch. Chưa tính ngày lễ (B15.3). Áp cho hàng chờ, đầu hộp và sổ Ca xung đột | Feedback dòng 19: hạn sáng thứ Hai thì Chủ nhật mới đỏ. Lời anh (phiếu Jarvis 15): "Theo ngày làm việc (còn 1 ngày làm việc thì đỏ)" |
+
+Quyết định 32–34 theo lời anh trong bảng 2 (phiếu Jarvis 13, 15). Quyết định 35–39: anh chọn hướng, chi tiết Vision đề xuất, Jarvis chốt 09/12/2026 theo quyền anh trao (phiếu Vision 16, câu 1, 2, 3, 4, 6, phương án a). Điểm 7: quyết định 34 (Đã huỷ) và 40 (Ca xung đột).
+
+| # | Ngày | Quyết định | Lý do |
+|---|---|---|---|
+| 40 | 09/12/2026 | **Đề nghị của ca trong hàng chờ chung để phase sau.** Phase 1 duyệt đề nghị của ca ở trang ca như hiện trạng. B5 dòng 15 và phần của ca ở dòng 16 gắn `[scheduled phase sau]`; tách duyệt khỏi thi hành vẫn ở phase 1 vì Secret client AuthOM dùng. Gói PRD-D không làm bản mới ở Lab, ghi C1 dòng 17. Nguyên mẫu giữ ca trong hàng chờ, gắn nhãn "Phase sau" (cạnh nhóm Ca xung đột trên dòng và đầu hộp; ô Nhóm ghi "Ca xung đột · Phase sau"; khối đề nghị trên trang ca). Quyết định 2, 11 nay là hướng của phase sau | Feedback dòng 28. Lời anh (phiếu Jarvis 15): "Giữ, gắn nhãn Phase sau"; (phiếu Jarvis 17, 09/12/2026 16:12): "Ở trang ca như hiện trạng; gói Ca xung đột ghi đối chiếu ở công ty, không làm bản mới" |
 
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
@@ -178,7 +195,15 @@ Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-**MVP v15** (`2026-12-09_admin-portal-gop-day-du_mvp_v15.html`, nghiệm thu Đạt 09/12/2026, chờ anh final check). Theo góp ý của anh khi final check v14 (quyết định 30, 31). Đã chứng minh:
+**MVP v16** (`2026-12-09_admin-portal-gop-day-du_mvp_v16.html`, nghiệm thu Đạt 09/12/2026 vòng 2, chờ anh final check). Theo bảng 2 feedback MVP v13 (quyết định 32–40). Đã chứng minh:
+- Ô Nhóm và cột Nhóm dùng tên nhóm trên menu trái: Ứng dụng · Cấu hình dùng chung · Tra cứu & nhật ký · Ca xung đột. Nhóm Ứng dụng gồm bốn loại của tenant và ba loại phát hành.
+- Xoay khoá định danh, OneID trên AuthOM có trong ô Loại; chưa có đề nghị nên chọn vào ra B11.20 và "Xoá bộ lọc".
+- Ô tìm đứng đầu thanh công cụ ở mọi màn danh sách, cả ở 1366. Vùng đầu Yêu cầu phê duyệt giữ 77 px ở 1440, 117 px ở 1366.
+- Hạn tô đỏ theo ngày làm việc: đồng hồ thứ Sáu 04/12/2026 10:00, đề nghị hết hạn 09:00 thứ Hai đỏ dù chữ ghi "Còn 2 ngày"; hết hạn thứ Ba không đỏ. "Còn 23 giờ" vẫn đỏ. Sổ Ca xung đột cùng luật.
+- Bộ nút theo bảng thẻ: ba loại phát hành trên dòng chỉ Xem, Từ chối; Kích hoạt, Ngưng sử dụng, Secret client AuthOM không có Trả lại trong hộp.
+- Đề nghị của ca chạy đủ như v15, mang nhãn "Phase sau" ở dòng, ô Nhóm ("Ca xung đột · Phase sau"), đầu hộp và khối đề nghị trên trang ca.
+
+**MVP v15** (`2026-12-09_admin-portal-gop-day-du_mvp_v15.html`, nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01). Theo góp ý của anh khi final check v14 (quyết định 30, 31). Đã chứng minh:
 - Mọi màn danh sách có vùng đầu cố định (tiêu đề, tab, thanh công cụ). Chỉ vùng danh sách cuộn; ô tiêu đề cột dính ở đỉnh; phân trang dính đáy; trang không còn thanh cuộn chung.
 - Yêu cầu phê duyệt:
   - Nút chọn một "Chờ duyệt · Của tôi · Tất cả" đặt cùng hàng tiêu đề.
@@ -188,7 +213,7 @@ Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu
 - Màn khác dùng cùng khuôn. Ô ngày gộp ở Nhật ký hệ thống, Đối soát IDRS, Nhật ký thay đổi của tenant mang nhãn "Thời gian". Tab của trang mà mỗi tab là một nội dung khác giữ dạng tab. Khối tóm tắt trang nằm đầu vùng cuộn.
 - Khi lọc ra trống có nút "Xoá bộ lọc" ở cả thanh công cụ và dòng trống.
 
-**MVP v14** (`2026-12-09_admin-portal-gop-day-du_mvp_v14.html`, nghiệm thu Đạt 09/12/2026, chờ anh final check). Sửa 9 điểm feedback MVP v13 theo quyết định 23–29; phần khác giữ như v13. Đã chứng minh:
+**MVP v14** (`2026-12-09_admin-portal-gop-day-du_mvp_v14.html`, nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01). Sửa 9 điểm feedback MVP v13 theo quyết định 23–29; phần khác giữ như v13. Đã chứng minh:
 - Danh sách trống có bốn câu theo tình huống (B11.2, B11.33, B11.34, B11.20). Chỉ câu "trống vì đang lọc" có nút "Xoá bộ lọc"; nút đưa mọi ô lọc về mặc định, giữ tab và cách sắp.
 - Tab mở sẵn theo vai: có vai duyệt vào Chờ duyệt (chị Lan, anh Nam); gửi được mà không duyệt vào Của tôi (anh Tuấn); Chỉ đọc vào Tất cả (anh Tú). Đổi người ngay trên trang cũng đặt lại tab.
 - Tab Của tôi bỏ cột Người gửi (9 cột). Tab Tất cả ghi "Chị Lan (bạn)" ở đề nghị của mình.
@@ -208,7 +233,7 @@ Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu
   - Phê duyệt trên dòng: đề nghị thường áp ngay; Rủi ro cao mở hộp xác nhận. Từ chối trên dòng mở thẳng hộp lý do.
   - Sắp xếp 4 lựa chọn, mặc định Rủi ro cao trước rồi hạn gần nhất; giữ lựa chọn qua phân trang, đổi lọc, đóng hộp.
   - Lọc Nhóm → Loại sinh từ bảng thẻ; Trạng thái 7 mục; Rủi ro; ngày gửi; tìm; "Nhóm cấu hình thay đổi" khi chọn Đề nghị cấu hình.
-  - Hạn "Còn N ngày" / "Còn N giờ" (đỏ dưới 24 giờ), tooltip "Hết hạn HH:mm dd/mm/yyyy" khi rê chuột và khi Tab tới. Dòng đã đóng và dòng Bị trả lại để trống ô Hạn.
+  - Hạn "Còn N ngày" / "Còn N giờ" (v4: đỏ dưới 24 giờ; từ quyết định 39 đỏ khi còn 1 ngày làm việc), tooltip "Hết hạn HH:mm dd/mm/yyyy" khi rê chuột và khi Tab tới. Dòng đã đóng và dòng Bị trả lại để trống ô Hạn.
   - Lỗi tải: câu B11.14 và nút Thử lại. Phân trang 10 dòng.
 - **Hộp chi tiết khung chung:**
   - Một khung cho mọi loại, cả khi mở từ khối "Đề nghị đang mở" trên trang tenant.
@@ -347,8 +372,8 @@ stateDiagram-v2
 | 12 | Hai người duyệt cùng lúc: người sau thấy kết quả của người trước, không ghi đè (Quy tắc 9) | Must | 1 | Người duyệt | — |
 | 13 | Lọc đề nghị cấu hình theo nhóm cấu hình thay đổi (Quy tắc 4) | Should | 1 | Cấu hình hệ thống | E8 (Nhận liên kết nay nằm trong đề nghị cấu hình) |
 | 14 | Hộp chi tiết đề nghị cấu hình cho biết số người đang chờ gửi giỏ cho tenant đó (Quy tắc 5) | Could | 1 | Cấu hình hệ thống | S2 "việc bị chặn" |
-| 15 | Đề nghị của ca trong hàng chờ, quyền xem riêng, che dữ liệu, nhật ký truy cập (Quy tắc 10) | Must | 2 | Xử lý ca, Duyệt ca | E11, quyết định 2, 10 |
-| 16 | Tách duyệt khỏi thi hành; trạng thái thi hành; Thử lại thi hành (Quy tắc 11) | Must | 2 | Duyệt ca | E12, E13 |
+| 15 | Đề nghị của ca trong hàng chờ, quyền xem riêng, che dữ liệu, nhật ký truy cập (Quy tắc 10) `[scheduled phase sau]` | Must | Phase sau (quyết định 40) | Xử lý ca, Duyệt ca | E11, quyết định 2, 10 |
+| 16 | Tách duyệt khỏi thi hành; trạng thái thi hành; Thử lại thi hành (Quy tắc 11). Phase 1 dùng cho Secret client AuthOM (PRD-F lát 2); phần của ca `[scheduled phase sau]` | Must | Phase 1 (Secret client AuthOM); phase sau (ca) | Cấu hình hệ thống; Duyệt ca | E12, E13 |
 | 17 | Hộp chi tiết phát hành nội dung có bảng so sánh bản | Must | 1 (khung) | Quản trị nội dung | E3. Phần thân `[scheduled PRD-E2]` |
 
 **Ngoài phạm vi**
@@ -393,20 +418,32 @@ stateDiagram-v2
   - Hàng chờ, bộ lọc, nút, hạn, xác nhận Rủi ro cao, quyền xem đều lấy từ thẻ.
   - Không có thẻ thì không gửi được đề nghị loại đó.
   - PRD tính năng thêm loại mới thì thêm một dòng vào bảng này, trong chính PRD đó (quyết định 8).
-- Cột của thẻ: Nhóm · Loại · Đối tượng · Vai trò gửi · Vai trò duyệt · Thao tác người duyệt · Rủi ro · Hạn chờ duyệt · Tính luật 1 đề nghị mở · Tự huỷ khi tenant Ngưng sử dụng · Có thi hành · Khối đặc thù trong hộp · Ai xem được.
+- Cột của thẻ: Nhóm · Loại · Đối tượng · Vai trò gửi · Vai trò duyệt · Nút trong hộp (người duyệt) · Nút trên dòng (tab Chờ duyệt) · Rủi ro · Hạn chờ duyệt · Tính luật 1 đề nghị mở · Tự huỷ khi tenant Ngưng sử dụng · Có thi hành · Khối đặc thù trong hộp · Ai xem được.
+- **Nhóm** dùng đúng tên nhóm trên menu trái: Ứng dụng · Cấu hình dùng chung · Tra cứu & nhật ký · Ca xung đột (quyết định 35).
+- **Bộ nút theo loại** (quyết định 33, 37): mọi loại có Từ chối và Phê duyệt; Trả lại chỉ có ở loại mà cột "Nút trong hộp" ghi Trả lại. Trả lại không bao giờ có trên dòng. Nút trong hộp xếp Từ chối · Trả lại · Phê duyệt. PRD của từng luồng thêm loại mới phải ghi đủ hai cột nút, nói rõ có Trả lại hay không.
 
-| Nhóm | Loại | Đối tượng | Gửi | Duyệt | Thao tác người duyệt | Rủi ro | Hạn | Luật 1 đề nghị mở | Tự huỷ khi ngưng | Thi hành | Khối đặc thù | Ai xem | Nguồn |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Tenant | Cấu hình khởi chạy | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Phê duyệt · Trả lại · Từ chối | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Không | Mọi vai trò mở được hàng chờ | PRD-A quyết định 9, 12 |
-| Tenant | Đề nghị cấu hình (từ giỏ) | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Phê duyệt · Trả lại · Từ chối | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Khối "Chấm điểm IDRS" khi có dòng chấm điểm IDRS (đặc tả ở PRD-B Quy tắc 16) | Như trên | PRD-B Quy tắc 7 |
-| Tenant | Kích hoạt | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Phê duyệt · Từ chối | Thường | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Checklist chặng 1 lúc gửi và lúc mở hộp | Như trên | PRD-A quyết định 21 |
-| Tenant | Ngưng sử dụng | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Phê duyệt · Từ chối | **Cao** (quyết định 15) | 7 ngày [ĐỐI CHIẾU] | Không (ngoại lệ); tối đa 1 chờ duyệt | — | Không | Danh sách đề nghị đang mở sẽ bị huỷ | Như trên | PRD-A quyết định 14, 23, 24 |
-| Nội dung | Phát hành nội dung Mini App | Bản nội dung của tenant | Quản trị nội dung | Quản trị nội dung | Phê duyệt · Trả lại · Từ chối [PRD-E2 xác nhận] | Thường | 7 ngày [ĐỐI CHIẾU] | Không | `[CHƯA CÓ]` (X2, PRD-E2) | Không [ĐỐI CHIẾU] | So sánh bản đang chạy và bản mới `[scheduled PRD-E2]` | Như trên | PRD-A quyết định 20; UD-21 |
-| Ca xung đột | Tách | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Tóm tắt ca: loại ca, tài khoản liên quan (che dữ liệu, chỉ app liên quan tới xung đột), bằng chứng, mã việc cho kỹ thuật | Chỉ Xử lý ca, Duyệt ca | Quyết định 2, 6, 10, 19, 21 |
-| Ca xung đột | Gộp | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên |
-| Ca xung đột | Chặn tài khoản ứng dụng | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | Thường (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Không (quyết định 22) | Như trên, không có mã việc | Chỉ Xử lý ca, Duyệt ca | Quyết định 19, 22 |
-| Ca xung đột | Rút số; Gỡ chặn | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Phê duyệt · Trả lại · Từ chối | Thường (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | `[ĐỐI CHIẾU]` | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên; danh sách kiểu theo loại ca `[ĐỐI CHIẾU]` |
-| Cấu hình dùng chung | Các loại hiện có ngoài tenant (bảng dưới) | Theo loại | Giữ hiện trạng | Giữ hiện trạng | Giữ hiện trạng, đổi nhãn theo Quy tắc 2, 5 | Giữ hiện trạng | Giữ hiện trạng | Không | Không | Giữ hiện trạng | Bảng Trường · Hiện tại · Mới | Giữ hiện trạng | Điền ở công ty (C1) |
+| Nhóm | Loại | Đối tượng | Gửi | Duyệt | Nút trong hộp (người duyệt) | Nút trên dòng (tab Chờ duyệt) | Rủi ro | Hạn | Luật 1 đề nghị mở | Tự huỷ khi ngưng | Thi hành | Khối đặc thù | Ai xem | Nguồn |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ứng dụng | Cấu hình khởi chạy | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Không | Mọi vai trò mở được hàng chờ | PRD-A quyết định 9, 12 |
+| Ứng dụng | Đề nghị cấu hình (từ giỏ) | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Khối "Chấm điểm IDRS" khi có dòng chấm điểm IDRS (đặc tả ở PRD-B Quy tắc 16) | Như trên | PRD-B Quy tắc 7 |
+| Ứng dụng | Kích hoạt | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Phê duyệt (không Trả lại) | Xem · Từ chối · Phê duyệt | Thường | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Checklist chặng 1 lúc gửi và lúc mở hộp | Như trên | PRD-A quyết định 21 |
+| Ứng dụng | Ngưng sử dụng | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Phê duyệt (không Trả lại; Phê duyệt đỏ đặc) | Xem · Từ chối · Phê duyệt (đỏ đặc) | **Cao** (quyết định 15) | 7 ngày [ĐỐI CHIẾU] | Không (ngoại lệ); tối đa 1 chờ duyệt | — | Không | Danh sách đề nghị đang mở sẽ bị huỷ | Như trên | PRD-A quyết định 14, 23, 24 |
+| Ứng dụng | Phát hành nội dung Mini App | Bản nội dung của tenant | Quản trị nội dung | Quản trị nội dung | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối (không Phê duyệt: phải mở hộp xem bảng thay đổi) | Thường; Cao khi bản đổi chữ ở màn khách đồng ý chia sẻ dữ liệu hoặc điều khoản | 7 ngày [ĐỐI CHIẾU] | Không | Theo PRD-E2 (X2) | Không [ĐỐI CHIẾU] | So sánh bản đang chạy và bản mới (PRD-E2) | Như trên | PRD-A quyết định 20; UD-21; PRD-E2 J1 |
+| Ứng dụng | Phát hành màn giới thiệu host app | Bản màn giới thiệu của host app | Quản trị nội dung | Quản trị nội dung | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối (như PRD-E2 J1) | Thường; Cao khi khối "Đoạn về chia sẻ dữ liệu" có dòng thay đổi, hoặc lần phát hành đầu | 7 ngày [ĐỐI CHIẾU] | Như PRD-E2 | Như PRD-E2 | Không | So sánh bản | Như trên | PRD-E4 V4 |
+| Ứng dụng | Phát hành cấu hình ưu đãi | "Cấu hình ưu đãi · Bản #N" | Quản trị nội dung | Quản trị nội dung (khác người gửi lần gần nhất) | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối (như PRD-E2 J1) | Thường | 7 ngày [ĐỐI CHIẾU] | Không (không gắn tenant) | Không áp | Không | So sánh bản | Như trên | PRD-E3 V3 |
+| Cấu hình dùng chung | Purpose và đồng ý | "Purpose & đồng ý" | Cấu hình hệ thống | Cấu hình hệ thống, khác người gửi [ĐỐI CHIẾU] | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | **Cao**, mọi đề nghị | 7 ngày [ĐỐI CHIẾU]; Bị trả lại 7 ngày | Có, theo loại | Không áp | Không | Bảng "Trường theo purpose" | Như trên | PRD-F lát 1 Quy tắc 5 |
+| Cấu hình dùng chung | Thu thập chung; Danh sách giá trị | "Thư viện trường thu thập"; "Danh sách giá trị" | Cấu hình hệ thống | Như trên | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường | Như trên | Có, theo loại | Không áp | Không | Bảng Trường · Hiện tại · Mới | Như trên | PRD-F lát 1 Quy tắc 5 |
+| Cấu hình dùng chung | Đăng nhập và phiên | "Đăng nhập & phiên" | Cấu hình hệ thống | Như trên | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng nới lỏng | Như trên | Có, toàn hệ thống | Không áp | Không | "Ứng dụng đặt riêng"; nhãn "Nới lỏng an toàn" | Như trên | PRD-F lát 2 Quy tắc 6 |
+| Cấu hình dùng chung | Client AuthOM | "<tên connection>" | Cấu hình hệ thống | Như trên | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường | Như trên | Có, mỗi connection | Không áp | Không | "Ứng dụng dùng connection" | Như trên | PRD-F lát 2 Quy tắc 6 |
+| Cấu hình dùng chung | Secret client AuthOM | "<tên connection>" | Cấu hình hệ thống | Như trên | Từ chối · Phê duyệt (không Trả lại: không có gì để sửa) | Xem · Từ chối · Phê duyệt | **Cao** | 7 ngày [ĐỐI CHIẾU] | Có, mỗi connection | Không áp | **Có** (Quy tắc 11) | "Ứng dụng dùng connection" | Như trên | PRD-F lát 2 Quy tắc 6 |
+| Cấu hình dùng chung | Xoay khoá định danh | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | [ĐỐI CHIẾU] | Không áp | [ĐỐI CHIẾU] | [ĐỐI CHIẾU] | Như trên | Quyết định 36; trang thuộc PRD-F lát 3 (hoãn) |
+| Cấu hình dùng chung | OneID trên AuthOM | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | Giữ hiện trạng [ĐỐI CHIẾU] | [ĐỐI CHIẾU] | [ĐỐI CHIẾU] theo tenant hay dùng chung | [ĐỐI CHIẾU] | [ĐỐI CHIẾU] | Như trên | Quyết định 36; PRD-F lát 2 quyết định 5 |
+| Cấu hình dùng chung | Các loại hiện có khác (Cấu hình kết nối dịch vụ…, bảng dưới) | Theo loại | Giữ hiện trạng | Giữ hiện trạng | Giữ hiện trạng, đổi nhãn theo Quy tắc 2, 5; ghi rõ có Trả lại hay không | Giữ hiện trạng | Giữ hiện trạng | Giữ hiện trạng | Không | Không | Giữ hiện trạng | Bảng Trường · Hiện tại · Mới | Giữ hiện trạng | Điền ở công ty (C1) |
+| Tra cứu & nhật ký | Thông số hệ thống | "Thông số hệ thống" | Cấu hình hệ thống | Cấu hình hệ thống, khác người gửi [ĐỐI CHIẾU] | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng nới lỏng hoặc đầu số | 7 ngày [ĐỐI CHIẾU]; Bị trả lại 7 ngày | Có, toàn hệ thống | Không áp | Không | "Ứng dụng đặt riêng"; nhãn "Nới lỏng an toàn" | Như trên | PRD-G lát 2 Quy tắc 5 |
+| Ca xung đột | Tách | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Tóm tắt ca: loại ca, tài khoản liên quan (che dữ liệu, chỉ app liên quan tới xung đột), bằng chứng, mã việc cho kỹ thuật | Chỉ Xử lý ca, Duyệt ca | Quyết định 2, 6, 10, 19, 21 |
+| Ca xung đột | Gộp | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | **Cao** (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Có | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên |
+| Ca xung đột | Chặn tài khoản ứng dụng | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | Không (quyết định 22) | Như trên, không có mã việc | Chỉ Xử lý ca, Duyệt ca | Quyết định 19, 22 |
+| Ca xung đột | Rút số; Gỡ chặn | Ca | Xử lý ca (người phụ trách ca) | Duyệt ca | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường (quyết định 15) | `[ĐỐI CHIẾU]` | Không | Không | `[ĐỐI CHIẾU]` | Như trên | Chỉ Xử lý ca, Duyệt ca | Như trên; danh sách kiểu theo loại ca `[ĐỐI CHIẾU]` |
 
 - **20 loại đang có trên QC** (ảnh chụp 28/11/2026) ứng với bảng thẻ như sau. Đây là đề xuất của em, đối chiếu ở công ty:
 
@@ -415,8 +452,13 @@ stateDiagram-v2
 | Thông tin khởi chạy · Deeplink ứng dụng · Trust Host Backend · Mã ECMP · Địa chỉ hộp IDRS · Tham số chấm điểm IDRS · Thu thập tenant · Địa chỉ nhận đăng xuất · Đăng nhập qua OneID | Đề nghị cấu hình (từ giỏ, PRD-B). Nhận liên kết (đang thiếu trong bộ lọc) cũng vào đây |
 | Trạng thái tenant | Kích hoạt hoặc Ngưng sử dụng |
 | Quản trị nội dung | Phát hành nội dung Mini App |
-| Tham số theo app · Client AuthOM · Secret client AuthOM · OneID trên AuthOM | `[ĐỐI CHIẾU]` cấu hình theo tenant (vào Đề nghị cấu hình) hay dùng chung |
-| Thông số hệ thống · Thu thập chung · Danh sách giá trị · Cấu hình kết nối dịch vụ · Xoay khoá định danh | Cấu hình dùng chung, giữ hiện trạng |
+| Tham số theo app | Đề nghị cấu hình tenant `[ĐỐI CHIẾU]` (PRD-G lát 2 quyết định 2) |
+| Client AuthOM · Secret client AuthOM | Thẻ cùng tên, nhóm Cấu hình dùng chung (PRD-F lát 2) |
+| OneID trên AuthOM | Thẻ cùng tên, nhóm Cấu hình dùng chung, giữ hiện trạng `[ĐỐI CHIẾU]` theo tenant hay dùng chung (quyết định 36) |
+| Thu thập chung · Danh sách giá trị | Thẻ cùng tên, nhóm Cấu hình dùng chung (PRD-F lát 1) |
+| Thông số hệ thống | Thẻ cùng tên, nhóm Tra cứu & nhật ký (PRD-G lát 2; quyết định 35) |
+| Xoay khoá định danh | Thẻ cùng tên, nhóm Cấu hình dùng chung, giữ hiện trạng `[ĐỐI CHIẾU]` (quyết định 36) |
+| Cấu hình kết nối dịch vụ | Cấu hình dùng chung, giữ hiện trạng (có thể là Đăng nhập và phiên, PRD-F lát 2 C1.2) |
 
 - Nguồn gốc: PA1, quyết định 5, 8; dòng tenant theo S4.
 - Kịch bản: B10.2.2, B10.4.8, B10.6.1.
@@ -449,7 +491,7 @@ stateDiagram-v2
     - Tab Của tôi bỏ cột Người gửi, vì mọi dòng đều do mình gửi (quyết định 27).
     - Tab Tất cả: đề nghị do chính mình gửi ghi "(bạn)" sau tên, ví dụ "Chị Lan (bạn)" (quyết định 27).
   - **Hành động trên dòng** (quyết định 14):
-    - Tab Chờ duyệt: "Xem" · "Từ chối" · "Phê duyệt", cùng nhãn và cùng nguồn với chân hộp. "Trả lại" không có trên dòng; người duyệt mở hộp để Trả lại (với loại thẻ cho phép).
+    - Tab Chờ duyệt: nút theo cột "Nút trên dòng" của thẻ (Quy tắc 1, quyết định 37), cùng nhãn với chân hộp. Phần lớn loại có "Xem" · "Từ chối" · "Phê duyệt"; ba loại phát hành (nội dung Mini App, màn giới thiệu host app, cấu hình ưu đãi) chỉ có "Xem" · "Từ chối". "Trả lại" không có trên dòng; người duyệt mở hộp để Trả lại (chỉ loại mà thẻ cho phép).
     - Phê duyệt trên dòng: đề nghị thường áp ngay, câu B11.9; đề nghị Rủi ro cao mở hộp xác nhận (Quy tắc 7), giống bấm trong hộp.
     - Từ chối trên dòng: mở hộp lý do (Quy tắc 6), không mở hộp chi tiết.
     - Bấm vào phần còn lại của dòng cũng mở hộp chi tiết như nút "Xem".
@@ -474,9 +516,9 @@ stateDiagram-v2
   - Tab Chờ duyệt mặc định "Ưu tiên (rủi ro, hạn)".
   - Tab Của tôi và Tất cả mặc định "Mới nhất trước".
   - Lựa chọn giữ nguyên khi chuyển trang trong phân trang, đổi bộ lọc hoặc quay lại từ hộp.
-- Bố cục thanh công cụ (quyết định 31): một hàng gồm ô tìm, các ô lọc (nhãn nằm trong ô, ví dụ "Nhóm: Tất cả"), ô "Ngày gửi", ô Sắp xếp, và "Xoá bộ lọc" khi đang lọc. Màn hẹp thì xuống tối đa hai hàng.
+- Bố cục thanh công cụ (quyết định 31, 38): một hàng gồm ô tìm, các ô lọc (nhãn nằm trong ô, ví dụ "Nhóm: Tất cả"), ô "Ngày gửi", ô Sắp xếp, và "Xoá bộ lọc" khi đang lọc. Ô tìm luôn đứng đầu. Màn hẹp thì xuống tối đa hai hàng; các ô cuối hàng xuống trước, ô tìm không xuống. Áp cho mọi màn danh sách có ô tìm.
 - Lọc:
-  - **Nhóm** (Tenant · Nội dung · Ca xung đột · Cấu hình dùng chung) rồi **Loại**. Hai danh sách sinh từ bảng thẻ, chỉ gồm loại người dùng được xem.
+  - **Nhóm** (Ứng dụng · Cấu hình dùng chung · Tra cứu & nhật ký · Ca xung đột, đúng tên nhóm trên menu trái, quyết định 35) rồi **Loại**. Hai danh sách sinh từ bảng thẻ, chỉ gồm loại người dùng được xem. Loại chưa có đề nghị nào vẫn có trong danh sách (ví dụ Xoay khoá định danh, OneID trên AuthOM, quyết định 36).
   - **Trạng thái:** 7 trạng thái của Quy tắc 2. Lát 2 thêm "Thi hành lỗi".
   - **Rủi ro:** Tất cả · Rủi ro cao.
   - **Ngày gửi:** một ô "Ngày gửi" (hiện "Tất cả" hoặc khoảng đã chọn, ví dụ "30/11/2026 – 30/11/2026"); bấm thì mở khung có "Gửi từ ngày", "Đến ngày"; từ ngày, đến ngày, tính cả ngày cuối. Hai ô luôn hiện và nhận "dd/mm/yyyy", không theo ngôn ngữ của máy; gõ tay hoặc chọn trên lịch. Gõ sai kiểu thì ô viền đỏ, câu B11.35, chưa lọc (quyết định 26).
@@ -485,8 +527,9 @@ stateDiagram-v2
 - Hạn:
   - Cột Hạn hiện thời gian còn lại, tính từ thời điểm hết hạn chính xác:
     - còn ≥ 24 giờ: "Còn N ngày", N là số ngày làm tròn xuống;
-    - còn < 24 giờ: "Còn N giờ", chữ đỏ;
+    - còn < 24 giờ: "Còn N giờ";
     - quá hạn: trạng thái Đã hết hạn.
+  - Chữ đỏ khi còn 1 ngày làm việc (quyết định 39): chỉ đếm phần thời gian còn lại rơi vào thứ Hai đến thứ Sáu; phần đó ≤ 24 giờ thì đỏ. Ví dụ hạn 09:00 thứ Hai thì đỏ từ 09:00 thứ Sáu, khi chữ vẫn là "Còn 3 ngày". Chữ luôn tính theo lịch thường. Chưa tính ngày lễ (B15.3). Sổ Ca xung đột dùng cùng luật màu.
   - Rê chuột hoặc Tab tới ô Hạn thì thấy ngày giờ hết hạn. Đầu hộp chi tiết luôn ghi ngày giờ hết hạn.
 - Ngày giờ hiển thị (quyết định 25, áp cho cả portal, không riêng hàng chờ): "dd/mm/yyyy HH:mm", ngày trước giờ, ví dụ "30/11/2026 09:00"; chỉ ngày thì "dd/mm/yyyy". Gồm cột Gửi lúc, tooltip Hạn, đầu hộp, lịch sử đề nghị, nhật ký và mọi màn khác.
 - Nguồn gốc: quyết định 7, 25, 26, 29; giải E4, E8, E9, E10.
@@ -600,10 +643,10 @@ stateDiagram-v2
 
 | Hành động | Cấu hình hệ thống | Quản trị nội dung | Xử lý ca | Duyệt ca |
 |---|---|---|---|---|
-| Xem đề nghị nhóm Tenant, Nội dung, Cấu hình dùng chung | Có | Có | Có | Có |
+| Xem đề nghị nhóm Ứng dụng, Cấu hình dùng chung, Tra cứu & nhật ký | Có | Có | Có | Có |
 | Xem đề nghị nhóm Ca xung đột | Không | Không | Có | Có |
-| Gửi đề nghị nhóm Tenant | Có | Không | Không | Không |
-| Duyệt đề nghị nhóm Tenant (không phải của mình) | Có | Không | Không | Không |
+| Gửi đề nghị loại của tenant (nhóm Ứng dụng) | Có | Không | Không | Không |
+| Duyệt đề nghị loại của tenant (nhóm Ứng dụng, không phải của mình) | Có | Không | Không | Không |
 | Gửi / duyệt phát hành nội dung | Không | Có (người duyệt khác người gửi) | Không | Không |
 | Gửi đề nghị của ca | Không | Không | Có (người phụ trách ca; QC 02/12) | Không (QC 02/12) [ĐỐI CHIẾU] |
 | Duyệt đề nghị của ca (không phải của mình) | Không | Không | Không | Có |
@@ -687,10 +730,12 @@ Dữ liệu mẫu (giả):
 | # | Nhãn | Bối cảnh | Hành động | Kết quả |
 |---|---|---|---|---|
 | 10.2.1 | Happy | Dữ liệu mẫu, tab Chờ duyệt | Xem thứ tự | (a) đứng trước (b) vì Rủi ro cao, dù (b) hạn gần hơn. Ô Sắp xếp ghi "Ưu tiên (rủi ro, hạn)" |
-| 10.2.2 | Happy | Như trên | Lọc Nhóm = Tenant, mở danh sách Loại | Loại gồm Cấu hình khởi chạy, Đề nghị cấu hình, Kích hoạt, Ngưng sử dụng; không có loại của ca |
+| 10.2.2 | Happy | Như trên | Mở ô Nhóm, rồi lọc Nhóm = Ứng dụng, mở danh sách Loại | Ô Nhóm có Tất cả · Ứng dụng · Cấu hình dùng chung · Tra cứu & nhật ký (không có Ca xung đột vì chị Lan không có vai trò ca). Loại gồm Cấu hình khởi chạy, Đề nghị cấu hình, Kích hoạt, Ngưng sử dụng, Phát hành nội dung Mini App, Phát hành màn giới thiệu host app, Phát hành cấu hình ưu đãi |
+| 10.2.2b | Alt | Như trên | Lọc Nhóm = Cấu hình dùng chung, chọn Loại = Xoay khoá định danh | Bảng trống, câu B11.20 và nút "Xoá bộ lọc" (loại có thẻ nhưng chưa có đề nghị, quyết định 36) |
 | 10.2.3 | Happy | Tab Tất cả | Lọc Trạng thái = Bị trả lại | Mọi dòng ra đều có huy hiệu "Bị trả lại" |
 | 10.2.4 | Edge | (b) hết hạn 11:00 02/12; (a) hết hạn 09:00 07/12; giờ hiện tại 10:00 01/12 | Xem cột Hạn | (b) "Còn 1 ngày"; (a) "Còn 5 ngày" |
-| 10.2.4b | Edge | Như trên, giờ hiện tại 12:00 01/12 | Xem cột Hạn của (b) | "Còn 23 giờ", chữ đỏ |
+| 10.2.4b | Edge | Như trên, giờ hiện tại 12:00 01/12 (thứ Ba) | Xem cột Hạn của (b) | "Còn 23 giờ", chữ đỏ |
+| 10.2.4d | Edge | Giờ hiện tại 10:00 04/12/2026 (thứ Sáu). (f) hết hạn 09:00 07/12 (thứ Hai); (g) hết hạn 11:00 08/12 (thứ Ba) | Xem cột Hạn | (f) "Còn 2 ngày", chữ đỏ (phần còn lại trong ngày làm việc: 14 giờ thứ Sáu + 9 giờ thứ Hai = 23 giờ ≤ 24 giờ); (g) "Còn 4 ngày", chữ thường (14 + 24 + 11 = 49 giờ). Sổ Ca xung đột cùng luật màu (quyết định 39) |
 | 10.2.4c | Alt | Như trên | Rê chuột vào ô Hạn của (b) | Tooltip "Hết hạn 02/12/2026 11:00" |
 | 10.2.5 | Alt | Tab Chờ duyệt đã chọn "Mới nhất trước" và đang ở trang 2 | Bấm sang trang 1 | Ô Sắp xếp vẫn "Mới nhất trước" |
 | 10.2.6 | Alt | Tab Tất cả, Should | Lọc Loại = Đề nghị cấu hình, Nhóm cấu hình thay đổi = Liên kết & IDRS | Ra (a) (có dòng chấm điểm IDRS); không ra (c) (chỉ đổi Deeplink) |
@@ -700,8 +745,8 @@ Dữ liệu mẫu (giả):
 | 10.2.10 | Happy | Tab Chờ duyệt, chị Lan | Lọc Rủi ro = Rủi ro cao | Chỉ còn (a) |
 | 10.2.11 | Happy | Tab Tất cả, chị Lan | Lọc Gửi từ ngày 30/11 đến 30/11 | Còn (a) (gửi 30/11 09:00) và (c) (gửi 30/11 14:00) |
 | 10.2.12 | Alt | Tab Tất cả | Lọc Trạng thái = Đã huỷ khi không có đề nghị nào Đã huỷ | Bảng trống, câu B11.20 và nút "Xoá bộ lọc" |
-| 10.2.14 | Happy | Tab Chờ duyệt của chị Lan còn (a), (b); chị lọc Nhóm = Nội dung | Xem bảng | Bảng trống, câu B11.20 "Không có đề nghị nào khớp bộ lọc.", nút "Xoá bộ lọc"; không có câu B11.2 |
-| 10.2.15 | Happy | Như 10.2.14 | Bấm "Xoá bộ lọc" | Nhóm về "Tất cả"; (a), (b) hiện lại; vẫn ở tab Chờ duyệt, ô Sắp xếp giữ nguyên |
+| 10.2.14 | Happy | Tab Chờ duyệt của chị Lan còn (a), (b); chị lọc Nhóm = Ứng dụng, Loại = Phát hành nội dung Mini App | Xem bảng | Bảng trống, câu B11.20 "Không có đề nghị nào khớp bộ lọc.", nút "Xoá bộ lọc"; không có câu B11.2 |
+| 10.2.15 | Happy | Như 10.2.14 | Bấm "Xoá bộ lọc" | Nhóm, Loại về "Tất cả"; (a), (b) hiện lại; vẫn ở tab Chờ duyệt, ô Sắp xếp giữ nguyên |
 | 10.2.16 | Happy | Tab Tất cả, chị Lan; (a) đã Đã duyệt, có Rủi ro cao; (b) Chờ duyệt, không Rủi ro cao | Chọn Sắp xếp "Ưu tiên (rủi ro, hạn)" | (b) đứng trước (a) vì đang Chờ duyệt |
 | 10.2.17 | Edge | Máy cài tiếng Anh | Mở ô "Gửi từ ngày", chọn ngày 30 tháng 11 trên lịch | Ô hiện "30/11/2026", không hiện "11/30/2026" |
 | 10.2.18 | Error | Tab Tất cả | Gõ "31/02/2026" vào "Gửi từ ngày" | Ô viền đỏ, câu B11.35; danh sách chưa lọc |
@@ -714,7 +759,7 @@ Dữ liệu mẫu (giả):
 
 | # | Nhãn | Bối cảnh | Hành động | Kết quả |
 |---|---|---|---|---|
-| 10.3.1 | Happy | Tab Chờ duyệt | Chị Lan bấm Xem ở (a) | Đầu hộp: "Tenant · Đề nghị cấu hình", "Cafe Demo (cafe-demo)", Chờ duyệt, Rủi ro cao, "Anh Nam · Cấu hình hệ thống", gửi 30/11/2026 09:00, hết hạn 07/12/2026 09:00 (còn 5 ngày). Có lý do gửi, bảng Trường · Hiện tại · Mới (có dòng chấm điểm IDRS), lịch sử 1 dòng "Gửi đề nghị". Khối "Chấm điểm IDRS" theo PRD-B Quy tắc 16: dòng kiểm X1, bảng 11 tham số "Phiên bản N (lúc gửi)" · "Giá trị đề nghị". Chân hộp: Từ chối · Trả lại · Phê duyệt |
+| 10.3.1 | Happy | Tab Chờ duyệt | Chị Lan bấm Xem ở (a) | Đầu hộp: "Ứng dụng · Đề nghị cấu hình", "Cafe Demo (cafe-demo)", Chờ duyệt, Rủi ro cao, "Anh Nam · Cấu hình hệ thống", gửi 30/11/2026 09:00, hết hạn 07/12/2026 09:00 (còn 5 ngày). Có lý do gửi, bảng Trường · Hiện tại · Mới (có dòng chấm điểm IDRS), lịch sử 1 dòng "Gửi đề nghị". Khối "Chấm điểm IDRS" theo PRD-B Quy tắc 16: dòng kiểm X1, bảng 11 tham số "Phiên bản N (lúc gửi)" · "Giá trị đề nghị". Chân hộp: Từ chối · Trả lại · Phê duyệt |
 | 10.3.2 | Happy | Như trên | Bấm "Mở trong trang nguồn" | Tab trình duyệt mới mở trang Cafe Demo ở tab chứa nhóm Liên kết & IDRS; hộp ở tab cũ vẫn mở |
 | 10.3.3 | Happy | Chị Lan mở (c) ở tab Của tôi | Xem chân hộp | Không có Phê duyệt, Trả lại, Từ chối; có Rút; câu B11.5 |
 | 10.3.4 | Happy | Chị Lan mở (b) | Xem hộp | Chân hộp chỉ Từ chối · Phê duyệt; thân hộp có checklist chặng 1 |
@@ -803,6 +848,8 @@ Dữ liệu mẫu (giả):
 | 11.35 | Ô ngày gõ sai kiểu | "Nhập ngày theo dd/mm/yyyy." | 10.2.18 |
 | 11.36 | Đề nghị của chính mình ở tab Tất cả | "<tên> (bạn)" | 10.1.13 |
 | 11.37 | Ô ngày gộp trên thanh công cụ | "Ngày gửi: Tất cả" · "Ngày gửi: dd/mm/yyyy – dd/mm/yyyy"; trong khung: "Gửi từ ngày" · "Đến ngày" | 10.2.11 |
+| 11.38 | Nhãn nguyên mẫu cho phần để phase sau (quyết định 40); không phải câu của sản phẩm | "Phase sau"; ô Nhóm: "Ca xung đột · Phase sau" | — |
+| 11.39 | Tên nhóm trong ô lọc Nhóm, cột Nhóm, đầu hộp (quyết định 35) | "Ứng dụng" · "Cấu hình dùng chung" · "Tra cứu & nhật ký" · "Ca xung đột" | 10.2.2 |
 | 11.25 | Tiêu đề cột hàng chờ | "Nhóm" · "Loại" · "Đối tượng" · "Quy mô" · "Người gửi" · "Gửi lúc" · "Hạn" · "Trạng thái" · "Hành động" | 10.1.1 |
 | 11.26 | Phân trang | "N đề nghị" · "Trang trước" · "Trang N/M" · "Trang sau" | — |
 | 11.27 | Nhãn trong hộp | "Người gửi" · "Gửi lúc" · "Hết hạn" · "Lý do gửi" · "Thay đổi" · "Lịch sử đề nghị" · "Đóng" | 10.3.1 |
@@ -865,6 +912,7 @@ GLOSS hiện có cho các từ này: `[ĐỐI CHIẾU]`.
 | 5 | Gửi lại đề nghị Bị trả lại: hạn tính lại từ đầu hay giữ hạn cũ? | Effective truth | Hoãn tới khi viết brief |
 | 6 | Có thông báo ngoài portal khi có đề nghị mới, sắp hết hạn, thi hành lỗi không? | Anh Hải | Hoãn, ngoài lát 1 |
 | 7 | Giới hạn số lần Thử lại thi hành: gói giả định 3 lần (Jarvis quyết theo uỷ quyền POC 03/12); đội OneID Core xác nhận con số và việc thử lại an toàn | Đội OneID Core | Hoãn tới khi viết brief |
+| 8 | Tô đỏ theo ngày làm việc có tính ngày lễ không? Nếu có thì lịch lễ do ai khai, ở đâu (quyết định 39) | Anh Hải, đội vận hành | Không chặn phase 1: phase 1 tính thứ Hai đến thứ Sáu; hoãn tới khi viết brief |
 
 ### B16. Mã hiện có bị chạm (theo ảnh chụp 27/11 — kiểm lại toàn bộ ở công ty)
 
@@ -878,7 +926,7 @@ GLOSS hiện có cho các từ này: `[ĐỐI CHIẾU]`.
 | US-114 · FR-058 | Phê duyệt / Từ chối đề nghị sửa thông tin | Thành Đề nghị cấu hình, có Trả lại (X3) |
 | US-112 | Sửa thông tin app | Qua giỏ (PRD-B) |
 | SCREEN-047 · SCREEN-048 · US-042 | Xem ca, kết luận ca, thi hành | Duyệt rời khỏi trang ca; trạng thái thi hành tách riêng |
-| SCREEN-041 · SCREEN-042 · AC-079 | Gửi duyệt phát hành nội dung | Vào nhóm Nội dung của bảng thẻ |
+| SCREEN-041 · SCREEN-042 · AC-079 | Gửi duyệt phát hành nội dung | Vào nhóm Ứng dụng của bảng thẻ (quyết định 35) |
 
 ## C. Việc phải làm ở công ty
 
@@ -901,6 +949,9 @@ GLOSS hiện có cho các từ này: `[ĐỐI CHIẾU]`.
 | 13 | Giới hạn Thử lại thi hành 3 lần (giả định, Jarvis quyết theo uỷ quyền POC) | Lab 03/12 | Đội OneID Core | Quy tắc 11, B11.32, B10.6.12 |
 | 14 | Kiểu ngày giờ "dd/mm/yyyy HH:mm" cho cả portal (quyết định 25) chưa áp vào câu chữ và kịch bản của các gói khác đã chốt (PRD-A, B, D, E, F, G) còn ghi "HH:mm dd/mm/yyyy" hay "lúc HH:mm"; ở công ty rà một lượt theo quy ước này | Lab 09/12 | Các gói đã chốt, portal hiện tại (bản cũ dùng ngày trước giờ) | B11 các gói |
 | 15 | Khung màn danh sách cố định và vùng công cụ gọn (quyết định 30, 31) áp mọi màn danh sách của nguyên mẫu, nhưng chỉ ghi ở gói này; các gói khác (PRD-A, B, D, E, F, G) chưa ghi bằng chữ. Ở công ty đưa thành quy ước giao diện chung hoặc ghi vào từng gói | Lab 09/12 | Design system portal, các gói đã chốt | Bố cục các màn danh sách |
+| 16 | Tên nhóm theo menu trái (quyết định 35): các gói khác (PRD-A, B, E2, E3, E4, F, G) còn ghi nhóm "Tenant", "Nội dung", và Thông số hệ thống thuộc "Cấu hình dùng chung". Ở công ty đổi theo quy ước này | Lab 09/12 | Các gói đã chốt | Bảng thẻ của từng gói, câu chữ đầu hộp |
+| 17 | **Phase 1 chưa đưa đề nghị của ca vào hàng chờ** (quyết định 40): gói PRD-D Ca xung đột v1.0 bỏ nút duyệt khỏi trang ca vì giả định ca đã sang hàng chờ. Phase 1 duyệt ca ở trang ca như hiện trạng; PRD-D không làm bản mới ở Lab, ở công ty đối chiếu và sửa phạm vi phase 1 của PRD-D | Lab 09/12 | Gói PRD-D, QC | PRD-D Quy tắc 1, 4; X7; B5 dòng 15, 16 |
+| 18 | Tô đỏ theo ngày làm việc (quyết định 39): cách tính ngày làm việc ở backend, múi giờ | — | Kỹ thuật | Quy tắc 4, B10.2.4d |
 
 ### C2. Ký hiệu cần thay bằng định danh thật
 
@@ -946,7 +997,8 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 09/12/2026 | v1.6 | Bản chốt từ nháp v0.16: quyết định 30, 31 (khung danh sách cố định, vùng công cụ gọn), A5 MVP v15; thay v1.5 (chuyển `_cu/`). Chờ anh final check |
+| 09/12/2026 | v0.18 | A5 thêm MVP v16 (nghiệm thu Đạt 09/12/2026, vòng 2) |
+| 09/12/2026 | v0.17 | Bảng 2 feedback MVP v13 (phiếu Jarvis 13, 15, 17; phiếu Vision 16): quyết định 32–40; Quy tắc 1 (nhóm theo menu, hai cột nút, thêm dòng thẻ ba loại phát hành, sáu loại dùng chung, Thông số hệ thống, Xoay khoá định danh, OneID trên AuthOM); Quy tắc 3 (nút trên dòng theo thẻ); Quy tắc 4 (nhóm, ô tìm đứng đầu, tô đỏ theo ngày làm việc); B5 dòng 15, 16 phase sau; B10.2.2, 10.2.2b, 10.2.4d, 10.2.14, 10.2.15, 10.3.1; B15.3 câu 8; C1 dòng 16–18 |
 | 09/12/2026 | v0.16 | A5 thêm MVP v15 (nghiệm thu Đạt 09/12/2026); A4 thêm 7 chi tiết Jarvis chốt cho quyết định 30, 31 |
 | 09/12/2026 | v0.15 | Final check MVP v14 (phiếu Jarvis 05): quyết định 30 (khung màn danh sách cố định), 31 (vùng công cụ gọn, tab thành nút chọn một, ô Ngày gửi gộp); Quy tắc 3, 4; B10.2.20–21; B11.37; C1 dòng 15 |
 | 09/12/2026 | v0.14 | A5 thêm MVP v14 (nghiệm thu Đạt 09/12/2026); A4 bổ sung chi tiết Jarvis chốt (dưới quyết định 23–29) |

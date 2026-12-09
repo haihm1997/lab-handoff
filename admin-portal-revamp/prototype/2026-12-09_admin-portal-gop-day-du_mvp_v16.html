@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v15</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v16</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -365,6 +365,7 @@ table.q td.nw{white-space:nowrap}
 .dl-w{position:relative;display:inline-block}
 .dl{border-radius:4px}
 .dl.red{color:var(--err);font-weight:600}
+.pill.ph-sau{margin-left:6px;vertical-align:middle}
 .dl:focus-visible{outline:none;box-shadow:var(--focus)}
 .dl-tip{left:0;top:calc(100% + 4px)}
 .dl-w:hover .dl-tip,.dl-w:has(.dl:focus-visible) .dl-tip{opacity:1;visibility:visible}
@@ -818,7 +819,7 @@ body.lf-on .top{flex:none}
 .dr-l .df{display:inline-flex}
 .dr-pop .df-err{position:static;margin-top:2px}
 body.nt-on .sw{overflow:visible}
-@media (max-width:1400px){.qbar.tb .fl.fs{order:2;flex:1 1 100%}}   /* 1366: ô Tìm xuống hàng hai trước */
+/* v16 (quyết định 38): ô Tìm luôn là ô đầu của thanh công cụ; ở 1366 không đủ một hàng thì các ô cuối hàng (Ngày gửi, Sắp xếp) tự xuống hàng hai, ô Tìm không xuống */
 @media (max-width:1100px){.content.lf{padding:12px 16px 12px}}
 </style>
 </head>
@@ -1214,7 +1215,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v15</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v16</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -2036,7 +2037,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v15';
+const STORE_KEY='oneid-lab-mvp-v16';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2420,20 +2421,25 @@ const ROLE_L = {cfg:'Cấu hình hệ thống', content:'Quản trị nội dung
    acts: thao tác người duyệt · risk: 'normal' | 'high' | 'idrs' (Cao khi có dòng chấm điểm IDRS) · block: khối đặc thù
    reopen: người gửi có "Mở lại để sửa" · src: có trang nguồn trong nguyên mẫu · redApprove: nút Phê duyệt đỏ đặc · scale: cột Quy mô */
 const CARDS = {
-  launch:  {grp:'Tenant', type:'Cấu hình khởi chạy', approve:'cfg', acts:['reject','return','approve'], risk:'idrs', block:'idrs', reopen:true, src:'tenant', scale:true},
-  config:  {grp:'Tenant', type:'Đề nghị cấu hình', approve:'cfg', acts:['reject','return','approve'], risk:'idrs', block:'idrs', reopen:true, src:'tenant', scale:true},
-  activate:{grp:'Tenant', type:'Kích hoạt', approve:'cfg', acts:['reject','approve'], risk:'normal', block:'checklist', src:'tenant'},
-  suspend: {grp:'Tenant', type:'Ngưng sử dụng', approve:'cfg', acts:['reject','approve'], risk:'high', block:'cancel', src:'tenant', redApprove:true},
-  content: {grp:'Nội dung', type:'Phát hành nội dung Mini App', approve:'content', acts:['reject','return','approve'], risk:'content', block:'content', src:'content', impact:'Bản này đổi chữ ở màn khách đồng ý chia sẻ dữ liệu. Anh kiểm kỹ trước khi phê duyệt.'},
+  launch:  {grp:'Ứng dụng', type:'Cấu hình khởi chạy', approve:'cfg', acts:['reject','return','approve'], risk:'idrs', block:'idrs', reopen:true, src:'tenant', scale:true},
+  config:  {grp:'Ứng dụng', type:'Đề nghị cấu hình', approve:'cfg', acts:['reject','return','approve'], risk:'idrs', block:'idrs', reopen:true, src:'tenant', scale:true},
+  activate:{grp:'Ứng dụng', type:'Kích hoạt', approve:'cfg', acts:['reject','approve'], risk:'normal', block:'checklist', src:'tenant'},
+  suspend: {grp:'Ứng dụng', type:'Ngưng sử dụng', approve:'cfg', acts:['reject','approve'], risk:'high', block:'cancel', src:'tenant', redApprove:true},
+  content: {grp:'Ứng dụng', type:'Phát hành nội dung Mini App', approve:'content', acts:['reject','return','approve'], risk:'content', block:'content', src:'content', impact:'Bản này đổi chữ ở màn khách đồng ý chia sẻ dữ liệu. Anh kiểm kỹ trước khi phê duyệt.'},
   /* v6 — PRD-C lát 2: thẻ của ca (Quy tắc 1 v0.7). exec: có thi hành · impact: câu tác động B11.8 · Ai xem: chỉ Xử lý ca, Duyệt ca (canSeeReq) */
   split:   {grp:'Ca xung đột', type:'Tách', approve:'caseA', acts:['reject','return','approve'], risk:'high', block:'case', src:'case', exec:true, impact:'Tài khoản sẽ được tách khỏi OneID hiện tại ngay sau khi duyệt.'},
   merge:   {grp:'Ca xung đột', type:'Gộp', approve:'caseA', acts:['reject','return','approve'], risk:'high', block:'case', src:'case', exec:true, impact:'Hai OneID sẽ được gộp làm một ngay sau khi duyệt.'},
   blockApp:{grp:'Ca xung đột', type:'Chặn tài khoản ứng dụng', approve:'caseA', acts:['reject','return','approve'], risk:'normal', block:'case', src:'case', exec:false},
   unbind:  {grp:'Ca xung đột', type:'Rút số', approve:'caseA', acts:['reject','return','approve'], risk:'normal', block:'case', src:'case', exec:false},     // khai báo thẻ, chưa có dữ liệu
   unblock: {grp:'Ca xung đột', type:'Gỡ chặn', approve:'caseA', acts:['reject','return','approve'], risk:'normal', block:'case', src:'case', exec:false},   // khai báo thẻ, chưa có dữ liệu
-  sys:     {grp:'Cấu hình dùng chung', type:'Thông số hệ thống', approve:'cfg', acts:['reject','return','approve'], risk:'normal', scale:true}
+  sys:     {grp:'Tra cứu & nhật ký', type:'Thông số hệ thống', approve:'cfg', acts:['reject','return','approve'], risk:'normal', scale:true}
 };
 const ACT_ORDER = ['reject','return','approve'];
+/* v16 (quyết định 35, B11.39): bốn nhóm theo đúng tên menu trái; thứ tự cố định, thứ tự loại cố định */
+const GRP_ORDER = ['Ứng dụng','Cấu hình dùng chung','Tra cứu & nhật ký','Ca xung đột'];
+const TYPE_ORDER = ['launch','config','activate','suspend','content','hostScr','offer','purpose','thuthap','dsgt','dnp','cauth:c1','cauth:c2','sauth:c1','sauth:c2','rotKey','oneidAuthom','sys','split','merge','blockApp','unbind','unblock'];
+const TENANT_CARDS = ['launch','config','activate','suspend'];
+const grpLabel = g => g==='Ca xung đột' ? 'Ca xung đột · Phase sau' : g;   // B11.38
 const ACT_L = {reject:'Từ chối', return:'Trả lại', approve:'Phê duyệt'};
 const ST_L = {pending:'Chờ duyệt', returned:'Bị trả lại', approved:'Đã duyệt', rejected:'Bị từ chối', withdrawn:'Đã rút', expired:'Đã hết hạn', cancelled:'Đã huỷ'};
 const ST_C = {pending:'wait', returned:'err', approved:'active', rejected:'err', withdrawn:'off', expired:'off', cancelled:'off'};
@@ -2445,11 +2451,22 @@ const pT = s => { const m=/^(\d\d)\/(\d\d)\/(\d{4}) (\d\d):(\d\d)$/.exec(s||'');
 const fT = s => s||'';   // v14 (D3): một kiểu duy nhất dd/mm/yyyy HH:mm, đúng như chuỗi nguồn
 const hhmm = s => (s||'').slice(11,16);
 const dayKey = s => { const m=/^(\d\d)\/(\d\d)\/(\d{4})/.exec(s||''); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+/* v16 (quyết định 39): chữ theo lịch thường; màu đỏ chỉ đếm phần thời gian còn lại rơi vào thứ Hai đến thứ Sáu (cả ngày 00:00–24:00), phần đó <= 24 giờ thì đỏ. Chưa tính ngày lễ. */
+function workMsLeft(from, to){
+  let t=from, sum=0;
+  while(t<to){
+    const dt=new Date(t), next=new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()+1).getTime(), end=Math.min(next,to), wd=dt.getDay();
+    if(wd>=1 && wd<=5) sum+=end-t;
+    t=end;
+  }
+  return sum;
+}
+const isRedLeft = (ms, d, c) => ms>0 && workMsLeft(c, d) <= 86400000;
 function remain(due, clk){
   const d=pT(due), c=pT(clk||S.clock||NOW); if(d==null) return null;
   const ms=d-c; if(ms<=0) return {exp:true};
-  const h=Math.floor(ms/3600000);
-  return h>=24 ? {txt:`Còn ${Math.floor(h/24)} ngày`, red:false} : {txt:`Còn ${h} giờ`, red:true};
+  const h=Math.floor(ms/3600000), red=isRedLeft(ms, d, c);
+  return h>=24 ? {txt:`Còn ${Math.floor(h/24)} ngày`, red} : {txt:`Còn ${h} giờ`, red};
 }
 const leftLower = due => { const r=remain(due); return !r ? '' : r.exp ? 'đã hết hạn' : r.txt.toLowerCase(); };
 const fold = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
@@ -2597,7 +2614,7 @@ let isRisk = r => { const c=CARDS[r.card]; return c.risk==='high' || (c.risk==='
 const canDecide = (r, u=S.user) => eff(r)==='pending' && r.by!==u && ROLE[u]===CARDS[r.card].approve;
 const hasApproveRole = u => Object.values(CARDS).some(c=>c.approve===ROLE[u]);
 const pendingFor = u => allReqs().filter(r=>canDecide(r,u));
-const openOthers = r => allReqs().filter(x=>x.id!==r.id && ['Tenant','Nội dung'].includes(CARDS[x.card].grp) && x.tgt.code===r.tgt.code && ['pending','returned'].includes(eff(x)));
+const openOthers = r => allReqs().filter(x=>x.id!==r.id && CARDS[x.card].grp==='Ứng dụng' && x.tgt.code===r.tgt.code && ['pending','returned'].includes(eff(x)));
 /* Nhóm cấu hình thay đổi: tên nhóm tab Khởi chạy & kết nối, tên mục tab Trải nghiệm khách */
 function cfgGroupOf(key){ const s=secOf(key); if(!s) return ''; if(s.tab==='launch'){ const g=LGROUPS.find(g=>g.secs.includes(s.id)); return g?g.l:s.l; } return s.l; }
 const CFG_GROUPS = () => [...LGROUPS.filter(g=>g.secs.some(id=>secById(id).f)).map(g=>g.l), ...SECTIONS.filter(s=>s.tab==='experience' && s.f).map(s=>s.l)];
@@ -2659,8 +2676,8 @@ function viewQueue(){
   const rows=all.slice((S.qPage-1)*PER_PAGE, S.qPage*PER_PAGE);
   const caseU=isCaseRole(), seen=([,c])=>caseU || c.grp!=='Ca xung đột';   // nhóm và loại của ca chỉ hiện với vai trò ca (PRD-C Quy tắc 10)
   if(!caseU){ if(f.grp==='Ca xung đột') f.grp=''; if(f.type && CARDS[f.type].grp==='Ca xung đột') f.type=''; if(f.status==='execfail') f.status=''; }
-  const grps=[...new Set(Object.entries(CARDS).filter(seen).map(([,c])=>c.grp))];
-  const types=Object.entries(CARDS).filter(seen).filter(([,c])=>!f.grp || c.grp===f.grp);
+  const grps=GRP_ORDER.filter(g=>Object.values(CARDS).some(c=>c.grp===g && (caseU || g!=='Ca xung đột')));
+  const types=Object.entries(CARDS).filter(seen).filter(([,c])=>!f.grp || c.grp===f.grp).sort((a,b)=>TYPE_ORDER.indexOf(a[0])-TYPE_ORDER.indexOf(b[0]));
   const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
   /* Lần sửa 01/12: dropdown lọc mang .on khi đang lọc và title là lựa chọn đang hiện (chữ dài bị cắt "…") */
   const qsel=(k,pairs,lab)=>{ const cur=f[k]||'', hit=pairs.find(x=>x[0]===cur)||pairs[0]; return `<select data-qf="${k}" aria-label="${esc(lab)}" class="${cur?'on':''}" title="${esc(hit[1])}">${pairs.map(([v,l])=>opt(v,l,cur)).join('')}</select>`; };
@@ -2669,7 +2686,7 @@ function viewQueue(){
   const filteringNow = ['grp','type','cfgGrp','status','risk','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
   const bar=`<div class="qbar tb" data-nt="NT-3">
     <label class="fl fs"><span class="sr">Tìm</span><input type="search" data-qf="q" aria-label="Tìm" value="${esc(f.q)}" placeholder="${caseU?'Tên, mã tenant, mã ca hoặc người gửi':'Tên, mã tenant hoặc người gửi'}" title="${caseU?'Tên, mã tenant, mã ca hoặc người gửi':'Tên, mã tenant hoặc người gửi'}" autocomplete="off"></label>
-    ${fl('Nhóm',qsel('grp',[['','Tất cả'],...grps.map(g=>[g,g])],'Nhóm'))}
+    ${fl('Nhóm',qsel('grp',[['','Tất cả'],...grps.map(g=>[g,grpLabel(g)])],'Nhóm'))}
     ${fl('Loại',qsel('type',[['','Tất cả'],...types.map(([k,c])=>[k,c.type])],'Loại'))}
     ${f.type && CARDS[f.type].scale ? fl('Nhóm cấu hình thay đổi',qsel('cfgGrp',[['','Tất cả'],...CFG_GROUPS().map(g=>[g,g])],'Nhóm cấu hình thay đổi')) : ''}
     ${fl('Trạng thái',qsel('status',[['','Tất cả'],...Object.entries(ST_L),...(caseU?[['execfail','Thi hành lỗi']]:[])],'Trạng thái'))}
@@ -2681,7 +2698,7 @@ function viewQueue(){
   const filtering = ['grp','type','cfgGrp','status','risk','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
   const body = rows.length ? rows.map(r=>{ const c=CARDS[r.card], st=eff(r);
     return `<tr class="q-row" data-act="q-open" data-id="${r.id}">
-      <td>${isRisk(r)?riskPill():''}</td><td>${esc(c.grp)}</td><td>${esc(c.type)}</td>
+      <td>${isRisk(r)?riskPill():''}</td><td>${esc(c.grp)}${c.grp==='Ca xung đột'?' <span class="pill ph-sau">Phase sau</span>':''}</td><td>${esc(c.type)}</td>
       <td><div>${esc(r.tgt.name)}</div>${r.tgt.code?`<div class="mono muted small">${esc(r.tgt.code)}</div>`:''}</td>
       <td>${c.scale && r.items ? `${r.items.length} thay đổi` : ''}</td>
       ${S.qTab==='mine'?'':`<td class="nw">${S.qTab==='all' && r.by===S.user ? `${uname(r.by)} (bạn)` : uname(r.by)}</td>`}<td class="nowrap-d">${fT(r.at)}</td><td class="nw">${dueCell(r)}</td>
@@ -2775,7 +2792,7 @@ function openReq(id, o={}){
   } else if(execOf(r)==='failed' && ROLE[me]==='caseA' && (r.retryN||0)<3){   // Thử lại thi hành: Duyệt ca, không cần là người đã duyệt (PRD-C quyết định 13)
     foot = `<div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button><button class="btn primary" data-act="k-retry" data-id="${r.id}">Thử lại thi hành</button></div></div>`;
   } else foot = `<div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button></div></div>`;
-  openModal(`${mHead(`${esc(c.grp)} · ${esc(c.type)}`)}<div class="m-b">${body}</div>${foot}`, true);
+  openModal(`${mHead(`${esc(c.grp)} · ${esc(c.type)}${c.grp==='Ca xung đột'?' <span class="pill ph-sau">Phase sau</span>':''}`)}<div class="m-b">${body}</div>${foot}`, true);
   curModal='req:'+r.id;
   if(isC){ if(!o.noLog){ logAccess(`Mở hộp đề nghị ${c.type}`, r.tgt.caseId); saveState(); } renderProto(); }
 }
@@ -2904,10 +2921,14 @@ function cBase(user='lan'){
 const C_PRESETS = {
   C1:{g:'C', t:'Hàng chờ, chị Lan, tab Chờ duyệt', run(){ cBase('lan'); }},
   C2:{g:'C', t:'Hàng chờ, chị Lan, tab Của tôi / Tất cả', vars:[['a','(a) Của tôi'],['b','(b) Tất cả']], run(v){ cBase('lan'); S.qTab=v==='a'?'mine':'all'; }},
-  C3:{g:'C', t:'Hạn còn lại', vars:[['a','(a) 01/12/2026 10:00'],['b','(b) 01/12/2026 12:00'],['c','(c) 02/12/2026 11:00']],
-      run(v){ cBase('lan'); S.clock = v==='b' ? '01/12/2026 12:00' : v==='c' ? '02/12/2026 11:00' : NOW; if(v==='c') S.qTab='all'; }},
-  C4:{g:'C', t:'Lọc', vars:[['a','(a) Nhóm Tenant'],['b','(b) Trạng thái Bị trả lại'],['c','(c) Nhóm cấu hình thay đổi']],
-      run(v){ cBase('lan'); if(v==='a') S.qf.grp='Tenant'; if(v==='b'){ S.qTab='all'; S.qf.status='returned'; } if(v==='c'){ S.qTab='all'; S.qf.grp='Tenant'; S.qf.type='config'; S.qf.cfgGrp='Liên kết & IDRS'; } }},
+  C3:{g:'C', t:'Hạn còn lại', vars:[['a','(a) 01/12/2026 10:00'],['b','(b) 01/12/2026 12:00'],['c','(c) 02/12/2026 11:00'],['d','(d) Thứ Sáu 04/12/2026 10:00, hạn qua cuối tuần (v16)']],
+      run(v){ cBase('lan'); S.clock = v==='b' ? '01/12/2026 12:00' : v==='c' ? '02/12/2026 11:00' : v==='d' ? '04/12/2026 10:00' : NOW; if(v==='c') S.qTab='all';
+        /* v16 (B10.2.4d): chỉnh giờ gửi và hạn của hai đề nghị mẫu có sẵn, dữ liệu mặc định không đổi: Trà Demo (Ngưng sử dụng) hạn thứ Hai 09:00 → đỏ "Còn 2 ngày"; Thông số hệ thống hạn thứ Ba 11:00 → không đỏ "Còn 4 ngày" */
+        if(v==='d'){ const a=S.Q.find(r=>r.id==='q5'), b=S.Q.find(r=>r.id==='q7');
+          if(a){ a.at='30/11/2026 09:00'; a.due='07/12/2026 09:00'; a.hist[0].at=a.at; }
+          if(b){ b.at='01/12/2026 11:00'; b.due='08/12/2026 11:00'; b.hist[0].at=b.at; } } }},
+  C4:{g:'C', t:'Lọc', vars:[['a','(a) Nhóm Ứng dụng'],['b','(b) Trạng thái Bị trả lại'],['c','(c) Nhóm cấu hình thay đổi']],
+      run(v){ cBase('lan'); if(v==='a') S.qf.grp='Ứng dụng'; if(v==='b'){ S.qTab='all'; S.qf.status='returned'; } if(v==='c'){ S.qTab='all'; S.qf.grp='Ứng dụng'; S.qf.type='config'; S.qf.cfgGrp='Liên kết & IDRS'; } }},
   C5:{g:'C', t:'Chị Hoa, tab Chờ duyệt trống', run(){ cBase('hoa'); }},
   C6:{g:'C', t:'Hộp chi tiết Đề nghị cấu hình Cafe Demo, chị Lan', run(){ cBase('lan'); }, after(){ openReq('q1'); }},
   C7:{g:'C', t:'Hộp đề nghị do chính chị Lan gửi', run(){ cBase('lan'); S.qTab='mine'; }, after(){ openReq('q3'); }},
@@ -2958,7 +2979,7 @@ function ensureCafe(){ if(!S.T){ S.T=tenantBase('active'); S.log=seedLogActive()
 const isCafe = t => t.code==='cafe-demo';
 
 /* Đề nghị đang mở của tenant khác Cafe Demo, đọc từ hàng chờ, đưa về đúng dạng S.P / S.SP của v3 */
-const openTenantReqs = code => (S.Q||[]).filter(r=>r.tgt.code===code && CARDS[r.card].grp==='Tenant' && ['pending','returned'].includes(eff(r)));
+const openTenantReqs = code => (S.Q||[]).filter(r=>r.tgt.code===code && TENANT_CARDS.includes(r.card) && ['pending','returned'].includes(eff(r)));
 function v3P(t){ const r=openTenantReqs(t.code).find(r=>r.card!=='suspend'); return r ? {kind:r.card, status:r.status, by:r.by, at:r.at, due:r.due, reason:r.reason, items:r.items, _qid:r.id} : null; }
 function v3SP(t){ const r=openTenantReqs(t.code).find(r=>r.card==='suspend'); return r ? {by:r.by, at:r.at, due:r.due, reason:r.reason, prev:t.status, _qid:r.id} : null; }
 /* Chạy một hàm của trang tenant (checklist, chip) cho tenant t — cùng hàm, không viết lại (Quy tắc 6) */
@@ -3009,7 +3030,7 @@ function readyInfo(t){
 /* Dấu hiệu đề nghị đang mở (Quy tắc 3): cùng nguồn với hàng chờ; Ngưng sử dụng đứng trên */
 function markersOf(t){
   if(t._virtual) return [];
-  return allReqs().filter(r=>r.tgt.code===t.code && CARDS[r.card].grp==='Tenant' && ['pending','returned'].includes(eff(r)))
+  return allReqs().filter(r=>r.tgt.code===t.code && TENANT_CARDS.includes(r.card) && ['pending','returned'].includes(eff(r)))
     .sort((a,b)=>(b.card==='suspend')-(a.card==='suspend'));
 }
 function listRowData(t){ const rd=readyInfo(t), mk=markersOf(t); return {t, rd, mk, miss:!!(rd && rd.n>0), prop:mk.length>0, upd:updOf(t)}; }
@@ -3222,10 +3243,10 @@ function caseDue(c){
   return {l:'Hạn xử lý', due:c.due};
 }
 function dueInfo(due){
-  const ms=pT(due)-pT(S.clock||NOW);
+  const dd=pT(due), cc=pT(S.clock||NOW), ms=dd-cc;
   if(ms<=0){ const d=Math.floor(-ms/86400000); return {over:true, hot:true, txt:d>=1?`Quá hạn ${d} ngày`:'Quá hạn'}; }
-  const h=Math.floor(ms/3600000);
-  return h>=24 ? {txt:`Còn ${Math.floor(h/24)} ngày`} : {txt:`Còn ${h} giờ`, hot:true};
+  const h=Math.floor(ms/3600000), hot=isRedLeft(ms, dd, cc);   // v16: đỏ theo ngày làm việc, chữ theo lịch
+  return h>=24 ? {txt:`Còn ${Math.floor(h/24)} ngày`, hot} : {txt:`Còn ${h} giờ`, hot};
 }
 /* Quy tắc 3: bước hiện tại có phải việc của người xem không */
 function myJob(c, u=S.user){
@@ -3363,7 +3384,7 @@ function reqLine(r, c, main){
     if(owner && x==='failed' && latest) b.push(`<button class="btn sm" data-act="k-send" data-mode="other">Gửi đề nghị khác</button>`);
     if(ROLE[me]==='caseA' && x==='failed' && (r.retryN||0)<3) b.push(`<button class="btn sm primary" data-act="k-retry" data-id="${r.id}">Thử lại thi hành</button>`);
   }
-  const pills=`${stPill(st)}${execPill(r)}${isRisk(r)?riskPill():''}`;
+  const pills=`${stPill(st)}${execPill(r)}${isRisk(r)?riskPill():''}<span class="pill ph-sau">Phase sau</span>`;
   if(!main) return `<div class="kreq"><div><b>${esc(cd.type)}</b> · ${uname(r.by)} · ${fT(r.at)}<div class="rq-pills">${pills}</div></div><div class="kbtns">${b.join('')}</div></div>`;
   return `<div class="kreq main"><div class="grow"><div class="kreq-t"><b>${esc(cd.type)}</b> ${pills}</div>
       <dl class="metaline"><dt>Người gửi</dt><dd>${uname(r.by)}</dd><dt>Gửi lúc</dt><dd>${fT(r.at)}</dd>${r.job?`<dt>Mã việc cho kỹ thuật</dt><dd class="mono">${esc(r.job)}</dd>`:''}<dt>Lý do</dt><dd>${esc(r.reason)}</dd>
@@ -4858,14 +4879,14 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v15-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v15-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v16-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v16-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
     <div class="st-cards"><section class="card ct-card"><h2>Việc cần xử lý</h2><p class="ct-note">Yêu cầu phê duyệt và Ca xung đột.</p><div style="margin-top:8px"><button class="btn primary" data-act="to-queue">Vào Yêu cầu phê duyệt</button></div></section>
     <section class="card ct-card"><h2>Ứng dụng</h2><p class="ct-note">Danh sách ứng dụng, trang tenant, Nội dung Mini App và Ưu đãi.</p><div style="margin-top:8px"><button class="btn primary" data-act="to-list">Vào Danh sách ứng dụng</button></div></section>
-    <section class="card ct-card"><h2>Checklist kiểm thử</h2><p class="ct-note">69 chức năng, mỗi dòng có cách check và nút Mở màn dựng sẵn.</p><div style="margin-top:8px"><button class="btn" data-act="to-checklist">Checklist kiểm thử</button></div></section></div></div>`;
+    <section class="card ct-card"><h2>Checklist kiểm thử</h2><p class="ct-note">${CL_ROWS.length} chức năng, mỗi dòng có cách check và nút Mở màn dựng sẵn.</p><div style="margin-top:8px"><button class="btn" data-act="to-checklist">Checklist kiểm thử</button></div></section></div></div>`;
 }
 function viewChecklist(){
   const done=clDone(), n=CL_ROWS.filter(r=>done[r[0]]).length;
@@ -4994,7 +5015,7 @@ const K_PRESETS = {
         if(v==='d'){ S.netOff=true; doApprove('q2','row'); S.netOff=false; doApprove('q2','row'); } }},
   K2:{g:'K', t:'Hàng chờ: tìm, lọc, lỗi tải, hạn (PRD-C 10.2)', vars:[['a','(a) Tìm "shop" (10.2.7)'],['b','(b) Tìm "Nam" (10.2.8)'],['c','(c) Tìm "1024" khi không có vai trò ca (10.2.9)'],['d','(d) Lọc Rủi ro cao (10.2.10)'],['e','(e) Lọc từ ngày 30/11/2026 đến 30/11/2026 (10.2.11)'],['f','(f) Lọc Đã huỷ khi không có (10.2.12)'],['g','(g) Backend không phản hồi, bấm Thử lại (10.2.13)'],['h','(h) 01/12/2026 12:00: Hạn "Còn 23 giờ" (10.2.4b)'],['i','(i) Tooltip ô Hạn (10.2.4c)']],
       run(v){ cBase('lan'); S.qTab='all'; const f=S.qf;
-        if(v==='a') f.q='shop'; if(v==='b') f.q='Nam'; if(v==='c') f.q='1024'; if(v==='d'){ S.qTab='pending'; f.risk='high'; } if(v==='e'){ f.from='2026-11-30'; f.to='2026-11-30'; } if(v==='f'){ f.status='cancelled'; f.grp='Tenant'; S.Q=S.Q.filter(r=>r.status!=='cancelled'); }
+        if(v==='a') f.q='shop'; if(v==='b') f.q='Nam'; if(v==='c') f.q='1024'; if(v==='d'){ S.qTab='pending'; f.risk='high'; } if(v==='e'){ f.from='2026-11-30'; f.to='2026-11-30'; } if(v==='f'){ f.status='cancelled'; f.grp='Ứng dụng'; S.Q=S.Q.filter(r=>r.status!=='cancelled'); }
         if(v==='g') S.qErr=true; if(v==='h'||v==='i'){ S.qTab='pending'; S.clock='01/12/2026 12:00'; } } },
   K3:{g:'K', t:'Thử lại thi hành tối đa 3 lần (J3, PRD-C 10.6.11, 10.6.12)', vars:[['a','(a) Chị Mai bấm trước 10:05, anh Đức bấm sau (10.6.11)'],['b','(b) Đã thử lại 3 lần, chị Mai mở hộp (10.6.12)'],['c','(c) Trang ca 1027, anh Đức (PRD-D 10.5.6)'],['d','(d) Chị Vy vẫn có "Gửi đề nghị khác"']],
       run(v){ eBase(v==='d'?'vy':'duc','Q'); S.qTab='all'; const r=getReq('qc1027');
@@ -5061,8 +5082,8 @@ Object.assign(PRESETS, I_PRESETS, J_PRESETS, K_PRESETS, L_PRESETS, M_PRESETS, N_
 
 /* ---------- v14: màn dựng sẵn cho 9 điểm feedback MVP v13 (PRD-C bổ sung) ---------- */
 const K14_PRESETS = {
-  K5:{g:'K', t:'v14 · Hàng chờ: câu trống theo tình huống, Xoá bộ lọc (D1)', vars:[['a','(a) Chị Hoa, tab Chờ duyệt trống, không lọc'],['b','(b) Anh Tú, tab Của tôi trống'],['c','(c) Tab Tất cả trống, không lọc'],['d','(d) Chị Lan lọc Nhóm "Nội dung" ở Chờ duyệt: bảng trống, nút Xoá bộ lọc']],
-    run(v){ cBase(v==='a'?'hoa':v==='d'?'lan':'tu'); if(v==='b') S.qTab='mine'; if(v==='c'){ S.P=null; S.SP=null; S.arch=[]; S.Q=[]; S.hid=[]; S.qTab='all'; } if(v==='d') S.qf.grp='Nội dung'; } },
+  K5:{g:'K', t:'v14 · Hàng chờ: câu trống theo tình huống, Xoá bộ lọc (D1)', vars:[['a','(a) Chị Hoa, tab Chờ duyệt trống, không lọc'],['b','(b) Anh Tú, tab Của tôi trống'],['c','(c) Tab Tất cả trống, không lọc'],['d','(d) Chị Lan lọc Nhóm "Cấu hình dùng chung" ở Chờ duyệt: bảng trống, nút Xoá bộ lọc']],
+    run(v){ cBase(v==='a'?'hoa':v==='d'?'lan':'tu'); if(v==='b') S.qTab='mine'; if(v==='c'){ S.P=null; S.SP=null; S.arch=[]; S.Q=[]; S.hid=[]; S.qTab='all'; } if(v==='d') S.qf.grp='Cấu hình dùng chung'; } },
   K6:{g:'K', t:'v14 · Ô ngày dd/mm/yyyy (D4)', vars:[['a','(a) Hàng chờ, tab Tất cả: 30/11/2026 ở cả hai ô'],['b','(b) Hàng chờ: gõ "31/02/2026" vào Gửi từ ngày'],['c','(c) Nhật ký hệ thống: gõ "31/02/2026" vào Từ ngày'],['d','(d) Đối soát IDRS: ô Từ, Đến']],
     run(v){ if(v==='a'||v==='b'){ cBase('lan'); S.qTab='all'; if(v==='a'){ S.qf.from='2026-11-30'; S.qf.to='2026-11-30'; } else dfSet('q:from','31/02/2026',true); }
             else { vBase('nam', v==='c'?'PN':'PR'); if(v==='c') dfSet('nl:from','31/02/2026',true); } } },
@@ -5097,7 +5118,7 @@ const CL_ROWS = [
  ['VC-16','Nhận ca, chuyển ca','PRD-D Quy tắc 9','Anh Tuấn Nhận ca 1026 khi chị Vy vừa nhận','Không nhận được; câu "Ca này vừa được Vy cập nhật…"',['L1','a']],
  ['VC-17','Kết luận ca, thi hành','PRD-D; PRD-C Quy tắc 10, 11 (J3)','Anh Đức Thử lại thi hành ca 1027 tới lần 3','Lần 3 không thành thì nút tắt, câu "Đã thử lại 3 lần…"',['K3','b']],
  ['VC-18','Phê duyệt, Từ chối đề nghị sửa thông tin','PRD-C thẻ Đề nghị cấu hình','Chị Lan Từ chối với lý do; Phê duyệt đề nghị khác','Trạng thái đề nghị đổi; cấu hình có hiệu lực khi duyệt',['C8']],
- ['VC-19','Câu danh sách trống theo tình huống, Xoá bộ lọc','PRD-C Quy tắc 3, quyết định 23','Mở bốn tình huống: chị Hoa Chờ duyệt trống; anh Tú tab Của tôi trống; tab Tất cả trống; chị Lan lọc Nhóm "Nội dung" ở Chờ duyệt rồi bấm Xoá bộ lọc','Bốn câu đúng: "Không còn đề nghị nào chờ duyệt.", "Chưa gửi đề nghị nào.", "Chưa có đề nghị nào.", "Không có đề nghị nào khớp bộ lọc."; chỉ câu cuối có nút Xoá bộ lọc; Xoá bộ lọc giữ tab và cách sắp',['K5','d']],
+ ['VC-19','Câu danh sách trống theo tình huống, Xoá bộ lọc','PRD-C Quy tắc 3, quyết định 23','Mở bốn tình huống: chị Hoa Chờ duyệt trống; anh Tú tab Của tôi trống; tab Tất cả trống; chị Lan lọc Nhóm "Cấu hình dùng chung" ở Chờ duyệt rồi bấm Xoá bộ lọc','Bốn câu đúng: "Không còn đề nghị nào chờ duyệt.", "Chưa gửi đề nghị nào.", "Chưa có đề nghị nào.", "Không có đề nghị nào khớp bộ lọc."; chỉ câu cuối có nút Xoá bộ lọc; Xoá bộ lọc giữ tab và cách sắp',['K5','d']],
  ['VC-20','Ô ngày dd/mm/yyyy','PRD-C Quy tắc 4, quyết định 26','Hàng chờ, tab Tất cả: gõ 30/11/2026 vào Gửi từ ngày và Đến ngày; bấm biểu tượng lịch và chọn ngày; gõ 31/02/2026. Làm lại ở Nhật ký hệ thống','Ô luôn hiện dd/mm/yyyy, không đổi theo ngôn ngữ trình duyệt; ngày sai: viền đỏ, câu "Nhập ngày theo dd/mm/yyyy.", không lọc theo ô đó',['K6','b']],
  ['VC-21','Tab Của tôi không cột Người gửi; "(bạn)" ở tab Tất cả','PRD-C Quy tắc 3, quyết định 27','Chị Lan mở tab Của tôi rồi tab Tất cả','Của tôi không có cột Người gửi; Tất cả ghi "Chị Lan (bạn)" ở dòng chị gửi, dòng của người khác không có "(bạn)"',['K8','a']],
  ['VC-22','Anh Tú vào tab Tất cả','PRD-C Quy tắc 3, quyết định 28','Anh Tú (Chỉ đọc) mở Yêu cầu phê duyệt; thử thêm chị Lan và anh Tuấn','Anh Tú vào Tất cả; chị Lan vào Chờ duyệt; anh Tuấn (gửi được, không duyệt) vào Của tôi',['K7','c']],
@@ -5216,8 +5237,8 @@ ctOnDecision = function(r, act, by){ if(r.card==='content') return _ctOnDecision
 const ctApprMsg = r => r.card==='offer' ? M10.ofOk : isCt(r) ? B11.approved : MSG_APPROVED;
 const _impactTxt = impactTxt;
 impactTxt = function(r){ if(r.card==='hostScr' && !r.base) return M10.hsFirst; return _impactTxt(r); };
-CARDS.hostScr = {grp:'Nội dung', type:'Phát hành màn giới thiệu host app', approve:'content', acts:['reject','return','approve'], risk:'host', block:'host', src:'host', impact:'Bản này đổi chữ ở màn khách đồng ý chia sẻ dữ liệu. Anh kiểm kỹ trước khi phê duyệt.'};
-CARDS.offer = {grp:'Nội dung', type:'Phát hành cấu hình ưu đãi', approve:'content', acts:['reject','return','approve'], risk:'normal', block:'offer', src:'offer'};
+CARDS.hostScr = {grp:'Ứng dụng', type:'Phát hành màn giới thiệu host app', approve:'content', acts:['reject','return','approve'], risk:'host', block:'host', src:'host', impact:'Bản này đổi chữ ở màn khách đồng ý chia sẻ dữ liệu. Anh kiểm kỹ trước khi phê duyệt.'};
+CARDS.offer = {grp:'Ứng dụng', type:'Phát hành cấu hình ưu đãi', approve:'content', acts:['reject','return','approve'], risk:'normal', block:'offer', src:'offer'};
 CT_SCR_L.main = M10.scr;
 
 const dEvents = (kind,key) => {
@@ -7392,6 +7413,9 @@ PF_PAGE.PD=['dnp']; PF_PAGE.PA=['cauth:c1','cauth:c2','sauth:c1','sauth:c2'];
 const CONN_IDS=['c1','c2'];
 const cardBase = {grp:'Cấu hình dùng chung', approve:'cfg', block:'pf', src:'pf', scale:true, pf:true};
 Object.assign(CARDS, {
+  /* v16 (quyết định 36): hai loại mới chỉ để có trong ô Loại; chưa có đề nghị mẫu, không đặt bộ nút hay mức rủi ro ([ĐỐI CHIẾU] trong gói). Giá trị acts/risk dưới đây không bao giờ hiện ra vì không có dòng nào dùng thẻ này. */
+  rotKey:{grp:'Cấu hình dùng chung', type:'Xoay khoá định danh', approve:'cfg', acts:[], risk:'normal', pf:true},
+  oneidAuthom:{grp:'Cấu hình dùng chung', type:'OneID trên AuthOM', approve:'cfg', acts:[], risk:'normal', pf:true},
   dnp:{...cardBase, type:'Đăng nhập và phiên', acts:['reject','return','approve'], risk:'normal', reopen:true},
   'cauth:c1':{...cardBase, type:'Client AuthOM', acts:['reject','return','approve'], risk:'normal', reopen:true},
   'cauth:c2':{...cardBase, type:'Client AuthOM', acts:['reject','return','approve'], risk:'normal', reopen:true, hideType:true},
@@ -7832,6 +7856,13 @@ CL_ROWS.push(
  ['VC-68','Xoay secret: gửi, duyệt, thi hành, lỗi, Thử lại','PRD-F lát 2 Quy tắc 5','Xoay secret, chị Lan duyệt; dùng Giả lập AuthOM nhận, từ chối, không phản hồi, phản hồi muộn; Thử lại','Đang thi hành, Đã áp dụng, Thi hành lỗi, Thử lại tối đa 3, Đã thay thế; không hiện secret đầy đủ',['X2','h']],
  ['VC-69','Xoay khoá định danh: nhãn Chưa làm','PRD-F lát 3','Menu Cấu hình dùng chung, Xoay khoá định danh','Trang chỉ có nhãn "Chưa làm ở lát này: PRD-F lát 3 hoãn…"',['X1','a']]
 );
+CL_ROWS.push(
+ ['VC-70','Nhóm theo menu và hai loại mới','PRD-C v0.17 quyết định 35, 36; B10.2.2, 10.2.2b, 10.3.1','Chị Lan, Yêu cầu phê duyệt, tab Tất cả: mở ô Nhóm; chọn Ứng dụng rồi mở ô Loại; chọn Cấu hình dùng chung, rồi Xoay khoá định danh và OneID trên AuthOM','Ô Nhóm có Ứng dụng, Cấu hình dùng chung, Tra cứu & nhật ký (Ca xung đột chỉ với vai ca); Ứng dụng có 7 loại; hai loại mới ra "Không có đề nghị nào khớp bộ lọc." và nút Xoá bộ lọc',['C4','a']],
+ ['VC-71','Ô tìm đứng đầu thanh công cụ','PRD-C v0.17 quyết định 38','Mở lần lượt Yêu cầu phê duyệt, Ca xung đột, Danh sách ứng dụng, Nội dung Mini App, Ưu đãi, Nhật ký hệ thống, Đối soát, Thông số hệ thống; nhìn thanh công cụ ở 1440 và 1366','Ô tìm là ô đầu tiên bên trái; ở 1366 các ô cuối hàng xuống hàng hai, ô tìm không xuống',['C1']],
+ ['VC-72','Tô đỏ Hạn theo ngày làm việc','PRD-C v0.17 quyết định 39; B10.2.4d','Mở biến thể thứ Sáu 04/12/2026 10:00, chị Lan, tab Chờ duyệt: xem cột Hạn của Trà Demo và Thông số hệ thống; rê chuột; đổi sang chị Mai, mở Ca xung đột','Hạn thứ Hai 09:00 ghi "Còn 2 ngày" chữ đỏ; hạn thứ Ba 11:00 ghi "Còn 4 ngày" không đỏ; sổ Ca xung đột cùng luật (ca 1024 đỏ)',['C3','d']],
+ ['VC-73','Bộ nút theo loại','PRD-C v0.17 quyết định 33, 37; Quy tắc 1','Chị Lan, chị Thu, chị Mai, tab Chờ duyệt: với mỗi loại có dữ liệu mẫu xem nút trên dòng, bấm Xem rồi xem chân hộp','Khớp bảng thẻ: Kích hoạt, Ngưng sử dụng, Secret client AuthOM không có Trả lại; ba loại phát hành nội dung chỉ có Xem và Từ chối trên dòng',['C1']],
+ ['VC-74','Ca xung đột có nhãn "Phase sau"','PRD-C v0.17 quyết định 40; B11.38','Chị Mai mở Yêu cầu phê duyệt: xem cột Nhóm của dòng ca, mở ô Nhóm, mở hộp đề nghị của ca; mở trang Ca xung đột, ca 1024, khối đề nghị','Nhãn "Phase sau" ở bốn chỗ; ô Nhóm ghi "Ca xung đột · Phase sau"; chức năng ca như trước',['E11']]
+);
 const _viewChecklist13 = viewChecklist;
 viewChecklist = function(){
   const q=fold((PFS().clq||'')), done=clDone(), rows=CL_ROWS.filter(r=>!q || fold(r.slice(0,5).join(' ')).includes(q));
@@ -7853,8 +7884,9 @@ const _viewStart13 = viewStart;
 viewStart = function(){
   const h=_viewStart13();
   const tbl=`<section class="card ct-card" style="grid-column:1/-1"><h2>12 tenant và ca để test</h2><table class="ct" style="margin-top:8px"><thead><tr><th>Tenant</th><th>Trạng thái</th><th>Ca để test</th><th></th></tr></thead><tbody>${TEN_CASES.map(c=>`<tr><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td class="small">${esc(c[3])}</td><td class="nw"><button class="btn sm" data-act="open-tenant" data-code="${c[0]}">Mở</button></td></tr>`).join('')}</tbody></table></section>`;
+  const guide16=`<div class="pf13-guide" data-guide="2"><b>Biến thể thứ Sáu (v16):</b> đồng hồ 04/12/2026 10:00, chị Lan, tab Chờ duyệt: hạn thứ Hai 09:00 đỏ "Còn 2 ngày", hạn thứ Ba 11:00 không đỏ "Còn 4 ngày". <button class="btn sm" data-act="cl-open" data-p="C3" data-v="d">Mở biến thể</button></div>`;
   const guide=`<div class="pf13-guide" data-guide="1"><b>Test duyệt hai người:</b> đăng nhập anh Nam, sửa một mục rồi gửi đề nghị; đổi ô "Đang đăng nhập" sang chị Lan, vào Yêu cầu phê duyệt và duyệt. Người gửi không tự duyệt được. Dữ liệu đã thao tác giữ nguyên khi đổi người; nút "Đặt lại dữ liệu" ở trang Checklist đưa mọi thứ về ban đầu.</div>`;
-  return h.replace('<div class="st-cards">', `${guide}<div class="st-cards">`).replace(/<\/section><\/div><\/div>\s*$/, `</section>${tbl}</div></div>`);
+  return h.replace('<div class="st-cards">', `${guide}${guide16}<div class="st-cards">`).replace(/<\/section><\/div><\/div>\s*$/, `</section>${tbl}</div></div>`);
 };
 /* Chạy trọn luồng: một vòng qua 12 tenant và hai trang PRD-F lát 2 */
 STEPS.push(
