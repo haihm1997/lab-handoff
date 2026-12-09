@@ -2,14 +2,14 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-C Yêu cầu phê duyệt (mã liên quan theo ảnh chụp: SCREEN-044, FR-032, US-049, BR-014)"
-phien_ban: v1.4
-ngay: 2026-12-03
+phien_ban: v1.5
+ngay: 2026-12-09
 nguoi_chot: Hoàng Hải
-trang_thai: Đã chốt ở Lab (câu chữ rà đợt 2 03/12 theo uỷ quyền POC; chờ anh duyệt ở review cuối cùng các J và biên bản v8)
-anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); quét QC chỉ đọc 28/11/2026; kiểm QC 02/12/2026 (lát 2); enhancement yêu cầu phê duyệt (bước 1–4 chốt 27–30/11/2026); gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-D v1.0 (99_ban-giao); TRANG-THAI mục 5 (02/12/2026); rà câu chữ 02/12/2026"
+trang_thai: Đã chốt ở Lab (sửa 9 điểm feedback MVP v13 theo lời anh 09/12/2026 trao quyền; quyết định 23–29 chờ anh final check)
+anh_chup_nguon: "feedback so sánh MVP v13 với portal QC (ảnh chụp 08/12/2026); feature-inventory v1 (UI QC ngày 27/11/2026); quét QC chỉ đọc 28/11/2026; kiểm QC 02/12/2026 (lát 2); enhancement yêu cầu phê duyệt (bước 1–4 chốt 27–30/11/2026); gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-D v1.0 (99_ban-giao); TRANG-THAI mục 5 (02/12/2026); rà câu chữ 02/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
 ban_nhap_goc: "admin-portal-revamp/03-prd/2026-11-30_yeu-cau-phe-duyet_goi-de-xuat_NHAP.md"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-09_admin-portal-gop-day-du_mvp_v14.html (sửa 9 điểm feedback v13, nghiệm thu Đạt 09/12/2026, chờ anh final check); 2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
 ---
 
 # Gói đề xuất — Yêu cầu phê duyệt (PRD-C)
@@ -140,6 +140,22 @@ Tham khảo sản phẩm tương tự theo hiểu biết chung, chưa tra lại 
 | 21 | 02/12/2026 | Che dữ liệu trong hộp đề nghị của ca theo trang ca: tên che bớt; SĐT giữ 2 số đầu và 2 số cuối; căn cước giữ 4 số cuối (thay "3 số cuối"). Khối tóm tắt ca chỉ hiện app liên quan tới xung đột; không có "Xem mọi ứng dụng" trong hộp | QC 02/12; PRD-D quyết định 6 |
 | 22 | 02/12/2026 | Cột "Thi hành" của thẻ ca theo kiểu: Tách, Gộp có thi hành; Chặn không có (hiệu lực khi Phê duyệt); Rút số, Gỡ chặn `[ĐỐI CHIẾU]`. Phê duyệt kiểu không có thi hành dùng câu "Đã phê duyệt. Thay đổi đã có hiệu lực." | QC 02/12 (ca Chặn đóng ngay khi duyệt, không chuyển kỹ thuật) |
 
+| 23 | 09/12/2026 | Câu danh sách trống tách theo tình huống, không xưng "anh": Chờ duyệt trống (B11.2), Của tôi trống, Tất cả trống, trống do lọc hoặc tìm (B11.20). Trống do lọc có nút "Xoá bộ lọc" đưa mọi ô lọc và ô tìm về mặc định | Feedback MVP v13 dòng 14: một câu chung làm người duyệt tưởng hết việc khi chỉ đang lọc. Anh giao sửa 09/12 |
+| 24 | 09/12/2026 | Câu B11.5 chỉ hiện khi đề nghị đang Chờ duyệt. Đề nghị đã đóng (Đã duyệt, Bị từ chối, Đã rút, Đã hết hạn, Đã huỷ) không có câu này; Bị trả lại dùng B11.10 | Feedback dòng 22: câu "Người khác có quyền duyệt sẽ xử lý" sai với đề nghị đã đóng |
+| 25 | 09/12/2026 | Một kiểu ngày giờ cho cả portal: "dd/mm/yyyy HH:mm" (ngày trước giờ), chỉ ngày thì "dd/mm/yyyy". Áp mọi màn, kể cả tooltip Hạn (B11.4) | Feedback dòng 20: nguyên mẫu lẫn giờ trước ngày và ngày trước giờ; bản cũ dùng ngày trước giờ |
+| 26 | 09/12/2026 | Ô "Gửi từ ngày", "Đến ngày" luôn hiện và nhận "dd/mm/yyyy", không theo ngôn ngữ của máy; gõ tay hoặc chọn trên lịch | Feedback dòng 6: ô ngày của trình duyệt đổi sang mm/dd/yyyy trên máy cài tiếng Anh |
+| 27 | 09/12/2026 | Tab Của tôi không có cột Người gửi. Tab Tất cả ghi "(bạn)" sau tên người gửi ở đề nghị của chính mình | Feedback dòng 12, 13 |
+| 28 | 09/12/2026 | Tab mở sẵn: người có vai trò duyệt → Chờ duyệt; người gửi được đề nghị nhưng không duyệt → Của tôi; vai trò Chỉ đọc → Tất cả | Feedback dòng 10: Chỉ đọc không gửi được nên tab Của tôi luôn trống |
+| 29 | 09/12/2026 | Sắp xếp "Ưu tiên (rủi ro, hạn)" ở mọi tab: đề nghị Chờ duyệt lên trước đề nghị ở trạng thái khác; trong mỗi phần: Rủi ro cao trước, rồi hạn gần nhất, rồi mới nhất | Feedback dòng 9: ở tab Tất cả, đề nghị Rủi ro cao đã đóng đứng trên đề nghị thường đang chờ |
+
+Quyết định 23–29: Vision quyết theo lời anh 09/12/2026 14:17 (phiếu Jarvis 01): "Anh trao quyền cho em quyết định hoàn thành các đề xuất ở bảng này"; chờ anh final check. Chi tiết Vision đề xuất, Jarvis chốt 09/12/2026 theo quyền anh trao:
+- Bị trả lại không hiện B11.5 (đã có B11.10).
+- "Đang chờ" trong sắp Ưu tiên chỉ là Chờ duyệt.
+- Câu ô ngày sai kiểu B11.35.
+- Ghi "[tên] (bạn)", không ghi "Bạn" thay tên.
+- Ô ngày dd/mm/yyyy áp cả Nhật ký hệ thống và Đối soát IDRS.
+- Không làm bản chốt mới cho các gói khác chỉ để đổi kiểu ngày giờ; rà ở công ty (C1 dòng 14).
+
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
 | # | Điểm | Jarvis quyết | Căn cứ |
@@ -147,6 +163,15 @@ Tham khảo sản phẩm tương tự theo hiểu biết chung, chưa tra lại 
 | J3 | Giới hạn Thử lại thi hành | Tối đa 3 lần, rồi nút tắt (Quy tắc 11). Giả định, chưa có nguồn; `[ĐỐI CHIẾU]` đội OneID Core | Chấm Happy Hogan 03/12 lỗi C3; giữ quyết định 13 |
 
 ### A5. Nguyên mẫu đã chứng minh gì
+
+**MVP v14** (`2026-12-09_admin-portal-gop-day-du_mvp_v14.html`, nghiệm thu Đạt 09/12/2026, chờ anh final check). Sửa 9 điểm feedback MVP v13 theo quyết định 23–29; phần khác giữ như v13. Đã chứng minh:
+- Danh sách trống có bốn câu theo tình huống (B11.2, B11.33, B11.34, B11.20). Chỉ câu "trống vì đang lọc" có nút "Xoá bộ lọc"; nút đưa mọi ô lọc về mặc định, giữ tab và cách sắp.
+- Tab mở sẵn theo vai: có vai duyệt vào Chờ duyệt (chị Lan, anh Nam); gửi được mà không duyệt vào Của tôi (anh Tuấn); Chỉ đọc vào Tất cả (anh Tú). Đổi người ngay trên trang cũng đặt lại tab.
+- Tab Của tôi bỏ cột Người gửi (9 cột). Tab Tất cả ghi "Chị Lan (bạn)" ở đề nghị của mình.
+- Sắp xếp "Ưu tiên (rủi ro, hạn)" ở tab Tất cả: 8 đề nghị Chờ duyệt đứng đầu, rồi các trạng thái khác.
+- Hộp chi tiết: câu B11.5 chỉ có khi đề nghị của mình đang Chờ duyệt; không có ở Bị trả lại, Bị từ chối, Đã rút, Đã duyệt, Đã hết hạn, Đã huỷ.
+- Ô ngày là ô chữ "dd/mm/yyyy" kèm lịch nhỏ, không đổi theo ngôn ngữ máy. Gõ "30112026" tự thành "30/11/2026". Ngày sai ("31/02/2026") viền đỏ, câu B11.35, chưa lọc. Áp cho hàng chờ, Nhật ký hệ thống, Đối soát IDRS.
+- Mọi ngày giờ trong nguyên mẫu ghi "dd/mm/yyyy HH:mm".
 
 **MVP v4 lát 1** (`2026-11-30_tenant-va-phe-duyet_mvp_v4.html`, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026). Cột Quy mô theo quyết định 17 đã sửa và nghiệm thu Đạt 01/12/2026. Dữ liệu giả 12 đề nghị, 4 người dùng (2 người duyệt Cấu hình hệ thống, 1 người gửi, 1 Quản trị nội dung).
 
@@ -391,12 +416,14 @@ stateDiagram-v2
 **Quy tắc 3 — Hàng chờ và ba tab**
 - Phát biểu:
   - Ba tab: **Chờ duyệt** · **Của tôi** · **Tất cả**.
-  - Mở trang thì vào tab Chờ duyệt nếu người dùng có vai trò duyệt ít nhất một thẻ; ngược lại vào Của tôi.
+  - Tab mở sẵn (quyết định 28): người có vai trò duyệt ít nhất một thẻ vào Chờ duyệt; người gửi được đề nghị nhưng không duyệt vào Của tôi; vai trò Chỉ đọc vào Tất cả.
   - **Chờ duyệt:** đề nghị ở trạng thái Chờ duyệt, thuộc thẻ mà người đăng nhập có vai trò duyệt, và **không** do chính họ gửi (quyết định 10). Đề nghị do chính mình gửi không nằm ở tab này.
   - **Của tôi:** đề nghị do người đăng nhập gửi, mọi trạng thái.
   - **Tất cả:** mọi đề nghị người đăng nhập được xem theo cột "Ai xem" của thẻ. Đề nghị của ca chỉ hiện với Xử lý ca, Duyệt ca (Quy tắc 10).
   - Số trên menu "Yêu cầu phê duyệt" bằng số dòng của tab Chờ duyệt. Số cập nhật ngay sau mỗi quyết định hoặc thao tác của chính người dùng, và mỗi khi tải trang.
   - Mỗi dòng gồm: huy hiệu Rủi ro cao (nếu có) · Nhóm · Loại · Đối tượng (tên tenant và mã, hoặc mã ca) · Quy mô ("N thay đổi" với loại có bảng thay đổi theo trường: Cấu hình khởi chạy, Đề nghị cấu hình, Thông số hệ thống; trống với Kích hoạt, Ngưng sử dụng, Phát hành nội dung — quyết định 17) · Người gửi (tên) · Gửi lúc · Hạn · Trạng thái · Hành động.
+    - Tab Của tôi bỏ cột Người gửi, vì mọi dòng đều do mình gửi (quyết định 27).
+    - Tab Tất cả: đề nghị do chính mình gửi ghi "(bạn)" sau tên, ví dụ "Chị Lan (bạn)" (quyết định 27).
   - **Hành động trên dòng** (quyết định 14):
     - Tab Chờ duyệt: "Xem" · "Từ chối" · "Phê duyệt", cùng nhãn và cùng nguồn với chân hộp. "Trả lại" không có trên dòng; người duyệt mở hộp để Trả lại (với loại thẻ cho phép).
     - Phê duyệt trên dòng: đề nghị thường áp ngay, câu B11.9; đề nghị Rủi ro cao mở hộp xác nhận (Quy tắc 7), giống bấm trong hộp.
@@ -404,21 +431,30 @@ stateDiagram-v2
     - Bấm vào phần còn lại của dòng cũng mở hộp chi tiết như nút "Xem".
     - Tab Của tôi và Tất cả: chỉ "Xem". Quyết định chỉ làm ở tab Chờ duyệt hoặc trong hộp.
   - Cột "Quy mô" giúp người duyệt biết khi nào nên mở hộp trước khi duyệt (quyết định 14, 17).
-  - Tab trống có câu B11.2.
-- Nguồn gốc: quyết định 2, 10, 14; giải E1, E11, lỗi cũ số đếm.
+  - Danh sách trống (quyết định 23), mỗi tình huống một câu:
+    - Chờ duyệt trống khi không lọc: B11.2.
+    - Của tôi trống khi không lọc: B11.33.
+    - Tất cả trống khi không lọc: B11.34.
+    - Trống vì đang lọc hoặc tìm (ở bất kỳ tab nào): B11.20 kèm nút "Xoá bộ lọc". Bấm nút thì mọi ô lọc về "Tất cả", ô tìm và hai ô ngày để trống; giữ tab và cách sắp đang chọn.
+- Nguồn gốc: quyết định 2, 10, 14, 23, 27, 28; giải E1, E11, lỗi cũ số đếm.
 - Kịch bản: B10.1.1–B10.1.5.
 
 **Quy tắc 4 — Sắp xếp, lọc, tìm và hạn**
 - Sắp xếp:
   - Ô "Sắp xếp" có 4 lựa chọn: "Ưu tiên (rủi ro, hạn)" · "Hạn gần nhất trước" · "Mới nhất trước" · "Cũ nhất trước".
-  - Tab Chờ duyệt mặc định "Ưu tiên (rủi ro, hạn)": Rủi ro cao lên trước. Trong cùng mức rủi ro, hạn gần nhất lên trước.
+  - "Ưu tiên (rủi ro, hạn)" (quyết định 29), ở tab nào cũng xếp như sau:
+    1. Đề nghị Chờ duyệt lên trước mọi đề nghị ở trạng thái khác.
+    2. Trong mỗi phần: Rủi ro cao trước.
+    3. Rồi hạn gần nhất trước (đề nghị không có hạn đứng sau).
+    4. Rồi gửi mới nhất trước.
+  - Tab Chờ duyệt mặc định "Ưu tiên (rủi ro, hạn)".
   - Tab Của tôi và Tất cả mặc định "Mới nhất trước".
   - Lựa chọn giữ nguyên khi chuyển trang trong phân trang, đổi bộ lọc hoặc quay lại từ hộp.
 - Lọc:
   - **Nhóm** (Tenant · Nội dung · Ca xung đột · Cấu hình dùng chung) rồi **Loại**. Hai danh sách sinh từ bảng thẻ, chỉ gồm loại người dùng được xem.
   - **Trạng thái:** 7 trạng thái của Quy tắc 2. Lát 2 thêm "Thi hành lỗi".
   - **Rủi ro:** Tất cả · Rủi ro cao.
-  - **Ngày gửi:** từ ngày, đến ngày.
+  - **Ngày gửi:** từ ngày, đến ngày, tính cả ngày cuối. Hai ô luôn hiện và nhận "dd/mm/yyyy", không theo ngôn ngữ của máy; gõ tay hoặc chọn trên lịch. Gõ sai kiểu thì ô viền đỏ, câu B11.35, chưa lọc (quyết định 26).
   - Should: **Nhóm cấu hình thay đổi**, cho loại Đề nghị cấu hình. Dùng đúng tên nhóm của tab Khởi chạy & kết nối và tên mục của tab Trải nghiệm khách, không gộp. Ví dụ chọn "Liên kết & IDRS" ra các đề nghị có đổi Hộp IDRS; chọn "Nhận liên kết" (mục của tab Trải nghiệm khách) ra các đề nghị có đổi Nhận liên kết.
 - Tìm: theo tên hoặc mã tenant, mã ca, tên người gửi.
 - Hạn:
@@ -427,7 +463,8 @@ stateDiagram-v2
     - còn < 24 giờ: "Còn N giờ", chữ đỏ;
     - quá hạn: trạng thái Đã hết hạn.
   - Rê chuột hoặc Tab tới ô Hạn thì thấy ngày giờ hết hạn. Đầu hộp chi tiết luôn ghi ngày giờ hết hạn.
-- Nguồn gốc: quyết định 7; giải E4, E8, E9, E10.
+- Ngày giờ hiển thị (quyết định 25, áp cho cả portal, không riêng hàng chờ): "dd/mm/yyyy HH:mm", ngày trước giờ, ví dụ "30/11/2026 09:00"; chỉ ngày thì "dd/mm/yyyy". Gồm cột Gửi lúc, tooltip Hạn, đầu hộp, lịch sử đề nghị, nhật ký và mọi màn khác.
+- Nguồn gốc: quyết định 7, 25, 26, 29; giải E4, E8, E9, E10.
 - Kịch bản: B10.2.1–B10.2.5.
 
 **Quy tắc 5 — Hộp chi tiết khung chung**
@@ -443,7 +480,7 @@ stateDiagram-v2
   5. **Lịch sử đề nghị:** mỗi sự kiện một dòng: Gửi đề nghị · Trả lại · Gửi lại · Rút · Phê duyệt · Từ chối · Hết hạn · Huỷ · (lát 2) Thi hành lỗi · Thử lại thi hành · Đã áp dụng. Mỗi dòng có người thực hiện, thời điểm, và lý do nếu sự kiện có lý do. Nhãn lý do theo đúng sự kiện: "Lý do trả lại", "Lý do từ chối", "Lý do rút".
   6. **Chân hộp:**
      - Người có quyền duyệt và không phải người gửi: chỉ có nút theo cột "Thao tác người duyệt" của thẻ, thứ tự Từ chối · Trả lại · Phê duyệt.
-     - Người gửi: chỉ có "Rút" (khi Chờ duyệt hoặc Bị trả lại) và "Mở lại để sửa" (khi Bị trả lại, loại tenant). Kèm câu B11.5.
+     - Người gửi: chỉ có "Rút" (khi Chờ duyệt hoặc Bị trả lại) và "Mở lại để sửa" (khi Bị trả lại, loại tenant). Kèm câu B11.5, chỉ khi đề nghị đang Chờ duyệt (quyết định 24). Đề nghị đã đóng không có câu này; Bị trả lại dùng câu B11.10.
      - Người khác: không có nút quyết định.
 - "Mở trong trang nguồn":
   - Mở trang tenant (đúng tab của nhóm cấu hình đầu tiên trong bảng thay đổi), trang nội dung hoặc trang ca, trong **tab trình duyệt mới**. Hộp và hàng chờ giữ nguyên (quyết định 16).
@@ -590,6 +627,7 @@ Dữ liệu mẫu (giả):
   - Chị Hoa: Quản trị nội dung.
   - Anh Tuấn: Xử lý ca.
   - Chị Mai, anh Đức: Duyệt ca.
+  - Anh Tú: Chỉ đọc (xem mọi đề nghị không thuộc ca, không gửi, không duyệt).
 - **Tenant:** "Cafe Demo" (`cafe-demo`), "Shop Demo" (`shop-demo`), "Sách Demo" (`sach-demo`). Mỗi tenant có tối đa một đề nghị cấu hình hoặc Kích hoạt đang mở (PRD-A Quy tắc 9).
 - **Ca:** ca 1024 loại "Cùng số, hai căn cước khác nhau". Số điện thoại giả 0912 345 678, căn cước giả 001 090 123 789.
 - **Hạn** mặc định 7 ngày.
@@ -607,13 +645,17 @@ Dữ liệu mẫu (giả):
 | 10.1.1 | Happy | Dữ liệu mẫu | Chị Lan mở Yêu cầu phê duyệt | Vào tab Chờ duyệt; có (a), (b); không có (c) vì chị là người gửi; không có (d) vì không có vai trò Quản trị nội dung; không có (e). Menu ghi 2 |
 | 10.1.2 | Happy | Như trên | Chị Lan mở tab Của tôi | Có (c), trạng thái Chờ duyệt |
 | 10.1.3 | Happy | Như trên | Chị Lan mở tab Tất cả | Có (a), (b), (c), (d); không có (e) |
-| 10.1.4 | Alt | Chị Hoa chỉ có vai trò Quản trị nội dung, không có đề nghị nào chờ mình | Chị Hoa mở trang | Tab Chờ duyệt trống, câu B11.2; menu không có số |
+| 10.1.4 | Alt | Chị Hoa chỉ có vai trò Quản trị nội dung, không có đề nghị nào chờ mình | Chị Hoa mở trang | Tab Chờ duyệt trống, câu B11.2 "Không còn đề nghị nào chờ duyệt."; không có nút "Xoá bộ lọc"; menu không có số |
 | 10.1.5 | Happy | Chị Lan vừa Phê duyệt (b) | Nhìn menu | Menu ghi 1 ngay, không cần tải lại |
 | 10.1.6 | Happy | Tab Chờ duyệt | Xem dòng (a) và (b) | Mỗi dòng có "Xem", "Từ chối", "Phê duyệt"; không có "Trả lại". Dòng (a) ghi "3 thay đổi" ở cột Quy mô |
 | 10.1.7 | Happy | Như trên | Chị Lan bấm Phê duyệt trên dòng (b) | Áp ngay, câu B11.9; dòng rời tab Chờ duyệt |
 | 10.1.8 | Alt | Như trên | Chị Lan bấm Phê duyệt trên dòng (a) (Rủi ro cao) | Mở hộp xác nhận B11.7 với câu tác động chấm điểm IDRS; chưa áp cho tới khi bấm Phê duyệt trong hộp xác nhận |
 | 10.1.9 | Alt | Như trên | Chị Lan bấm Từ chối trên dòng (b) | Mở hộp lý do "Từ chối đề nghị"; dưới 10 ký tự thì nút xác nhận tắt |
 | 10.1.10 | Alt | Tab Tất cả | Xem dòng (a) | Chỉ có "Xem" |
+| 10.1.11 | Happy | Anh Tú, vai trò Chỉ đọc | Anh Tú mở Yêu cầu phê duyệt | Vào tab Tất cả, không vào Của tôi |
+| 10.1.12 | Happy | Chị Lan, tab Của tôi | Xem tiêu đề cột | Không có cột "Người gửi"; dòng (c) vẫn đủ các cột khác |
+| 10.1.13 | Happy | Chị Lan, tab Tất cả | Xem cột Người gửi | Dòng (c) ghi "Chị Lan (bạn)"; dòng (a), (b) ghi "Anh Nam", không có "(bạn)" |
+| 10.1.14 | Alt | Anh Tú chưa gửi đề nghị nào | Anh Tú mở tab Của tôi | Bảng trống, câu B11.33 "Chưa gửi đề nghị nào." |
 
 **B10.2 Sắp xếp, lọc, hạn**
 
@@ -624,27 +666,35 @@ Dữ liệu mẫu (giả):
 | 10.2.3 | Happy | Tab Tất cả | Lọc Trạng thái = Bị trả lại | Mọi dòng ra đều có huy hiệu "Bị trả lại" |
 | 10.2.4 | Edge | (b) hết hạn 11:00 02/12; (a) hết hạn 09:00 07/12; giờ hiện tại 10:00 01/12 | Xem cột Hạn | (b) "Còn 1 ngày"; (a) "Còn 5 ngày" |
 | 10.2.4b | Edge | Như trên, giờ hiện tại 12:00 01/12 | Xem cột Hạn của (b) | "Còn 23 giờ", chữ đỏ |
-| 10.2.4c | Alt | Như trên | Rê chuột vào ô Hạn của (b) | Tooltip "Hết hạn 11:00 02/12/2026" |
+| 10.2.4c | Alt | Như trên | Rê chuột vào ô Hạn của (b) | Tooltip "Hết hạn 02/12/2026 11:00" |
 | 10.2.5 | Alt | Tab Chờ duyệt đã chọn "Mới nhất trước" và đang ở trang 2 | Bấm sang trang 1 | Ô Sắp xếp vẫn "Mới nhất trước" |
 | 10.2.6 | Alt | Tab Tất cả, Should | Lọc Loại = Đề nghị cấu hình, Nhóm cấu hình thay đổi = Liên kết & IDRS | Ra (a) (có dòng chấm điểm IDRS); không ra (c) (chỉ đổi Deeplink) |
 | 10.2.7 | Happy | Tab Tất cả, chị Lan | Gõ "shop" vào ô tìm | Ra (b) (Shop Demo); không ra (a), (c) |
 | 10.2.8 | Happy | Tab Tất cả, chị Lan | Gõ "Nam" vào ô tìm | Ra (a), (b) (anh Nam gửi) |
-| 10.2.9 | Error | Tab Tất cả, chị Lan (không có vai trò ca) | Gõ "1024" vào ô tìm | Không ra (e); câu B11.20. Gợi ý ô tìm là câu lát 1 (B11.24) |
+| 10.2.9 | Error | Tab Tất cả, chị Lan (không có vai trò ca) | Gõ "1024" vào ô tìm | Không ra (e); câu B11.20 và nút "Xoá bộ lọc". Gợi ý ô tìm là câu lát 1 (B11.24) |
 | 10.2.10 | Happy | Tab Chờ duyệt, chị Lan | Lọc Rủi ro = Rủi ro cao | Chỉ còn (a) |
 | 10.2.11 | Happy | Tab Tất cả, chị Lan | Lọc Gửi từ ngày 30/11 đến 30/11 | Còn (a) (gửi 30/11 09:00) và (c) (gửi 30/11 14:00) |
-| 10.2.12 | Alt | Tab Tất cả | Lọc Trạng thái = Đã huỷ khi không có đề nghị nào Đã huỷ | Bảng trống, câu B11.20 |
+| 10.2.12 | Alt | Tab Tất cả | Lọc Trạng thái = Đã huỷ khi không có đề nghị nào Đã huỷ | Bảng trống, câu B11.20 và nút "Xoá bộ lọc" |
+| 10.2.14 | Happy | Tab Chờ duyệt của chị Lan còn (a), (b); chị lọc Nhóm = Nội dung | Xem bảng | Bảng trống, câu B11.20 "Không có đề nghị nào khớp bộ lọc.", nút "Xoá bộ lọc"; không có câu B11.2 |
+| 10.2.15 | Happy | Như 10.2.14 | Bấm "Xoá bộ lọc" | Nhóm về "Tất cả"; (a), (b) hiện lại; vẫn ở tab Chờ duyệt, ô Sắp xếp giữ nguyên |
+| 10.2.16 | Happy | Tab Tất cả, chị Lan; (a) đã Đã duyệt, có Rủi ro cao; (b) Chờ duyệt, không Rủi ro cao | Chọn Sắp xếp "Ưu tiên (rủi ro, hạn)" | (b) đứng trước (a) vì đang Chờ duyệt |
+| 10.2.17 | Edge | Máy cài tiếng Anh | Mở ô "Gửi từ ngày", chọn ngày 30 tháng 11 trên lịch | Ô hiện "30/11/2026", không hiện "11/30/2026" |
+| 10.2.18 | Error | Tab Tất cả | Gõ "31/02/2026" vào "Gửi từ ngày" | Ô viền đỏ, câu B11.35; danh sách chưa lọc |
+| 10.2.19 | Happy | Dữ liệu mẫu | Xem cột Gửi lúc của (a) và đầu hộp (a) | Cùng một kiểu "30/11/2026 09:00" |
 | 10.2.13 | Error | Backend hàng chờ không phản hồi | Chị Lan mở Yêu cầu phê duyệt | Câu B11.14, nút "Thử lại"; bấm khi backend đã phản hồi thì danh sách hiện |
 
 **B10.3 Hộp chi tiết**
 
 | # | Nhãn | Bối cảnh | Hành động | Kết quả |
 |---|---|---|---|---|
-| 10.3.1 | Happy | Tab Chờ duyệt | Chị Lan bấm Xem ở (a) | Đầu hộp: "Tenant · Đề nghị cấu hình", "Cafe Demo (cafe-demo)", Chờ duyệt, Rủi ro cao, "Anh Nam · Cấu hình hệ thống", gửi 09:00 30/11, hết hạn 09:00 07/12 (còn 5 ngày). Có lý do gửi, bảng Trường · Hiện tại · Mới (có dòng chấm điểm IDRS), lịch sử 1 dòng "Gửi đề nghị". Khối "Chấm điểm IDRS" theo PRD-B Quy tắc 16: dòng kiểm X1, bảng 11 tham số "Phiên bản N (lúc gửi)" · "Giá trị đề nghị". Chân hộp: Từ chối · Trả lại · Phê duyệt |
+| 10.3.1 | Happy | Tab Chờ duyệt | Chị Lan bấm Xem ở (a) | Đầu hộp: "Tenant · Đề nghị cấu hình", "Cafe Demo (cafe-demo)", Chờ duyệt, Rủi ro cao, "Anh Nam · Cấu hình hệ thống", gửi 30/11/2026 09:00, hết hạn 07/12/2026 09:00 (còn 5 ngày). Có lý do gửi, bảng Trường · Hiện tại · Mới (có dòng chấm điểm IDRS), lịch sử 1 dòng "Gửi đề nghị". Khối "Chấm điểm IDRS" theo PRD-B Quy tắc 16: dòng kiểm X1, bảng 11 tham số "Phiên bản N (lúc gửi)" · "Giá trị đề nghị". Chân hộp: Từ chối · Trả lại · Phê duyệt |
 | 10.3.2 | Happy | Như trên | Bấm "Mở trong trang nguồn" | Tab trình duyệt mới mở trang Cafe Demo ở tab chứa nhóm Liên kết & IDRS; hộp ở tab cũ vẫn mở |
 | 10.3.3 | Happy | Chị Lan mở (c) ở tab Của tôi | Xem chân hộp | Không có Phê duyệt, Trả lại, Từ chối; có Rút; câu B11.5 |
 | 10.3.4 | Happy | Chị Lan mở (b) | Xem hộp | Chân hộp chỉ Từ chối · Phê duyệt; thân hộp có checklist chặng 1 |
 | 10.3.5 | Happy | Chị Lan mở (d) ở tab Tất cả | Xem hộp | Cùng khung; không có nút quyết định vì chị không có vai trò Quản trị nội dung |
 | 10.3.6 | Edge | Đề nghị đã bị trả lại một lần rồi gửi lại | Mở hộp | Lịch sử: Gửi đề nghị · Trả lại (có "Lý do trả lại") · Gửi lại |
+| 10.3.7 | Alt | (c) đã bị chị Lan rút (Đã rút) | Chị Lan mở (c) ở tab Của tôi | Không có câu B11.5, không có nút Rút; lịch sử có "Rút" kèm "Lý do rút" |
+| 10.3.8 | Alt | Đề nghị của anh Nam Bị từ chối | Anh Nam mở ở tab Của tôi | Không có câu B11.5; lịch sử có "Từ chối" kèm người từ chối và "Lý do từ chối" |
 
 **B10.4 Quyết định**
 
@@ -695,10 +745,10 @@ Dữ liệu mẫu (giả):
 | # | Màn / tình huống | Câu nguyên văn | Kịch bản |
 |---|---|---|---|
 | 11.1 | Tab, ô sắp xếp | Tab "Chờ duyệt" · "Của tôi" · "Tất cả". Sắp xếp: "Ưu tiên (rủi ro, hạn)" · "Hạn gần nhất trước" · "Mới nhất trước" · "Cũ nhất trước" | 10.1.1, 10.2.1 |
-| 11.2 | Tab Chờ duyệt trống | "Không có đề nghị nào chờ anh duyệt." | 10.1.4 |
+| 11.2 | Tab Chờ duyệt trống (không lọc) | "Không còn đề nghị nào chờ duyệt." | 10.1.4 |
 | 11.3 | Trạng thái | "Chờ duyệt" · "Bị trả lại" · "Đã duyệt" · "Bị từ chối" · "Đã rút" · "Đã hết hạn" · "Đã huỷ". Thi hành: "Đang thi hành" · "Đã áp dụng" · "Thi hành lỗi" · "Đã thay thế" | 10.2.3, 10.6.8 |
-| 11.4 | Hạn | "Còn N ngày" · "Còn N giờ" · tooltip "Hết hạn HH:mm dd/mm/yyyy" | 10.2.4 |
-| 11.5 | Người gửi xem đề nghị của mình | "Anh là người gửi đề nghị này nên không duyệt được. Người khác có quyền duyệt sẽ xử lý." | 10.3.3 |
+| 11.4 | Hạn | "Còn N ngày" · "Còn N giờ" · tooltip "Hết hạn dd/mm/yyyy HH:mm" | 10.2.4 |
+| 11.5 | Người gửi xem đề nghị của mình đang Chờ duyệt | "Anh là người gửi đề nghị này nên không duyệt được. Người khác có quyền duyệt sẽ xử lý." | 10.3.3 |
 | 11.6 | Tiêu đề hộp lý do | "Trả lại đề nghị" · "Từ chối đề nghị" · "Rút đề nghị"; nhãn "Lý do"; bộ đếm "N/1000"; gợi ý "Tối thiểu 10 ký tự" | 10.4.3, 10.4.4 |
 | 11.7 | Tiêu đề hộp xác nhận Rủi ro cao | "Phê duyệt đề nghị rủi ro cao?" · nút "Phê duyệt", "Quay lại" | 10.4.1 |
 | 11.8 | Câu tác động | Chấm điểm IDRS: "Tham số chấm điểm mới áp dụng ngay cho mọi lượt chấm điểm của <tên tenant>." · Ngưng sử dụng: "Khách sẽ không mở được Mini App <tên tenant>. Đề nghị đang chờ xử lý của tenant sẽ bị huỷ." (không có đề nghị đang mở thì bỏ câu sau; đề nghị đang mở gồm Chờ duyệt và Bị trả lại, tối đa 1 theo PRD-A Quy tắc 9) · Tách: "Tài khoản sẽ được tách khỏi OneID hiện tại ngay sau khi duyệt." · Gộp: "Hai OneID sẽ được gộp làm một ngay sau khi duyệt." | 10.4.1, 10.4.8, 10.6.3 |
@@ -713,7 +763,7 @@ Dữ liệu mẫu (giả):
 | 11.17 | Nhãn dòng Bị trả lại (Của tôi) | "Cần sửa" | 10.5.1 |
 | 11.18 | Cột Quy mô | "N thay đổi" | 10.1.6 |
 | 11.19 | Sau Từ chối, Trả lại, Rút (lấy từ nguyên mẫu v3, v4) | "Đã từ chối đề nghị." · "Đã trả lại đề nghị cho <tên người gửi>." · "Đã rút đề nghị. Thay đổi trong đề nghị không được áp dụng." | 10.4.3, 10.5.3 |
-| 11.20 | Danh sách rỗng ở tab Của tôi, Tất cả hoặc khi lọc không ra | "Không có đề nghị nào." | 10.2.9, 10.2.12 |
+| 11.20 | Danh sách trống vì đang lọc hoặc tìm (mọi tab) | "Không có đề nghị nào khớp bộ lọc." · nút "Xoá bộ lọc" | 10.2.9, 10.2.12, 10.2.14 |
 | 11.21 | Khối đặc thù của Ngưng sử dụng trong hộp | "Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt." (cùng câu hộp gửi, PRD-A B11.11) · mỗi đề nghị sẽ huỷ một dòng "<loại> của <người gửi> · gửi lúc <thời điểm> · <trạng thái>" | 10.4.8 |
 | 11.22 | Tiêu đề màn, đường dẫn | "Yêu cầu phê duyệt" · "Việc cần xử lý › Yêu cầu phê duyệt" | 10.1.1 |
 | 11.23 | Nhãn bộ lọc | "Nhóm" · "Loại" · "Nhóm cấu hình thay đổi" · "Trạng thái" · "Rủi ro" · "Gửi từ ngày" · "Đến ngày" · "Tìm" · "Sắp xếp"; lựa chọn rỗng "Tất cả" | 10.2.1, 10.2.2 |
@@ -721,13 +771,17 @@ Dữ liệu mẫu (giả):
 | 11.30 | Quyết định không ghi được | "Chưa ghi được quyết định. Kiểm tra kết nối rồi thử lại." | 10.4.10, 10.4.11 |
 | 11.31 | Hết phiên đăng nhập khi quyết định | "Phiên đăng nhập đã hết. Anh đăng nhập lại rồi làm lại thao tác." | 10.4.12 |
 | 11.32 | Hết lượt Thử lại thi hành | "Đã thử lại 3 lần nhưng chưa thi hành được. Báo đội kỹ thuật, hoặc người phụ trách ca gửi đề nghị khác." | 10.6.12 |
+| 11.33 | Tab Của tôi trống (không lọc) | "Chưa gửi đề nghị nào." | 10.1.14 |
+| 11.34 | Tab Tất cả trống (không lọc) | "Chưa có đề nghị nào." | — |
+| 11.35 | Ô ngày gõ sai kiểu | "Nhập ngày theo dd/mm/yyyy." | 10.2.18 |
+| 11.36 | Đề nghị của chính mình ở tab Tất cả | "<tên> (bạn)" | 10.1.13 |
 | 11.25 | Tiêu đề cột hàng chờ | "Nhóm" · "Loại" · "Đối tượng" · "Quy mô" · "Người gửi" · "Gửi lúc" · "Hạn" · "Trạng thái" · "Hành động" | 10.1.1 |
 | 11.26 | Phân trang | "N đề nghị" · "Trang trước" · "Trang N/M" · "Trang sau" | — |
 | 11.27 | Nhãn trong hộp | "Người gửi" · "Gửi lúc" · "Hết hạn" · "Lý do gửi" · "Thay đổi" · "Lịch sử đề nghị" · "Đóng" | 10.3.1 |
 | 11.28 | Khối checklist trong hộp Kích hoạt | "Chặng 1 · Đủ để kích hoạt N/N Đạt" | 10.3.4 |
 | 11.29 | Tên sự kiện lịch sử | "Gửi đề nghị" · "Trả lại" · "Gửi lại" · "Rút" · "Phê duyệt" · "Từ chối" · "Hết hạn" · "Huỷ"; lát 2 thêm "Thi hành lỗi" · "Thử lại thi hành" · "Đã áp dụng" · "Thay thế". Trùng tên với cột Sự kiện của Nhật ký trang tenant (PRD-B B11.29) | 10.3.6 |
 
-Câu chữ đã duyệt 02/12/2026 (rà câu chữ chung A, B, C, E1; `04-ui-ux/2026-12-02_ra-cau-chu_ket-qua.md`), trừ: chữ thêm ở lát 2 sau đợt rà ("Đã thay thế", "Thay thế", vế loại có thi hành của B11.9, B11.15) và B11.30–B11.32 thêm 03/12 — rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối). Xưng hô "anh" theo quy ước portal [ĐỐI CHIẾU].
+Câu chữ đã duyệt 02/12/2026 (rà câu chữ chung A, B, C, E1; `04-ui-ux/2026-12-02_ra-cau-chu_ket-qua.md`), trừ: chữ thêm ở lát 2 sau đợt rà ("Đã thay thế", "Thay thế", vế loại có thi hành của B11.9, B11.15) và B11.30–B11.32 thêm 03/12 — rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối). Xưng hô "anh" theo quy ước portal [ĐỐI CHIẾU]. Đợt sửa 09/12/2026 (quyết định 23–29): B11.2, B11.4, B11.20 sửa; B11.33–B11.36 thêm. B11.2, B11.20, B11.33, B11.34 lấy nguyên văn đề xuất của feedback MVP v13 dòng 14; B11.35, B11.36 Vision đặt; chờ anh final check.
 
 ### B12. Từ dùng trong tài liệu
 
@@ -817,6 +871,7 @@ GLOSS hiện có cho các từ này: `[ĐỐI CHIẾU]`.
 | 11 | **Ảnh hưởng chéo từ PRD-E2 v1.0 (C1 dòng 6 của PRD-E2), chưa áp vào gói này:** dòng thẻ Nội dung (thao tác, Rủi ro theo nội dung, tự huỷ "Có", khối "Xem trước hai bản"); loại Nội dung không có Phê duyệt trên dòng; người gửi là người gửi lần gần nhất; thay bản nháp Bị trả lại đóng đề nghị "Đã rút" không qua hộp lý do; câu sau Phê duyệt riêng | Lab 03/12 | Gói PRD-E2 v1.0 | Quy tắc 1, 3, 5, 6, 8; B11.9, B11.21 |
 | 12 | Khi hết phiên đăng nhập, lý do đã gõ có giữ lại được không | — | Repo, kỹ thuật | Quy tắc 9b |
 | 13 | Giới hạn Thử lại thi hành 3 lần (giả định, Jarvis quyết theo uỷ quyền POC) | Lab 03/12 | Đội OneID Core | Quy tắc 11, B11.32, B10.6.12 |
+| 14 | Kiểu ngày giờ "dd/mm/yyyy HH:mm" cho cả portal (quyết định 25) chưa áp vào câu chữ và kịch bản của các gói khác đã chốt (PRD-A, B, D, E, F, G) còn ghi "HH:mm dd/mm/yyyy" hay "lúc HH:mm"; ở công ty rà một lượt theo quy ước này | Lab 09/12 | Các gói đã chốt, portal hiện tại (bản cũ dùng ngày trước giờ) | B11 các gói |
 
 ### C2. Ký hiệu cần thay bằng định danh thật
 
@@ -845,7 +900,7 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 - [x] Phần A có vấn đề gốc, ≥ 2 phương án, checklist, phản biện 5 góc, kết luận khả thi
 - [x] KPI có công thức, nguồn đo, và ghi rõ đã đo được chưa
 - [x] Mỗi tính năng Must có ≥ 1 kịch bản Happy và kịch bản Error cho đầu vào sai
-- [x] A5 mô tả đủ những gì nguyên mẫu chứng minh (lát 1 ở MVP v4, v5, câu chữ đã duyệt 02/12/2026; lát 2 ở MVP v6, nghiệm thu Đạt 02/12/2026)
+- [x] A5 mô tả đủ những gì nguyên mẫu chứng minh (lát 1 ở MVP v4, v5, câu chữ đã duyệt 02/12/2026; lát 2 ở MVP v6, nghiệm thu Đạt 02/12/2026); sửa feedback v13 ở MVP v14, nghiệm thu Đạt 09/12/2026
 - [x] Không còn "chờ SA / chờ ECMP" trong kịch bản; chỗ đó nằm ở B15 hoặc C3
 - [x] File tự đứng được: không "như đã bàn", sơ đồ mermaid, không nhúng ảnh
 
@@ -862,7 +917,9 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 03/12/2026 | v1.4 | Bản chốt từ nháp v0.12: câu chữ rà đợt 2 (chờ anh duyệt ở review cuối) |
+| 09/12/2026 | v1.5 | Bản chốt từ nháp v0.14: sửa 9 điểm feedback MVP v13 (quyết định 23–29), A5 MVP v14; thay v1.4 (chuyển `_cu/`). Chờ anh final check |
+| 09/12/2026 | v0.14 | A5 thêm MVP v14 (nghiệm thu Đạt 09/12/2026); A4 bổ sung chi tiết Jarvis chốt (dưới quyết định 23–29) |
+| 09/12/2026 | v0.13 | Sửa theo feedback MVP v13 (anh giao 09/12, phiếu Jarvis 01): quyết định 23–29; Quy tắc 3 (tab mở sẵn, cột theo tab, câu trống theo tình huống, Xoá bộ lọc), Quy tắc 4 (Ưu tiên, ô ngày dd/mm/yyyy, ngày giờ toàn portal), Quy tắc 5 (B11.5 chỉ khi Chờ duyệt); B10 thêm 10.1.11–14, 10.2.14–19, 10.3.7–8; B11.2, 11.4, 11.20 sửa, 11.33–11.36 thêm; C1 dòng 14 |
 | 03/12/2026 | v0.12 | Câu chữ rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối): sửa B11.32; các câu lát 2 và B11.30–11.32 đã rà |
 | 03/12/2026 | v0.11 | Chấm phần đổi X1 ĐẠT 92,5/100. Sửa H1: B10.2.11 ra cả (a) và (c); nhãn cột "Phiên bản N (lúc gửi)" |
 | 03/12/2026 | v0.10 | Đóng X1: khối kiểm IDRS chuyển từ Ngoài phạm vi sang đặc tả ở PRD-B Quy tắc 16 (khối "Chấm điểm IDRS"); B10.3.1 và dòng thẻ Đề nghị cấu hình trỏ tới đó |
