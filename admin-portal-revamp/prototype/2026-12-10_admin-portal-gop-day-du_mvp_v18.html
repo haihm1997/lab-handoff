@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v17</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v18</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -472,7 +472,7 @@ select.inp.has-err{border-color:var(--err)}
 .qbar label{gap:4px}
 .qbar label>span{padding:0;line-height:16px}
 .qbar select{width:160px}
-.qbar select[data-qf="type"],.qbar select[data-qf="cfgGrp"]{width:auto;min-width:160px;max-width:260px}
+.qbar select[data-qf="type"]{width:auto;min-width:160px;max-width:260px}
 .qbar input{height:34px;padding:0 12px}
 .qbar .grow{min-width:200px}
 
@@ -1215,7 +1215,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v17</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v18</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -2384,7 +2384,6 @@ document.addEventListener('change', e=>{
   if(t.id==='whoSel'){ const hadModal=!!document.getElementById('modalRoot').innerHTML, cm=curModal; S.user=t.value; if(S.screen==='Q' && !hadModal) qInit(); closeModal(true); rerenderKeepScroll(); if(hadModal && cm && cm.startsWith('req:')) openReq(cm.slice(4)); if(!modalOpen() && document.getElementById('simExecOk')) renderProto(); }
   if(t.dataset && t.dataset.qf && t.dataset.qf!=='q' && t.isConnected){ const k=t.dataset.qf; S.qf[k]=t.value;   // ô Tìm lọc theo sự kiện input
     if(k==='grp' && S.qf.type && t.value && !typeListFor(t.value, true).includes(S.qf.type)) S.qf.type='';
-    if(k==='type') S.qf.cfgGrp='';
     normQf();
     S.qPage=1; render(); const el=document.querySelector(`[data-qf="${k}"]`); if(el) el.focus(); }
   if(t.dataset && t.dataset.lf && t.dataset.lf!=='q' && t.isConnected){ const k=t.dataset.lf; if(k==='size'){ S.lSize=Number(t.value); S.lPage=1; } else { S.lf[k]=t.value; S.lPage=1; } render(); const el=document.querySelector(`[data-lf="${k}"]`); if(el) el.focus(); }
@@ -2436,18 +2435,12 @@ const CARDS = {
   sys:     {grp:'Tra cứu & nhật ký', type:'Thông số hệ thống', approve:'cfg', acts:['reject','return','approve'], risk:'normal', scale:true}
 };
 const ACT_ORDER = ['reject','return','approve'];
-/* v17 (quyết định 47, 48): loại hiển thị, ô Loại theo Nhóm, ô Nhóm cấu hình thay đổi, cột Thay đổi */
+/* v18 (PRD-C quyết định 47, 50): loại hiển thị, ô Loại theo Nhóm, cột Thay đổi; lọc dừng ở Nhóm → Loại */
 const CASE_KEYS = ['split','merge','blockApp','unbind','unblock'];
 const DISP_T = k => /^(content|hostScr)$/.test(k) ? 'Nội dung' : k==='offer' ? 'Ưu đãi' : k==='purpose' ? 'Consent' : (CARDS[k] && CARDS[k].grp==='Ca xung đột') ? CARDS[k].type : 'Cấu hình';
 const typeListFor = (grp, caseU) => { const g=grp||''; const base={'':['Cấu hình','Nội dung','Ưu đãi','Consent'], 'Ứng dụng':['Cấu hình','Nội dung','Ưu đãi'], 'Cấu hình dùng chung':['Cấu hình','Consent'], 'Tra cứu & nhật ký':['Cấu hình'], 'Ca xung đột':CASE_KEYS}[g] || []; return g==='' && caseU ? [...base, ...CASE_KEYS] : base; };
-const CFG_APP = ['Thông tin ứng dụng','Kiểu danh tính','Khởi chạy Mini App','Kết nối kỹ thuật','Liên kết & IDRS','Tích hợp khác','Đăng nhập qua OneID','Nhận liên kết','Xác minh khi thiết lập OneID','Tham số chấm điểm IDRS','Thu thập thông tin','Kích hoạt','Ngưng sử dụng'];
-const CFG_SHARED = ['Thu thập chung','Danh sách giá trị','Đăng nhập & phiên','Đăng nhập AuthOM','Xoay khoá định danh'];
-const CFG_SYS = ['Thông số hệ thống'];
-const cfgListFor = grp => grp==='Ứng dụng' ? CFG_APP : grp==='Cấu hình dùng chung' ? CFG_SHARED : grp==='Tra cứu & nhật ký' ? CFG_SYS : [...CFG_APP, ...CFG_SHARED, ...CFG_SYS];
-const CFG_BY_CARD = {activate:'Kích hoạt', suspend:'Ngưng sử dụng', thuthap:'Thu thập chung', dsgt:'Danh sách giá trị', dnp:'Đăng nhập & phiên', 'cauth:c1':'Đăng nhập AuthOM', 'cauth:c2':'Đăng nhập AuthOM', 'sauth:c1':'Đăng nhập AuthOM', 'sauth:c2':'Đăng nhập AuthOM', rotKey:'Xoay khoá định danh', oneidAuthom:'Đăng nhập AuthOM', sys:'Thông số hệ thống'};
 function normQf(){ const f=S.qf; if(!f) return;
-  if(f.type && CARDS[f.type] && CARDS[f.type].grp!=='Ca xung đột') f.type=DISP_T(f.type);   // khoá thẻ cũ → loại hiển thị
-  if(f.type!=='Cấu hình') f.cfgGrp=''; else if(f.cfgGrp && !cfgListFor(f.grp).includes(f.cfgGrp)) f.cfgGrp=''; }
+  if(f.type && CARDS[f.type] && CARDS[f.type].grp!=='Ca xung đột') f.type=DISP_T(f.type); }   // khoá thẻ cũ → loại hiển thị
 const thayDoi = r => { const k=r.card;
   if(CARDS[k].grp==='Ca xung đột') return '';
   if(k==='activate') return 'Kích hoạt'; if(k==='suspend') return 'Ngưng sử dụng'; if(/^sauth:/.test(k)) return 'Xoay secret';
@@ -2514,7 +2507,7 @@ function q1Live(){
     items:[{key:'idrsKey', old:KEY1, new:KEY2}, {key:'scoreThreshold', old:55, new:60}, {key:'atTtl', old:15, new:30}],
     hist:[H('Gửi đề nghị','nam','30/11/2026 09:00')]};
 }
-const blankQf = () => { dfClear('q:'); return {grp:'', type:'', cfgGrp:'', status:'', from:'', to:'', q:''}; };
+const blankQf = () => { dfClear('q:'); return {grp:'', type:'', status:'', from:'', to:'', q:''}; };
 
 /* ---------- v14 (D4): ô ngày chữ dd/mm/yyyy, lịch nhỏ do nguyên mẫu tự vẽ (không dùng lịch của trình duyệt) ---------- */
 const DF = {
@@ -2634,9 +2627,6 @@ const canDecide = (r, u=S.user) => eff(r)==='pending' && r.by!==u && ROLE[u]===C
 const hasApproveRole = u => Object.values(CARDS).some(c=>c.approve===ROLE[u]);
 const pendingFor = u => allReqs().filter(r=>canDecide(r,u));
 const openOthers = r => allReqs().filter(x=>x.id!==r.id && CARDS[x.card].grp==='Ứng dụng' && x.tgt.code===r.tgt.code && ['pending','returned'].includes(eff(x)));
-/* Nhóm cấu hình thay đổi: tên nhóm tab Khởi chạy & kết nối, tên mục tab Trải nghiệm khách */
-function cfgGroupOf(key){ const s=secOf(key); if(!s) return ''; if(s.tab==='launch'){ const g=LGROUPS.find(g=>g.secs.includes(s.id)); return g?g.l:s.l; } return s.l; }
-const CFG_GROUPS = () => [...LGROUPS.filter(g=>g.secs.some(id=>secById(id).f)).map(g=>g.l), ...SECTIONS.filter(s=>s.tab==='experience' && s.f).map(s=>s.l)];
 
 /* Lưu đề nghị Cafe Demo đã đóng (để hàng chờ và hộp còn thấy sau khi S.P / S.SP về null) */
 function archLive(w, status, ev, by, reason, at){
@@ -2659,7 +2649,6 @@ function qRows(){
   if(f.grp) rows=rows.filter(r=>CARDS[r.card].grp===f.grp);
   normQf();
   if(f.type) rows=rows.filter(r=> CARDS[f.type] ? r.card===f.type : DISP_T(r.card)===f.type);
-  if(f.type==='Cấu hình' && f.cfgGrp) rows=rows.filter(r=> CFG_BY_CARD[r.card]===f.cfgGrp || (r.items||[]).some(i=>i.key && cfgGroupOf(i.key)===f.cfgGrp));
   if(f.status==='execfail') rows=rows.filter(r=>execOf(r)==='failed'); else if(f.status) rows=rows.filter(r=>eff(r)===f.status);
   if(f.from) rows=rows.filter(r=>dayKey(r.at)>=f.from);
   if(f.to) rows=rows.filter(r=>dayKey(r.at)<=f.to);
@@ -2703,18 +2692,17 @@ function viewQueue(){
   const qsel=(k,pairs,lab)=>{ const cur=f[k]||'', hit=pairs.find(x=>x[0]===cur)||pairs[0]; return `<select data-qf="${k}" aria-label="${esc(lab)}" class="${cur?'on':''}" title="${esc(hit[1])}">${pairs.map(([v,l])=>opt(v,l,cur)).join('')}</select>`; };
   /* v15: thanh công cụ một hàng, nhãn nằm trong ô ("Nhóm: Tất cả"), ô Ngày gửi gộp (B11.37), ô cao gọn */
   const fl=(lab,inner)=>`<label class="fl"><span class="fk">${lab}:</span>${inner}</label>`;
-  const filteringNow = ['grp','type','cfgGrp','status','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
+  const filteringNow = ['grp','type','status','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
   const bar=`<div class="qbar tb" data-nt="NT-3">
     <label class="fl fs"><span class="sr">Tìm</span><input type="search" data-qf="q" aria-label="Tìm" value="${esc(f.q)}" placeholder="${caseU?'Tên, mã tenant, mã ca hoặc người gửi':'Tên, mã tenant hoặc người gửi'}" title="${caseU?'Tên, mã tenant, mã ca hoặc người gửi':'Tên, mã tenant hoặc người gửi'}" autocomplete="off"></label>
     ${fl('Nhóm',qsel('grp',[['','Tất cả'],...grps.map(g=>[g,grpLabel(g)])],'Nhóm'))}
     ${fl('Loại',qsel('type',[['','Tất cả'],...types],'Loại'))}
-    ${f.type==='Cấu hình' ? fl('Nhóm cấu hình thay đổi',qsel('cfgGrp',[['','Tất cả'],...cfgListFor(f.grp).map(g=>[g,g])],'Nhóm cấu hình thay đổi')) : ''}
     ${fl('Trạng thái',qsel('status',[['','Tất cả'],...Object.entries(ST_L),...(caseU?[['execfail','Thi hành lỗi']]:[])],'Trạng thái'))}
     ${dateRange('q','q:from','q:to','Ngày gửi','Gửi từ ngày','Đến ngày')}
     ${fl('Sắp xếp',`<select id="qSort" aria-label="Sắp xếp" title="${esc((SORTS.find(x=>x[0]===S.qSort[S.qTab])||SORTS[0])[1])}">${SORTS.map(([k,l])=>opt(k,l,S.qSort[S.qTab])).join('')}</select>`)}
     ${filteringNow ? `<button type="button" class="btn sm" data-act="q-clear">Xoá bộ lọc</button>` : ''}</div>`;
   /* v14 (D1): "đang lọc" = có ô lọc khác "Tất cả", hoặc ô tìm, ô ngày có giá trị */
-  const filtering = ['grp','type','cfgGrp','status','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
+  const filtering = ['grp','type','status','q'].some(k=>f[k]) || !!dfState('q:from').t || !!dfState('q:to').t;
   const body = rows.length ? rows.map(r=>{ const c=CARDS[r.card], st=eff(r);
     return `<tr class="q-row" data-act="q-open" data-id="${r.id}">
       <td>${isRisk(r)?riskPill():''}</td><td>${esc(c.grp)}${c.grp==='Ca xung đột'?' <span class="pill ph-sau">Phase sau</span>':''}</td><td>${esc(DISP_T(r.card))}</td>
@@ -2946,8 +2934,8 @@ const C_PRESETS = {
         if(v==='d'){ const a=S.Q.find(r=>r.id==='q5'), b=S.Q.find(r=>r.id==='q7');
           if(a){ a.at='30/11/2026 09:00'; a.due='07/12/2026 09:00'; a.hist[0].at=a.at; }
           if(b){ b.at='01/12/2026 11:00'; b.due='08/12/2026 11:00'; b.hist[0].at=b.at; } } }},
-  C4:{g:'C', t:'Lọc', vars:[['a','(a) Nhóm Ứng dụng'],['b','(b) Trạng thái Bị trả lại'],['c','(c) Nhóm cấu hình thay đổi']],
-      run(v){ cBase('lan'); if(v==='a') S.qf.grp='Ứng dụng'; if(v==='b'){ S.qTab='all'; S.qf.status='returned'; } if(v==='c'){ S.qTab='all'; S.qf.grp='Ứng dụng'; S.qf.type='Cấu hình'; S.qf.cfgGrp='Liên kết & IDRS'; if(S.T && !S.P) S.P={kind:'config', status:'pending', by:'nam', at:NOW, due:DUE7, left:'còn 7 ngày', reason:'Bổ sung khoá công khai hộp IDRS.', items:[{key:'idrsKey', old:'', new:KEY1}]}; } }},
+  C4:{g:'C', t:'Lọc', vars:[['a','(a) Nhóm Ứng dụng'],['b','(b) Trạng thái Bị trả lại'],['c','(c) Nhóm Ứng dụng, Loại Cấu hình']],
+      run(v){ cBase('lan'); if(v==='a') S.qf.grp='Ứng dụng'; if(v==='b'){ S.qTab='all'; S.qf.status='returned'; } if(v==='c'){ S.qTab='all'; S.qf.grp='Ứng dụng'; S.qf.type='Cấu hình'; if(S.T && !S.P) S.P={kind:'config', status:'pending', by:'nam', at:NOW, due:DUE7, left:'còn 7 ngày', reason:'Bổ sung khoá công khai hộp IDRS.', items:[{key:'idrsKey', old:'', new:KEY1}]}; } }},
   C5:{g:'C', t:'Chị Hoa, tab Chờ duyệt trống', run(){ cBase('hoa'); }},
   C6:{g:'C', t:'Hộp chi tiết Đề nghị cấu hình Cafe Demo, chị Lan', run(){ cBase('lan'); }, after(){ openReq('q1'); }},
   C7:{g:'C', t:'Hộp đề nghị do chính chị Lan gửi', run(){ cBase('lan'); S.qTab='mine'; }, after(){ openReq('q3'); }},
@@ -4898,8 +4886,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v17-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v17-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v18-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v18-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -6537,11 +6525,10 @@ deepLink = function(){
   if(q.get('view')==='pf'){ const pg=q.get('page')==='purpose'?'PP':'PT', tab=q.get('tab'); closeModal(true); S.screen=pg; if(tab) PFS().tab[pg]=tab; render(); return; }
   _deepLink();
 };
-/* Hàng chờ: bỏ ô "Nhóm cấu hình thay đổi" của tenant với ba thẻ mới; thông báo ở tab Của tôi */
+/* Hàng chờ: thông báo ở tab Của tôi */
 const _viewQueue = viewQueue;
 viewQueue = function(){
   let h=_viewQueue();
-  /* v17: ô Nhóm cấu hình thay đổi do viewQueue gốc dựng theo Nhóm (quyết định 48); không cắt ở đây */
   if(S.qTab==='mine'){
     const P=PFS(), mine=(P.notes||[]).map((n,i)=>({n,i})).filter(x=>x.n.user===S.user && x.n.where==='mine' && !x.n.done);
     if(mine.length) h=h.replace(/(<div class="tabs" role="tablist">[\s\S]*?<\/div>)/, `$1${mine.map(x=>`<div class="banner warn" role="status" data-pf-note="${x.i}">${I.info}<div class="grow">${esc(x.n.msg)}</div><button class="btn sm" data-act="pf-note-x" data-i="${x.i}">Đã hiểu</button></div>`).join('')}`);
@@ -7817,7 +7804,7 @@ CL_ROWS.push(
  ['VC-69','Xoay khoá định danh: nhãn Chưa làm','PRD-F lát 3','Menu Cấu hình dùng chung, Xoay khoá định danh','Trang chỉ có nhãn "Chưa làm ở lát này: PRD-F lát 3 hoãn…"',['X1','a']]
 );
 CL_ROWS.push(
- ['VC-70','Nhóm theo menu, ô Loại theo Nhóm, ô Nhóm cấu hình thay đổi','PRD-C v0.20 quyết định 47, 48; B10.2.6, 10.2.6b','Chị Lan, Yêu cầu phê duyệt, tab Tất cả: mở ô Nhóm; chọn Ứng dụng rồi mở ô Loại; chọn Cấu hình, mở ô Nhóm cấu hình thay đổi, chọn Kích hoạt; rồi chọn Thông tin ứng dụng','Ô Nhóm có Ứng dụng, Cấu hình dùng chung, Tra cứu & nhật ký (Ca xung đột chỉ với vai ca); Ứng dụng có Cấu hình, Nội dung, Ưu đãi; ô Nhóm cấu hình thay đổi có 13 lựa chọn ở nhóm Ứng dụng; Kích hoạt ra ba đề nghị Kích hoạt; Thông tin ứng dụng ra "Không có đề nghị nào khớp bộ lọc." và nút Xoá bộ lọc',['C4','a']],
+ ['VC-70','Nhóm theo menu, ô Loại theo Nhóm; lọc dừng ở Loại','PRD-C v0.23 quyết định 47, 50; B10.2.6, 10.2.10','Chị Lan, Yêu cầu phê duyệt, tab Tất cả: mở ô Nhóm; chọn Ứng dụng rồi mở ô Loại; chọn Cấu hình, nhìn thanh công cụ','Ô Nhóm có Ứng dụng, Cấu hình dùng chung, Tra cứu & nhật ký (Ca xung đột chỉ với vai ca); Ứng dụng có Cấu hình, Nội dung, Ưu đãi; chọn Loại = Cấu hình không hiện thêm ô nào, bảng ra mọi đề nghị Loại Cấu hình của nhóm (kể cả Kích hoạt, Ngưng sử dụng)',['C4','a']],
  ['VC-71','Ô tìm đứng đầu thanh công cụ','PRD-C v0.17 quyết định 38','Mở lần lượt Yêu cầu phê duyệt, Ca xung đột, Danh sách ứng dụng, Nội dung Mini App, Ưu đãi, Nhật ký hệ thống, Đối soát, Thông số hệ thống; nhìn thanh công cụ ở 1440 và 1366','Ô tìm là ô đầu tiên bên trái; ở 1366 các ô cuối hàng xuống hàng hai, ô tìm không xuống',['C1']],
  ['VC-72','Tô đỏ Hạn theo ngày làm việc','PRD-C v0.17 quyết định 39; B10.2.4d','Mở biến thể thứ Sáu 04/12/2026 10:00, chị Lan, tab Chờ duyệt: xem cột Hạn của Trà Demo và Thông số hệ thống; rê chuột; đổi sang chị Mai, mở Ca xung đột','Hạn thứ Hai 09:00 ghi "Còn 2 ngày" chữ đỏ; hạn thứ Ba 11:00 ghi "Còn 4 ngày" không đỏ; sổ Ca xung đột cùng luật (ca 1024 đỏ)',['C3','d']],
  ['VC-73','Bộ nút theo loại','PRD-C v0.17 quyết định 33, 37; Quy tắc 1','Chị Lan, chị Thu, chị Mai, tab Chờ duyệt: với mỗi loại có dữ liệu mẫu xem nút trên dòng, bấm Xem rồi xem chân hộp','Khớp bảng thẻ: Kích hoạt, Ngưng sử dụng, Secret client AuthOM không có Trả lại; ba loại phát hành nội dung chỉ có Xem và Từ chối trên dòng',['C1']],
