@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-B Trang tenant gọn (mã liên quan theo ảnh chụp: SCREEN-063, US-112, US-116)"
-phien_ban: v1.6
+phien_ban: v1.7
 ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 (phiếu Jarvis 01, feedback DS ứng dụng v13; nháp v0.20), chờ anh final check MVP v19"
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 và 12:18 (phiếu Jarvis 01, 12; nháp v0.21), chờ anh final check MVP v20"
 anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); enhancement tạo mới tenant v1 (27/11/2026); quyết định anh Hải 27/11–02/12/2026; gói đã chốt ở Lab PRD-A v1.0, PRD-C v1.2, PRD-E1 v1.0, PRD-E2 v1.0; feedback DS ứng dụng v13 (08/12/2026, so portal QC 08/12/2026); lời anh 10/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026, quyết định 13–21); bản đã duyệt trước: 2026-11-27_vong-doi-tenant_mvp_v2.html (27/11/2026)"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026, quyết định 13–21); bản đã duyệt trước: 2026-11-27_vong-doi-tenant_mvp_v2.html (27/11/2026)"
 ---
 
 # Gói đề xuất — Trang tenant gọn (PRD-B)
@@ -164,6 +164,7 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | 29 | 10/12/2026 | **Tenant Ngưng sử dụng sửa được cấu hình:** hiện các nút Sửa như tenant Hoạt động; gửi được đề nghị cấu hình từ giỏ; thay đổi có hiệu lực khi được duyệt, tenant vẫn Ngưng sử dụng tới khi Kích hoạt lại. Bỏ câu chặn B11.37. Đóng câu hỏi mở 6 | Feedback dòng 5 ("ẩn nút Sửa" là dấu hiệu coi Ngưng là trạng thái cuối). Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi". Chi tiết: Jarvis chốt 10/12/2026 (phiếu Vision 02, dòng 2) |
 | 30 | 10/12/2026 | **Thay phần thông báo nổi của quyết định 26:** bấm Ngưng sử dụng khi đã có đề nghị Ngưng sử dụng chờ duyệt thì mở hộp Ngưng sử dụng với câu B11.19 và nút "Xem đề nghị", nút Gửi tắt; cùng kiểu hộp chặn với Kích hoạt | Ảnh hưởng chéo từ PRD-E1 quyết định 16, PRD-A quyết định 49. Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi" |
 | 31 | 10/12/2026 | Ô Mã host ở tab Khởi chạy & kết nối không có nhãn "Cần để kích hoạt" và không tính vào "Còn thiếu" của nhóm Kết nối kỹ thuật | Ảnh hưởng chéo từ PRD-A quyết định 47 (theo bản gốc) |
+| 32 | 10/12/2026 | Tenant Ngưng sử dụng giữ đề nghị cấu hình đang Chờ duyệt hoặc Bị trả lại: Ngưng sử dụng được duyệt không huỷ đề nghị cấu hình; người duyệt xử lý tiếp như tenant Hoạt động; Nhật ký không có dòng "Huỷ" cho đề nghị cấu hình. Kế thừa PRD-A quyết định 51 | Lời anh 10/12/2026 12:18 (phiếu Jarvis 12): "Giữ Chờ duyệt như nội dung. ... -> Chốt theo phương án này. App đang ngừng sử dụng vẫn có thể thay đổi thông tin để chuẩn bị cho việc kích hoạt lại. context này sẽ có trong thực tế" |
 
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
@@ -172,6 +173,9 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | J4 | Deeplink trùng giữa hai đề nghị đang chờ | Kiểm lại luật không trùng lúc Phê duyệt; trùng thì không áp, hệ thống chuyển đề nghị Bị từ chối (PRD-A Quy tắc 3, 11; PRD-B Quy tắc 4) | Chấm Happy Hogan PRD-B 03/12 lỗi B3; cùng mẫu PRD-A Quy tắc 8; không chặn oan người gửi sau |
 
 ### A5. Nguyên mẫu đã chứng minh gì
+
+**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; chờ anh final check) chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
+- Quyết định 32: tenant ngưng giữ đề nghị cấu hình đang mở ở khối "Đề nghị đang mở"; Nhật ký không có dòng "Huỷ" cho đề nghị cấu hình.
 
 **MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; chờ anh final check) chứng minh phần feedback DS ứng dụng v13:
 - Tenant Ngưng sử dụng (Phở Demo): đầu trang chỉ có nút "Kích hoạt lại" (quyết định 28); nút Sửa hiện ở Tổng quan, Khởi chạy & kết nối, Trải nghiệm khách; giỏ gửi được đề nghị cấu hình, tenant vẫn Ngưng sử dụng; không còn câu B11.37 (quyết định 29).
@@ -601,7 +605,7 @@ stateDiagram-v2
   - Gửi khi còn dòng bị đánh dấu theo Quy tắc 6 mà chưa xử lý.
   - Người khác xem hoặc gửi giỏ của mình.
 
-**Đề nghị cấu hình tenant:** vòng đời như gói PRD-A, mục B6.5 "Đề nghị gộp Cấu hình khởi chạy". Các trạng thái: Chờ duyệt · Đã duyệt · Bị từ chối · Đã rút · Bị trả lại · Đã huỷ · Đã hết hạn. Khác biệt duy nhất: nguồn tạo là gửi giỏ, không phải bấm Tạo tenant.
+**Đề nghị cấu hình tenant:** vòng đời như gói PRD-A, mục B6.5 "Đề nghị gộp Cấu hình khởi chạy". Các trạng thái: Chờ duyệt · Đã duyệt · Bị từ chối · Đã rút · Bị trả lại · Đã huỷ (không còn phát sinh từ 10/12/2026, quyết định 32) · Đã hết hạn. Khác biệt duy nhất: nguồn tạo là gửi giỏ, không phải bấm Tạo tenant.
 
 ### B7. Phụ thuộc giữa Epic
 
@@ -948,6 +952,7 @@ Không dùng ký hiệu thay định danh. Dữ liệu mẫu ở B10 (`cafe-demo
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
+| 10/12/2026 | v0.21 | Lời anh 10/12 12:18 (phiếu Jarvis 12): quyết định 32 (giữ đề nghị cấu hình khi Ngưng, theo PRD-A quyết định 51); vòng đời đề nghị cấu hình; A5 MVP v20 (nghiệm thu Đạt vòng 2) |
 | 10/12/2026 | v0.20 | Feedback DS ứng dụng v13, Bảng 1 điểm 1, 2 (lời anh 10/12 11:00, phiếu Jarvis 01): quyết định 28 (nút Kích hoạt lại), 29 (tenant Ngưng sửa và gửi được, bỏ B11.37, đóng câu hỏi mở 6), 30 (hộp chặn Ngưng sử dụng có "Xem đề nghị", thay phần thông báo nổi của 26), 31 (Mã host không là điều kiện, theo PRD-A quyết định 47); Quy tắc 8; B10.4.5, 10.4.10, 10.4.11 sửa, 10.4.17, 10.4.18 thêm; B11.19 sửa, 11.37 bỏ, 11.44 thêm; A5 MVP v19 (nghiệm thu Đạt vòng 3) |
 | 03/12/2026 | v0.19 | Chấm phần đổi UD-10 ĐẠT 90/100; sửa P1: cấp Client ID không thành (B11.43, 10.6.11), nút Đăng ký tắt khi đã có dòng; nguồn gốc ghi hành vi tạm |
 | 03/12/2026 | v0.18 | UD-10: Quy tắc 17 Client OIDC và Application trên AuthOM; Đăng ký client qua đề nghị cấu hình là hành vi tạm `[ĐỐI CHIẾU]`; B10.6.8–10.6.10; B11.42 (theo phiếu Jarvis 13) |

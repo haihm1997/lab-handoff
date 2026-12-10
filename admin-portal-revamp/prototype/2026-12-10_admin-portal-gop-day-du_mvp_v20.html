@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v19</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v20</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -1134,7 +1134,7 @@ const PRESETS = {
   M10:{g:'A', t:'Hoạt động — Liên kết tài khoản', run(){ PRESETS.B1.run(); }},
   M11:{g:'A', t:'Hoạt động — Dùng danh tính OneID', run(){ PRESETS.B6.run('oneid'); }},
   M12:{g:'A', t:'Hộp Ngưng sử dụng khi có đề nghị', run(){ PRESETS.M4.run(); }, after(){ openSuspend(); }},
-  M13:{g:'A', t:'Sau khi Ngưng sử dụng được duyệt: đề nghị đang mở tự huỷ', run(){
+  M13:{g:'A', t:'Sau khi Ngưng sử dụng được duyệt: đề nghị cấu hình giữ nguyên, tenant vẫn Ngưng sử dụng', run(){
         PRESETS.M4.run();
         S.SP={by:'nam', at:NOW, due:DUE7, left:'còn 7 ngày', reason:'App gặp sự cố thanh toán, cần dừng ngay.', prev:'new'};
         S.log.unshift({at:NOW, ev:'Gửi đề nghị', by:'nam', items:[{label:'Trạng thái', old:'Mới tạo', new:'Ngưng sử dụng'}], reason:S.SP.reason});
@@ -1218,13 +1218,13 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v19</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v20</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
     ${race}${simX}${ctSimBtns()}${simBtns9()}
     <button data-act="preset" data-id="${S.preset}" data-v="${S.variant||''}" title="Đặt lại dữ liệu của màn này">Đặt lại</button>
-    <span class="pright"><button id="ntBtn" data-act="nt-toggle" class="${S.nt?'on-nt':''}" aria-pressed="${!!S.nt}" title="Hiện nhãn NT-1…NT-10 để đối chiếu hợp đồng">Chú thích NT</button><button data-act="run-start" title="Tự đi từng bước trọn vòng đời tenant">Chạy trọn luồng</button>
+    <span class="pright"><button id="ntBtn" data-act="nt-toggle" class="${S.nt?'on-nt':''}" aria-pressed="${!!S.nt}" title="Hiện nhãn NT-1…NT-6 để đối chiếu hợp đồng">Chú thích NT</button><button data-act="run-start" title="Tự đi từng bước trọn vòng đời tenant">Chạy trọn luồng</button>
       <span class="psim"><button id="simBtn" class="${simOn?'on':''}" data-act="sim-toggle" aria-haspopup="true" aria-expanded="${!!S.simOpen}" aria-controls="simMenu">Giả lập ▾</button>
       <div class="psim-m" id="simMenu" ${S.simOpen?'':'hidden'}>
         <label><input type="checkbox" id="ecmpDown" ${S.ecmpDown?'checked':''}> Giả lập ECMP không phản hồi</label>
@@ -2018,7 +2018,7 @@ function suspBlock(){
   const p=S.SP, mine=p.by===S.user;
   return `<section class="card" style="padding:14px 20px;margin-bottom:16px;border-color:#F2C9C9" aria-labelledby="spp">
     <div class="prop"><div><div style="display:flex;gap:8px;align-items:center"><h2 id="spp">Đề nghị ngưng sử dụng</h2><span class="pill wait">${I.wait}Chờ duyệt</span></div>
-      <div style="margin-top:4px">${STATUS_TXT[p.prev]} → Ngưng sử dụng${S.P?' · đề nghị đang mở sẽ bị huỷ khi được duyệt':''}</div>
+      <div style="margin-top:4px">${STATUS_TXT[p.prev]} → Ngưng sử dụng${S.P && S.P.kind==='activate'?' · đề nghị kích hoạt đang chờ sẽ bị huỷ khi được duyệt':''}</div>
       <div class="meta"><span>Người gửi: ${uname(p.by)}</span><span>Gửi lúc ${p.at}</span><span>Hạn duyệt ${p.due} · ${leftLower(p.due)}</span></div></div>
     <div style="display:flex;gap:8px"><button class="btn sm" data-act="open-sp">Xem</button>${mine?`<button class="btn sm" data-act="sp-withdraw">Rút</button>`:''}</div></div></section>`;
 }
@@ -2027,24 +2027,24 @@ function approveSuspendCore(){
   S.log.unshift({at:NOW, ev:'Phê duyệt', by:S.user, submitter:sp.by, items:[{label:'Trạng thái', old:prev, new:'Ngưng sử dụng'}], reason:sp.reason});
   S.T.status='off'; S.T.off={at:NOW, by:S.user, submitter:sp.by, reason:sp.reason};
   let cancelled=null;
-  if(S.P){
+  if(S.P && S.P.kind==='activate'){
     const p=S.P; cancelled=p;
     S.log.unshift({at:NOW, ev:'Huỷ', by:'sys', submitter:p.by, items:p.items.map(i=>({label:labelOf(i.key), old:fmt(i.key,i.old), new:fmt(i.key,i.new)})), reason:'Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng.'});
-    S.notices.push({user:p.by, kind:p.kind, at:p.at, n:p.items.length, done:false});
+    S.notices.push({user:p.by, kind:p.kind, at:p.at, n:p.items.length, done:false, code:S.T.code});
     S.P=null;
   }
   S.SP=null; S.tab='overview';
   return cancelled;
 }
 function noticeHtml(){
-  return S.notices.map((n,i)=>(!n.done && n.user===S.user) ? `<div class="banner err" role="alert">${I.bad}<div class="grow"><b>Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng.</b>
+  return S.notices.map((n,i)=>(!n.done && n.user===S.user && (!n.code || (S.T && S.T.code===n.code))) ? `<div class="banner err" role="alert">${I.bad}<div class="grow"><b>Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng.</b>
     <div class="small">${PROP_TITLE[n.kind]} gửi lúc ${n.at} · ${n.n} thay đổi · Trạng thái: Đã huỷ</div></div><button class="btn sm" data-act="notice-close" data-i="${i}">Đã hiểu</button></div>` : '').join('');
 }
 
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v19';
+const STORE_KEY='oneid-lab-mvp-v20';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2111,9 +2111,9 @@ const STEPS=[
   ['Gửi đề nghị ngưng sử dụng', ()=>{ ensure(openSuspend,'App gặp sự cố thanh toán, cần dừng ngay.'); MH.ok(); }],
   ['Chị Lan mở đề nghị ngưng sử dụng: chỉ có Phê duyệt / Từ chối', ()=>{ view('lan','overview'); openSuspendProp(); }],
   ['Chị Lan bấm Phê duyệt: hộp xác nhận "Phê duyệt đề nghị rủi ro cao?"', ()=>{ if(!document.querySelector('.modal [data-act=approve]')){ view('lan','overview'); openReq('qsp'); } document.querySelector('.modal [data-act=approve]').click(); }],
-  ['Chị Lan Phê duyệt trong hộp xác nhận: tenant Ngưng sử dụng, đề nghị đang mở tự chuyển Đã huỷ', ()=>{ if(curModal!=='confirm'){ view('lan','overview'); doApprove('qsp','box'); } MH.ok(); }],
-  ['Anh Nam thấy câu "Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng."', ()=>{ view('nam','overview'); }],
-  ['Nhật ký thay đổi: dòng Duyệt ngưng sử dụng và dòng Huỷ', ()=>{ view('nam','history'); }],
+  ['Chị Lan Phê duyệt trong hộp xác nhận: tenant Ngưng sử dụng, đề nghị cấu hình đang mở giữ nguyên trạng thái', ()=>{ if(curModal!=='confirm'){ view('lan','overview'); doApprove('qsp','box'); } MH.ok(); }],
+  ['Anh Nam không thấy băng huỷ; đề nghị cấu hình vẫn đang mở và duyệt tiếp được', ()=>{ view('nam','overview'); }],
+  ['Nhật ký thay đổi: dòng Duyệt ngưng sử dụng, không có dòng Huỷ', ()=>{ view('nam','history'); }],
   ['Chị Lan mở Yêu cầu phê duyệt: tab Chờ duyệt, Rủi ro cao trên cùng, menu đúng số', ()=>{ runPreset('C1'); }],
   ['Chị Lan Phê duyệt trên dòng Kích hoạt Shop Demo (đề nghị thường): áp ngay, số trên menu giảm 1', ()=>{ if(S.screen!=='Q') runPreset('C1'); doApprove('q2','row'); }],
   ['Chị Lan bấm Phê duyệt trên dòng Đề nghị cấu hình Cafe Demo (Rủi ro cao): hộp xác nhận', ()=>{ if(S.screen!=='Q') runPreset('C1'); doApprove('q1','row'); }],
@@ -2633,6 +2633,7 @@ let isRisk = r => { const c=CARDS[r.card]; return c.risk==='high' || (c.risk==='
 const canDecide = (r, u=S.user) => eff(r)==='pending' && r.by!==u && ROLE[u]===CARDS[r.card].approve;
 const hasApproveRole = u => Object.values(CARDS).some(c=>c.approve===ROLE[u]);
 const pendingFor = u => allReqs().filter(r=>canDecide(r,u));
+const cancelOnSuspend = r => openOthers(r).filter(x=>x.card==='activate');
 const openOthers = r => allReqs().filter(x=>x.id!==r.id && TENANT_CARDS.includes(x.card) && x.tgt.code===r.tgt.code && ['pending','returned'].includes(eff(x)));
 
 /* Lưu đề nghị Cafe Demo đã đóng (để hàng chờ và hộp còn thấy sau khi S.P / S.SP về null) */
@@ -2757,7 +2758,7 @@ function reqBlock(r){
     return `<div class="rq-sec"><h3>Chặng 1 · Đủ để kích hoạt <span class="muted" style="font-weight:400">${ok}/${rows.length} Đạt</span></h3><div class="card" style="padding:4px 16px">${rows.map(x=>`<div class="ck-row static"><span class="t">${x.t}</span>${st(x.s)}</div>`).join('')}</div></div>`;
   }
   if(b==='cancel'){
-    const o=openOthers(r);
+    const o=cancelOnSuspend(r);
     return `${o.length?`<div class="banner warn" role="note">${I.bad}<div>${MSG_B1117}
       ${o.map(x=>`<div class="small" style="margin-top:2px">${CARDS[x.card].type} của ${uname(x.by)} · gửi lúc ${fT(x.at)} · ${ST_L[eff(x)]}</div>`).join('')}</div></div>`:''}
       <p class="small" style="margin:0">Khi được duyệt, khách không mở được Mini App ${esc(r.tgt.name)}.</p>`;
@@ -2817,7 +2818,7 @@ function openSuspendProp(){ openReq('qsp'); }
 /* ---------- Quyết định ---------- */
 function impactTxt(r){
   if(CARDS[r.card].impact) return CARDS[r.card].impact;
-  if(CARDS[r.card].risk==='high' && r.card==='suspend'){ const n=openOthers(r).length; return `Khách sẽ không mở được Mini App ${r.tgt.name}.${n?' Đề nghị đang chờ xử lý của tenant sẽ bị huỷ.':''}`; }
+  if(CARDS[r.card].risk==='high' && r.card==='suspend'){ const n=cancelOnSuspend(r).length; return `Khách sẽ không mở được Mini App ${r.tgt.name}.${n?' Đề nghị kích hoạt đang chờ của tenant sẽ bị huỷ.':''}`; }
   return `Tham số chấm điểm mới áp dụng ngay cho mọi lượt chấm điểm của ${r.tgt.name}.`;
 }
 function doApprove(id, from='box'){
@@ -2846,14 +2847,17 @@ function applyApprove(id){
   const r=resolveReq(id); if(!r) return;
   if(eff(r)!=='pending' || !canDecide(r)) return showConflict(id, '');
   if(r.live==='P'){ archLive('P','approved','Phê duyệt',S.user); approveCore(); }
-  else if(r.live==='SP'){ if(S.P) archLive('P','cancelled','Huỷ','sys',MSG_CANCEL); archLive('SP','approved','Phê duyệt',S.user); approveSuspendCore(); }
+  else if(r.live==='SP'){ if(S.P && S.P.kind==='activate'){ archLive('P','cancelled','Huỷ','sys',MSG_CANCEL); if(S.bound && S.P._qid){ const qx=(S.Q||[]).find(y=>y.id===S.P._qid); if(qx && qx.status==='pending'){ qx.status='cancelled'; qx.hist.push(H('Huỷ','sys',nowOf(qx),MSG_CANCEL)); } } } archLive('SP','approved','Phê duyệt',S.user); approveSuspendCore(); }
   else {
-    if(r.card==='suspend') openOthers(r).forEach(x=>{ if(x.live) return; x.status='cancelled'; x.hist.push(H('Huỷ','sys',nowOf(x),MSG_CANCEL)); if(x.card==='content') ctOnDecision(x,'cancel'); });
+    const canc=[]; if(r.card==='suspend') cancelOnSuspend(r).forEach(x=>{ if(x.live) return; canc.push(x); x.status='cancelled'; x.hist.push(H('Huỷ','sys',nowOf(x),MSG_CANCEL)); if(x.card==='content') ctOnDecision(x,'cancel'); });
+    if(S.bound && S.P && S.P._qid && canc.some(x=>x.id===S.P._qid)) S.P=null;
+    if(S.bound && S.SP && S.SP._qid===r.id) S.SP=null;
     r.status='approved'; r.hist.push(H('Phê duyệt',S.user,nowOf(r))); if(isCt(r)) ctOnDecision(r,'approve',S.user);
     if(CARDS[r.card].exec){ r.exec='running'; r.execDue=addDays(nowOf(r),3); }   // PRD-C Quy tắc 11: duyệt xong thì hệ thống thi hành; hạn thi hành 3 ngày [ĐỐI CHIẾU]
     const tt=tenantByCode(r.tgt.code);
-    if(tt){ if(r.card==='activate') tt.status='active'; else if(r.card==='suspend') tt.status='off'; else (r.items||[]).forEach(i=>{ if(i.key) tt.cfg[i.key]=clone(i.new); });
-      tt.log.unshift({at:NOW, ev:'Phê duyệt', by:S.user, submitter:r.by, items:[], reason:r.reason}); }
+    if(tt){ if(r.card==='activate') tt.status='active'; else if(r.card==='suspend'){ tt.status='off'; tt.off={at:NOW, by:S.user, submitter:r.by, reason:r.reason||''}; } else (r.items||[]).forEach(i=>{ if(i.key) tt.cfg[i.key]=clone(i.new); });
+      tt.log.unshift({at:NOW, ev:'Phê duyệt', by:S.user, submitter:r.by, items:[], reason:r.reason});
+      canc.forEach(x=>{ tt.log.unshift({at:NOW, ev:'Huỷ', by:'sys', submitter:x.by, items:[{label:'Trạng thái', old:(x.items&&x.items[0]&&x.items[0].old)||'Mới tạo', new:'Hoạt động'}], reason:MSG_CANCEL}); (S.snotes=S.snotes||[]).push({user:x.by, code:x.tgt.code, msg:MSG_CANCEL, done:false}); }); }
   }
   closeModal(true); rerenderKeepScroll(); toast(CARDS[r.card].exec ? MSG_EXEC : isCt(r) ? ctApprMsg(r) : MSG_APPROVED);
 }
@@ -3698,7 +3702,7 @@ const B11 = {
   reuse:(n,m)=>`App đang có Bản #${n} chưa gửi. Dùng lại Bản #${m} sẽ đưa Bản #${n} vào lưu trữ.`, replace:'Thay bản nháp',
   cancel2:'Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng.', backDraft:n=>`Bản #${n} đã trở về bản nháp.`,
   same:'Bản này giống bản đang chạy. Chưa có thay đổi nào để gửi duyệt.',
-  susp:'Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt.'
+  susp:'Tenant đang có một đề nghị kích hoạt chờ duyệt. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt.'
 };
 const MSG_B1117 = B11.susp;
 const lcName = u => u==='sys' ? 'Hệ thống' : `<span title="${USERS[u].id}">${USERS[u].name.charAt(0).toLowerCase()+USERS[u].name.slice(1)}</span>`;
@@ -4061,7 +4065,7 @@ const ctColCell = code => { const run=ctRunning(code), dr=ctDraft(code); return 
 /* ---------- Hộp Ngưng sử dụng: liệt kê cả đề nghị phát hành (B11.17) ---------- */
 function ctSuspendIntro(){
   const items=[];
-  if(S.P) items.push(`${PROP_TITLE[S.P.kind]} · gửi lúc ${S.P.at} · ${S.P.status==='returned'?'Bị trả lại':'Chờ duyệt'}`);
+  if(S.P && S.P.kind==='activate' && S.P.status==='pending') items.push(`${PROP_TITLE[S.P.kind]} · gửi lúc ${S.P.at} · Chờ duyệt`);
   if(!items.length) return '';
   return `<div class="banner warn" role="note">${I.bad}<div>${esc(B11.susp)}${items.map(x=>`<div class="small" style="margin-top:2px">${esc(x)}</div>`).join('')}</div></div>`;
 }
@@ -4204,8 +4208,8 @@ STEPS.push(
   ['Gửi duyệt xong, chị Hoa Rút đề nghị với lý do: Bản #5 về Bản nháp, sửa được', ()=>{ if(!document.getElementById('mReason')){ ctSendClick(); fillReason('Dùng lại nội dung cũ, chỉnh đoạn giới thiệu.'); } MH.ok(); const r=getReq(ctVer('gao-demo',5).req); ctGoApp('hoa','gao-demo'); openReasonFor(r.id,'withdraw','row'); fillReason('Cần chỉnh thêm trước khi gửi.'); MH.ok(); }],
   ['Chị Hoa bấm "Dùng lại bản này" ở Bản #1 khi đã có bản nháp: hộp "App đang có Bản #5 chưa gửi…", "Thay bản nháp" hoặc "Quay lại"', ()=>{ ctGoApp('hoa','gao-demo'); ctReuse('gao-demo',1); }],
   ['Bấm "Thay bản nháp": Bản #5 vào Lưu trữ, tạo Bản #6 từ Bản #1, mở trình soạn', ()=>{ if(curModal!=='ctreuse' || !modalOpen()){ ctGoApp('hoa','gao-demo'); ctReuse('gao-demo',1); } MH.ok(); }],
-  ['Chị Lan mở đề nghị Ngưng sử dụng Trà Demo: khối đặc thù chỉ liệt kê đề nghị cấu hình Bị trả lại (không có Bản #5) và câu "Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ…"', ()=>{ ctQueueAs('lan','all'); openReq('q5'); }],
-  ['Chị Lan Phê duyệt: hộp xác nhận Rủi ro cao, rồi xác nhận: đề nghị cấu hình Đã huỷ (người ghi "Hệ thống"), Bản #5 vẫn Chờ duyệt', ()=>{ if(!document.querySelector('.modal [data-act=approve]')){ ctQueueAs('lan','all'); openReq('q5'); } document.querySelector('.modal [data-act=approve]').click(); MH.ok(); }],
+  ['Chị Lan mở đề nghị Ngưng sử dụng Trà Demo: không có khối liệt kê và không có câu huỷ (đề nghị cấu hình Bị trả lại và Bản #5 giữ nguyên)', ()=>{ ctQueueAs('lan','all'); openReq('q5'); }],
+  ['Chị Lan Phê duyệt: hộp xác nhận Rủi ro cao không có vế huỷ, rồi xác nhận: đề nghị cấu hình giữ Bị trả lại, không có dòng Huỷ, Bản #5 vẫn Chờ duyệt', ()=>{ if(!document.querySelector('.modal [data-act=approve]')){ ctQueueAs('lan','all'); openReq('q5'); } document.querySelector('.modal [data-act=approve]').click(); MH.ok(); }],
   ['Chị Hoa mở trang Trà Demo: Bản #5 vẫn Chờ duyệt, không có câu huỷ; Lịch sử phát hành không có dòng Huỷ', ()=>{ ctGoApp('hoa','tra-demo','hist'); }],
   ['Chị Hoa mở trình soạn Trà Demo Bản #5: đang Chờ duyệt nên không sửa được', ()=>{ ctOpenEd('tra-demo',5); }],
   ['Chị Lan mở trang tenant Cafe Demo, tab Trải nghiệm khách: mục "Nội dung Mini App" cuối tab, có trong mục lục, "Chưa phát hành bản nào.", "Bản #1 đang chờ duyệt · Xem", nút "Mở trang nội dung"', ()=>{ closeModal(true); setUser('lan'); ctOpenTenant(); }],
@@ -4426,8 +4430,8 @@ function ctSimOther(k){
 function ctRaceSuspend(){   // chị Lan Phê duyệt Ngưng sử dụng Trà Demo khi chị Thu đang mở hộp đề nghị phát hành
   const keep=S.user, modalHtml=document.getElementById('modalRoot').innerHTML, cm=curModal; S.user='lan';
   const r=getReq('q5'); if(!r || eff(r)!=='pending'){ S.user=keep; return; }
-  openOthers(r).forEach(x=>{ x.status='cancelled'; x.hist.push(H('Huỷ','sys',nowOf(x),MSG_CANCEL)); if(x.card==='content') ctOnDecision(x,'cancel'); });
-  r.status='approved'; r.hist.push(H('Phê duyệt','lan',NOW)); const tt=tenantByCode(r.tgt.code); if(tt) tt.status='off';
+  cancelOnSuspend(r).forEach(x=>{ x.status='cancelled'; x.hist.push(H('Huỷ','sys',nowOf(x),MSG_CANCEL)); });
+  r.status='approved'; r.hist.push(H('Phê duyệt','lan',NOW)); const tt=tenantByCode(r.tgt.code); if(tt){ tt.status='off'; tt.off={at:NOW, by:'lan', submitter:r.by, reason:r.reason||''}; }
   S.user=keep; saveState(); renderProto(); toast('Giả lập: chị Lan đã Phê duyệt Ngưng sử dụng Trà Demo.');
 }
 function ctResend(id, user, reason){
@@ -4548,7 +4552,7 @@ const G_PRESETS = {
         if(v==='c'){ ctSendClick(); fillReason('Đã sửa câu mời theo góp ý.'); }
         if(v==='d'){ ctSendClick(); fillReason('Đã sửa điều khoản theo góp ý.'); MH.ok(); document.getElementById('toasts').innerHTML=''; setUser('thu'); S.screen='Q'; S.qTab='pending'; render(); openReq('ct-gao4'); }
         if(v==='e'){ openReq('ct-gao4'); document.querySelector('.modal [data-act=approve]').click(); } }},
-  G8:{g:'G', t:'Ngưng sử dụng và đề nghị phát hành (bổ sung)', vars:[['a','(a) Bản #5 đang Bị trả lại: Phê duyệt Ngưng sử dụng chỉ huỷ đề nghị cấu hình (10.5.4)'],['b','(b) Chị Thu đang mở hộp Trà Bản #5, chị Lan duyệt Ngưng sử dụng trước: Bản #5 vẫn duyệt được (10.5.5)'],['c','(c) Anh Nam Rút đề nghị Ngưng sử dụng: đề nghị phát hành giữ Chờ duyệt (10.5.7)'],['d','(d) Anh Nam ở trang Cafe Demo, bấm Ngưng sử dụng (10.5.6)']],
+  G8:{g:'G', t:'Ngưng sử dụng và đề nghị phát hành (bổ sung)', vars:[['a','(a) Bản #5 đang Bị trả lại: Phê duyệt Ngưng sử dụng không huỷ đề nghị nào (10.5.1, 10.5.2)'],['b','(b) Chị Thu đang mở hộp Trà Bản #5, chị Lan duyệt Ngưng sử dụng trước: Bản #5 vẫn duyệt được (10.5.5)'],['c','(c) Anh Nam Rút đề nghị Ngưng sử dụng: đề nghị phát hành giữ Chờ duyệt (10.5.7)'],['d','(d) Anh Nam ở trang Cafe Demo, bấm Ngưng sử dụng (10.5.6)']],
       run(v){ if(v==='d'){ dBase('nam'); S.screen='T'; S.tab='overview'; return; } fBase(v==='b'?'thu':v==='c'?'nam':'lan','Q'); S.qTab=v==='c'?'mine':'pending'; if(v==='a') ctForce('ct-tra5','return','thu','Gọn màn chưa đúng ý đối tác.'); },
       after(){ const v=S.variant;
         if(v==='a'){ openReq('q5'); document.querySelector('.modal [data-act=approve]').click(); MH.ok(); document.getElementById('toasts').innerHTML=''; }
@@ -4599,7 +4603,7 @@ STEPS.push(
   ['Gạo Bản #4 Bị trả lại, thêm khối vi phạm, bấm Gửi lại: không mở hộp, băng B11.5', ()=>{ runPreset('G7','b'); }],
   ['Sửa Chữ điều khoản rồi Gửi lại: đề nghị nay Rủi ro cao', ()=>{ runPreset('G7','d'); }],
   ['Chị Thu Phê duyệt trong hộp xác nhận: toast "Đã phê duyệt. App thấy bản mới trong vòng 10 phút."', ()=>{ if(curModal!=='confirm'){ hopOpen('ct-gao4'); document.querySelector('.modal [data-act=approve]').click(); } MH.ok(); }],
-  ['Ngưng sử dụng: Bản #5 Bị trả lại, chị Lan Phê duyệt: chỉ đề nghị cấu hình Đã huỷ, Bản #5 giữ Bị trả lại', ()=>{ runPreset('G8','a'); }],
+  ['Ngưng sử dụng: Bản #5 Bị trả lại, chị Lan Phê duyệt: không đề nghị nào bị huỷ, Bản #5 giữ Bị trả lại', ()=>{ runPreset('G8','a'); }],
   ['Chị Thu đang mở hộp Trà Bản #5, chị Lan duyệt Ngưng sử dụng trước; chị Thu bấm Phê duyệt: Bản #5 vẫn duyệt được', ()=>{ runPreset('G8','b'); ctRaceSuspend(); document.querySelector('.modal [data-act=approve]').click(); }],
   ['Anh Nam Rút đề nghị Ngưng sử dụng: đề nghị phát hành giữ Chờ duyệt', ()=>{ runPreset('G8','c'); }],
   ['Danh sách Nội dung Mini App: lọc Tình trạng = Đang chạy', ()=>{ runPreset('G9','a'); }],
@@ -4788,7 +4792,7 @@ openReq = function(id, o){
 };
 const _noticeHtml = noticeHtml;
 noticeHtml = function(){
-  const mine=(S.snotes||[]).map((n,i)=>(!n.done && n.user===S.user) ? `<div class="banner err" role="alert" data-poc="1">${I.bad}<div class="grow">${esc(n.msg)}</div><button class="btn sm" data-act="snote-close" data-i="${i}">Đã hiểu</button></div>` : '').join('');
+  const mine=(S.snotes||[]).map((n,i)=>(!n.done && n.user===S.user && (!n.code || (S.T && S.T.code===n.code))) ? `<div class="banner err" role="alert" data-poc="1">${I.bad}<div class="grow">${esc(n.msg)}</div><button class="btn sm" data-act="snote-close" data-i="${i}">Đã hiểu</button></div>` : '').join('');
   return _noticeHtml() + mine;
 };
 const _rowStatus = rowStatus;
@@ -4897,8 +4901,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v19-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v19-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v20-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v20-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -5162,7 +5166,7 @@ const CL_ROWS = [
  ['UD-18','Nội dung Mini App: danh sách','PRD-E2','Mở menu Nội dung Mini App, lọc "Đang chạy"','Câu "3 màn", hai dropdown, số đếm',['F1']],
  ['UD-19','Nội dung Mini App: trang nội dung','PRD-E2','Mở Gạo Demo','Thẻ Đang chạy, Đề nghị đang mở, tab Các bản, Lịch sử',['F3','a']],
  ['UD-20','Nội dung Mini App: trình soạn và duyệt','PRD-E2 J1, J2, U7','Chị Hoa sửa và Gửi duyệt; chị Thu duyệt trong hộp','Bảng thay đổi, xem trước hai bản, câu sau Phê duyệt',['F6','a']],
- ['UD-21','Nội dung Mini App: vòng đời và tenant ngưng','PRD-E2','Ngưng sử dụng Trà Demo','Đề nghị phát hành Đã huỷ, bản về Bản nháp',['G8','a']],
+ ['UD-21','Nội dung Mini App: vòng đời và tenant ngưng','PRD-E2','Ngưng sử dụng Trà Demo','Đề nghị phát hành và đề nghị cấu hình giữ nguyên; tenant vẫn Ngưng sử dụng',['G8','a']],
  ['UD-22','Gợi ý "Về đối tác"; màn giới thiệu trên host app','PRD-E3 Quy tắc 1, 2, 3','Chị Hoa sửa đoạn đầu Màn giới thiệu, Chèn mẫu, gõ quá 200 ký tự; rồi menu Nội dung Mini App, tab Màn giới thiệu trên host app, gửi duyệt Host B','Khung gợi ý, bộ đếm N/200, cảnh báo không chặn; bảng 2 host app; thẻ Phát hành màn giới thiệu host app, Rủi ro cao ở lần đầu',['Y1','a']],
  ['UD-23','Ưu đãi: Trang chủ, Quyền lợi, banner, tab theo app','PRD-E4 Quy tắc 1–4','Menu Ưu đãi: Soạn bản nháp mới, Thêm ưu đãi, Lên, Xuống, Bỏ, thêm tab, banner; Gửi duyệt; chị Thu duyệt','Tối đa 6 thẻ, 3 banner, 8 tab; hộp duyệt có bảng Màn · Vị trí · Hiện tại · Mới; Phê duyệt thì Bản #4 Đang chạy',['U1','a']]
 ];
@@ -7900,24 +7904,24 @@ function deepLink(){
   closeModal(true); S.screen='T'; gotoSection(tb, sec||null);
 }
 
-/* v19: nhãn NT-1…NT-10 theo hợp đồng v19; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ */
-function ntV19(){
+/* v20: nhãn NT-1…NT-6 theo hợp đồng v20; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-5 (câu cũ không còn) và NT-6 (hồi quy) không có thành phần riêng trên màn. */
+function ntV20(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
   const put=(el,n)=>{ if(el) el.setAttribute('data-nt',n); };
   const all=(q,n)=>document.querySelectorAll(q).forEach(e=>put(e,n));
   const md=document.querySelector('.modal'), mt=md?md.querySelector('#mTitle'):null, title=mt?mt.textContent:'';
-  all('.thead [data-act=activate]','NT-1'); all('[data-act=lm-activate]','NT-1');
-  if(/^Kích hoạt lại tenant/.test(title)){ put(mt,'NT-1'); put(md.querySelector('.banner.err'),'NT-2'); }
-  if(/^Ngưng sử dụng tenant/.test(title)) put(md.querySelector('.banner.warn'),'NT-5');
-  all('.banner.off','NT-3'); all('.cartbar','NT-3');
-  all('[data-act=ct-send]','NT-4');
-  const cf=document.querySelector('select[data-lf=content]'); if(cf) put(cf.closest('label'),'NT-6');
-  document.querySelectorAll('.sx-hw').forEach(w=>{ const t=w.querySelector('.sx-title').textContent.trim(); if(t==='Thông tin tổng quan'||t==='Khởi chạy Mini App') put(w,'NT-7'); if(t==='Kết nối kỹ thuật') put(w,'NT-9'); });
-  all('.ltbl[aria-busy=true]','NT-8'); put(document.querySelector('#view td.empty'),'NT-8');
-  const hl=document.querySelector('label[for=f-host]'); if(hl) put(hl,'NT-9');
+  const mb=md?md.querySelector('.m-b'):null;
+  if(md && /Ngưng sử dụng/.test(title)){
+    const wb=md.querySelector('.banner.warn');
+    if(/^Ngưng sử dụng tenant/.test(title)){ if(wb) put(wb,'NT-3'); else put(mb,'NT-4'); }   // hộp gửi: có đề nghị Kích hoạt thì NT-3, không có thì NT-4
+    else { if(wb) put(wb,'NT-3'); else put(mb,'NT-1'); }                                     // hộp duyệt Ngưng: khối liệt kê (NT-3) hoặc không có khối (NT-1)
+  }
+  if(md && /^Phê duyệt đề nghị rủi ro cao/.test(title)) put(md.querySelector('.m-b p'),'NT-1');   // câu tác động; có vế kích hoạt là NT-3
+  document.querySelectorAll('.thead [data-act=activate]').forEach(e=>{ if(/lại/.test(e.textContent)) put(e,'NT-2'); }); all('[data-act=lm-activate]','NT-2'); put(md?md.querySelector('[data-act=reopen]'):null,'NT-2');
+  all('.banner.err[role=alert]','NT-3');
 }
-{ const _r=render; render=function(){ _r.apply(this,arguments); ntV19(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV19(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV19(); }; }
+{ const _r=render; render=function(){ _r.apply(this,arguments); ntV20(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV20(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV20(); }; }
 if(!loadState()) runPreset('S0');
 deepLink();
 </script>

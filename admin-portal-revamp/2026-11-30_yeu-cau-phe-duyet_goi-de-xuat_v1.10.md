@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-C Yêu cầu phê duyệt (mã liên quan theo ảnh chụp: SCREEN-044, FR-032, US-049, BR-014)"
-phien_ban: v1.9
+phien_ban: v1.10
 ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 09:40 (phiếu Jarvis 37), chờ anh final check MVP v18"
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 và 12:18 (phiếu Jarvis 01, 12; nháp v0.26), chờ anh final check MVP v20"
 anh_chup_nguon: "feedback so sánh MVP v13 với portal QC (ảnh chụp 08/12/2026); feature-inventory v1 (UI QC ngày 27/11/2026); quét QC chỉ đọc 28/11/2026; kiểm QC 02/12/2026 (lát 2); enhancement yêu cầu phê duyệt (bước 1–4 chốt 27–30/11/2026); gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-D v1.0 (99_ban-giao); TRANG-THAI mục 5 (02/12/2026); rà câu chữ 02/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v18.html (bỏ ô lọc Nhóm cấu hình thay đổi, lọc dừng ở Loại; nghiệm thu Đạt 10/12/2026 vòng 1, chờ anh final check); 2026-12-09_admin-portal-gop-day-du_mvp_v17.html (bảng 3 feedback v13: tab mặc định Chờ duyệt, sắp xếp mặc định, bỏ bộ lọc Rủi ro, cột Loại bốn chữ, cột Thay đổi, Secret áp ngay; nghiệm thu Đạt 09/12/2026 vòng 1, anh duyệt 09/12/2026 23:30); 2026-12-09_admin-portal-gop-day-du_mvp_v16.html (bảng 2 feedback v13: nhóm theo menu, ô tìm đứng đầu, tô đỏ theo ngày làm việc, bộ nút theo loại, ca gắn Phase sau; nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:50); 2026-12-09_admin-portal-gop-day-du_mvp_v15.html (khung danh sách cố định, vùng công cụ gọn; nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01); 2026-12-09_admin-portal-gop-day-du_mvp_v14.html (sửa 9 điểm feedback v13, nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01); 2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v18.html (bỏ ô lọc Nhóm cấu hình thay đổi, lọc dừng ở Loại; nghiệm thu Đạt 10/12/2026 vòng 1, anh duyệt 10/12/2026 10:45); 2026-12-09_admin-portal-gop-day-du_mvp_v17.html (bảng 3 feedback v13: tab mặc định Chờ duyệt, sắp xếp mặc định, bỏ bộ lọc Rủi ro, cột Loại bốn chữ, cột Thay đổi, Secret áp ngay; nghiệm thu Đạt 09/12/2026 vòng 1, anh duyệt 09/12/2026 23:30); 2026-12-09_admin-portal-gop-day-du_mvp_v16.html (bảng 2 feedback v13: nhóm theo menu, ô tìm đứng đầu, tô đỏ theo ngày làm việc, bộ nút theo loại, ca gắn Phase sau; nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:50); 2026-12-09_admin-portal-gop-day-du_mvp_v15.html (khung danh sách cố định, vùng công cụ gọn; nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01); 2026-12-09_admin-portal-gop-day-du_mvp_v14.html (sửa 9 điểm feedback v13, nghiệm thu Đạt 09/12/2026, anh duyệt 09/12/2026 16:01); 2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (lát 2, nghiệm thu Đạt 02/12/2026); 2026-12-01_tenant-va-phe-duyet_mvp_v5.html (bản mới nhất, gồm lát 1; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); 2026-11-30_tenant-va-phe-duyet_mvp_v4.html (lát 1, nghiệm thu Đạt 30/11/2026, anh duyệt 01/12/2026); nền: 2026-11-30_vong-doi-tenant_mvp_v3.html"
 ---
 
 # Gói đề xuất — Yêu cầu phê duyệt (PRD-C)
@@ -174,7 +174,7 @@ Quyết định 30–31: Vision quyết theo lời anh 09/12/2026 15:18 (phiếu
 |---|---|---|---|
 | 32 | 09/12/2026 | **Danh sách loại Rủi ro cao giữ như hiện có** (cột Rủi ro của bảng thẻ, Quy tắc 1): luôn Cao với Ngưng sử dụng, Purpose và đồng ý, Secret client AuthOM, Tách, Gộp; Cao theo nội dung với Cấu hình khởi chạy và Đề nghị cấu hình (dòng chấm điểm IDRS), nội dung Mini App (chữ ở màn đồng ý chia sẻ dữ liệu, điều khoản), màn giới thiệu host app (đoạn về chia sẻ dữ liệu, lần phát hành đầu), Đăng nhập và phiên, Thông số hệ thống (dòng nới lỏng, đầu số). Không thêm, không bớt | Feedback MVP v13 dòng 25. Lời anh 09/12/2026 (bảng 2 điểm 5, phiếu Jarvis 13): "Chốt theo danh sách hiện có" |
 | 33 | 09/12/2026 | **Từ chối, Phê duyệt, Trả lại là ba thao tác khác nhau, cùng vào phase 1.** Từ chối đóng hẳn đề nghị. Trả lại để người gửi sửa rồi gửi lại chính đề nghị đó. Mọi loại có Từ chối và Phê duyệt; Trả lại chỉ có ở loại mà thẻ cho phép. **PRD của từng luồng phải ghi rõ mỗi loại đề nghị của mình có những nút nào** (Phê duyệt, Từ chối, Trả lại) | Feedback dòng 11, 18, 26. Lời anh 09/12/2026 (bảng 2 điểm 6): "Phân biệt rõ: Từ chối, Phê duyệt và Trả lại. Như anh mô tả trong tài liệu. Việc trả lại sẽ hiển thị tuỳ từng case phê duyêt. không phải tất cả. và khi PO làm PRD cho từng luồng thì sẽ cần note rõ từng loại phê duyệt có những button nào" |
-| 34 | 09/12/2026 | **Trạng thái "Đã huỷ" vào phase 1** (Quy tắc 2: hệ thống tự huỷ đề nghị đang mở của tenant khi Ngưng sử dụng được duyệt) | Feedback dòng 27. Lời anh 09/12/2026 (bảng 2 điểm 7): "Theo đề xuất của em" |
+| 34 | 09/12/2026 | **Trạng thái "Đã huỷ" vào phase 1** (Quy tắc 2: hệ thống tự huỷ đề nghị đang mở của tenant khi Ngưng sử dụng được duyệt). **Phần đề nghị cấu hình đã thay bởi quyết định 51: chỉ đề nghị Kích hoạt bị huỷ** | Feedback dòng 27. Lời anh 09/12/2026 (bảng 2 điểm 7): "Theo đề xuất của em" |
 
 | 35 | 09/12/2026 | **Nhóm đề nghị dùng đúng tên nhóm trên menu trái:** Ứng dụng (Cấu hình khởi chạy, Đề nghị cấu hình, Kích hoạt, Ngưng sử dụng, ba loại phát hành: nội dung Mini App, màn giới thiệu host app, cấu hình ưu đãi) · Cấu hình dùng chung · Tra cứu & nhật ký (Thông số hệ thống) · Ca xung đột. Bỏ nhóm "Tenant", "Nội dung". Thứ tự trong ô lọc theo thứ tự trên. Áp cho ô lọc Nhóm, cột Nhóm trên dòng, "Nhóm · Loại" ở đầu hộp | Feedback dòng 1. Lời anh (bảng 2 điểm 1): "Đồng ý đổi nhãn nhóm theo menu. Việc hiển thị wording đồng nhất rất quan trọng với team vận hành" |
 | 36 | 09/12/2026 | **Thêm hai loại vào bảng thẻ và ô lọc Loại:** Xoay khoá định danh, OneID trên AuthOM, nhóm Cấu hình dùng chung (trên menu, Xoay khoá định danh và Đăng nhập AuthOM nằm ở nhóm này). Gửi, duyệt, nút, rủi ro, hạn ghi "Giữ hiện trạng `[ĐỐI CHIẾU]`", không đặt bộ nút khi chưa có nguồn. Nguyên mẫu không có đề nghị mẫu của hai loại | Feedback dòng 2. Lời anh (bảng 2 điểm 2): "ĐỒng ý bổ sung" |
@@ -200,6 +200,7 @@ Quyết định 32–34 theo lời anh trong bảng 2 (phiếu Jarvis 13, 15). Q
 | 48 | 09/12/2026 | ~~Ô "Nhóm cấu hình thay đổi" hiện khi Loại là Cấu hình, có 19 lựa chọn theo Nhóm.~~ **Đã thay bằng quyết định 50 (10/12/2026): bỏ ô này** | Bảng 3 điểm 1: "em rà lại PRD xem có thể có những nhóm nào thì liệt kê trong dropdown đó" |
 | 49 | 09/12/2026 | **Giữ ba logic chặn lỗi:** hai người cùng xử lý thì người sau không ghi được (Quy tắc 9); quyết định không ghi được thì giữ trạng thái và lý do đã gõ (Quy tắc 9b); không gửi được đề nghị không đổi gì (Quy tắc 8). Ba logic này chặn ghi đè và đề nghị rỗng, không đổi điều người dùng thấy | Bảng 3 việc 4 dòng 12, 13, 16 |
 | 50 | 10/12/2026 | **Bỏ ô lọc "Nhóm cấu hình thay đổi".** Lọc trên hàng chờ dừng ở Nhóm → Loại. Ô Loại (bốn chữ, đổi theo Nhóm), cột Thay đổi và đầu hộp "[Loại] · [tên cụ thể]" giữ như quyết định 47. Thay quyết định 48 và phần ô lọc này của quyết định 18 | Lời anh 10/12/2026 09:40 (phiếu Jarvis 37): "Ở màn danh sách yêu cầu phê duyệt, em bỏ filter Nhóm cấu hình thay đổi đi. filter đến loại là được rồi". Đúng nguyên tắc chỉ cải thiện UI/UX: bản gốc không có ô này |
+| 51 | 10/12/2026 | **Thay phần tự huỷ đề nghị cấu hình của quyết định 34 và Quy tắc 2:** Ngưng sử dụng được duyệt chỉ huỷ đề nghị Kích hoạt đang mở; Cấu hình khởi chạy và đề nghị cấu hình giữ trạng thái, duyệt tiếp được (cột "Tự huỷ khi ngưng" = Không). Trạng thái "Đã huỷ" vẫn có ở phase 1, chỉ cho đề nghị Kích hoạt. Câu B11.8, B11.21 chỉ nhắc đề nghị Kích hoạt | PRD-A quyết định 51. Lời anh 10/12/2026 12:18 (phiếu Jarvis 12): "Giữ Chờ duyệt như nội dung. ... -> Chốt theo phương án này. App đang ngừng sử dụng vẫn có thể thay đổi thông tin để chuẩn bị cho việc kích hoạt lại. context này sẽ có trong thực tế". Đề nghị Kích hoạt vẫn tự huỷ: Jarvis quyết 10/12/2026 (phiếu Jarvis 12; Kích hoạt trái với Ngưng, muốn chạy lại thì dùng Kích hoạt lại) |
 
 Quyết định 41–49: lời anh 09/12/2026 22:31 (phiếu Jarvis 29): "Chốt toàn bộ theo đề xuất"; nguyên tắc anh nêu ở bảng 3 điểm 3: "mindset chúng là chúng ta chỉ cải thiện UI và UX. những logic business nào ở bản gốc không có thì không nên đưa vào ở phase này". Chi tiết Vision đề xuất ở phiếu Vision 31, Jarvis chốt phương án (a) cả 8 câu ngày 09/12/2026 theo quyền anh trao: nội dung tab Chờ duyệt, thứ tự tab, ô Sắp xếp, Loại của ca, chữ cột Thay đổi, đầu hộp, ô Loại theo Nhóm, ô Nhóm cấu hình thay đổi.
 
@@ -211,7 +212,10 @@ Quyết định 41–49: lời anh 09/12/2026 22:31 (phiếu Jarvis 29): "Chốt
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-**MVP v18** (`2026-12-10_admin-portal-gop-day-du_mvp_v18.html`, nghiệm thu Đạt 10/12/2026 vòng 1, **chờ anh final check**). Theo lời anh 10/12/2026 09:40 (quyết định 50). Đã chứng minh:
+**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; chờ anh final check) chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
+- Quyết định 51: câu tác động Ngưng chỉ có vế "Đề nghị kích hoạt đang chờ của tenant sẽ bị huỷ." khi có đề nghị Kích hoạt; khối đặc thù chỉ liệt kê đề nghị Kích hoạt; "Đã huỷ" chỉ còn gặp ở đề nghị Kích hoạt.
+
+**MVP v18** (`2026-12-10_admin-portal-gop-day-du_mvp_v18.html`, nghiệm thu Đạt 10/12/2026 vòng 1, anh duyệt 10/12/2026 10:45). Theo lời anh 10/12/2026 09:40 (quyết định 50). Đã chứng minh:
 - Thanh công cụ hàng chờ chỉ có ô tìm, Nhóm, Loại, Trạng thái, Ngày gửi, Sắp xếp. Chọn Loại = Cấu hình không hiện thêm ô nào, ở mọi vai, tab và Nhóm.
 - Lọc Nhóm → Loại = Cấu hình ra đúng tập đề nghị như v17 khi ô cũ để "Tất cả". Ở nhóm Ứng dụng, đề nghị Kích hoạt, Ngưng sử dụng vẫn nhận ra qua cột Thay đổi.
 - Xoá bộ lọc đưa Nhóm, Loại, Trạng thái về "Tất cả", giữ tab và ô Sắp xếp. Vùng đầu khi Loại = Cấu hình thấp hơn v17 (78 px so với 118 px).
@@ -272,7 +276,7 @@ Quyết định 41–49: lời anh 09/12/2026 22:31 (phiếu Jarvis 29): "Chốt
   - Chân hộp theo thẻ và người xem: người duyệt thấy Từ chối · Trả lại · Phê duyệt (Kích hoạt, Ngưng sử dụng không có Trả lại); người gửi thấy Rút, Mở lại để sửa (khi Bị trả lại) và câu B11.5; người khác không có nút quyết định.
   - "Mở trong trang nguồn" mở tab trình duyệt mới; hộp ở tab cũ giữ nguyên.
   - Lịch sử ghi nhãn lý do theo đúng sự kiện; đề nghị Đã rút không còn chữ "trả lại".
-- **Hộp xác nhận Rủi ro cao:** tiêu đề B11.7, một câu tác động B11.8, Quay lại · Phê duyệt, không có ô nhập. Áp như nhau ở dòng, hộp, và trang tenant. Ngưng sử dụng nút đỏ đặc; duyệt xong thì đề nghị đang mở chuyển Đã huỷ, người thực hiện "Hệ thống".
+- **Hộp xác nhận Rủi ro cao:** tiêu đề B11.7, một câu tác động B11.8, Quay lại · Phê duyệt, không có ô nhập. Áp như nhau ở dòng, hộp, và trang tenant. Ngưng sử dụng nút đỏ đặc; duyệt xong thì đề nghị Kích hoạt đang mở (nếu có) chuyển Đã huỷ, người thực hiện "Hệ thống"; đề nghị cấu hình và phát hành giữ nguyên (quyết định 51).
 - **Hộp lý do:** một mẫu cho Trả lại, Từ chối, Rút; bộ đếm "N/1000"; nút tắt dưới 10 ký tự; Quay lại thì xoá lý do.
 - **Hai người cùng xử lý:** người bấm sau không ghi được; thấy câu B11.13 và lý do đã gõ trong ô chỉ đọc.
 - **Góc người gửi:** dòng Bị trả lại có nhãn "Cần sửa"; hộp có lý do trả lại ở đầu và câu B11.10; "Mở lại để sửa" đưa nội dung về giỏ và mở trang tenant.
@@ -361,10 +365,9 @@ stateDiagram-v2
     ChoDuyet --> BiTuChoi: Từ chối
     ChoDuyet --> DaRut: Người gửi rút
     ChoDuyet --> DaHetHan: Quá hạn chờ duyệt
-    ChoDuyet --> DaHuy: Hệ thống huỷ
+    ChoDuyet --> DaHuy: Hệ thống huỷ (Kích hoạt, khi tenant Ngưng sử dụng)
     BiTraLai --> ChoDuyet: Mở lại để sửa, gửi lại
     BiTraLai --> DaRut: Người gửi rút
-    BiTraLai --> DaHuy: Hệ thống huỷ
     DaDuyet --> [*]
     BiTuChoi --> [*]
     DaRut --> [*]
@@ -438,7 +441,7 @@ stateDiagram-v2
 | Loại | Nội dung | Nguồn |
 |---|---|---|
 | Nguyên tắc | Duyệt hai người; người gửi không tự duyệt | BR-014 [ĐỐI CHIẾU] |
-| Nguyên tắc | Mỗi tenant tối đa 1 đề nghị cấu hình hoặc Kích hoạt đang mở; Ngưng sử dụng là ngoại lệ; khi Ngưng sử dụng được duyệt thì đề nghị đang mở tự huỷ | Gói PRD-A Quy tắc 9 (30/11/2026) |
+| Nguyên tắc | Mỗi tenant tối đa 1 đề nghị cấu hình hoặc Kích hoạt đang mở; Ngưng sử dụng là ngoại lệ; khi Ngưng sử dụng được duyệt thì đề nghị Kích hoạt đang mở tự huỷ, đề nghị cấu hình giữ nguyên (quyết định 51) | Gói PRD-A Quy tắc 9 (30/11/2026; quyết định 51 của PRD-A 10/12/2026) |
 | Nguyên tắc | Lý do gửi bắt buộc, ≤ 300. Trả lại, Từ chối, Rút: 10–1000, có bộ đếm | Gói PRD-A quyết định 16, 18; PRD-B quyết định 8 |
 | Nguyên tắc | Hộp duyệt đề nghị cấu hình dùng bảng Trường · Hiện tại · Mới | Gói PRD-A quyết định 36, PRD-B quyết định 19 |
 | Pháp lý | Dữ liệu cá nhân của khách chỉ hiện cho người có nhiệm vụ | Luật 91/2025/QH15, NĐ 356/2025/NĐ-CP — câu hỏi cho DPO, không kết luận |
@@ -458,10 +461,10 @@ stateDiagram-v2
 
 | Nhóm | Loại | Đối tượng | Gửi | Duyệt | Nút trong hộp (người duyệt) | Nút trên dòng (tab Chờ duyệt) | Rủi ro | Hạn | Luật 1 đề nghị mở | Tự huỷ khi ngưng | Thi hành | Khối đặc thù | Ai xem | Nguồn |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Ứng dụng | Cấu hình khởi chạy | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Không | Mọi vai trò mở được hàng chờ | PRD-A quyết định 9, 12 |
-| Ứng dụng | Đề nghị cấu hình (từ giỏ) | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Khối "Chấm điểm IDRS" khi có dòng chấm điểm IDRS (đặc tả ở PRD-B Quy tắc 16) | Như trên | PRD-B Quy tắc 7 |
+| Ứng dụng | Cấu hình khởi chạy | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Không (quyết định 51) | Không | Không | Mọi vai trò mở được hàng chờ | PRD-A quyết định 9, 12 |
+| Ứng dụng | Đề nghị cấu hình (từ giỏ) | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối · Phê duyệt | Thường; Cao khi có dòng chấm điểm IDRS | 7 ngày [ĐỐI CHIẾU] | Có | Không (quyết định 51) | Không | Khối "Chấm điểm IDRS" khi có dòng chấm điểm IDRS (đặc tả ở PRD-B Quy tắc 16) | Như trên | PRD-B Quy tắc 7 |
 | Ứng dụng | Kích hoạt | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Phê duyệt (không Trả lại) | Xem · Từ chối · Phê duyệt | Thường | 7 ngày [ĐỐI CHIẾU] | Có | Có | Không | Checklist chặng 1 lúc gửi và lúc mở hộp | Như trên | PRD-A quyết định 21 |
-| Ứng dụng | Ngưng sử dụng | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Phê duyệt (không Trả lại; Phê duyệt đỏ đặc) | Xem · Từ chối · Phê duyệt (đỏ đặc) | **Cao** (quyết định 15) | 7 ngày [ĐỐI CHIẾU] | Không (ngoại lệ); tối đa 1 chờ duyệt | — | Không | Danh sách đề nghị đang mở sẽ bị huỷ | Như trên | PRD-A quyết định 14, 23, 24 |
+| Ứng dụng | Ngưng sử dụng | Tenant | Cấu hình hệ thống | Cấu hình hệ thống | Từ chối · Phê duyệt (không Trả lại; Phê duyệt đỏ đặc) | Xem · Từ chối · Phê duyệt (đỏ đặc) | **Cao** (quyết định 15) | 7 ngày [ĐỐI CHIẾU] | Không (ngoại lệ); tối đa 1 chờ duyệt | — | Không | Đề nghị Kích hoạt đang mở sẽ bị huỷ (nếu có; quyết định 51) | Như trên | PRD-A quyết định 14, 23, 24 |
 | Ứng dụng | Phát hành nội dung Mini App | Bản nội dung của tenant | Quản trị nội dung | Quản trị nội dung | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối (không Phê duyệt: phải mở hộp xem bảng thay đổi) | Thường; Cao khi bản đổi chữ ở màn khách đồng ý chia sẻ dữ liệu hoặc điều khoản | 7 ngày [ĐỐI CHIẾU] | Không | Theo PRD-E2 (X2) | Không [ĐỐI CHIẾU] | So sánh bản đang chạy và bản mới (PRD-E2) | Như trên | PRD-A quyết định 20; UD-21; PRD-E2 J1 |
 | Ứng dụng | Phát hành màn giới thiệu host app | Bản màn giới thiệu của host app | Quản trị nội dung | Quản trị nội dung | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối (như PRD-E2 J1) | Thường; Cao khi khối "Đoạn về chia sẻ dữ liệu" có dòng thay đổi, hoặc lần phát hành đầu | 7 ngày [ĐỐI CHIẾU] | Như PRD-E2 | Như PRD-E2 | Không | So sánh bản | Như trên | PRD-E4 V4 |
 | Ứng dụng | Phát hành cấu hình ưu đãi | "Cấu hình ưu đãi · Bản #N" | Quản trị nội dung | Quản trị nội dung (khác người gửi lần gần nhất) | Từ chối · Trả lại · Phê duyệt | Xem · Từ chối (như PRD-E2 J1) | Thường | 7 ngày [ĐỐI CHIẾU] | Không (không gắn tenant) | Không áp | Không | So sánh bản | Như trên | PRD-E3 V3 |
@@ -531,7 +534,7 @@ stateDiagram-v2
   - Timeout:
     - Chờ duyệt quá hạn của thẻ thì hệ thống chuyển sang Đã hết hạn, người thực hiện "Hệ thống".
     - Bị trả lại không hết hạn, ở mọi loại (quyết định 44). Đề nghị chờ tới khi người gửi gửi lại hoặc rút.
-  - Đã huỷ: chỉ hệ thống tạo, khi tenant Ngưng sử dụng được duyệt (S3). Người gửi thấy câu B11.11.
+  - Đã huỷ: chỉ hệ thống tạo, khi tenant Ngưng sử dụng được duyệt, và chỉ cho đề nghị Kích hoạt (S3; quyết định 51). Người gửi thấy câu B11.11.
 - Nguồn gốc: quyết định 6; S3; giải E2, E13.
 - Kịch bản: B10.2.3, B10.5.3, B10.5.4, B10.6.3.
 
@@ -880,7 +883,7 @@ Dữ liệu mẫu (giả):
 | 11.5 | Người gửi xem đề nghị của mình đang Chờ duyệt | "Anh là người gửi đề nghị này nên không duyệt được. Người khác có quyền duyệt sẽ xử lý." | 10.3.3 |
 | 11.6 | Tiêu đề hộp lý do | "Trả lại đề nghị" · "Từ chối đề nghị" · "Rút đề nghị"; nhãn "Lý do"; bộ đếm "N/1000"; gợi ý "Tối thiểu 10 ký tự" | 10.4.3, 10.4.4 |
 | 11.7 | Tiêu đề hộp xác nhận Rủi ro cao | "Phê duyệt đề nghị rủi ro cao?" · nút "Phê duyệt", "Quay lại" | 10.4.1 |
-| 11.8 | Câu tác động | Chấm điểm IDRS: "Tham số chấm điểm mới áp dụng ngay cho mọi lượt chấm điểm của <tên tenant>." · Ngưng sử dụng: "Khách sẽ không mở được Mini App <tên tenant>. Đề nghị đang chờ xử lý của tenant sẽ bị huỷ." (không có đề nghị đang mở thì bỏ câu sau; đề nghị đang mở gồm Chờ duyệt và Bị trả lại, tối đa 1 theo PRD-A Quy tắc 9) · Tách: "Tài khoản sẽ được tách khỏi OneID hiện tại ngay sau khi duyệt." · Gộp: "Hai OneID sẽ được gộp làm một ngay sau khi duyệt." | 10.4.1, 10.4.8, 10.6.3 |
+| 11.8 | Câu tác động | Chấm điểm IDRS: "Tham số chấm điểm mới áp dụng ngay cho mọi lượt chấm điểm của <tên tenant>." · Ngưng sử dụng: "Khách sẽ không mở được Mini App <tên tenant>. Đề nghị kích hoạt đang chờ của tenant sẽ bị huỷ." (không có đề nghị Kích hoạt chờ duyệt thì bỏ câu sau; quyết định 51) · Tách: "Tài khoản sẽ được tách khỏi OneID hiện tại ngay sau khi duyệt." · Gộp: "Hai OneID sẽ được gộp làm một ngay sau khi duyệt." | 10.4.1, 10.4.8, 10.6.3 |
 | 11.9 | Phê duyệt xong | "Đã phê duyệt. Thay đổi đã có hiệu lực." · loại có thi hành (đề nghị của ca, phase sau): "Đã phê duyệt. Hệ thống đang thi hành." | 10.4.2, 10.6.3 |
 | 11.10 | Người gửi, đề nghị Bị trả lại | "Đề nghị bị trả lại và cần sửa. Bấm nút Mở lại để sửa, chỉnh nội dung rồi gửi lại." | 10.5.1 |
 | 11.11 | Đề nghị bị huỷ (dùng lại PRD-A) | "Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng." | 10.4.8 |
@@ -893,7 +896,7 @@ Dữ liệu mẫu (giả):
 | 11.18 | Cột Thay đổi (quyết định 47) | "N thay đổi" · "Kích hoạt" · "Ngưng sử dụng" · "Xoay secret" · "Phát hành bản #N" · "Phát hành" | 10.1.6 |
 | 11.19 | Sau Từ chối, Trả lại, Rút (lấy từ nguyên mẫu v3, v4) | "Đã từ chối đề nghị." · "Đã trả lại đề nghị cho <tên người gửi>." · "Đã rút đề nghị. Thay đổi trong đề nghị không được áp dụng." | 10.4.3, 10.5.3 |
 | 11.20 | Danh sách trống vì đang lọc hoặc tìm (mọi tab) | "Không có đề nghị nào khớp bộ lọc." · nút "Xoá bộ lọc" | 10.2.9, 10.2.12, 10.2.14 |
-| 11.21 | Khối đặc thù của Ngưng sử dụng trong hộp | "Tenant đang có một đề nghị chờ xử lý. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt." (cùng câu hộp gửi, PRD-A B11.11) · mỗi đề nghị sẽ huỷ một dòng "<loại> của <người gửi> · gửi lúc <thời điểm> · <trạng thái>" | 10.4.8 |
+| 11.21 | Khối đặc thù của Ngưng sử dụng trong hộp (chỉ khi có đề nghị Kích hoạt chờ duyệt, quyết định 51) | "Tenant đang có một đề nghị kích hoạt chờ duyệt. Đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt." (cùng câu hộp gửi, PRD-A B11.11) · mỗi đề nghị sẽ huỷ một dòng "<loại> của <người gửi> · gửi lúc <thời điểm> · <trạng thái>" | 10.4.8 |
 | 11.22 | Tiêu đề màn, đường dẫn | "Yêu cầu phê duyệt" · "Việc cần xử lý › Yêu cầu phê duyệt" | 10.1.1 |
 | 11.23 | Nhãn bộ lọc | "Nhóm" · "Loại" · "Trạng thái" · "Gửi từ ngày" · "Đến ngày" · "Tìm" · "Sắp xếp"; lựa chọn rỗng "Tất cả" | 10.2.1, 10.2.2 |
 | 11.24 | Ô tìm | Lát 1: "Tên, mã tenant hoặc người gửi". Lát 2 (người có vai trò ca): "Tên, mã tenant, mã ca hoặc người gửi" | 10.2.7–10.2.9 |
@@ -1057,6 +1060,8 @@ Gói không dùng ký hiệu tenant, Jira hay portal. Tenant, người dùng và
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
+| 10/12/2026 | v0.26 | Lời anh 10/12 12:18 (phiếu Jarvis 12): quyết định 51 (Ngưng chỉ huỷ đề nghị Kích hoạt); Quy tắc 1 (bảng thẻ: Tự huỷ khi ngưng của Cấu hình khởi chạy, Đề nghị cấu hình = Không; khối đặc thù Ngưng), Quy tắc 2, 7; B4 sơ đồ; B11.8, 11.21; A5 MVP v20 (nghiệm thu Đạt vòng 2) |
+| 10/12/2026 | v0.25 | Anh duyệt MVP v18 và quyết định 50 lúc 10:45 ("Đạt, đóng việc", qua Jarvis); bỏ nhãn chờ final check ở A5, front matter |
 | 10/12/2026 | v0.24 | A5 thêm MVP v18 (nghiệm thu Đạt 10/12/2026 vòng 1, chờ anh final check); front matter nguyên mẫu. Bản chốt v1.9 |
 | 10/12/2026 | v0.23 | Bỏ ô lọc "Nhóm cấu hình thay đổi" (phiếu Jarvis 37, lời anh 10/12/2026 09:40): thêm quyết định 50, gạch quyết định 48; B5 dòng 13 `[rejected]`, thêm dòng Ngoài phạm vi; bảng "Loại hiển thị" bỏ cột cuối; Quy tắc 4; B10.2.6 đổi, bỏ 10.2.6b; B11.23 bỏ nhãn, B11.41 gạch. A5 chờ MVP v18 |
 | 09/12/2026 | v0.22 | Anh duyệt MVP v17 và quyết định 41–49 lúc 23:30 ("Đạt, đóng việc", qua Jarvis); bỏ nhãn chờ final check ở A5, front matter |

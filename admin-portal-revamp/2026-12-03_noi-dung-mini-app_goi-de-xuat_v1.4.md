@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-E2 Nội dung Mini App — OneID Admin Portal revamp (SCREEN-041, SCREEN-042 theo ảnh chụp 27/11)"
-phien_ban: v1.3
+phien_ban: v1.4
 ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 (phiếu Jarvis 01, feedback DS ứng dụng v13; nháp v0.9), chờ anh final check MVP v19"
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 và 12:18 (phiếu Jarvis 01, 12; nháp v0.10), chờ anh final check MVP v20"
 anh_chup_nguon: "feature-inventory v1 (UI QC 27/11/2026: UD-18…UD-22, P-03, P-13, P-14, P-15); quét QC 28/11/2026; gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-C v1.1, PRD-E1 v1.0 (99_ban-giao); feedback DS ứng dụng v13 (08/12/2026); lời anh 10/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-noi-dung-va-idrs_mvp_v8.html (biên bản chờ anh duyệt); trước đó admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-va-noi-dung_mvp_v7.html (dựng tiếp trên MVP v6; nghiệm thu Đạt vòng 2, anh duyệt 03/12/2026)"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-noi-dung-va-idrs_mvp_v8.html (biên bản chờ anh duyệt); trước đó admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-va-noi-dung_mvp_v7.html (dựng tiếp trên MVP v6; nghiệm thu Đạt vòng 2, anh duyệt 03/12/2026)"
 ---
 
 # Gói đề xuất — Nội dung Mini App (PRD-E2)
@@ -125,6 +125,9 @@ Anh Hải chốt cả 8 quyết định ngày 03/12/2026, theo đề xuất tron
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
+**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; chờ anh final check) chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
+- B10.5.1, 10.5.2: hộp Ngưng Trà Demo không có khối liệt kê; sau duyệt Bản #5 và đề nghị cấu hình đều giữ nguyên.
+
 **MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; chờ anh final check) chứng minh phần feedback DS ứng dụng v13:
 - Quyết định 9: Phở Demo (Ngưng sử dụng) Gửi duyệt bấm được và tạo đề nghị phát hành Chờ duyệt. Hộp Ngưng sử dụng của Trà Demo không liệt kê Bản #5; Phê duyệt Ngưng sử dụng thì đề nghị cấu hình Đã huỷ, Bản #5 vẫn Chờ duyệt và duyệt được sau đó.
 
@@ -160,7 +163,7 @@ Anh Hải chốt cả 8 quyết định ngày 03/12/2026, theo đề xuất tron
   - Từ chối: bản vào Lưu trữ với nhãn "Bị từ chối".
   - Rút, Hết hạn: bản về Bản nháp.
   - Dùng lại: tạo bản mới. Đã có bản nháp thì hỏi có thay không; đang Chờ duyệt thì nút tắt.
-- **Ngưng sử dụng (X2):** từ 10/12/2026 Ngưng sử dụng không huỷ đề nghị phát hành (quyết định 9, theo bản gốc). Hộp Ngưng sử dụng chỉ liệt kê đề nghị cấu hình hoặc Kích hoạt sẽ bị huỷ (PRD-A B11.11).
+- **Ngưng sử dụng (X2):** từ 10/12/2026 Ngưng sử dụng không huỷ đề nghị phát hành (quyết định 9, theo bản gốc). Hộp Ngưng sử dụng chỉ nhắc đề nghị Kích hoạt sẽ bị huỷ (PRD-A B11.11, quyết định 51); đề nghị cấu hình cũng giữ nguyên như đề nghị phát hành.
 - **Trang tenant và Danh sách ứng dụng:**
   - Mục "Nội dung Mini App" ở cuối tab Trải nghiệm khách, có trong mục lục, chỉ xem.
   - "Soạn nội dung" chỉ hiện khi app chưa có bản nào và người xem là Quản trị nội dung.
@@ -272,7 +275,7 @@ flowchart TD
 | Quy tắc 9 Hai người cùng xử lý | Áp nguyên |
 | Quy tắc 10, 11 (ca, thi hành) | Không áp |
 
-Ràng buộc khác: luật lý do (gửi bắt buộc ≤ 300; Trả lại, Từ chối, Rút 10–1000); luật tự huỷ khi ngưng (PRD-A quyết định 15); duyệt hai người (BR-014 theo ảnh chụp 27/11), "người khác" là khác người gửi (J2).
+Ràng buộc khác: luật lý do (gửi bắt buộc ≤ 300; Trả lại, Từ chối, Rút 10–1000); luật tự huỷ khi ngưng (PRD-A quyết định 15, 51: chỉ đề nghị Kích hoạt); duyệt hai người (BR-014 theo ảnh chụp 27/11), "người khác" là khác người gửi (J2).
 
 **Quy tắc 1 — Thẻ loại "Phát hành nội dung Mini App"** (điền dòng Nội dung của bảng thẻ PRD-C Quy tắc 1)
 
@@ -497,8 +500,8 @@ Dữ liệu mẫu ở B13. Giờ nguyên mẫu cố định 10:00 ngày 03/12/20
 
 | # | Loại | Tiền điều kiện | Hành động | Kết quả mong đợi |
 |---|---|---|---|---|
-| 10.5.1 | Happy | Trà Demo: đề nghị Ngưng sử dụng Chờ duyệt, đề nghị cấu hình Bị trả lại, Bản #5 phát hành Chờ duyệt | Chị Lan mở hộp Ngưng sử dụng | Khối đặc thù chỉ liệt kê đề nghị cấu hình sẽ huỷ; không có Bản #5 |
-| 10.5.2 | Happy | Như trên | Phê duyệt qua hộp xác nhận | Đề nghị cấu hình Đã huỷ, người ghi "Hệ thống"; đề nghị phát hành Bản #5 giữ Chờ duyệt; Trà Demo Ngưng sử dụng |
+| 10.5.1 | Happy | Trà Demo: đề nghị Ngưng sử dụng Chờ duyệt, đề nghị cấu hình Bị trả lại, Bản #5 phát hành Chờ duyệt | Chị Lan mở hộp Ngưng sử dụng | Không có khối liệt kê đề nghị sẽ huỷ (đề nghị cấu hình và Bản #5 đều giữ nguyên, PRD-A quyết định 51) |
+| 10.5.2 | Happy | Như trên | Phê duyệt qua hộp xác nhận | Đề nghị cấu hình giữ Bị trả lại; đề nghị phát hành Bản #5 giữ Chờ duyệt; Trà Demo Ngưng sử dụng |
 | 10.5.3 | Happy | Sau 10.5.2 | Chị Thu Phê duyệt đề nghị phát hành Bản #5 | Bản #5 Đang chạy, như với tenant Hoạt động |
 | 10.5.4 | Happy | Phở Demo (Ngưng sử dụng) có Bản #2 Bản nháp | Chị Hoa bấm Gửi duyệt, nhập lý do, bấm Gửi | Tạo đề nghị phát hành Chờ duyệt; không có câu chặn |
 
@@ -691,6 +694,7 @@ Gói không dùng ký hiệu tenant hay Jira. Tên tenant trong B10, B13 là d�
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
+| 10/12/2026 | v0.10 | Lời anh 10/12 12:18 (phiếu Jarvis 12), PRD-A quyết định 51: X2, B10.5.1, 10.5.2 sửa cho khớp (đề nghị cấu hình cũng giữ nguyên khi Ngưng); A5 MVP v20 (nghiệm thu Đạt vòng 2) |
 | 10/12/2026 | v0.9 | Feedback DS ứng dụng v13, Bảng 1 điểm 1 (lời anh 10/12 11:00; phiếu Jarvis 01, phiếu Vision 02 dòng 3): quyết định 9 thay quyết định 3: không tự huỷ đề nghị phát hành khi Ngưng sử dụng được duyệt, tenant Ngưng vẫn Gửi duyệt được (theo bản gốc). Sửa tóm tắt, X2, Quy tắc 4, 6, B3 guardrail, B4, B5 Must 6, 7, B10.2.4, B10.5, B11.6, 11.12, 11.17, C1 dòng 7; A5 MVP v19 (nghiệm thu Đạt vòng 3) |
 | 03/12/2026 | v0.8 | Câu chữ rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối): sửa B11.18, 11.21, 11.23, 11.24; thêm B11.25–11.27 |
 | 03/12/2026 | v0.7 | A5 ghi điều MVP v8 chứng minh (biên bản chờ anh duyệt khi review cuối; Jarvis cho đi tiếp theo POC). Không đổi quy tắc, không chấm lại (gói đã hết 3 vòng; Jarvis đồng ý) |
