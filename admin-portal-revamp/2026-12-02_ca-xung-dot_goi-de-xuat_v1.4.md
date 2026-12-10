@@ -2,14 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-D Ca xung đột (mã liên quan theo ảnh chụp: SCREEN-045, SCREEN-046, SCREEN-047, SCREEN-048, FR-028, US-034, US-036, US-042)"
-phien_ban: v1.3
+phien_ban: v1.4
 ngay: 2026-12-03
 nguoi_chot: Hoàng Hải
-trang_thai: Đã chốt ở Lab theo uỷ quyền POC (đợt hoàn thiện, phiếu Jarvis 13); chờ anh duyệt ở review cuối
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 16:40 (phiếu Jarvis 22, Bảng 3 feedback DS ứng dụng v13; nháp v0.10), chờ anh final check MVP v21"
 anh_chup_nguon: "feature-inventory v1 (UI QC 27/11/2026); quét QC chỉ đọc 28/11/2026; kiểm QC 02/12/2026 (enhancement ca xung đột mục 3.2); enhancement ca xung đột (bước 1–4 chốt 02/12/2026); gói đã chốt ở Lab PRD-C v1.2 (03/12/2026); TRANG-THAI mục 5 (luật dùng chung, 02/12/2026)"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-03_hai-section-admin-portal_mvp_v10.html (dựng từ v9; nghiệm thu Đạt 03/12/2026, biên bản chờ anh duyệt)"
-ban_nhap_goc: "admin-portal-revamp/03-prd/2026-12-02_ca-xung-dot_goi-de-xuat_NHAP.md"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v21.html (avatar mẫu, nút ⋯ từ 2 mục, số dòng mỗi trang; nghiệm thu Đạt 10/12/2026 vòng 1, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html (dựng từ v5; nghiệm thu Đạt 02/12/2026)"
 ---
 
 # Gói đề xuất — Ca xung đột (PRD-D)
@@ -113,6 +112,7 @@ ban_nhap_goc: "admin-portal-revamp/03-prd/2026-12-02_ca-xung-dot_goi-de-xuat_NHA
 | 8 | 02/12/2026 | Tab Ghi nhận và hộp Mở ca giữ hiện trạng; chỉ sửa P-05 và câu chữ | Phạm vi gọn |
 | 9 | 02/12/2026 | Đề nghị kết luận Bị trả lại: người phụ trách không Gửi đề nghị khác, không Đóng ca. Phải Rút (đề nghị Đã rút, ca về Đang xử lý) hoặc Sửa và gửi lại | Giữ mỗi ca một đề nghị mở; lịch sử rõ. Không dùng "Đã huỷ" cho đề nghị của ca. Anh Hải chốt theo đề xuất sau câu hỏi dựng MVP v6 |
 | 10 | 02/12/2026 | Câu chữ B11 chốt sau nghiệm thu MVP v6: giữ B11.1–B11.16; thêm B11.17–B11.20 từ câu nguyên mẫu v6 tự đặt. Chữ "khóa" trong lý do lỗi thi hành giữ đúng câu hệ thống trả về | Anh Hải giao em rà và chốt ("tiếp đi, anh kiểm sau", 02/12) |
+| 11 | 10/12/2026 | Sổ ca mặc định 15 dòng mỗi trang (PRD-C quyết định 52). Nút ⋯ trên dòng (nếu có) theo PRD-C quyết định 53 | Lời anh 10/12/2026 16:40 (phiếu Jarvis 22, feedback dòng 14): "Em để mặc định mỗi page 10 items cho các màn danh sách ở toàn bộ các luồng tính năng riêng với màn danh sách yêu cầu phê duyệt và ca xung đột thì em để mỗi page 15 items" |
 
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
@@ -121,6 +121,9 @@ ban_nhap_goc: "admin-portal-revamp/03-prd/2026-12-02_ca-xung-dot_goi-de-xuat_NHA
 | J5 | Rút và gửi lại sau Chuyển ca | Người phụ trách hiện tại được Rút và Sửa và gửi lại đề nghị đang mở của ca; lần gửi lại ghi họ là người gửi; người duyệt phải khác người gửi mới (Quy tắc 1, 4, bảng quyền) | Chấm Happy Hogan 03/12 lỗi D1; cùng mẫu "người gửi lần gần nhất" của PRD-E2 J2; không để ca kẹt khi người gửi cũ vắng |
 
 ### A5. Nguyên mẫu đã chứng minh gì
+
+**MVP v21** (`2026-12-10_admin-portal-gop-day-du_mvp_v21.html`; dựng tiếp v20; nghiệm thu độc lập Đạt vòng 1, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v21_nghiem-thu.md`; chờ anh final check):
+- Quyết định 11: sổ ca mặc định 15 dòng mỗi trang (dữ liệu mẫu 7 ca, một trang); không có nút ⋯.
 
 **MVP v6** (`2026-12-02_tenant-phe-duyet-va-ca_mvp_v6.html`, dựng từ v5; nghiệm thu Đạt 02/12/2026). Dữ liệu giả: 6 ca (1024–1029), 4 người vai trò ca, giờ xem 10:00 01/12/2026.
 
@@ -673,7 +676,7 @@ Gói không dùng ký hiệu tenant, Jira hay portal. App, người, ca trong B1
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 03/12/2026 | v1.3 | Bản chốt từ nháp v0.9: B10.1.12 đổi số tìm giả (chờ anh duyệt ở review cuối) |
+| 10/12/2026 | v0.10 | Lời anh 10/12 16:40 (phiếu Jarvis 22): quyết định 11 (sổ ca 15 dòng mỗi trang; nút ⋯ theo PRD-C quyết định 53); A5 MVP v21 (nghiệm thu Đạt vòng 1) |
 | 03/12/2026 | v0.9 | B10.1.12 đổi số tìm thành "0900000078" (dải số giả, khớp kiểm dữ liệu giả của nguyên mẫu MVP v9); kết quả che "09******78" giữ nguyên |
 | 03/12/2026 | v0.8 | Câu chữ rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối): giữ B11.20–11.23 |
 | 03/12/2026 | v0.7 | Chấm vòng 2 ĐẠT 92,5/100. Sửa F1: B10.1.1 "Chưa đóng (6)" và thứ tự có 1030; B10.1.3 có 1030. Ca 1030 chỉ có ở gói, chưa có trong nguyên mẫu (A5) |

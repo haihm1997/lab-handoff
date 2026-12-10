@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-E1 Danh sách ứng dụng — OneID Admin Portal revamp (SCREEN-062 theo ảnh chụp 27/11)"
-phien_ban: v1.5
+phien_ban: v1.6
 ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 và 12:18 (phiếu Jarvis 01, 12; nháp v0.12), chờ anh final check MVP v20"
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 16:40 (phiếu Jarvis 22, Bảng 3 feedback DS ứng dụng v13; nháp v0.13), chờ anh final check MVP v21"
 anh_chup_nguon: "feature-inventory v1 (UI QC 27/11/2026: UD-01, UD-02, P-07); quét QC 28/11/2026; gói đã chốt ở Lab PRD-A v1.0, PRD-B v1.0, PRD-C v1.2, PRD-E2 v1.0; feedback DS ứng dụng v13 (08/12/2026, so portal QC 08/12/2026); lời anh 10/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); bản bàn giao: 99_ban-giao/admin-portal-revamp/prototype/"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v21.html (avatar mẫu, nút ⋯ từ 2 mục, số dòng mỗi trang; nghiệm thu Đạt 10/12/2026 vòng 1, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; câu chữ đã duyệt, nghiệm thu Đạt 02/12/2026); bản bàn giao: 99_ban-giao/admin-portal-revamp/prototype/"
 ---
 
 # Gói đề xuất — Danh sách ứng dụng (PRD-E1)
@@ -107,13 +107,20 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | 18 | 10/12/2026 | Màn đang tải và màn chưa có tenant nào giữ như bản gốc: đang tải hiện khung chờ; chưa có tenant nào hiện "Chưa có tenant nào." kèm nút "Tạo tenant" | Feedback dòng 13. Lời anh 10/12/2026 11:00 |
 | 19 | 10/12/2026 | Dữ liệu của các cột và bộ lọc mới (Kiểu danh tính, Sẵn sàng, Cập nhật lần cuối, đề nghị đang mở, bản nội dung) lấy theo hiện trạng khi tích hợp. Phase 1 chỉ đặc tả tính năng và trải nghiệm trên UI, không đặc tả API mới. Nguyên mẫu giữ các cột, bộ lọc này | Feedback dòng 7, 8, 11, 15–19. Lời anh 10/12/2026 11:00: "Phần dữ liệu sẽ follow theo hiện trạng. scope UI/UX này em chỉ cần thể hiện đúng tính năng và trải nghiệm như thế nào là được. dữ liệu thì khi tích hợp dev sẽ cần trả đúng theo hiện trạng" |
 | 20 | 10/12/2026 | Ngưng sử dụng được duyệt không huỷ đề nghị cấu hình đang mở; dòng phụ đề nghị cấu hình trên danh sách giữ nguyên sau khi tenant ngưng. Hộp Ngưng sử dụng chỉ nhắc đề nghị Kích hoạt sẽ bị huỷ (PRD-A quyết định 51) | Lời anh 10/12/2026 12:18 (phiếu Jarvis 12): "Giữ Chờ duyệt như nội dung. ... -> Chốt theo phương án này. App đang ngừng sử dụng vẫn có thể thay đổi thông tin để chuẩn bị cho việc kích hoạt lại. context này sẽ có trong thực tế" |
+| 21 | 10/12/2026 | Nút ⋯ chỉ hiện khi menu có từ 2 mục (PRD-C quyết định 53): Cấu hình hệ thống thấy ⋯ (Xem chi tiết + một hành động trạng thái); vai trò khác không thấy ⋯. Xem chi tiết bằng bấm tên hoặc bấm vào dòng | Lời anh 10/12/2026 16:40 (phiếu Jarvis 22, feedback dòng 12): "... Anh nghĩ tool-tip ở button ... chỉ nên có khi có từ 2 menu item trở lên" |
+| 22 | 10/12/2026 | Ô Ứng dụng: app đã cài avatar thì hiện logo, chưa cài thì hiện avatar chữ, ở mọi chỗ có avatar (danh sách, đầu trang tenant, Thông tin ứng dụng, các danh sách khác). Nguyên mẫu có avatar mẫu (ảnh vuông vẽ bằng hình khối, không dùng logo thương hiệu thật) cho một số tenant | Lời anh 10/12/2026 16:40 (phiếu Jarvis 22, feedback dòng 4): "ok, đồng ý hiển thị như hiện tại. tuy nhiên phải lưu ý việc hiển thị logo chữ này là do app chưa được cài avatar. với app được cài avatar thì nên hiển thị logo ra. Em có thể giúp anh tạo ra 1 vài avatar app ví dụ để prototype cover đủ các case" |
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; chờ anh final check) chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
+**MVP v21** (`2026-12-10_admin-portal-gop-day-du_mvp_v21.html`; dựng tiếp v20; nghiệm thu độc lập Đạt vòng 1, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v21_nghiem-thu.md`; chờ anh final check):
+- Quyết định 22: 4 tenant mẫu có logo (Cafe Demo, Gạo Demo, Phở Demo, Book Demo; SVG hình khối, không thương hiệu thật); logo giống nhau ở danh sách, đầu trang tenant, Thông tin ứng dụng, Nội dung Mini App; tenant khác giữ avatar chữ và câu "Avatar chữ, chưa tải ảnh".
+- Quyết định 21: anh Nam thấy ⋯ (Xem chi tiết + một hành động trạng thái) ở mọi dòng; chị Hoa, anh Tú và các vai không phải Cấu hình hệ thống không có ⋯; bấm tên hoặc vùng trống của dòng mở trang tenant; bấm vào ô cột ⋯ để trống không mở.
+- Mặc định 10 dòng mỗi trang (PRD-C quyết định 52).
+
+**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; anh duyệt 10/12/2026 16:15: "Đạt, đóng việc") chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
 - Quyết định 20: ⋯ → Ngưng sử dụng ở Book Demo (có đề nghị cấu hình Chờ duyệt): hộp không có câu huỷ, gửi được.
 
-**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; chờ anh final check) chứng minh phần feedback DS ứng dụng v13:
+**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; anh duyệt 10/12/2026 16:15 cùng MVP v20) chứng minh phần feedback DS ứng dụng v13:
 - **Kích hoạt lại** (quyết định 15): tenant Ngưng sử dụng có menu ⋯ "Xem chi tiết · Kích hoạt lại" cho Cấu hình hệ thống; vai trò khác chỉ "Xem chi tiết". Hộp "Kích hoạt lại tenant Phở Demo" có checklist 7/7 Đạt, lý do bắt buộc; gửi xong ở lại danh sách, dòng hiện "Chờ duyệt: Kích hoạt · Xem", trạng thái vẫn Ngưng sử dụng; người duyệt thấy bảng Trạng thái Ngưng sử dụng → Hoạt động; Phê duyệt thì về Hoạt động và menu có lại Ngưng sử dụng. Thiếu điều kiện (Travel Demo thiếu khoá IDRS) thì hộp báo câu PRD-A B11.8, dòng thiếu kèm "Sửa", Gửi tắt.
 - **Hộp chặn Ngưng sử dụng** (quyết định 16): menu ⋯ và đầu trang Trà Demo mở cùng một hộp: băng vàng câu B11.7, nút "Xem đề nghị" mở đúng đề nghị Ngưng sử dụng đang chờ, nút Gửi tắt, không ô lý do, không thông báo nổi. Bố cục như hộp chặn Kích hoạt.
 - **Lọc nội dung** (quyết định 17): "Tất cả (12)" · "Chưa phát hành (6)" · "Đã phát hành (6)"; kết quả lọc như v18.
@@ -231,7 +238,7 @@ flowchart TD
 
 **Quy tắc 1 — Cột của danh sách**
 - Thứ tự: Ứng dụng · Kiểu danh tính · Trạng thái · Sẵn sàng · Nội dung Mini App · Cập nhật lần cuối · ⋯ (7 cột).
-- Ứng dụng: avatar, hoặc avatar chữ 2 ký tự khi không có avatar (PRD-A quyết định 5), tên dạng liên kết, mã.
+- Ứng dụng: logo (avatar app) khi app đã cài avatar; avatar chữ 2 ký tự khi chưa cài (PRD-A quyết định 5; quyết định 22); tên dạng liên kết, mã. Bấm tên hoặc bấm vào dòng (ngoài các nút trên dòng) mở trang tenant (quyết định 21).
 - Cập nhật lần cuối: thời gian và tên người (người hiện bằng tên).
 - Bỏ: Tham số đặt riêng, Trường thu thập (quyết định 7); Mô tả (quyết định 12, xem ở tab Tổng quan của trang tenant).
 - Nguồn gốc: quyết định 5, 7, 12.
@@ -280,14 +287,14 @@ flowchart TD
 - Các dropdown kết hợp theo "và".
 - Số trong lựa chọn tính trên toàn bộ danh sách, không đổi theo lọc khác.
 - Không còn dòng nào: câu B11.4 và nút "Xoá bộ lọc". "Xoá bộ lọc" đưa mọi dropdown về "Tất cả" và xoá ô tìm.
-- Phân trang 10/15/20 giữ như hiện tại. Sắp xếp mặc định: Cập nhật lần cuối, mới nhất trên cùng [ĐỐI CHIẾU sắp xếp hiện tại].
+- Phân trang 10/15/20, mặc định 10 dòng (PRD-C quyết định 52). Sắp xếp mặc định: Cập nhật lần cuối, mới nhất trên cùng [ĐỐI CHIẾU sắp xếp hiện tại].
 - Danh sách không tải được: câu B11.15 và nút "Thử lại"; thanh lọc giữ giá trị đang chọn.
 - Đang tải danh sách: bảng hiện khung chờ (dòng xám giữ chỗ, cùng số cột), thanh lọc vẫn hiện; trình đọc màn hình nghe câu B11.19 (quyết định 18).
 - Chưa có tenant nào (danh sách rỗng khi chưa lọc, chưa tìm): câu B11.17 và nút "Tạo tenant" mở trang Tạo tenant (PRD-A). Vai trò không tạo được tenant chỉ thấy câu. Không có nút "Xoá bộ lọc" (quyết định 18).
 - Kịch bản: B10.4 (gồm sắp xếp 10.4.9, số đếm khi lọc 10.4.10, phân trang 10.4.11, 10.4.12), B10.5.1, B10.5.5–B10.5.7.
 
 **Quy tắc 5 — Menu ⋯**
-- Mọi vai trò: "Xem chi tiết".
+- Mọi vai trò: "Xem chi tiết". Nút ⋯ chỉ hiện khi menu có từ 2 mục (PRD-C quyết định 53; quyết định 21): vai trò không có hành động trạng thái (ví dụ Quản trị nội dung, Chỉ đọc) không thấy nút ⋯, xem chi tiết bằng bấm tên hoặc dòng.
 - Vai trò Cấu hình hệ thống: thêm hành động trạng thái theo trạng thái tenant: Kích hoạt cho Mới tạo; Ngưng sử dụng cho Hoạt động; Kích hoạt lại cho Ngưng sử dụng (quyết định 15, như bản gốc). [ĐỐI CHIẾU C1 dòng 5]
 - **Kích hoạt** mở đúng hộp Kích hoạt của trang tenant:
   - Có checklist chặng 1. Còn dòng không Đạt thì không gửi được, hộp hiện câu B11.8 của PRD-A và liệt kê dòng thiếu (PRD-A Quy tắc 8).
@@ -313,7 +320,7 @@ flowchart TD
 
 | Hành động | Cấu hình hệ thống | Vai trò khác có quyền xem danh sách |
 |---|---|---|
-| Xem danh sách, tìm, lọc, Xem chi tiết | Có | Có |
+| Xem danh sách, tìm, lọc, Xem chi tiết (bấm tên hoặc dòng) | Có | Có |
 | Bấm "Xem" ở dấu hiệu đề nghị | Có | Có (thao tác trong hộp theo bảng thẻ loại) |
 | Kích hoạt, Ngưng sử dụng, Kích hoạt lại trong menu ⋯ | Có | Không hiện |
 | Nút "Tạo tenant" ở màn chưa có tenant nào | Có | Không hiện |
@@ -378,7 +385,7 @@ Dữ liệu mẫu (giả): 12 tenant ở B13. Người: anh Nam, chị Lan (Cấ
 | 10.3.5 | Alt | Book Demo có đề nghị cấu hình Chờ duyệt | ⋯ → Ngưng sử dụng | Hộp không có câu huỷ (đề nghị cấu hình giữ nguyên, quyết định 20); gửi được |
 | 10.3.6 | Error | Trà Demo đã có Ngưng sử dụng Chờ duyệt | ⋯ → Ngưng sử dụng | Hộp Ngưng sử dụng mở với câu B11.7 và nút "Xem đề nghị"; nút Gửi tắt; không có thông báo nổi; không tạo đề nghị mới. Bấm "Xem đề nghị" mở hộp chi tiết đề nghị Ngưng sử dụng đang chờ |
 | 10.3.6b | Error | Như trên, ở trang tenant Trà Demo | Bấm nút Ngưng sử dụng ở đầu trang | Như 10.3.6 |
-| 10.3.7 | Error | Chị Hoa (Quản trị nội dung) | Mở ⋯ của bất kỳ dòng | Chỉ có "Xem chi tiết" |
+| 10.3.7 | Error | Chị Hoa (Quản trị nội dung) | Mở danh sách | Không có nút ⋯ ở dòng nào; bấm tên hoặc dòng Cafe Demo mở trang tenant (quyết định 21) |
 | 10.3.8 | Edge | Bánh Demo có Ngưng sử dụng Chờ duyệt (sau 10.3.4); hộp xác nhận Rủi ro cao đang mở | Chị Lan bấm Phê duyệt trong hộp xác nhận | Bánh Demo Ngưng sử dụng; ô Sẵn sàng trống; dòng phụ biến mất |
 | 10.3.9 | Error | Đề nghị Kích hoạt Sách Demo gửi từ danh sách | Anh Nam (người gửi) mở hàng chờ | Không có nút Phê duyệt cho chính mình (duyệt hai người) |
 | 10.3.10 | Happy | Sau 10.3.1b (anh Nam gửi Kích hoạt Sách Demo từ danh sách) | Mở trang tenant Sách Demo, tab Nhật ký thay đổi | Dòng Sự kiện "Gửi đề nghị", người thực hiện anh Nam, giống khi gửi từ trang tenant |
@@ -433,7 +440,7 @@ Số ở B10.4 tính khi Cafe Demo ở trạng thái mặc định của nguyên
 | 11.9 | Ô tìm | Chữ gợi ý "Tìm theo tên hoặc mã" · đọc màn hình "Tìm tenant" | 10.4 |
 | 11.10 | Lựa chọn trong dropdown | Trạng thái: "Mới tạo" · "Hoạt động" · "Ngưng sử dụng". Kiểu danh tính: "Liên kết tài khoản" · "Dùng danh tính OneID" | 10.4 |
 | 11.11 | Ô Nội dung Mini App | "Bản #N" (bản đang chạy) · "Chưa phát hành"; dòng phụ "Có bản nháp" khi có bản đang soạn (PRD-E2; quyết định 17) | 10.1, 10.4.5 |
-| 11.12 | Menu ⋯ | "Xem chi tiết" · "Kích hoạt" · "Ngưng sử dụng" · "Kích hoạt lại"; đọc màn hình "Thao tác cho <tên>" | 10.3 |
+| 11.12 | Menu ⋯ (chỉ khi có từ 2 mục) | "Xem chi tiết" · "Kích hoạt" · "Ngưng sử dụng" · "Kích hoạt lại"; đọc màn hình "Thao tác cho <tên>" | 10.3 |
 | 11.13 | Phân trang | "Số dòng mỗi trang" · "Trang trước" · "Trang N/M" · "Trang sau" | — |
 | 11.14 | Thanh lọc (đọc màn hình) | "Tìm và lọc tenant" | 10.4 |
 | 11.15 | Danh sách không tải được | "Chưa tải được danh sách ứng dụng. Thử lại." · nút "Thử lại" | 10.5.1 |
@@ -573,6 +580,7 @@ Không có. Tên tenant trong gói là dữ liệu giả (… Demo), không thay
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
+| 10/12/2026 | v0.13 | Lời anh 10/12 16:40 (phiếu Jarvis 22): quyết định 21 (nút ⋯ chỉ khi có từ 2 mục, bấm tên hoặc dòng), 22 (logo khi đã cài avatar, avatar chữ khi chưa); Quy tắc 1, 4, 5; B6.4; B10.3.7; B11.12; A5 MVP v21 (nghiệm thu Đạt vòng 1) |
 | 10/12/2026 | v0.12 | Lời anh 10/12 12:18 (phiếu Jarvis 12): quyết định 20 (Ngưng không huỷ đề nghị cấu hình); Quy tắc 5; B10.3.5; A5 MVP v20 (nghiệm thu Đạt vòng 2) |
 | 10/12/2026 | v0.11 | Feedback DS ứng dụng v13, Bảng 1 anh duyệt 10/12 11:00 (phiếu Jarvis 01): quyết định 15 (Kích hoạt lại, Ngưng không phải trạng thái cuối), 16 (thay 11: hộp chặn Ngưng sử dụng có "Xem đề nghị"), 17 (lọc "Chưa phát hành" / "Đã phát hành", áp C1 dòng 7), 18 (màn đang tải, chưa có tenant nào), 19 (dữ liệu theo hiện trạng); Quy tắc 4, 5; B5 dòng 9, 10; B6.1, B6.4, B6.5, B8; B10.1.7, 10.3.6, 10.3.11–10.3.13, 10.4.5, 10.5.5–10.5.7; B11.3, 11.7, 11.11, 11.12 sửa, 11.17–11.19 thêm; B13 biến thể V-Travel-Thieu, V-Rong; C1 dòng 5, 7, 8; A5 MVP v19 (nghiệm thu Đạt vòng 3) |
 | 03/12/2026 | v0.10 | B13 sửa dữ liệu V-Cafe-MoiTao, V-Cafe-DaDuyet cho khớp Quy tắc 2 và PRD-B quyết định 17 (điều kiện đang chờ duyệt không đếm vào Còn thiếu): đề nghị của MoiTao chỉ sửa 4 điều kiện đã có; DaDuyet qua hai đề nghị. Phát hiện khi dựng MVP v9, v10 (câu hỏi 1 của Dum-E) |

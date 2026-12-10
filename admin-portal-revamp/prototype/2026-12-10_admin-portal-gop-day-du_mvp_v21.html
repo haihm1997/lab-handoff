@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v20</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v21</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -102,6 +102,10 @@ tbody tr:last-child td{border-bottom:0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:8px}
 .avatar{width:32px;height:32px;border-radius:8px;background:#E0E7FF;color:#3730A3;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none}
 .avatar.lg{width:48px;height:48px;font-size:17px;border-radius:10px}
+.avatar.logo{background:transparent;padding:0;overflow:hidden}
+.avatar.logo svg{width:100%;height:100%;display:block}
+table.lt tr.q-row{cursor:pointer}
+table.lt tr.q-row:hover td{background:var(--surface-2)}
 .cell-app{display:flex;align-items:center;gap:10px}
 .rowlink{background:none;border:0;padding:0;cursor:pointer;font-weight:600;color:var(--text);text-align:left}
 .rowlink:hover{color:var(--accent);text-decoration:underline}
@@ -924,6 +928,18 @@ const norm = s => s.toLowerCase().replace(/_/g,'-');
 function idrsValid(v){ try{ const j=JSON.parse(v); return Array.isArray(j.keys)&&j.keys.length>0; }catch(e){ return false; } }
 const initials = n => (n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('') || '?';
 
+/* v21 (PRD-E1 quyết định 22): avatar mẫu của 4 tenant, vẽ bằng SVG nội tuyến; tenant khác giữ avatar chữ. Mọi chỗ hiện avatar dùng avatarHtml. */
+const AV_SVG = {
+  'cafe-demo': '<svg viewBox="0 0 48 48" role="img" aria-label="Logo mẫu Cafe Demo"><rect width="48" height="48" fill="#7C4A2D"/><path d="M13 21h19v8a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7z" fill="#FFFFFF"/><path d="M32 23h2.5a3.5 3.5 0 0 1 0 7H31" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><path d="M19 17c-2-2 2-3 0-5M25 17c-2-2 2-3 0-5" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/></svg>',
+  'book-demo': '<svg viewBox="0 0 48 48" role="img" aria-label="Logo mẫu Book Demo"><rect width="48" height="48" fill="#1D4ED8"/><path d="M9 14h12a3 3 0 0 1 3 3v19a6 6 0 0 0-6-3H9z" fill="#FFFFFF"/><path d="M39 14H27a3 3 0 0 0-3 3v19a6 6 0 0 1 6-3h9z" fill="#BFDBFE"/></svg>',
+  'gao-demo': '<svg viewBox="0 0 48 48" role="img" aria-label="Logo mẫu Gạo Demo"><rect width="48" height="48" fill="#15803D"/><path d="M24 40V14" stroke="#FEF3C7" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="24" cy="11" rx="3" ry="5.5" fill="#FDE68A"/><ellipse cx="18" cy="19" rx="3" ry="5.5" transform="rotate(-30 18 19)" fill="#FDE68A"/><ellipse cx="30" cy="19" rx="3" ry="5.5" transform="rotate(30 30 19)" fill="#FDE68A"/><ellipse cx="18" cy="28" rx="3" ry="5.5" transform="rotate(-30 18 28)" fill="#FDE68A"/><ellipse cx="30" cy="28" rx="3" ry="5.5" transform="rotate(30 30 28)" fill="#FDE68A"/></svg>',
+  'pho-demo': '<svg viewBox="0 0 48 48" role="img" aria-label="Logo mẫu Phở Demo"><rect width="48" height="48" fill="#B91C1C"/><path d="M9 25h30a15 13 0 0 1-30 0z" fill="#FEF3C7"/><path d="M16 25c2-4 4 4 6 0s4 4 6 0 4 4 6 0" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"/><path d="M27 8l-9 15M31 9l-8 14" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/></svg>'
+};
+function avatarHtml(code, name, lg){
+  const v=AV_SVG[code];
+  return v ? `<span class="avatar logo${lg?' lg':''}" aria-hidden="true">${v}</span>` : `<span class="avatar${lg?' lg':''}" aria-hidden="true">${esc(initials(name))}</span>`;
+}
+
 /* =========================================================
    Mock data
    ========================================================= */
@@ -1218,7 +1234,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v20</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v21</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -1610,7 +1626,7 @@ function viewTenant(){
   else body=tabHistory();
   const propLine = (S.P && S.tab!=='overview') ? `<div class="propline">${I.wait}<span>${S.P.status==='returned'?'Có đề nghị bị trả lại':'Có đề nghị đang chờ duyệt'} · ${PROP_TITLE[S.P.kind]}</span><button class="btn link sm" data-act="open-prop">Xem</button></div>` : '';
   return `<div class="content">
-    <div class="thead"><span class="avatar lg" aria-hidden="true">${initials(t.cfg.name)}</span>
+    <div class="thead">${avatarHtml(t.code,t.cfg.name,1)}
       <div><h1>${esc(t.cfg.name)}</h1>
         <div class="meta"><span class="mono">${esc(t.code)}</span>${STATUS_PILL[t.status]}<span>${fmt('type',t.cfg.type)}</span></div>
         ${chipHtml()}</div>
@@ -1630,7 +1646,7 @@ function tabOverview(){
     ${sectionCard(secById('info'), `<div class="kv">
       <div class="k">Mã tenant</div><div class="v mono">${esc(t.code)}</div>
       ${kvRows(['name','desc'])}
-      <div class="k">Avatar app</div><div class="v"><span class="avatar">${initials(t.cfg.name)}</span> <span class="muted small">Avatar chữ, chưa tải ảnh</span></div></div>`)}
+      <div class="k">Avatar app</div><div class="v">${avatarHtml(t.code,t.cfg.name)}${AV_SVG[t.code]?'':' <span class="muted small">Avatar chữ, chưa tải ảnh</span>'}</div></div>`)}
     <section class="card"><div class="sec-h"><h2>Kiểu danh tính</h2>${canEdit()?`<button class="btn link sm" data-act="goto" data-tab="launch" data-sec="type">Sửa ở Khởi chạy &amp; kết nối</button>`:''}</div>
       <div class="sec-b"><div class="kv"><div class="k">Kiểu danh tính</div><div class="v">${valCell('type')}</div></div></div></section>
     ${t.status!=='new'?recentCard():''}</div>`;
@@ -2044,7 +2060,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v20';
+const STORE_KEY='oneid-lab-mvp-v21';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2257,7 +2273,7 @@ document.addEventListener('click', e=>{
     case 'variant': runPreset(S.preset, t.dataset.v); break;
     case 'stub': toast(t.dataset.msg||'Chưa làm ở lát này.'); break;
     case 'to-list': leaveTenantTo(()=>{ closeModal(true); S.screen='M1'; S.preset='M1'; S.variant=null; render(); window.scrollTo(0,0); }); break;
-    case 'open-tenant': t13Open(t.dataset.code||'cafe-demo'); break;
+    case 'open-tenant': if(t.tagName==='TR' && e.target.closest('.c-menu')) break; t13Open(t.dataset.code||'cafe-demo'); break;
     // M2
     case 'sx-toggle': { const id=t.dataset.sx; sxSetOpen(sxOpen(id) ? S.open.filter(x=>x!==id) : [id]); break; }
     case 'sx-next': { const vis=sxVisible().map(s=>s.id), i=vis.indexOf(t.dataset.sx), nx=vis[i+1]; sxSetOpen(nx?[nx]:[]); if(nx) sxFocusFirst(nx); break; }
@@ -2647,7 +2663,8 @@ function archLive(w, status, ev, by, reason, at){
 /* ---------- Màn hàng chờ ---------- */
 const SORTS=[['prio','Ưu tiên (rủi ro, hạn)'],['due','Hạn gần nhất trước'],['new','Mới nhất trước'],['old','Cũ nhất trước']];
 const QTABS=[['pending','Chờ duyệt'],['mine','Của tôi'],['all','Tất cả']];
-const PER_PAGE=10;
+const PER_PAGE=15;   // v21 (PRD-C quyết định 52): Yêu cầu phê duyệt và Ca xung đột 15 dòng; màn danh sách khác 10 (S.lSize, CT_PER, NL_PER)
+const CT_PER=10;
 /* v14 (D7, quyết định 28): có vai trò duyệt → Chờ duyệt; gửi được nhưng không duyệt → Của tôi; Chỉ đọc → Tất cả */
 /* v17 (quyết định 41, B10.1.1): mọi vai trò vào Chờ duyệt */
 function qInit(){ S.qTab='pending'; S.qPage=1; }
@@ -3086,20 +3103,22 @@ function viewList(){
   const chip=(act,val,on,label,n)=>`<button type="button" class="fchip" data-act="${act}" data-v="${val}" aria-pressed="${on}">${label}<span class="fc-n">${n}</span></button>`;
   const canAct = ROLE[S.user]==='cfg';
   const body = page.length ? page.map(d=>{ const t=d.t, c=isCafe(t), nm=t.cfg.name;
-    const open = S.menuOpen===t.code;
-    const menu = open ? `<div class="rmenu" role="menu" aria-label="Thao tác cho ${esc(nm)}">
-        <button type="button" role="menuitem" class="rm-i" data-act="lm-view" data-code="${t.code}">Xem chi tiết</button>
-        ${canAct && t.status==='new' ? `<button type="button" role="menuitem" class="rm-i" data-act="lm-activate" data-code="${t.code}">Kích hoạt</button>` : ''}
-        ${canAct && t.status==='off' ? `<button type="button" role="menuitem" class="rm-i" data-act="lm-activate" data-code="${t.code}">Kích hoạt lại</button>` : ''}
-        ${canAct && t.status==='active' ? `<button type="button" role="menuitem" class="rm-i danger" data-act="lm-suspend" data-code="${t.code}">Ngưng sử dụng</button>` : ''}</div>` : '';
-    return `<tr data-code="${t.code}">
-      <td><div class="cell-app"><span class="avatar" aria-hidden="true">${esc(initials(nm))}</span><div><button class="rowlink" data-act="open-tenant" data-code="${t.code}">${esc(nm)}</button><div class="muted small mono">${esc(t.code)}</div></div></div></td>
+    /* v21 (PRD-C quyết định 53; PRD-E1 quyết định 21): nút ⋯ chỉ có khi menu từ 2 mục; còn 1 mục thì bấm tên hoặc dòng */
+    const mi=[['lm-view','Xem chi tiết','']];
+    if(canAct && t.status==='new') mi.push(['lm-activate','Kích hoạt','']);
+    if(canAct && t.status==='off') mi.push(['lm-activate','Kích hoạt lại','']);
+    if(canAct && t.status==='active') mi.push(['lm-suspend','Ngưng sử dụng',' danger']);
+    const multi = mi.length>=2, open = multi && S.menuOpen===t.code;
+    const menu = open ? `<div class="rmenu" role="menu" aria-label="Thao tác cho ${esc(nm)}">${mi.map(([ac,lb,cl])=>`
+        <button type="button" role="menuitem" class="rm-i${cl}" data-act="${ac}" data-code="${t.code}">${lb}</button>`).join('')}</div>` : '';
+    return `<tr class="q-row" data-act="open-tenant" data-code="${t.code}">
+      <td><div class="cell-app">${avatarHtml(t.code,nm)}<div><button class="rowlink" data-act="open-tenant" data-code="${t.code}">${esc(nm)}</button><div class="muted small mono">${esc(t.code)}</div></div></div></td>
       <td>${fmt('type',t.cfg.type)}</td>
       <td>${STATUS_PILL[t.status]}${d.mk.map(r=>`<div class="pmark">${ST_L[eff(r)]}: ${esc(CARDS[r.card].type)} · <button type="button" class="btn link sm" data-act="q-open" data-id="${r.id}">Xem</button></div>`).join('')}</td>
       <td>${d.rd?`<button type="button" class="chip rdy ${d.rd.c}" data-act="open-tenant" data-code="${t.code}">${I[d.rd.c==='ok'?'ok':d.rd.c==='wait'?'wait':'miss']}${esc(d.rd.t)}</button>`:''}</td>
       <td>${ctColCell(t.code)}</td>
       <td class="small c-upd">${d.upd.at} <span class="muted">· ${uname(d.upd.by)}</span></td>
-      <td class="c-menu"><button type="button" class="btn sm kebab" data-act="lm-toggle" data-code="${t.code}" aria-haspopup="menu" aria-expanded="${open}" aria-label="Thao tác cho ${esc(nm)}">⋯</button>${menu}</td></tr>`; }).join('')
+      <td class="c-menu">${multi?`<button type="button" class="btn sm kebab" data-act="lm-toggle" data-code="${t.code}" aria-haspopup="menu" aria-expanded="${open}" aria-label="Thao tác cho ${esc(nm)}">⋯</button>`:''}${menu}</td></tr>`; }).join('')
     : mode==='empty' ? `<tr><td colspan="7" class="empty">Chưa có tenant nào.${canAct?`<div style="margin-top:12px"><button type="button" class="btn primary" data-act="preset" data-id="M2" data-v="a">Tạo tenant</button></div>`:''}</td></tr>`
     : `<tr><td colspan="7" class="empty">Không có tenant nào khớp bộ lọc. <button type="button" class="btn sm" data-act="l-clear">Xoá bộ lọc</button></td></tr>`;
   const skW=[[60,40],[70],[55],[65],[40],[50],[60],[30]];
@@ -3157,7 +3176,7 @@ const D_PRESETS = {
   D5:{g:'D', t:'⋯ Shop Demo → Kích hoạt bị chặn', run(){ dBase('nam'); }, after(){ listAction('shop-demo','activate'); }},
   D6:{g:'D', t:'⋯ Book Demo → Ngưng sử dụng khi có đề nghị mở', run(){ dBase('nam'); }, after(){ listAction('book-demo','suspend'); }},
   D7:{g:'D', t:'⋯ Trà Demo → Ngưng sử dụng bị chặn', run(){ dBase('nam'); }, after(){ listAction('tra-demo','suspend'); }},
-  D8:{g:'D', t:'Chị Hoa: menu ⋯ chỉ có Xem chi tiết', run(){ dBase('hoa'); S.menuOpen='shop-demo'; }},
+  D8:{g:'D', t:'Chị Hoa: Danh sách ứng dụng không có nút ⋯, bấm tên hoặc dòng mở trang tenant', run(){ dBase('hoa'); S.menuOpen=null; }},
   D9:{g:'D', t:'Cafe Demo Mới tạo, Cấu hình khởi chạy chờ duyệt', vars:[['a','(a) Danh sách'],['b','(b) Bấm ô Sẵn sàng']],
       run(){ reset(); S.T=newTenant(); S.P=launchProp('nam',M4KEYS); S.log=[logSend(S.P), ...LOG_CREATED()]; },
       after(){ if(S.variant==='b'){ S.screen='T'; S.tab='overview'; render(); } }},
@@ -3892,11 +3911,11 @@ function viewCtList(){
     if(f.tt && d.t.status!==f.tt) return false;
     return true;
   }).sort((a,b)=>(b.upd?pT(b.upd.at):0)-(a.upd?pT(a.upd.at):0));
-  const pages=Math.max(1,Math.ceil(rows.length/PER_PAGE)); if(S.ctPage>pages) S.ctPage=pages; if(S.ctPage<1) S.ctPage=1;
-  const page=rows.slice((S.ctPage-1)*PER_PAGE, S.ctPage*PER_PAGE);
+  const pages=Math.max(1,Math.ceil(rows.length/CT_PER)); if(S.ctPage>pages) S.ctPage=pages; if(S.ctPage<1) S.ctPage=1;
+  const page=rows.slice((S.ctPage-1)*CT_PER, S.ctPage*CT_PER);
   const body = page.length ? page.map(d=>{ const t=d.t, nm=t.cfg.name;
     return `<tr class="q-row" data-act="ct-open" data-code="${t.code}">
-      <td><div class="cell-app"><span class="avatar" aria-hidden="true">${esc(initials(nm))}</span><div><button class="rowlink" data-act="ct-open" data-code="${t.code}">${esc(nm)}</button><div class="muted small mono">${esc(t.code)}</div><div style="margin-top:2px">${STATUS_PILL[t.status]}</div></div></div></td>
+      <td><div class="cell-app">${avatarHtml(t.code,nm)}<div><button class="rowlink" data-act="ct-open" data-code="${t.code}">${esc(nm)}</button><div class="muted small mono">${esc(t.code)}</div><div style="margin-top:2px">${STATUS_PILL[t.status]}</div></div></div></td>
       <td>${d.run?`Bản #${d.run.n}`:'<span class="muted">Chưa phát hành</span>'}</td>
       <td>${d.dr?`Bản #${d.dr.n} <span class="pill ${CT_ST_C[d.drSt]}">${CT_ST_L[d.drSt]}</span>`:''}</td>
       <td>${d.n}</td>
@@ -3963,7 +3982,7 @@ function viewCtApp(){
       <div class="card ltbl"><table class="ct"><thead><tr><th>Bản</th><th>Trạng thái</th><th>Cập nhật</th><th>Người soạn</th><th>Hành động</th></tr></thead><tbody>${rows||`<tr><td colspan="5" class="empty">Không có bản nào.</td></tr>`}</tbody></table></div>`;
   }
   return `<div class="content">${ctNoticeHtml(code)}
-   <div class="ct-head"><span class="avatar lg" aria-hidden="true">${esc(initials(name))}</span>
+   <div class="ct-head">${avatarHtml(code,name,1)}
      <div><h1>${esc(name)}</h1><div class="thead"><div class="meta" style="margin:4px 0 0"><span class="mono">${esc(code)}</span>${STATUS_PILL[tst]}${link}</div></div></div>
      <div class="r">${headBtn}</div></div>
    <div class="ct-two">${runCard}${drCard}</div>
@@ -4005,7 +4024,7 @@ function viewCtEdit(){
   const ban = E.banner && viol.length ? `<div class="banner err" role="alert" id="ctBan" tabindex="-1">${I.bad}<div class="grow"><b>${esc(B11.viol(viol.length))}</b><ul style="margin:6px 0 0;padding-left:18px">${viol.map(x=>`<li><button class="btn link sm" data-act="ct-jump" data-id="${x.b.id}" data-s="${x.k}">${esc(x.l)} · ${esc(x.b.name)}</button></li>`).join('')}</ul></div></div>` : '';
   const acts = canEdit ? `<div class="ct-acts"><div style="display:flex;gap:8px"><button class="btn" data-act="ct-save">Lưu nháp</button><button class="btn primary" data-act="ct-send" ${why?'aria-disabled="true"':''}>${st==='returned'?'Gửi lại':B11.send}</button></div>${why?`<div class="reason ct-why">${I.info}<span>${esc(why)}</span></div>`:''}</div>` : '';
   return `<div class="content">${ctNoticeHtml(code)}
-   <div class="ct-head"><span class="avatar lg" aria-hidden="true">${esc(initials(name))}</span><div><h1>Bản #${v.n} · ${esc(name)}</h1><div class="meta" style="display:flex;gap:10px;align-items:center;margin-top:4px"><span class="mono">${esc(code)}</span>${STATUS_PILL[tst]}${ctPill(v)}</div></div>
+   <div class="ct-head">${avatarHtml(code,name,1)}<div><h1>Bản #${v.n} · ${esc(name)}</h1><div class="meta" style="display:flex;gap:10px;align-items:center;margin-top:4px"><span class="mono">${esc(code)}</span>${STATUS_PILL[tst]}${ctPill(v)}</div></div>
      <div class="r">${acts}<button class="btn" data-act="ct-app">Quay lại trang nội dung</button></div></div>
    ${top}${ret}${ban}
    <div class="ct-steps" role="group" aria-label="Các màn của bản nội dung">${CT_SCR.slice(0,3).map(([k,l],i)=>stepBtn(k,l,i)).join('')}<span class="sep" aria-hidden="true"></span>${stepBtn('terms','Sheet điều khoản',null)}</div>
@@ -4458,7 +4477,7 @@ function viewCtEdit(){
   const serr = canEdit && E.saveErr ? `<div class="banner err" role="alert" id="ctSaveErr">${I.bad}<div class="grow">${esc(B11.saveFail)}</div></div>` : '';
   const acts = canEdit ? `<div class="ct-acts"><div style="display:flex;gap:8px;align-items:center">${dirty?'<span class="small muted" id="ctDirty">Có thay đổi chưa lưu</span>':''}<button class="btn" data-act="ct-save">Lưu nháp</button><button class="btn primary" data-act="ct-send" ${why?'aria-disabled="true"':''}>${st==='returned'?'Gửi lại':B11.send}</button></div>${why?`<div class="reason ct-why">${I.info}<span>${esc(why)}</span></div>`:''}</div>` : '';
   return `<div class="content">${ctNoticeHtml(code)}
-   <div class="ct-head"><span class="avatar lg" aria-hidden="true">${esc(initials(name))}</span><div><h1>Bản #${v.n} · ${esc(name)}</h1><div class="meta" style="display:flex;gap:10px;align-items:center;margin-top:4px"><span class="mono">${esc(code)}</span>${STATUS_PILL[tst]}${ctPill(v)}</div></div>
+   <div class="ct-head">${avatarHtml(code,name,1)}<div><h1>Bản #${v.n} · ${esc(name)}</h1><div class="meta" style="display:flex;gap:10px;align-items:center;margin-top:4px"><span class="mono">${esc(code)}</span>${STATUS_PILL[tst]}${ctPill(v)}</div></div>
      <div class="r">${acts}<button class="btn" data-act="ct-app">Quay lại trang nội dung</button></div></div>
    ${top}${ret}${conf}${serr}${ban}
    <div class="ct-steps" role="group" aria-label="Các màn của bản nội dung">${CT_SCR.slice(0,3).map(([k,l],i)=>stepBtn(k,l,i)).join('')}<span class="sep" aria-hidden="true"></span>${stepBtn('terms','Sheet điều khoản',null)}</div>
@@ -4901,8 +4920,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v20-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v20-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v21-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v21-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -5463,7 +5482,7 @@ function viewHsApp(){
   const headBtn = !ed ? '' : dr ? `<button class="btn primary" data-act="hs-edit" data-code="${code}" data-n="${dr.n}">Mở bản nháp</button>` : `<button class="btn primary" data-act="hs-new" data-code="${code}">Soạn bản nháp mới</button>`;
   const tabBody = S.ctTab==='hist' ? dHistTab('host',code) : dVersTab('host',code,'hs-edit','hs-reuse');
   return `<div class="content">
-   <div class="ct-head"><span class="avatar lg" aria-hidden="true">${esc(initials(name))}</span><div><h1>${esc(name)}</h1><div class="meta" style="margin:4px 0 0"><span class="mono">${esc(code)}</span><span class="muted">${esc(M10.scr)}</span></div></div><div class="r">${headBtn}</div></div>
+   <div class="ct-head">${avatarHtml(code,name,1)}<div><h1>${esc(name)}</h1><div class="meta" style="margin:4px 0 0"><span class="mono">${esc(code)}</span><span class="muted">${esc(M10.scr)}</span></div></div><div class="r">${headBtn}</div></div>
    <div class="ct-two">${dRunCard('host',code,'hs-edit')}${dDrCard('host',code,'hs-edit')}</div>
    ${dOpenBlock('host',code)}
    <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="${S.ctTab!=='hist'}" data-act="hs-tab" data-tab="vers">Các bản</button><button class="tab" role="tab" aria-selected="${S.ctTab==='hist'}" data-act="hs-tab" data-tab="hist">Lịch sử phát hành</button></div>
@@ -7904,24 +7923,14 @@ function deepLink(){
   closeModal(true); S.screen='T'; gotoSection(tb, sec||null);
 }
 
-/* v20: nhãn NT-1…NT-6 theo hợp đồng v20; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-5 (câu cũ không còn) và NT-6 (hồi quy) không có thành phần riêng trên màn. */
-function ntV20(){
+/* v21: nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
+function ntV21(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
-  const put=(el,n)=>{ if(el) el.setAttribute('data-nt',n); };
-  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>put(e,n));
-  const md=document.querySelector('.modal'), mt=md?md.querySelector('#mTitle'):null, title=mt?mt.textContent:'';
-  const mb=md?md.querySelector('.m-b'):null;
-  if(md && /Ngưng sử dụng/.test(title)){
-    const wb=md.querySelector('.banner.warn');
-    if(/^Ngưng sử dụng tenant/.test(title)){ if(wb) put(wb,'NT-3'); else put(mb,'NT-4'); }   // hộp gửi: có đề nghị Kích hoạt thì NT-3, không có thì NT-4
-    else { if(wb) put(wb,'NT-3'); else put(mb,'NT-1'); }                                     // hộp duyệt Ngưng: khối liệt kê (NT-3) hoặc không có khối (NT-1)
-  }
-  if(md && /^Phê duyệt đề nghị rủi ro cao/.test(title)) put(md.querySelector('.m-b p'),'NT-1');   // câu tác động; có vế kích hoạt là NT-3
-  document.querySelectorAll('.thead [data-act=activate]').forEach(e=>{ if(/lại/.test(e.textContent)) put(e,'NT-2'); }); all('[data-act=lm-activate]','NT-2'); put(md?md.querySelector('[data-act=reopen]'):null,'NT-2');
-  all('.banner.err[role=alert]','NT-3');
+  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
+  all('.avatar.logo','NT-1'); all('table.lt thead .c-app, table.lt thead .c-menu','NT-2'); all('.qpage','NT-4');
 }
-{ const _r=render; render=function(){ _r.apply(this,arguments); ntV20(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV20(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV20(); }; }
+{ const _r=render; render=function(){ _r.apply(this,arguments); ntV21(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV21(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV21(); }; }
 if(!loadState()) runPreset('S0');
 deepLink();
 </script>
