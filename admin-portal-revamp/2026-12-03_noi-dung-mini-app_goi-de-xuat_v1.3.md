@@ -2,14 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-E2 Nội dung Mini App — OneID Admin Portal revamp (SCREEN-041, SCREEN-042 theo ảnh chụp 27/11)"
-phien_ban: v1.2
-ngay: 2026-12-03
+phien_ban: v1.3
+ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: Đã chốt ở Lab (câu chữ rà đợt 2 03/12 theo uỷ quyền POC; chờ anh duyệt ở review cuối cùng các J và biên bản v8)
-anh_chup_nguon: "feature-inventory v1 (UI QC 27/11/2026: UD-18…UD-22, P-03, P-13, P-14, P-15); quét QC 28/11/2026; gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-C v1.1, PRD-E1 v1.0 (99_ban-giao)"
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 (phiếu Jarvis 01, feedback DS ứng dụng v13; nháp v0.9), chờ anh final check MVP v19"
+anh_chup_nguon: "feature-inventory v1 (UI QC 27/11/2026: UD-18…UD-22, P-03, P-13, P-14, P-15); quét QC 28/11/2026; gói đã chốt ở Lab: PRD-A v1.0, PRD-B v1.0, PRD-C v1.1, PRD-E1 v1.0 (99_ban-giao); feedback DS ứng dụng v13 (08/12/2026); lời anh 10/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-ban_nhap_goc: "admin-portal-revamp/03-prd/2026-12-03_noi-dung-mini-app_goi-de-xuat_NHAP.md"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-noi-dung-va-idrs_mvp_v8.html (biên bản chờ anh duyệt); trước đó admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-va-noi-dung_mvp_v7.html (dựng tiếp trên MVP v6; nghiệm thu Đạt vòng 2, anh duyệt 03/12/2026)"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-noi-dung-va-idrs_mvp_v8.html (biên bản chờ anh duyệt); trước đó admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-va-noi-dung_mvp_v7.html (dựng tiếp trên MVP v6; nghiệm thu Đạt vòng 2, anh duyệt 03/12/2026)"
 ---
 
 # Gói đề xuất — Nội dung Mini App (PRD-E2)
@@ -21,7 +20,7 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-03_tenant-phe-duyet-noi-dung-v
 - **Anh chốt ở Lab (03/12/2026):**
   - PA3: giữ menu riêng, thêm mục chỉ xem trong tab Trải nghiệm khách của trang tenant.
   - Hộp duyệt có bảng thay đổi theo màn và khối, kèm "Xem trước hai bản"; người duyệt có Phê duyệt · Trả lại · Từ chối.
-  - Đề nghị phát hành tự huỷ khi tenant Ngưng sử dụng (X2).
+  - Tenant Ngưng sử dụng: đề nghị phát hành không tự huỷ, vẫn Gửi duyệt được, theo bản gốc (quyết định 9; thay quyết định 3).
   - Bản đổi màn đồng ý mang huy hiệu Rủi ro cao.
   - Người vận hành chỉ thấy "Bản #N".
 - **KPI chính:** tỷ lệ phát hành phải sửa lại trong 72 giờ. Guardrail: click link rate sau phát hành. Baseline `[CHƯA CÓ]`.
@@ -95,12 +94,13 @@ Cả ba đối chiếu ở công ty.
 |---|---|---|---|
 | 1 | 03/12/2026 | Chốt vấn đề và vấn đề gốc (A1) | — |
 | 2 | 03/12/2026 | PA3: giữ menu "Nội dung Mini App"; tab Trải nghiệm khách của trang tenant thêm mục "Nội dung Mini App" chỉ xem. Nội dung ngoài giỏ và ngoài luật 1 đề nghị mở. **Thay một phần PRD-B Quy tắc 1** | Giải việc tách khỏi tenant mà không lấn phân quyền |
-| 3 | 03/12/2026 | Ngưng sử dụng được Phê duyệt thì đề nghị phát hành đang chờ tự "Đã huỷ" (người ghi "Hệ thống"), bản về Bản nháp. Tenant Ngưng sử dụng: soạn, lưu nháp được; Gửi duyệt tắt | Thống nhất luật tự huỷ của PRD-A quyết định 15 |
+| 3 | 03/12/2026 | Ngưng sử dụng được Phê duyệt thì đề nghị phát hành đang chờ tự "Đã huỷ" (người ghi "Hệ thống"), bản về Bản nháp. Tenant Ngưng sử dụng: soạn, lưu nháp được; Gửi duyệt tắt. **Đã thay bởi quyết định 9** | Thống nhất luật tự huỷ của PRD-A quyết định 15 |
 | 4 | 03/12/2026 | Thân hộp duyệt: bảng thay đổi theo màn và khối + khối đặc thù "Xem trước hai bản". Thao tác: Phê duyệt · Trả lại · Từ chối. Từ chối đưa bản vào Lưu trữ, nhãn "Bị từ chối" | Giải P-03; thống nhất bảng thẻ PRD-C |
 | 5 | 03/12/2026 | Bản có thay đổi ở Màn xác nhận chia sẻ hoặc Sheet điều khoản mang huy hiệu Rủi ro cao, Phê duyệt qua hộp xác nhận | Màn khách đồng ý; chờ DPO |
 | 6 | 03/12/2026 | Người vận hành chỉ thấy "Bản #N"; `vX.Y.Z` chỉ còn trong Lịch sử phát hành, nhãn "Mã phát hành" | Giải P-14 |
 | 7 | 03/12/2026 | Giữ cột "Nội dung Mini App" ở Danh sách ứng dụng: "Bản #N" / "Chưa phát hành" + chấm "Có bản nháp". Nội dung không là điều kiện kích hoạt hay lên danh mục | Không sửa checklist khi chưa có bằng chứng |
 | 8 | 03/12/2026 | Khối "không nên dùng ở màn này": cảnh báo khi soạn, chặn Gửi duyệt và liệt kê khối vi phạm | Giải P-15 |
+| 9 | 10/12/2026 | **Thay quyết định 3 (theo bản gốc):** Ngưng sử dụng được Phê duyệt không huỷ đề nghị phát hành nội dung; tenant Ngưng sử dụng vẫn soạn, lưu nháp và Gửi duyệt được; người duyệt xử lý như tenant Hoạt động. Hộp Ngưng sử dụng không liệt kê đề nghị phát hành. Bỏ Must 7, câu B11.6, 11.12, 11.17 | Bản gốc không có luật tự huỷ (A1: đề nghị vẫn duyệt được cho app đã dừng). Ngưng sử dụng không còn là trạng thái cuối (PRD-A quyết định 46, Kích hoạt lại). Lời anh 10/12/2026 11:00 (phiếu Jarvis 01, Bảng 1 điểm 1). Chi tiết: Jarvis chốt 10/12/2026 (phiếu Vision 02, dòng 3) |
 
 Anh Hải chốt cả 8 quyết định ngày 03/12/2026, theo đề xuất trong file khám phá.
 
@@ -125,6 +125,9 @@ Anh Hải chốt cả 8 quyết định ngày 03/12/2026, theo đề xuất tron
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
+**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; chờ anh final check) chứng minh phần feedback DS ứng dụng v13:
+- Quyết định 9: Phở Demo (Ngưng sử dụng) Gửi duyệt bấm được và tạo đề nghị phát hành Chờ duyệt. Hộp Ngưng sử dụng của Trà Demo không liệt kê Bản #5; Phê duyệt Ngưng sử dụng thì đề nghị cấu hình Đã huỷ, Bản #5 vẫn Chờ duyệt và duyệt được sau đó.
+
 **MVP v7** (`2026-12-03_tenant-phe-duyet-va-noi-dung_mvp_v7.html`): dựng tiếp trên MVP v6, dữ liệu giả ở B13. Nghiệm thu độc lập Đạt ở vòng 2, 03/12/2026: 33 ca theo B10.1–B10.6 của gói v0.3, 0 lỗi JS, 0 request mạng. Các kịch bản thêm từ v0.4 (10.2.6–10.2.12, 10.3.9–10.3.16, 10.4.6–10.4.8, 10.5.4–10.5.7, 10.6.6) chưa chạy trên nguyên mẫu. Vòng 1 trả lại một lỗi về hạn còn lại; vòng 2 đã sửa. Anh Hải duyệt biên bản ngày 03/12/2026.
 
 - **Danh sách Nội dung Mini App:**
@@ -142,7 +145,7 @@ Anh Hải chốt cả 8 quyết định ngày 03/12/2026, theo đề xuất tron
   - 3 màn, Sheet điều khoản và khung xem trước điện thoại.
   - Hộp gửi có lý do bắt buộc, tối đa 300 ký tự, có bộ đếm. Lý do trống hoặc chỉ có khoảng trắng thì không gửi được.
   - Có khối vi phạm thì không mở hộp gửi: một băng liệt kê khối vi phạm, bấm vào thì nhảy tới khối.
-  - Bản giống bản đang chạy, hoặc tenant Ngưng sử dụng: Gửi duyệt tắt, kèm câu báo.
+  - Bản giống bản đang chạy: Gửi duyệt tắt, kèm câu báo. Tenant Ngưng sử dụng vẫn Gửi duyệt được (quyết định 9).
   - Bản Chờ duyệt chỉ xem được.
 - **Hộp duyệt** (khung chung của PRD-C):
   - Dòng phụ "Bản #4 thay Bản #3 đang chạy".
@@ -157,10 +160,7 @@ Anh Hải chốt cả 8 quyết định ngày 03/12/2026, theo đề xuất tron
   - Từ chối: bản vào Lưu trữ với nhãn "Bị từ chối".
   - Rút, Hết hạn: bản về Bản nháp.
   - Dùng lại: tạo bản mới. Đã có bản nháp thì hỏi có thay không; đang Chờ duyệt thì nút tắt.
-- **Ngưng sử dụng (X2):**
-  - Hộp liệt kê cả đề nghị cấu hình lẫn đề nghị phát hành sẽ bị huỷ, kèm câu B11.17.
-  - Phê duyệt: đề nghị phát hành thành "Đã huỷ", người ghi "Hệ thống", bản về Bản nháp, người soạn thấy câu B11.12.
-  - Từ chối: đề nghị phát hành giữ nguyên.
+- **Ngưng sử dụng (X2):** từ 10/12/2026 Ngưng sử dụng không huỷ đề nghị phát hành (quyết định 9, theo bản gốc). Hộp Ngưng sử dụng chỉ liệt kê đề nghị cấu hình hoặc Kích hoạt sẽ bị huỷ (PRD-A B11.11).
 - **Trang tenant và Danh sách ứng dụng:**
   - Mục "Nội dung Mini App" ở cuối tab Trải nghiệm khách, có trong mục lục, chỉ xem.
   - "Soạn nội dung" chỉ hiện khi app chưa có bản nào và người xem là Quản trị nội dung.
@@ -174,7 +174,7 @@ Anh Hải chốt cả 8 quyết định ngày 03/12/2026, theo đề xuất tron
 - Hai người cùng sửa: Lưu nháp, Gửi duyệt sau khi người khác vừa lưu không ghi đè, câu B11.24, nội dung đang gõ còn; bản vừa Chờ duyệt thì Lưu nháp bị từ chối (U7). Sửa khối ghi vào bản làm việc, chỉ Lưu nháp và Gửi duyệt mới ghi vào bản nháp.
 - Mất kết nối khi lưu, gửi: câu B11.22, giữ nội dung và lý do; câu sau Phê duyệt B11.20; người gửi khi hết hạn B11.23.
 - Dùng lại, nhãn "Bị thay", thay bản Bị trả lại (đề nghị cũ "Đã rút", hộp B11.10 biến thể); lọc "Đang chạy", "Đã có nội dung".
-- Ngưng sử dụng huỷ cả đề nghị phát hành Bị trả lại; người duyệt đang mở hộp thì quyết định không ghi.
+- (Bỏ 10/12/2026, quyết định 9) Ngưng sử dụng không còn huỷ đề nghị phát hành.
 - Kịch bản 10.3.13 dựng bằng hai vai trò: chị Thu thấy dòng Nội dung không có Phê duyệt; chị Lan thấy dòng loại tenant vẫn có Phê duyệt.
 
 **Chưa chứng minh:**
@@ -200,7 +200,7 @@ Người quản trị nội dung và người duyệt đang phát hành chữ kh
 | Tỷ lệ phát hành phải sửa lại nhanh | Chính | Số lần phát hành có lần phát hành khác cho cùng app trong 72 giờ sau ÷ tổng số lần phát hành | Lịch sử phát hành | `[CHƯA CÓ]` | `[CHƯA CÓ]` (đặt sau 1 tháng đo) | 1 tháng sau phát hành | PO OneID | Chưa |
 | Thời gian từ gửi tới quyết định (trung vị) | Phụ | Lúc Phê duyệt / Trả lại / Từ chối − lúc gửi, loại Phát hành nội dung | Hàng chờ | `[CHƯA CÓ]` | Không tăng so với trước revamp | 1 tháng | PO OneID | Chưa |
 | Click link rate sau phát hành | Guardrail | Tỷ lệ hoàn tất liên kết 7 ngày sau so với 7 ngày trước mỗi lần phát hành, theo app | Sự kiện liên kết (cây KPI OneID, chỉ số chính ≥ 85%) | `[CHƯA CÓ]` | Không giảm quá `[CHƯA CÓ]` điểm % | Mỗi lần phát hành | PO OneID | Chưa (OneID chưa có nguồn số liệu) |
-| Đề nghị phát hành còn chờ trên tenant Ngưng sử dụng | Guardrail | Số đề nghị Chờ duyệt có tenant Ngưng sử dụng | Hàng chờ | — | 0 | Liên tục | PO OneID | Chưa |
+| Đề nghị phát hành còn chờ trên tenant Ngưng sử dụng: **bỏ 10/12/2026** (quyết định 9, đề nghị này hợp lệ theo bản gốc) | — | — | — | — | — | — | — | — |
 
 ### B4. Business & Process Flows
 
@@ -211,7 +211,7 @@ Người quản trị nội dung và người duyệt đang phát hành chữ kh
 ```mermaid
 flowchart TD
   S[Quản trị nội dung<br/>trang nội dung của app] --> E[Trình soạn 3 màn<br/>Bản nháp #N]
-  E -->|Gửi duyệt| K{Khối vi phạm luật màn?<br/>Tenant Ngưng sử dụng?}
+  E -->|Gửi duyệt| K{Khối vi phạm luật màn?}
   K -->|Có| X[Chặn gửi, câu báo]
   K -->|Không| L[Hộp gửi: lý do ≤ 300]
   L --> Q[Hàng chờ chung<br/>thẻ Phát hành nội dung<br/>Rủi ro cao nếu đổi màn đồng ý]
@@ -219,7 +219,6 @@ flowchart TD
   H -->|Phê duyệt| R[Bản #N Đang chạy<br/>bản cũ Lưu trữ]
   H -->|Trả lại| B[Bị trả lại → sửa, gửi lại]
   H -->|Từ chối| T[Bản #N Lưu trữ · Bị từ chối]
-  Q -->|Tenant Ngưng sử dụng được duyệt| C[Đã huỷ bởi Hệ thống<br/>bản về Bản nháp]
   R --> P[Trang tenant, tab Trải nghiệm khách<br/>mục Nội dung Mini App chỉ xem]
 ```
 
@@ -232,8 +231,8 @@ flowchart TD
 | 3 | Xem trước hai bản trong hộp (Quy tắc 2) | Should | Quản trị nội dung | B10.3.3 |
 | 4 | Phê duyệt · Trả lại · Từ chối; Rủi ro cao khi đổi màn đồng ý (Quy tắc 1, 3) | Must | Quản trị nội dung | B10.3.4–10.3.8 |
 | 5 | Vòng đời bản: một bản nháp mỗi app, khoá khi Chờ duyệt, Rút, Hết hạn, Dùng lại (Quy tắc 3) | Must | Quản trị nội dung | B10.4 |
-| 6 | Gửi duyệt có lý do; chặn khi có khối vi phạm hoặc tenant Ngưng sử dụng (Quy tắc 4, 6) | Must | Quản trị nội dung | B10.2 |
-| 7 | Tự huỷ khi tenant Ngưng sử dụng được Phê duyệt (Quy tắc 4) | Must | Hệ thống | B10.5 |
+| 6 | Gửi duyệt có lý do; chặn khi có khối vi phạm (tenant Ngưng sử dụng không chặn, quyết định 9) (Quy tắc 4, 6) | Must | Quản trị nội dung | B10.2 |
+| 7 | Tự huỷ khi tenant Ngưng sử dụng được Phê duyệt: **bỏ 10/12/2026** (quyết định 9) `[rejected]` | — | — | B10.5 |
 | 8 | Một hệ số "Bản #N"; "Phê duyệt bởi"; người hiện bằng tên (Quy tắc 5) | Must | Mọi vai trò | B10.1.2 |
 | 9 | Danh sách nội dung: hai bộ lọc riêng, câu "3 màn" (Quy tắc 7) | Should | Mọi vai trò | B10.1.1 |
 | 10 | Trang nội dung: khối đề nghị đang mở, liên kết về trang tenant, Lịch sử phát hành theo tên sự kiện chung (Quy tắc 8) | Must | Mọi vai trò | B10.1.3, 10.4 |
@@ -270,7 +269,7 @@ flowchart TD
 | Quy tắc 6 Hộp lý do | Áp cho Trả lại, Từ chối, Rút do người bấm. **Khác:** khi Quản trị nội dung thay bản nháp đang Bị trả lại (Quy tắc 3), đề nghị đóng thành "Đã rút" do người thay thực hiện, lý do hệ thống ghi "Thay bằng bản nháp mới.", không qua hộp lý do; người thay có thể không phải người gửi (U2, J2) |
 | Quy tắc 7 Xác nhận Rủi ro cao | Áp nguyên; câu riêng B11.9 |
 | Quy tắc 8 Góc người gửi | Áp, **khác hai điểm:** không có "Mở lại để sửa" về giỏ (Bị trả lại sửa thẳng bản nháp, nút "Gửi lại"); "người gửi" là người gửi của lần gửi gần nhất (J2) |
-| Quy tắc 9 Hai người cùng xử lý | Áp nguyên, kể cả khi đề nghị bị huỷ do tenant ngưng lúc người duyệt đang mở hộp (B10.5.5) |
+| Quy tắc 9 Hai người cùng xử lý | Áp nguyên |
 | Quy tắc 10, 11 (ca, thi hành) | Không áp |
 
 Ràng buộc khác: luật lý do (gửi bắt buộc ≤ 300; Trả lại, Từ chối, Rút 10–1000); luật tự huỷ khi ngưng (PRD-A quyết định 15); duyệt hai người (BR-014 theo ảnh chụp 27/11), "người khác" là khác người gửi (J2).
@@ -286,7 +285,7 @@ Ràng buộc khác: luật lý do (gửi bắt buộc ≤ 300; Trả lại, Từ
 | Rủi ro | Thường; **Cao** khi bảng thay đổi có ít nhất một dòng ở Màn xác nhận chia sẻ hoặc Sheet điều khoản. Lần phát hành đầu liệt kê mọi khối nên luôn là Cao |
 | Hạn | 7 ngày tính từ lúc Gửi duyệt; Gửi lại tính lại từ lúc gửi lại (PRD-C Quy tắc 8) [ĐỐI CHIẾU]. Bị trả lại có hết hạn không: theo PRD-C, `[CHƯA CÓ]` (B15) |
 | Luật 1 đề nghị mở | Không |
-| Tự huỷ khi tenant Ngưng sử dụng | **Có** (Quy tắc 4) |
+| Tự huỷ khi tenant Ngưng sử dụng | **Không** (quyết định 9, theo bản gốc) |
 | Thi hành | Không [ĐỐI CHIẾU] |
 | Khối đặc thù | "Xem trước hai bản" (Quy tắc 2) |
 | Quy mô (cột hàng chờ) | Trống (PRD-C quyết định 17) |
@@ -339,18 +338,17 @@ stateDiagram-v2
 - **Dùng lại:** mọi bản Lưu trữ có nút "Dùng lại bản này". Bấm thì tạo bản nháp mới, số kế tiếp, nội dung chép từ bản đó. Đã có bản nháp (Bản nháp hoặc Bị trả lại) thì hỏi thay (B11.10); đang Chờ duyệt thì nút tắt, kèm câu B11.3.
 - Nguồn: quyết định 3, 4; U2; PRD-C Quy tắc 2, 8. Kịch bản: B10.3.6, B10.4, B10.5.4.
 
-**Quy tắc 4 — Theo trạng thái tenant; tự huỷ khi Ngưng sử dụng**
+**Quy tắc 4 — Theo trạng thái tenant**
 
 | Trạng thái tenant | Soạn, lưu nháp | Gửi duyệt | Đề nghị đang chờ |
 |---|---|---|---|
 | Mới tạo | Được | Được | — |
 | Hoạt động | Được | Được | — |
-| Ngưng sử dụng | Được | Tắt, câu B11.6 | — |
+| Ngưng sử dụng | Được | Được (quyết định 9) | Giữ nguyên khi tenant ngưng |
 
-- Khi đề nghị Ngưng sử dụng của tenant được Phê duyệt: đề nghị phát hành đang Chờ duyệt hoặc Bị trả lại của tenant chuyển "Đã huỷ", người ghi "Hệ thống". Bản về Bản nháp. Người gửi thấy câu B11.12.
-- **Hộp gửi và hộp duyệt Ngưng sử dụng** liệt kê cả đề nghị phát hành sẽ bị huỷ, cùng danh sách với đề nghị cấu hình hoặc Kích hoạt. Tenant có thể có hai đề nghị bị huỷ cùng lúc. Vì vậy câu B11.17 thay câu "một đề nghị" của PRD-A B11.11 và PRD-C B11.21 (C1, ảnh hưởng chéo).
-- Từ chối hoặc Rút đề nghị Ngưng sử dụng: đề nghị phát hành giữ nguyên.
-- Nguồn: quyết định 3. Kịch bản: B10.5.
+- Đề nghị Ngưng sử dụng được Phê duyệt **không** huỷ đề nghị phát hành đang Chờ duyệt hoặc Bị trả lại; người duyệt xử lý như với tenant Hoạt động (quyết định 9, theo bản gốc: đề nghị vẫn duyệt được cho app đã dừng).
+- Hộp gửi và hộp duyệt Ngưng sử dụng không liệt kê đề nghị phát hành; câu "một đề nghị" của PRD-A B11.11 và PRD-C B11.21 giữ nguyên (bỏ B11.17).
+- Nguồn: quyết định 9 (thay quyết định 3). Kịch bản: B10.2.4, B10.5.
 
 **Quy tắc 5 — Một cách gọi bản và người**
 - Mọi màn của người vận hành gọi bản là "Bản #N", N tăng theo app.
@@ -363,7 +361,7 @@ stateDiagram-v2
 - Khi soạn: khối vi phạm vẫn thêm được, có nhãn đỏ như hiện nay.
 - Bản đã được người khác lưu từ lúc mình mở: không mở hộp gửi, câu B11.24 (Quy tắc 3, U7).
 - Không vi phạm: mở hộp gửi (B11.4) với ô "Lý do gửi" bắt buộc, tối đa 300 ký tự, có bộ đếm. Bản không có thay đổi nào so với bản đang chạy thì nút Gửi duyệt tắt (B11.18).
-- **Gửi lại** (bản Bị trả lại) qua đúng ba chặn trên: khối vi phạm, không có thay đổi, tenant Ngưng sử dụng. Rủi ro tính lại theo bảng thay đổi của bản gửi lại. Hộp Gửi lại có ô lý do như hộp gửi.
+- **Gửi lại** (bản Bị trả lại) qua đúng hai chặn trên: khối vi phạm, không có thay đổi (tenant Ngưng sử dụng không chặn, quyết định 9). Rủi ro tính lại theo bảng thay đổi của bản gửi lại. Hộp Gửi lại có ô lý do như hộp gửi.
 - Câu mô tả trình soạn và danh sách ghi "3 màn".
 - Nguồn: quyết định 8; luật lý do. Kịch bản: B10.2, B10.3.11.
 
@@ -451,7 +449,7 @@ Dữ liệu mẫu ở B13. Giờ nguyên mẫu cố định 10:00 ngày 03/12/20
 | 10.2.1 | Happy | Chị Hoa đăng nhập; Shop Demo có Bản #1 Bản nháp, không vi phạm | Mở trình soạn, bấm Gửi duyệt | Hộp gửi B11.4 mở, ô lý do trống, nút Gửi duyệt trong hộp tắt |
 | 10.2.2 | Error | Hoa Demo có Bản #1 có một khối "không nên dùng ở màn này" ở Màn xác nhận chia sẻ | Bấm Gửi duyệt | Không mở hộp; băng B11.5 liệt kê khối; bấm tên khối thì nhảy tới khối |
 | 10.2.3 | Error | Hộp gửi đang mở (10.2.1) | Chỉ gõ khoảng trắng vào ô lý do | Nút Gửi duyệt vẫn tắt |
-| 10.2.4 | Edge | Phở Demo (Ngưng sử dụng) có Bản #2 Bản nháp | Mở trình soạn | Sửa, lưu nháp được; Gửi duyệt tắt, câu B11.6 |
+| 10.2.4 | Edge | Phở Demo (Ngưng sử dụng) có Bản #2 Bản nháp | Mở trình soạn | Sửa, lưu nháp được; Gửi duyệt bấm được (quyết định 9) |
 | 10.2.5 | Edge | Book Demo có Bản #2 Bản nháp giống hệt Bản #1 đang chạy | Bấm Gửi duyệt | Nút tắt, câu B11.18 |
 | 10.2.6 | Error | Hộp gửi đang mở | Dán chuỗi 320 ký tự vào ô lý do | Ô giữ 300 ký tự đầu; bộ đếm "300/300" |
 | 10.2.7 | Happy | Hộp gửi đang mở | Nhập lý do 40 ký tự, bấm Gửi duyệt | Bản thành Chờ duyệt; trình soạn chỉ xem với câu B11.3; đề nghị vào hàng chờ; thông báo B11.21 |
@@ -495,17 +493,14 @@ Dữ liệu mẫu ở B13. Giờ nguyên mẫu cố định 10:00 ngày 03/12/20
 | 10.4.7 | Alt | Gạo Demo Bản #4 Bị trả lại (chị Hoa gửi, sau 10.3.6) | Chị Thu "Dùng lại bản này" ở Bản #2, đọc hộp, bấm "Thay bản nháp" | Hộp hiện biến thể Bị trả lại của B11.10; đề nghị của Bản #4 thành "Đã rút", lý do "Thay bằng bản nháp mới.", người ghi chị Thu; Bản #4 Lưu trữ "Bị thay"; tạo Bản #5 |
 | 10.4.8 | Happy | Sau 10.4.2 | Chị Hoa (người gửi) mở trang Gạo Demo | Thẻ Bản nháp có câu B11.23; Lịch sử có dòng "Hết hạn" |
 
-**10.5 Tenant Ngưng sử dụng (X2)**
+**10.5 Tenant Ngưng sử dụng (X2; viết lại 10/12/2026 theo quyết định 9)**
 
 | # | Loại | Tiền điều kiện | Hành động | Kết quả mong đợi |
 |---|---|---|---|---|
-| 10.5.1 | Happy | Trà Demo: đề nghị Ngưng sử dụng Chờ duyệt, đề nghị cấu hình Bị trả lại, Bản #5 phát hành Chờ duyệt | Chị Lan mở hộp Ngưng sử dụng | Khối đặc thù liệt kê hai đề nghị sẽ huỷ; câu B11.17 |
-| 10.5.2 | Happy | Như trên | Phê duyệt qua hộp xác nhận | Hai đề nghị Đã huỷ, người ghi "Hệ thống"; Bản #5 về Bản nháp; chị Hoa thấy B11.12; Gửi duyệt tắt (B11.6) |
-| 10.5.3 | Alt | Như 10.5.1 | Từ chối đề nghị Ngưng sử dụng | Đề nghị phát hành giữ Chờ duyệt |
-| 10.5.4 | Happy | Trà Demo như 10.5.1 nhưng Bản #5 đang Bị trả lại | Chị Lan Phê duyệt Ngưng sử dụng | Đề nghị phát hành Bị trả lại cũng thành "Đã huỷ"; Bản #5 về Bản nháp |
-| 10.5.5 | Edge | Chị Thu đang mở hộp đề nghị Trà Demo Bản #5 | Chị Lan Phê duyệt Ngưng sử dụng Trà Demo; chị Thu bấm Phê duyệt | Quyết định không được ghi; hộp mở lại với trạng thái "Đã huỷ" và câu PRD-C B11.13 (PRD-C Quy tắc 9) |
-| 10.5.6 | Happy | Anh Nam ở trang tenant Cafe Demo, Cafe Demo Bản #1 Chờ duyệt | Bấm Ngưng sử dụng | Hộp gửi liệt kê đề nghị phát hành Bản #1 sẽ bị huỷ; câu B11.17 |
-| 10.5.7 | Alt | Trà Demo như 10.5.1 | Anh Nam (người gửi) Rút đề nghị Ngưng sử dụng | Đề nghị phát hành Bản #5 giữ Chờ duyệt |
+| 10.5.1 | Happy | Trà Demo: đề nghị Ngưng sử dụng Chờ duyệt, đề nghị cấu hình Bị trả lại, Bản #5 phát hành Chờ duyệt | Chị Lan mở hộp Ngưng sử dụng | Khối đặc thù chỉ liệt kê đề nghị cấu hình sẽ huỷ; không có Bản #5 |
+| 10.5.2 | Happy | Như trên | Phê duyệt qua hộp xác nhận | Đề nghị cấu hình Đã huỷ, người ghi "Hệ thống"; đề nghị phát hành Bản #5 giữ Chờ duyệt; Trà Demo Ngưng sử dụng |
+| 10.5.3 | Happy | Sau 10.5.2 | Chị Thu Phê duyệt đề nghị phát hành Bản #5 | Bản #5 Đang chạy, như với tenant Hoạt động |
+| 10.5.4 | Happy | Phở Demo (Ngưng sử dụng) có Bản #2 Bản nháp | Chị Hoa bấm Gửi duyệt, nhập lý do, bấm Gửi | Tạo đề nghị phát hành Chờ duyệt; không có câu chặn |
 
 **10.6 Trang tenant và Danh sách ứng dụng**
 
@@ -529,18 +524,18 @@ Câu kế thừa đã duyệt dùng nguyên văn: PRD-C B11.5 (người gửi xe
 | 11.3 | Thẻ Bản nháp; bản bị khoá | "Bản #N · Bản nháp · Chưa lên app cho tới khi được phê duyệt." · khoá: "Bản #N đang chờ duyệt nên không sửa được. Muốn sửa thì rút đề nghị." · không có: "Chưa có bản nháp." | 10.2.1, 10.4.5 |
 | 11.4 | Hộp gửi duyệt | Tiêu đề "Gửi duyệt phát hành Bản #N" · nhãn "Lý do gửi" · nút "Gửi duyệt" · "Quay lại" | 10.2.1 |
 | 11.5 | Băng chặn khối vi phạm | "Còn N khối không dùng được ở màn này. Sửa hoặc xoá các khối dưới đây rồi gửi duyệt." | 10.2.2 |
-| 11.6 | Gửi duyệt tắt khi tenant ngưng | "Tenant đang ngưng sử dụng nên chưa gửi duyệt được. Anh vẫn soạn và lưu nháp được." | 10.2.4 |
+| 11.6 | Gửi duyệt tắt khi tenant ngưng | **Bỏ 10/12/2026** (quyết định 9). Câu cũ: "Tenant đang ngưng sử dụng nên chưa gửi duyệt được. Anh vẫn soạn và lưu nháp được." | — |
 | 11.7 | Dòng phụ đầu hộp | "Bản #N thay Bản #M đang chạy" · lần đầu: "Lần phát hành đầu tiên, chưa có bản đang chạy." | 10.3.1, 10.3.2 |
 | 11.8 | Câu hiệu lực | "App thấy bản mới trong vòng 10 phút sau khi phê duyệt." [ĐỐI CHIẾU] | 10.3.1 |
 | 11.9 | Hộp xác nhận Rủi ro cao | "Bản này đổi chữ ở màn khách đồng ý chia sẻ dữ liệu. Anh kiểm kỹ trước khi phê duyệt." | 10.3.5 |
 | 11.10 | Hộp thay bản nháp khi Dùng lại | Bản nháp: "App đang có Bản #N chưa gửi. Dùng lại Bản #M sẽ đưa Bản #N vào lưu trữ." · Bị trả lại: "Bản #N đang bị trả lại. Dùng lại Bản #M sẽ rút đề nghị của Bản #N và đưa Bản #N vào lưu trữ." · nút "Thay bản nháp" · "Quay lại" | 10.4.4, 10.4.7 |
 | 11.11 | Nhãn bản | "Bản nháp" · "Chờ duyệt" · "Bị trả lại" · "Đang chạy" · "Lưu trữ" · "Bị từ chối" · "Bị thay" | 10.3.7, 10.4.4 |
-| 11.12 | Người gửi, đề nghị bị huỷ do tenant ngưng | "Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng." (như PRD-A B11.11) · "Bản #N đã trở về bản nháp." | 10.5.2 |
+| 11.12 | Người gửi, đề nghị bị huỷ do tenant ngưng (**bỏ 10/12/2026**, quyết định 9) | "Đề nghị đã bị huỷ vì tenant đã ngưng sử dụng." (như PRD-A B11.11) · "Bản #N đã trở về bản nháp." | 10.5.2 |
 | 11.13 | Mục trong tab Trải nghiệm khách | Tiêu đề "Nội dung Mini App" · "Đang chạy: Bản #N · phê duyệt <ngày>" · "Có bản nháp" · "Bản #N đang chờ duyệt · Xem" · "Bản #N bị trả lại" · "Chưa phát hành bản nào." · "Mở trang nội dung" · "Soạn nội dung" | 10.6.1, 10.6.2 |
 | 11.14 | Cột Danh sách ứng dụng | "Bản #N" · "Chưa phát hành" · "Có bản nháp" | 10.6.4 |
 | 11.15 | Bộ lọc danh sách nội dung | "Tình trạng nội dung": Tất cả · Đang chạy · Chưa phát hành · Có bản nháp · Chờ duyệt · "Trạng thái tenant": Tất cả · Mới tạo · Hoạt động · Ngưng sử dụng | 10.1.4 |
 | 11.16 | Bảng thay đổi, xem trước | Cột "Màn" · "Khối" · "Hiện tại" · "Mới" · "Đã xoá" · "Vị trí N → M" · nút "Xem trước hai bản" · "Bản đang chạy" · "Bản đề nghị" | 10.3.1, 10.3.3 |
-| 11.17 | Hộp gửi và khối đặc thù Ngưng sử dụng (thay câu PRD-A B11.11 vế sau, PRD-C B11.21) | "Tenant đang có đề nghị chờ xử lý. Các đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt." | 10.5.1 |
+| 11.17 | Hộp gửi và khối đặc thù Ngưng sử dụng (**bỏ 10/12/2026**, quyết định 9; PRD-A B11.11, PRD-C B11.21 giữ nguyên) | "Tenant đang có đề nghị chờ xử lý. Các đề nghị đó sẽ bị huỷ khi đề nghị ngưng sử dụng được duyệt." | 10.5.1 |
 | 11.18 | Gửi duyệt tắt vì không có thay đổi | "Bản này giống bản đang chạy. Chưa có thay đổi nào để gửi duyệt." | 10.2.5 |
 | 11.19 | Dùng lại, đường dẫn | "Dùng lại bản này" · "Nội dung Mini App › <tên app>" · "Mở trang tenant" | 10.1.3, 10.4.3 |
 | 11.20 | Sau Phê duyệt phát hành (thay PRD-C B11.9 cho loại Nội dung) | "Đã phê duyệt. App thấy bản mới trong vòng 10 phút." | 10.3.4 |
@@ -648,7 +643,7 @@ Bánh Demo Bản #3 đổi Chữ điều khoản thành "Bằng việc tiếp t�
 | 4 | Mỗi khối có mã ổn định giữa hai bản | 27/11 (mã khối thấy trên trình soạn) | Repo SCREEN-042, tech lead | Quy tắc 2 |
 | 5 | Quản trị nội dung soạn và duyệt; vai trò khác chỉ xem | 27/11 | Repo, BR-014 | Quyền B6 |
 | 6 | **Ảnh hưởng chéo lên PRD-C đã chốt (v1.1):** dòng thẻ Nội dung nay có thao tác Phê duyệt · Trả lại · Từ chối, Rủi ro theo nội dung, Tự huỷ "Có", khối đặc thù "Xem trước hai bản"; câu sau Phê duyệt riêng (B11.20 thay B11.9 cho loại Nội dung); loại Nội dung bỏ Phê duyệt trên dòng, thay một phần PRD-C Quy tắc 3 và quyết định 14 (J1); người gửi là người gửi của lần gửi gần nhất, áp cho tab Của tôi, tab Chờ duyệt, chân hộp, Rút (PRD-C Quy tắc 3, 5, 8; J2); thay bản nháp đang Bị trả lại đóng đề nghị "Đã rút" do người thay, lý do hệ thống, không qua hộp lý do (PRD-C Quy tắc 5, 6; U2) | Lab 03/12 | Gói PRD-C khi chép sang | PRD-C Quy tắc 1, mục ngoài phạm vi `[scheduled PRD-E2]` |
-| 7 | **Ảnh hưởng chéo lên PRD-A đã chốt (v1.0):** luật tự huỷ (quyết định 15) phủ cả đề nghị phát hành; hộp Ngưng sử dụng có thể liệt kê hai đề nghị; câu B11.11 đổi theo B11.17 gói này; quyết định 45 (câu tác động không đếm số đề nghị) vẫn đúng | Lab 03/12 | Gói PRD-A khi chép sang | PRD-A Quy tắc 9, B11.11; PRD-C B11.21 |
+| 7 | **Không còn áp 10/12/2026 (quyết định 9).** **Ảnh hưởng chéo lên PRD-A đã chốt (v1.0):** luật tự huỷ (quyết định 15) phủ cả đề nghị phát hành; hộp Ngưng sử dụng có thể liệt kê hai đề nghị; câu B11.11 đổi theo B11.17 gói này; quyết định 45 (câu tác động không đếm số đề nghị) vẫn đúng | Lab 03/12 | Gói PRD-A khi chép sang | PRD-A Quy tắc 9, B11.11; PRD-C B11.21 |
 | 8 | **Ảnh hưởng chéo lên PRD-B đã chốt (v1.0):** tab Trải nghiệm khách thêm mục chỉ xem "Nội dung Mini App" | Lab 03/12 | Gói PRD-B khi chép sang | PRD-B Quy tắc 1, mục ngoài phạm vi `[scheduled luồng c]` |
 | 9 | **Ảnh hưởng chéo lên PRD-E1 đã chốt (v1.0):** giá trị cột Nội dung Mini App; lọc "Đã có nội dung" = có bản Đang chạy; kịch bản B10.4.5 và câu B11.3, B11.11 của PRD-E1 dùng giá trị cột cũ | Lab 03/12 | Gói PRD-E1 khi chép sang | PRD-E1 Quy tắc lọc, B10.4.5, B11.3, B11.11 |
 | 10 | Màn chọn ứng dụng liên kết không cho trình soạn chèn danh sách app theo dữ liệu khách | Suy luận | Repo SCREEN-042, nguyên tắc số 5 của BRD | A3 |
@@ -696,7 +691,7 @@ Gói không dùng ký hiệu tenant hay Jira. Tên tenant trong B10, B13 là d�
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 03/12/2026 | v1.2 | Bản chốt từ nháp v0.8: câu chữ rà đợt 2 (chờ anh duyệt ở review cuối) |
+| 10/12/2026 | v0.9 | Feedback DS ứng dụng v13, Bảng 1 điểm 1 (lời anh 10/12 11:00; phiếu Jarvis 01, phiếu Vision 02 dòng 3): quyết định 9 thay quyết định 3: không tự huỷ đề nghị phát hành khi Ngưng sử dụng được duyệt, tenant Ngưng vẫn Gửi duyệt được (theo bản gốc). Sửa tóm tắt, X2, Quy tắc 4, 6, B3 guardrail, B4, B5 Must 6, 7, B10.2.4, B10.5, B11.6, 11.12, 11.17, C1 dòng 7; A5 MVP v19 (nghiệm thu Đạt vòng 3) |
 | 03/12/2026 | v0.8 | Câu chữ rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối): sửa B11.18, 11.21, 11.23, 11.24; thêm B11.25–11.27 |
 | 03/12/2026 | v0.7 | A5 ghi điều MVP v8 chứng minh (biên bản chờ anh duyệt khi review cuối; Jarvis cho đi tiếp theo POC). Không đổi quy tắc, không chấm lại (gói đã hết 3 vòng; Jarvis đồng ý) |
 | 03/12/2026 | v0.6 | Sửa theo chấm vòng 2 (80/100): bảng kế thừa ghi khác ở PRD-C Quy tắc 3, 5, 6, 8 (người gửi lần gần nhất; thay bản nháp Bị trả lại); C1 dòng 6 thêm hai điểm; Gửi duyệt, Gửi lại kiểm bản bị người khác lưu; Lưu nháp trên bản Chờ duyệt bị từ chối; biến thể B11.10 cho bản Bị trả lại; kịch bản 10.2.11, 10.2.12, 10.3.15, 10.3.16; tách 10.3.12; gộp B15 dòng 2 và 9; A5 ghi số kịch bản chưa chạy |

@@ -2,14 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-A Tạo mới tenant (Epic liên quan theo ảnh chụp: US-070, US-116)"
-phien_ban: v1.3
-ngay: 2026-12-03
+phien_ban: v1.4
+ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: Đã chốt ở Lab (câu chữ rà đợt 2 03/12 theo uỷ quyền POC; chờ anh duyệt ở review cuối cùng các J và biên bản v8)
-anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); enhancement tạo mới tenant v1 (27/11/2026); Hướng dẫn onboarding tenant OneID (cập nhật 26/11/2026); quyết định anh Hải 27/11–02/12/2026; gói đã chốt ở Lab PRD-B v1.0, PRD-C v1.2, PRD-E1 v1.0, PRD-E2 v1.0"
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 (phiếu Jarvis 01, feedback DS ứng dụng v13; nháp v0.21), chờ anh final check MVP v19"
+anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); enhancement tạo mới tenant v1 (27/11/2026); Hướng dẫn onboarding tenant OneID (cập nhật 26/11/2026); quyết định anh Hải 27/11–02/12/2026; gói đã chốt ở Lab PRD-B v1.0, PRD-C v1.2, PRD-E1 v1.0, PRD-E2 v1.0; feedback DS ứng dụng v13 (08/12/2026, so portal QC 08/12/2026); lời anh 10/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-ban_nhap_goc: "admin-portal-revamp/03-prd/2026-11-27_tao-moi-tenant_goi-de-xuat_NHAP.md"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026); 2026-11-27_vong-doi-tenant_mvp_v2.html (anh duyệt 27/11/2026); bản trước: 2026-11-27_tao-moi-tenant_v1.html, 2026-11-27_vong-doi-tenant_mvp_v1.html"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026); 2026-11-27_vong-doi-tenant_mvp_v2.html (anh duyệt 27/11/2026); bản trước: 2026-11-27_tao-moi-tenant_v1.html, 2026-11-27_vong-doi-tenant_mvp_v1.html"
 ---
 
 # Gói đề xuất — Tạo mới tenant (PRD-A)
@@ -109,7 +108,7 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.
 | 12 | 27/11/2026 | Đề nghị gộp "Cấu hình khởi chạy" có nút Trả lại | Người gửi sửa và gửi lại trên cùng đề nghị |
 | 13 | 27/11/2026 | Mỗi tenant tối đa 1 đề nghị đang mở; chỉ tính đề nghị cấu hình tenant và Kích hoạt; Bị trả lại vẫn tính là đang mở | Giải xung đột khi đổi cấu hình lúc đang chờ duyệt; chấm điểm IDRS và nội dung Mini App có hàng chờ riêng |
 | 14 | 27/11/2026 | Ngưng sử dụng luôn gửi được, bất kể tenant đang có đề nghị mở | Đường duy nhất để dừng app khi có sự cố |
-| 15 | 27/11/2026 | Khi Ngưng sử dụng được duyệt, đề nghị cấu hình hoặc Kích hoạt đang mở của tenant tự huỷ | Tránh tenant đã ngưng bị duyệt Kích hoạt trở lại |
+| 15 | 27/11/2026 | Khi Ngưng sử dụng được duyệt, đề nghị cấu hình hoặc Kích hoạt đang mở của tenant tự huỷ. Đề nghị phát hành nội dung không tự huỷ (quyết định 50) | Tránh tenant đã ngưng bị duyệt Kích hoạt trở lại |
 | 16 | 27/11/2026 | Lý do cho Trả lại, Từ chối, Rút dùng một luật: 10–1000 ký tự, có bộ đếm | Giải P-17 |
 | 17 | 27/11/2026 | Nguyên mẫu theo thiết kế mới, đơn giản, tập trung vận hành hiệu quả; không bám giao diện portal hiện tại | Revamp mở về UI/UX |
 | 18 | 27/11/2026 | Đề nghị Kích hoạt cần lý do: bắt buộc, tối đa 300 ký tự như hiện nay (cùng luật với mọi ô lý do khi gửi đề nghị) | Anh Hải chốt khi xem nguyên mẫu v1 |
@@ -138,8 +137,13 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.
 | 41 | 01/12/2026 | **Thay một phần quyết định 24:** bấm Phê duyệt đề nghị Ngưng sử dụng mở hộp xác nhận Rủi ro cao (PRD-C Quy tắc 7): câu tác động có tên tenant và báo đề nghị đang mở sẽ bị huỷ (nếu có); bấm Phê duyệt lần nữa mới áp. Nút Phê duyệt đỏ đặc ở cả hộp duyệt và hộp xác nhận. Áp ở hàng chờ, hộp chi tiết và trang tenant | PRD-C quyết định 15. MVP v4 đã dựng |
 | 42 | 01/12/2026 | Câu sau quyết định dùng chung PRD-C: sau Phê duyệt là PRD-C B11.9; sau Từ chối, Trả lại, Rút là PRD-C B11.19. Thay các câu MVP v2, v3 tự đặt (A5) | Một bộ câu cho mọi loại đề nghị |
 | 43 | 01/12/2026 | **Thay một phần Quy tắc 9** (câu "Các nút Sửa, Kích hoạt hiện câu B11.10 và liên kết tới đề nghị đang mở"): bấm Kích hoạt khi tenant đang có đề nghị mở thì vẫn mở hộp Kích hoạt; hộp hiện câu B11.10 và nút "Xem đề nghị" (mở hộp chi tiết của đề nghị đang chặn), nút Gửi tắt. Áp ở trang tenant và menu ⋯ của danh sách | Ảnh hưởng chéo X9 từ PRD-E1 quyết định 10 (anh Hải chốt khi duyệt MVP v5) |
-| 44 | 01/12/2026 | **Thay một phần quyết định 23:** khi đã có một đề nghị Ngưng sử dụng chờ duyệt, nút Ngưng sử dụng không tắt; bấm thì không mở hộp, hiện thông báo nổi câu B11.19 (nguyên văn PRD-E1 B11.7). Giữ luật tối đa 1 đề nghị Ngưng sử dụng chờ duyệt. Áp ở trang tenant và menu ⋯ của danh sách | Ảnh hưởng chéo X9 từ PRD-E1 quyết định 11 |
+| 44 | 01/12/2026 | **Thay một phần quyết định 23:** khi đã có một đề nghị Ngưng sử dụng chờ duyệt, nút Ngưng sử dụng không tắt; bấm thì không mở hộp, hiện thông báo nổi câu B11.19 (nguyên văn PRD-E1 B11.7). Giữ luật tối đa 1 đề nghị Ngưng sử dụng chờ duyệt. Áp ở trang tenant và menu ⋯ của danh sách. **Phần thông báo nổi đã thay bởi quyết định 49** | Ảnh hưởng chéo X9 từ PRD-E1 quyết định 11 |
 | 45 | 02/12/2026 | Câu chữ B11 chốt theo đợt rà câu chữ chung (B11.11, 11.13, 11.14, 11.18, 11.19 sửa; thêm 11.21–11.35 từ câu nguyên mẫu tự đặt). **Thay chữ trong quyết định 25, 26:** "Còn thiếu N mục để kích hoạt" thành "Còn thiếu N điều kiện để kích hoạt" (section 1 giữ "Còn thiếu N mục để tạo"). **Thay chữ trong quyết định 41:** câu tác động không đếm số đề nghị, vì mỗi tenant có tối đa 1 đề nghị cấu hình hoặc Kích hoạt đang mở (Quy tắc 9). Nút "Hủy" ở thanh đáy viết "Huỷ" như mọi chỗ khác. Nhật ký ghi sự kiện "Phê duyệt" thay "Duyệt" | Anh Hải giao rà câu chữ 02/12; chốt "điều kiện" và câu B11.19 "…chờ duyệt…" |
+| 46 | 10/12/2026 | **Ngưng sử dụng không phải trạng thái cuối** (giữ logic bản gốc): tenant Ngưng sử dụng có nút "Kích hoạt lại" ở đầu trang tenant và trong menu ⋯ của danh sách (PRD-E1 quyết định 15). Kích hoạt lại gửi đề nghị Kích hoạt, dùng hộp Kích hoạt (checklist chặng 1 Quy tắc 4, chặn khi còn thiếu theo Quy tắc 8, lý do bắt buộc tối đa 300 ký tự), duyệt hai người; Phê duyệt thì tenant về Hoạt động. Thay câu "gói này không định nghĩa" ở B6.5 | Feedback DS ứng dụng v13 dòng 5, 12: portal QC 08/12/2026 có "Kích hoạt lại". Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi". Dùng lại đề nghị Kích hoạt: Jarvis chốt 10/12/2026 (phiếu Vision 02, dòng 1) |
+| 47 | 10/12/2026 | **Mã host không là điều kiện kích hoạt** (theo bản gốc). Điều kiện "JWKS Host Backend" và "Chính sách tích hợp" chỉ xét JWKS. Ô Mã host trên trang tạo và tab Khởi chạy & kết nối không có nhãn "Cần để kích hoạt"; vẫn nhập được | Tài liệu onboarding 26/11 (bản gốc của Quy tắc 4): 8 điều kiện kích hoạt không có mã host (7 điều kiện ở Quy tắc 4 cộng avatar). Feedback dòng 20: ô Mã host ghi "Cần để kích hoạt" nhưng không nằm trong 7 điều kiện. Lời anh 10/12/2026 11:00: "Em tra lại cho anh ở bản gốc, nó có phải điều kiện kích hoạt không. Ưu tiên follow theo bản gốc". `[ĐỐI CHIẾU]` C1 dòng 16 |
+| 48 | 10/12/2026 | Tooltip tiêu đề section ghi rõ ô bắt buộc và ô tuỳ chọn (B11.16): Thông tin tổng quan ghi Mã tenant, Tên hiển thị, Lý do nghiệp vụ bắt buộc, Mô tả, Avatar app tuỳ chọn; Khởi chạy Mini App ghi Địa chỉ Mini App cần để kích hoạt, Mô tả ngắn trên Mini App tuỳ chọn | Feedback dòng 20: câu cũ nghe như Mô tả và Mô tả ngắn bắt buộc. Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi" |
+| 49 | 10/12/2026 | **Thay phần thông báo nổi của quyết định 44:** khi đã có đề nghị Ngưng sử dụng chờ duyệt, bấm Ngưng sử dụng vẫn mở hộp Ngưng sử dụng; hộp hiện câu B11.19 và nút "Xem đề nghị", nút Gửi tắt, không có ô lý do. Cùng kiểu hộp chặn với Kích hoạt (quyết định 43) | Ảnh hưởng chéo từ PRD-E1 quyết định 16 (feedback dòng 12). Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi" |
+| 50 | 10/12/2026 | Ngưng sử dụng được duyệt **không** huỷ đề nghị phát hành nội dung Mini App (theo bản gốc). Đề nghị cấu hình và Kích hoạt đang mở vẫn tự huỷ (quyết định 15). Bỏ ảnh hưởng chéo C1 dòng 12 | Bản gốc không có luật này (PRD-E2 A1). Ngưng không còn là trạng thái cuối (quyết định 46). Jarvis chốt 10/12/2026 (phiếu Vision 02, dòng 3) |
 
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
@@ -148,6 +152,12 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.
 | J4 | Deeplink trùng giữa hai đề nghị đang chờ | Kiểm lại luật không trùng lúc Phê duyệt; trùng thì không áp, hệ thống chuyển đề nghị Bị từ chối (PRD-A Quy tắc 3, 11; PRD-B Quy tắc 4) | Chấm Happy Hogan PRD-B 03/12 lỗi B3; cùng mẫu PRD-A Quy tắc 8; không chặn oan người gửi sau |
 
 ### A5. Nguyên mẫu đã chứng minh gì
+
+**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; chờ anh final check) chứng minh phần feedback DS ứng dụng v13:
+- **Kích hoạt lại** (quyết định 46): nút "Kích hoạt lại" ở đầu trang tenant Ngưng sử dụng (mọi tab) và menu ⋯ của danh sách; hộp Kích hoạt tiêu đề "Kích hoạt lại tenant <tên>", cùng checklist chặng 1, cùng chặn khi thiếu; đề nghị Kích hoạt ghi Trạng thái Ngưng sử dụng → Hoạt động; Phê duyệt về Hoạt động.
+- **Mã host** (quyết định 47): ô Mã host trên trang tạo và hộp sửa không còn nhãn "Cần để kích hoạt"; Mã host trống, JWKS đủ thì "JWKS Host Backend" và "Chính sách tích hợp" Đạt, section Kết nối kỹ thuật "Đủ"; số Còn thiếu của 12 tenant mẫu không đổi.
+- **Tooltip** (quyết định 48): hai câu B11.16 mới hiện khi rê chuột và khi dùng phím Tab.
+- **Hộp chặn Ngưng sử dụng** (quyết định 49) và **không huỷ đề nghị phát hành** (quyết định 50): hộp Ngưng sử dụng chỉ liệt kê đề nghị cấu hình hoặc Kích hoạt, câu B11.11 số ít; sau Phê duyệt, đề nghị cấu hình Đã huỷ, đề nghị phát hành giữ Chờ duyệt.
 
 Bản anh duyệt ngày 27/11/2026: MVP v2 gộp PRD-A và PRD-B (`admin-portal-revamp/04-ui-ux/2026-11-27_vong-doi-tenant_mvp_v2.html`), dữ liệu giả, màn M1–M13 và B1–B9, có chế độ "Chạy trọn luồng" 30 bước. Bản trước: `2026-11-27_tao-moi-tenant_v1.html` (anh chốt thêm quyết định 18), `2026-11-27_vong-doi-tenant_mvp_v1.html`. Em chạy bằng trình duyệt không giao diện ngày 27/11: 30/30 bước, 22 màn dựng sẵn, 18 ca biên đạt, không lỗi.
 
@@ -326,8 +336,10 @@ flowchart LR
   - Kiểu "Liên kết tài khoản" kích hoạt được khi đủ 7 điều kiện: địa chỉ Mini App hợp lệ; deeplink iOS hoặc Android; JWKS Host Backend đã đăng ký; chính sách tích hợp đọc được; khoá công khai hộp IDRS Hợp lệ; mã touchpoint ECMP; mã điều khoản ECMP.
   - Kiểu "Dùng danh tính OneID" cần 5 điều kiện, không có khoá IDRS và mã điều khoản ECMP.
   - Điều kiện chỉ tính Đạt khi giá trị **đã có hiệu lực** (đề nghị chứa nó đã được duyệt).
-- Nguồn gốc: tài liệu onboarding 26/11 (8 điều kiện cho mọi kiểu); anh Hải chốt bỏ avatar và bỏ 2 điều kiện theo kiểu ngày 27/11/2026. **Khác hành vi hiện tại.**
-- Kịch bản: B10.2.1, B10.2.2, B10.4.1, B10.4.2.
+  - Mã host không là điều kiện kích hoạt (quyết định 47). "JWKS Host Backend" và "Chính sách tích hợp" chỉ xét JWKS; thiếu Mã host không làm thiếu dòng nào.
+  - Áp như nhau cho Kích hoạt tenant Mới tạo và Kích hoạt lại tenant Ngưng sử dụng (quyết định 46).
+- Nguồn gốc: tài liệu onboarding 26/11 (8 điều kiện cho mọi kiểu, không có mã host); anh Hải chốt bỏ avatar và bỏ 2 điều kiện theo kiểu ngày 27/11/2026. **Khác hành vi hiện tại.** Mã host: quyết định 47.
+- Kịch bản: B10.2.1, B10.2.2, B10.4.1, B10.4.2, B10.4.6–B10.4.8.
 
 **Quy tắc 5 — Avatar không là điều kiện**
 - Phát biểu: thiếu avatar không chặn kích hoạt và không chặn Mức sẵn sàng nhận liên kết. Tenant không có avatar hiển thị avatar chữ ở mọi nơi, kể cả danh mục Mini App phía khách.
@@ -354,14 +366,14 @@ flowchart LR
 - Không tính: đề nghị phát hành nội dung Mini App (có hàng chờ riêng). Tham số chấm điểm IDRS và form thu thập là cấu hình tenant, **có tính** (quyết định 20, thay quyết định 13).
 - Gửi lại chính đề nghị Bị trả lại (sau "Mở lại để sửa") không tính là đề nghị mới.
 - Khi có PRD-B: các nút Sửa không bị chặn, người dùng vẫn thêm vào giỏ; chỉ nút gửi đề nghị bị chặn (quyết định 19).
-- Ngoại lệ: **Ngưng sử dụng luôn gửi được**, bất kể tenant đang có đề nghị mở. Khi đề nghị Ngưng sử dụng **được duyệt**, đề nghị cấu hình hoặc Kích hoạt đang mở của tenant **tự huỷ**: ghi Nhật ký thay đổi, người gửi đề nghị bị huỷ thấy câu B11.11. Ngưng sử dụng bị từ chối hoặc rút thì đề nghị đang mở giữ nguyên.
-- Dòng huỷ trong Nhật ký ghi người thực hiện "Hệ thống" (quyết định 22). Mỗi tenant tối đa 1 đề nghị Ngưng sử dụng chờ duyệt (quyết định 23); khi đang có, nút Ngưng sử dụng không tắt, bấm thì không mở hộp mà hiện thông báo nổi câu B11.19 (quyết định 44).
+- Ngoại lệ: **Ngưng sử dụng luôn gửi được**, bất kể tenant đang có đề nghị mở. Khi đề nghị Ngưng sử dụng **được duyệt**, đề nghị cấu hình hoặc Kích hoạt đang mở của tenant **tự huỷ** (đề nghị phát hành nội dung giữ nguyên, quyết định 50): ghi Nhật ký thay đổi, người gửi đề nghị bị huỷ thấy câu B11.11. Ngưng sử dụng bị từ chối hoặc rút thì đề nghị đang mở giữ nguyên.
+- Dòng huỷ trong Nhật ký ghi người thực hiện "Hệ thống" (quyết định 22). Mỗi tenant tối đa 1 đề nghị Ngưng sử dụng chờ duyệt (quyết định 23); khi đang có, nút Ngưng sử dụng không tắt, bấm thì mở hộp Ngưng sử dụng với câu B11.19 và nút "Xem đề nghị", nút Gửi tắt (quyết định 49, thay phần thông báo nổi của quyết định 44).
 - Nguồn gốc: anh Hải chốt 27/11/2026; cách chặn theo PRD-E1 quyết định 10, 11 (01/12/2026).
 - Kịch bản: B10.3.6, B10.3.7, B10.3.8, B10.3.12.
 
 **Quy tắc 10 — Section trên trang tạo**
 - Phát biểu:
-  - Trang tạo có 4 section dạng toggle, theo thứ tự: (1) Thông tin tổng quan: Mã tenant, Tên hiển thị, Mô tả, Avatar, Lý do nghiệp vụ · (2) Khởi chạy Mini App: Địa chỉ Mini App, Mô tả ngắn · (3) Kết nối kỹ thuật: Deeplink iOS / Android, Mã host + JWKS, Mã touchpoint ECMP, Mã điều khoản ECMP (chỉ Liên kết tài khoản), Tuỳ chọn ECMP · (4) Liên kết & IDRS: Khoá công khai hộp IDRS, Địa chỉ hộp IDRS. Section 4 chỉ hiện khi Kiểu danh tính là "Liên kết tài khoản".
+  - Trang tạo có 4 section dạng toggle, theo thứ tự: (1) Thông tin tổng quan: Mã tenant, Tên hiển thị, Mô tả, Avatar, Lý do nghiệp vụ · (2) Khởi chạy Mini App: Địa chỉ Mini App, Mô tả ngắn · (3) Kết nối kỹ thuật: Deeplink iOS / Android, Mã host (không là điều kiện kích hoạt, quyết định 47), JWKS, Mã touchpoint ECMP, Mã điều khoản ECMP (chỉ Liên kết tài khoản), Tuỳ chọn ECMP · (4) Liên kết & IDRS: Khoá công khai hộp IDRS, Địa chỉ hộp IDRS. Section 4 chỉ hiện khi Kiểu danh tính là "Liên kết tài khoản".
   - **Khối Kiểu danh tính** (quyết định 33, 34) đứng trên section 1: tiêu đề "Kiểu danh tính *", hai thẻ chọn, mặc định "Liên kết tài khoản", mỗi thẻ có câu B11.18. Khối luôn hiện, không thu gọn, không có trạng thái. Đổi kiểu thì section và ô bên dưới ẩn hoặc hiện ngay, không có dòng báo riêng.
   - Trạng thái ở đầu section, có cả biểu tượng và chữ: **Đủ** · **Còn thiếu** · **Lỗi**. Section 1 Đủ khi đủ Mã tenant, Tên hiển thị, Lý do nghiệp vụ (Kiểu danh tính ở khối đầu trang luôn có giá trị, Quy tắc 2). Section 2–4 Đủ khi mọi điều kiện kích hoạt (Quy tắc 4) nằm trong section đã nhập đúng định dạng. Lỗi khi có ô sai định dạng hoặc bị kiểm ngoài từ chối; Lỗi đứng trên Còn thiếu. Section 2–4 chưa nhập ô nào hiện "Chưa nhập" (mức thứ tư: đầu vào nguyên mẫu `04-ui-ux/2026-11-27_tao-moi-tenant_dau-vao-nguyen-mau_NHAP.md` mục 6.14, dựng ở MVP v3 và nghiệm thu Đạt 30/11/2026; câu B11.14 duyệt 02/12/2026).
   - "Đủ" trên trang tạo chỉ nghĩa là đã nhập đủ và đúng định dạng; điều kiện chỉ tính Đạt khi đề nghị chứa nó đã được duyệt (Quy tắc 4).
@@ -420,7 +432,7 @@ stateDiagram-v2
     MoiTao --> HoatDong: Đề nghị Kích hoạt được Phê duyệt (đủ Quy tắc 4 lúc duyệt)
     MoiTao --> NgungSuDung: Đề nghị Ngưng sử dụng được Phê duyệt
     HoatDong --> NgungSuDung: Đề nghị Ngưng sử dụng được Phê duyệt
-    NgungSuDung --> [*]
+    NgungSuDung --> HoatDong: Kích hoạt lại: đề nghị Kích hoạt được Phê duyệt (đủ Quy tắc 4 lúc duyệt)
 ```
 
 | Từ → Đến | Trigger / actor / điều kiện |
@@ -428,9 +440,10 @@ stateDiagram-v2
 | (chưa có) → Mới tạo | Cấu hình hệ thống bấm Tạo tenant, đủ Quy tắc 2 |
 | Mới tạo → Hoạt động | Đề nghị Kích hoạt được duyệt, đủ Quy tắc 4 lúc duyệt |
 | Mới tạo / Hoạt động → Ngưng sử dụng | Đề nghị Ngưng sử dụng được duyệt (hiện có), qua hộp xác nhận Rủi ro cao (quyết định 41) |
+| Ngưng sử dụng → Hoạt động | Kích hoạt lại: đề nghị Kích hoạt được duyệt, đủ Quy tắc 4 lúc duyệt (quyết định 46, như bản gốc) |
 
-- Chuyển bị cấm: Mới tạo → Hoạt động khi checklist chặng 1 chưa đủ; Hoạt động → Mới tạo; xoá tenant (không có).
-- Ngưng sử dụng → Hoạt động (dùng lại tenant đã ngưng): gói này không định nghĩa; hành vi hiện có `[ĐỐI CHIẾU]` (C1 dòng 11).
+- Chuyển bị cấm: Mới tạo → Hoạt động và Ngưng sử dụng → Hoạt động khi checklist chặng 1 chưa đủ; Hoạt động hoặc Ngưng sử dụng → Mới tạo; xoá tenant (không có).
+- Ngưng sử dụng không phải trạng thái cuối: dùng lại tenant đã ngưng bằng Kích hoạt lại (quyết định 46), giữ mã và cấu hình cũ. `[ĐỐI CHIẾU]` C1 dòng 11.
 - Liên quan: BR-052, GLOSS-059 [ĐỐI CHIẾU].
 
 **Đề nghị gộp "Cấu hình khởi chạy"**
@@ -456,7 +469,7 @@ stateDiagram-v2
 
 | Từ → Đến | Trigger / actor |
 |---|---|
-| (chưa có) → Chờ duyệt | Cấu hình hệ thống gửi từ hộp Kích hoạt, checklist chặng 1 đủ, không có đề nghị mở (Quy tắc 8, 9) |
+| (chưa có) → Chờ duyệt | Cấu hình hệ thống gửi từ hộp Kích hoạt, checklist chặng 1 đủ, không có đề nghị mở (Quy tắc 8, 9). Tenant Mới tạo (Kích hoạt) hoặc Ngưng sử dụng (Kích hoạt lại, quyết định 46) |
 | Chờ duyệt → Đã duyệt | Người duyệt khác người gửi Phê duyệt; kiểm lại Quy tắc 4; tenant sang Hoạt động |
 | Chờ duyệt → Bị từ chối | Người duyệt Từ chối kèm lý do; hoặc Hệ thống, khi người duyệt bấm Phê duyệt mà checklist chặng 1 không còn đủ (Quy tắc 8) |
 | Chờ duyệt → Đã rút | Người gửi rút kèm lý do |
@@ -470,7 +483,7 @@ stateDiagram-v2
 | Từ → Đến | Trigger / actor |
 |---|---|
 | (chưa có) → Chờ duyệt | Cấu hình hệ thống gửi; luôn gửi được; tối đa 1 đề nghị Ngưng sử dụng chờ duyệt (quyết định 23) |
-| Chờ duyệt → Đã duyệt | Người duyệt khác người gửi Phê duyệt qua hộp xác nhận Rủi ro cao; tenant sang Ngưng sử dụng; đề nghị cấu hình, Kích hoạt (và phát hành nội dung, theo PRD-E2) đang mở tự huỷ |
+| Chờ duyệt → Đã duyệt | Người duyệt khác người gửi Phê duyệt qua hộp xác nhận Rủi ro cao; tenant sang Ngưng sử dụng; đề nghị cấu hình, Kích hoạt đang mở tự huỷ; đề nghị phát hành nội dung giữ nguyên (quyết định 50) |
 | Chờ duyệt → Bị từ chối | Người duyệt Từ chối kèm lý do; đề nghị đang mở khác giữ nguyên |
 | Chờ duyệt → Đã rút | Người gửi rút; đề nghị đang mở khác giữ nguyên |
 | Chờ duyệt → Đã hết hạn | Quá hạn chờ duyệt |
@@ -583,7 +596,7 @@ Dữ liệu mẫu (giả):
 | 10.3.10 | Alt | Như 10.3.7 | Chị Lan từ chối đề nghị Ngưng sử dụng | Tenant giữ trạng thái; đề nghị gộp vẫn Chờ duyệt |
 | 10.3.8 | Error | Đề nghị gộp Bị trả lại, anh Nam chưa sửa | Anh Nam bấm Kích hoạt | Hộp Kích hoạt mở với câu B11.10 và nút "Xem đề nghị"; nút Gửi tắt. Bấm "Xem đề nghị" mở hộp chi tiết đề nghị Bị trả lại |
 | 10.3.9 | Alt | Đề nghị gộp đang Chờ duyệt | Anh Nam sửa ngưỡng chấm điểm IDRS | Vào giỏ được (khi có PRD-B); nút gửi bị chặn theo Quy tắc 9 như mọi cấu hình khác (quyết định 20) |
-| 10.3.12 | Error | Tenant đã có đề nghị Ngưng sử dụng Chờ duyệt | Anh Nam bấm Ngưng sử dụng ở đầu trang tenant | Nút không bị tắt; không mở hộp; thông báo nổi câu B11.19; không tạo đề nghị mới |
+| 10.3.12 | Error | Tenant đã có đề nghị Ngưng sử dụng Chờ duyệt | Anh Nam bấm Ngưng sử dụng ở đầu trang tenant | Nút không bị tắt; hộp Ngưng sử dụng mở với câu B11.19 và nút "Xem đề nghị"; nút Gửi tắt; không tạo đề nghị mới |
 | 10.3.13 | Alt | Hộp xác nhận Rủi ro cao của đề nghị Ngưng sử dụng đang mở (chị Lan đã bấm Phê duyệt) | Chị Lan bấm "Quay lại" | Hộp xác nhận đóng; đề nghị vẫn Chờ duyệt; tenant giữ trạng thái |
 | 10.3.14 | Edge | Đề nghị gộp Chờ duyệt quá hạn chờ duyệt | Hệ thống (không ai bấm) | Đề nghị "Đã hết hạn", người thực hiện "Hệ thống"; checklist các dòng về Thiếu; Nhật ký có dòng "Hết hạn" |
 | 10.3.15 | Edge | Đề nghị gộp Cafe Demo có deeplink iOS `cafedemo://new`, Chờ duyệt; đề nghị cấu hình của Shop Demo cùng deeplink vừa được Phê duyệt | Chị Lan bấm Phê duyệt đề nghị gộp Cafe Demo | Không áp; đề nghị Bị từ chối, người thực hiện "Hệ thống", lý do "Deeplink cafedemo://new đã thuộc tenant khác."; câu PRD-B B11.34; checklist các dòng về Thiếu |
@@ -598,6 +611,9 @@ Dữ liệu mẫu (giả):
 | 10.4.3b | Edge | Sau 10.4.3 (khoá IDRS không còn Hợp lệ) | Anh Nam (người gửi) mở tab Tổng quan Cafe Demo | Khối Đề nghị đang mở không còn; thông báo câu B11.39; checklist dòng "Khoá công khai hộp IDRS" ở trạng thái "Sai định dạng" |
 | 10.4.4 | Error | Hộp Kích hoạt đủ điều kiện, đã nhập lý do; mất kết nối | Anh Nam bấm Gửi | Không có đề nghị; hộp giữ nguyên lý do; câu B11.36 |
 | 10.4.5 | Edge | Chị Lan vừa gửi Kích hoạt cho Cafe Demo; anh Nam đang mở hộp Kích hoạt của Cafe Demo từ trước | Anh Nam bấm Gửi | Không tạo đề nghị thứ hai; câu B11.10 với nút "Xem đề nghị" |
+| 10.4.6 | Happy | Phở Demo Ngưng sử dụng, đủ 7 điều kiện, không có đề nghị mở | Anh Nam bấm "Kích hoạt lại" ở đầu trang tenant, nhập lý do, bấm Gửi | Hộp tiêu đề B11.43, checklist 7/7 Đạt; tạo đề nghị Kích hoạt (Trạng thái Ngưng sử dụng → Hoạt động); câu B11.43 sau khi gửi; tenant giữ Ngưng sử dụng tới khi được duyệt |
+| 10.4.7 | Happy | Sau 10.4.6 | Chị Lan Phê duyệt | Phở Demo về Hoạt động; đầu trang có nút Ngưng sử dụng, không còn Kích hoạt lại |
+| 10.4.8 | Alt | Tenant Mới tạo, Liên kết tài khoản; đủ 7 điều kiện đã có hiệu lực; Mã host trống | Anh Nam bấm Kích hoạt | Checklist 7/7 Đạt; dòng "JWKS Host Backend" và "Chính sách tích hợp" Đạt; gửi được (quyết định 47) |
 
 ### B11. Câu chữ hiển thị (đã duyệt 02/12/2026)
 
@@ -620,9 +636,9 @@ Dữ liệu mẫu (giả):
 | 11.13 | Thanh đáy | "Tenant sẽ ở trạng thái Mới tạo · Còn thiếu N điều kiện để kích hoạt". Khi N = 0: "Tenant sẽ ở trạng thái Mới tạo · Đã nhập đủ thông tin để gửi kích hoạt sau khi cấu hình được duyệt" · nút "Huỷ", "Tạo tenant" | 10.1.10 |
 | 11.14 | Trạng thái section | "Đủ" · "Còn thiếu N điều kiện để kích hoạt" (section 1: "Còn thiếu N mục để tạo") · "N lỗi" · "Chưa nhập" | 10.1.10, 10.1.11, 10.1.6 |
 | 11.15 | Nút trong section | "Tiếp tục" | 10.1.10, 10.1.11 |
-| 11.16 | Tooltip tiêu đề section | Thông tin tổng quan: "Mã, tên, mô tả và lý do tạo tenant. Đủ phần này là tạo được tenant." · Khởi chạy Mini App: "Địa chỉ mở Mini App và mô tả ngắn khách thấy trên danh mục. Cần để kích hoạt." · Kết nối kỹ thuật: "Deeplink, khoá ký của Host Backend và mã ECMP để OneID kết nối với app. Cần để kích hoạt." · Liên kết & IDRS: "Khoá hộp IDRS để dò và liên kết tài khoản khách. Chỉ có ở kiểu Liên kết tài khoản. Cần để kích hoạt." | 10.1.16 |
+| 11.16 | Tooltip tiêu đề section | Thông tin tổng quan: "Mã tenant, Tên hiển thị, Lý do nghiệp vụ bắt buộc; Mô tả, Avatar app tuỳ chọn. Đủ phần bắt buộc là tạo được tenant." · Khởi chạy Mini App: "Địa chỉ Mini App cần để kích hoạt; Mô tả ngắn trên Mini App tuỳ chọn." (quyết định 48) · Kết nối kỹ thuật: "Deeplink, khoá ký của Host Backend và mã ECMP để OneID kết nối với app. Cần để kích hoạt." · Liên kết & IDRS: "Khoá hộp IDRS để dò và liên kết tài khoản khách. Chỉ có ở kiểu Liên kết tài khoản. Cần để kích hoạt." | 10.1.16 |
 | 11.18 | Câu trên thẻ chọn Kiểu danh tính | Liên kết tài khoản: "Khách giữ tài khoản ở app và liên kết với OneID. Cần thêm: khoá hộp IDRS, mã điều khoản ECMP." · Dùng danh tính OneID: "App dùng thẳng tài khoản OneID, không cần liên kết. Không có phần Liên kết & IDRS." | 10.1.18 |
-| 11.19 | Ngưng sử dụng bị chặn (đã có đề nghị Ngưng sử dụng chờ duyệt) — thông báo nổi, dùng chung PRD-E1 B11.7 | "Tenant đã có một đề nghị ngưng sử dụng chờ duyệt. Xem trong Yêu cầu phê duyệt." | 10.3.12 |
+| 11.19 | Ngưng sử dụng bị chặn (đã có đề nghị Ngưng sử dụng chờ duyệt) — hộp Ngưng sử dụng, dùng chung PRD-E1 B11.7 | "Tenant đã có một đề nghị ngưng sử dụng chờ duyệt. Xem đề nghị đó trước khi gửi đề nghị mới." · nút "Xem đề nghị" · nút Gửi tắt (quyết định 49) | 10.3.12 |
 | 11.20 | Câu dùng chung từ PRD-C | Hộp xác nhận Rủi ro cao: PRD-C B11.7, B11.8 · sau Phê duyệt: PRD-C B11.9 · sau Từ chối, Trả lại, Rút: PRD-C B11.19 · nút trong hộp chi tiết: PRD-C B11.16 | 10.3.1, 10.3.3, 10.3.7 |
 | 11.21 | Thiếu Mã, Tên khi bấm Tạo | "Nhập mã tenant." · "Nhập tên hiển thị." | 10.1.5 |
 | 11.22 | Địa chỉ JWKS sai định dạng | "Địa chỉ phải bắt đầu bằng https:// và có tên miền." (như PRD-B B11.5) | 10.1.6 |
@@ -645,6 +661,7 @@ Dữ liệu mẫu (giả):
 | 11.40 | JWKS không đọc được | "Không đọc được JWKS ở địa chỉ này. Kiểm tra lại địa chỉ." | 10.1.9c, 10.1.23 |
 | 11.41 | Kiểm tra JWKS đạt | "Đọc được JWKS." | 10.1.22 |
 | 11.42 | Kiểm tra kết nối hộp IDRS không đạt | "Chưa kết nối được hộp IDRS. Vẫn tạo được tenant. Kiểm tra lại trước khi gửi kích hoạt." | 10.1.24 |
+| 11.43 | Kích hoạt lại (dùng chung PRD-E1 B11.18) | Nút "Kích hoạt lại" · tiêu đề hộp "Kích hoạt lại tenant <tên>" · nút "Gửi đề nghị kích hoạt" · sau khi gửi: "Đã gửi đề nghị kích hoạt lại. Tenant chuyển sang Hoạt động sau khi được duyệt." (quyết định 46) | 10.4.6 |
 | 11.35 | Băng huỷ cho người gửi | Câu B11.11 · dòng phụ "<Loại> gửi lúc <thời điểm> · N thay đổi · Trạng thái: Đã huỷ" · nút "Đã hiểu" | 10.3.7 |
 
 Câu 11.6: nguyên văn hiện tại trên portal [ĐỐI CHIẾU]. Câu 11.3 nói gạch nối và gạch dưới như nhau vì mã cũ có thể có gạch dưới (B6.2); mã mới chỉ nhận gạch nối (11.7).
@@ -753,11 +770,12 @@ Phạm vi đã đối chiếu pack DRAFT: chưa (Lab không truy cập repo).
 | 8 | Change pack DRAFT đang mở chạm US-070, US-116, FR-051 | — | `docs/sprint-v*/changes/` | B16 |
 | 9 | Hiện tại mỗi tenant có thể có nhiều đề nghị đang chờ cùng lúc (mỗi tab một lô) | 27/11 (UI QC) | QC; BR hàng chờ | Quy tắc 9 |
 | 10 | "Khoá khẩn tắt" và "cổng liên kết" (2 trong 5 điều kiện chặng 2) được bật tắt ở đâu, bởi ai; có thuộc trang tenant không | 26/11 (tài liệu onboarding) | Repo, tech lead | Quy tắc 6; nguyên mẫu đang để chỉ xem |
-| 11 | Tenant Ngưng sử dụng có dùng lại được không (Ngưng sử dụng → Hoạt động), qua đề nghị nào | — | Repo BR-052, GLOSS-059 | B6.5 |
-| 12 | **Ảnh hưởng chéo từ PRD-E2 v1.0** (C1 dòng 7 của PRD-E2), chưa áp vào gói này: luật tự huỷ (quyết định 15) phủ cả đề nghị phát hành nội dung; hộp Ngưng sử dụng có thể liệt kê hai đề nghị; câu B11.11 vế sau đổi theo PRD-E2 B11.17 | Lab 03/12 | Gói PRD-E2 v1.0 | Quy tắc 9, B11.11 |
+| 11 | Tenant Ngưng sử dụng dùng lại được bằng "Kích hoạt lại" (bản gốc có, feedback DS ứng dụng v13 dòng 5, 12); gói chọn dùng lại đề nghị Kích hoạt (quyết định 46). Kiểm đề nghị hiện trạng của Kích hoạt lại là loại nào | 08/12 | Repo BR-052, GLOSS-059; QC | B6.5 |
+| 12 | **Không còn áp từ 10/12/2026 (quyết định 50): đề nghị phát hành không tự huỷ.** Ảnh hưởng chéo từ PRD-E2 v1.0 (C1 dòng 7 của PRD-E2): luật tự huỷ (quyết định 15) phủ cả đề nghị phát hành nội dung; hộp Ngưng sử dụng có thể liệt kê hai đề nghị; câu B11.11 vế sau đổi theo PRD-E2 B11.17 | Lab 03/12 | Gói PRD-E2 v1.0 | Quy tắc 9, B11.11 |
 | 13 | Duyệt Kích hoạt khi điều kiện không còn đủ: hệ thống chuyển Bị từ chối, người thực hiện "Hệ thống", lý do liệt kê điều kiện hụt (Quy tắc 8) | 27/11 (ghi chú hộp QC) | Repo AC của US-070, QC | Quy tắc 8, B11.38, B11.39 |
 | 14 | Kiểm lại luật không trùng deeplink lúc Phê duyệt đề nghị gộp; trùng thì hệ thống chuyển Bị từ chối (Jarvis quyết theo uỷ quyền POC) | — | Repo, QC | Quy tắc 3, 11 |
 | 15 | **Ảnh hưởng chéo lên PRD-C v1.2 (J4):** đề nghị cấu hình (gồm Cấu hình khởi chạy) có thêm chuyển Chờ duyệt → Bị từ chối do "Hệ thống" khi lúc Phê duyệt deeplink đã thuộc tenant khác; PRD-C Quy tắc 2 (vòng đời), Quy tắc 1 (thẻ) và Quy tắc 7, 9 cần ghi nhận người thực hiện "Hệ thống" cho Bị từ chối | Lab 03/12 | Gói PRD-C v1.2 | PRD-C Quy tắc 1, 2 |
+| 16 | Luật kiểm điều kiện kích hoạt hiện tại có đòi mã host (host_id) không; đăng ký Trust Host Backend có bắt buộc mã host không | 26/11 (tài liệu onboarding: 8 điều kiện, không có mã host) | Code luật kiểm, AC của US-070 | Quy tắc 4, quyết định 47 |
 
 ### C2. Ký hiệu cần thay bằng định danh thật
 
@@ -803,7 +821,7 @@ Không dùng ký hiệu thay định danh. Dữ liệu mẫu ở B10 (`cafe-demo
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
-| 03/12/2026 | v1.3 | Bản chốt từ nháp v0.20: câu chữ rà đợt 2 (chờ anh duyệt ở review cuối) |
+| 10/12/2026 | v0.21 | Feedback DS ứng dụng v13, Bảng 1 và Bảng 2 câu 1 (lời anh 10/12 11:00, phiếu Jarvis 01): quyết định 46 (Kích hoạt lại, Ngưng không phải trạng thái cuối; B6.5 sơ đồ và bảng), 47 (Mã host không là điều kiện kích hoạt, theo tài liệu onboarding), 48 (tooltip B11.16 ghi rõ bắt buộc, tuỳ chọn), 49 (hộp chặn Ngưng sử dụng có "Xem đề nghị", thay phần thông báo nổi của 44), 50 (không tự huỷ đề nghị phát hành nội dung); Quy tắc 4, 9, 10; B10.3.12, 10.4.6–10.4.8; B11.16, 11.19 sửa, 11.43 thêm; C1 dòng 11, 12, 16; A5 MVP v19 (nghiệm thu Đạt vòng 3) |
 | 03/12/2026 | v0.20 | Câu chữ rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối): sửa B11.38, 11.39, 11.42 |
 | 03/12/2026 | v0.19 | Chấm vòng 3 (phần đổi J4) ĐẠT 100/100. Ghi chú: A5 thêm 10.1.13c, 10.3.15 chưa chạy trên nguyên mẫu; C1 dòng ảnh hưởng chéo J4 lên PRD-C |
 | 03/12/2026 | v0.18 | J4 (Jarvis quyết theo uỷ quyền POC, sau chấm PRD-B lỗi B3): kiểm lại luật không trùng deeplink lúc Phê duyệt đề nghị gộp (Quy tắc 3, 11; kịch bản 10.3.15; C1 dòng 14) |
