@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v21</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v22</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -828,6 +828,66 @@ body.lf-on .top{flex:none}
 body.nt-on .sw{overflow:visible}
 /* v16 (quyết định 38): ô Tìm luôn là ô đầu của thanh công cụ; ở 1366 không đủ một hàng thì các ô cuối hàng (Ngày gửi, Sắp xếp) tự xuống hàng hai, ô Tìm không xuống */
 @media (max-width:1100px){.content.lf{padding:12px 16px 12px}}
+
+/* ===== v22 — Thu hồi đồng ý (PRD-H) ===== */
+.th-find{padding:16px;margin-bottom:12px;max-width:760px}
+.th-find .field{margin:0}
+.th-find .inline{display:flex;gap:8px}
+.th-find .inline .inp{flex:1}
+.th-find .err{margin-top:8px}
+.th-cust{padding:12px 16px;margin-bottom:12px}
+.th-cust .metaline{margin:0}
+.th-warn{margin-bottom:12px}
+.th-app{margin-bottom:12px;padding:0;overflow:hidden}
+.th-app-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.th-app-h h2{margin:0;font-size:15px}
+.th-band{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 16px;background:var(--wait-soft);border-bottom:1px solid #F3D9A4;font-size:13px;color:#5C3A06}
+.th-band .btn.link{padding:0 2px;min-height:0;height:auto}
+.th-pl{list-style:none;margin:0;padding:0}
+.th-pur{display:flex;gap:12px;padding:12px 16px;border-top:1px solid var(--border)}
+.th-pur:first-child{border-top:0}
+.th-pk{width:20px;flex:none;padding-top:2px}
+.th-nochk{display:inline-block;width:16px;height:16px}
+.th-pn{font-weight:600}
+.th-pt{color:var(--text-2);font-size:13px;margin-top:2px}
+.th-pm{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-3);margin-top:6px}
+.th-pnote{font-size:12px;color:#5C3A06;background:var(--wait-soft);border-radius:6px;padding:3px 8px;margin-top:6px;display:inline-block}
+.th-hist{margin-bottom:12px;padding:0;overflow:hidden}
+.th-h2{font-size:14px;margin:0;padding:12px 16px;border-bottom:1px solid var(--border)}
+.th-tw{overflow-x:auto}
+.th-pc{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th-ul{margin:4px 0 0;padding-left:18px}
+.th-cg{margin-bottom:10px}
+.th-ht{width:100%;border-collapse:collapse;font-size:13px}
+.th-ht th{text-align:left;font-weight:600;color:var(--text-2);padding:6px 8px;border-bottom:1px solid var(--border)}
+.th-ht td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.th-sk{padding:16px;margin-bottom:12px}
+.th-bar{position:sticky;bottom:0;z-index:9;display:flex;gap:12px;align-items:flex-start;background:var(--surface);border-top:1px solid var(--border-strong);box-shadow:0 -4px 12px rgba(15,23,42,.08);padding:10px 16px}
+.th-bn{min-width:170px;font-weight:600;padding-top:8px}
+.th-br{flex:1;min-width:0}
+.th-br textarea{width:100%;resize:vertical}
+.th-bc{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--text-3);margin-top:2px}
+.th-bc .over{color:var(--err);font-weight:600}
+.err-t{color:var(--err)}
+.th-lt .th-t td,.th-lt .th-t th{vertical-align:middle}
+.th-quick[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.psim-m{max-height:calc(100vh - var(--proto-h, 48px) - 24px);overflow:auto}
+.psim-h{font-weight:600;font-size:12px;color:#E5E7EB}
+.psim-s{font-size:12px;color:#D1D5DB}
+.th-simgrp{display:flex;flex-direction:column;gap:6px}
+.th-fills{display:flex;flex-wrap:wrap;gap:4px}
+.th-fills button{font-size:11px;padding:2px 6px}
+
+.th-flt{gap:8px;flex-wrap:wrap}
+.tb.th-flt .fl.fs{flex:1 1 90px;min-width:90px}
+.tb.th-flt .fl:not(.fs),.th-flt .btn{flex:none}
+.th-flt select{max-width:172px}
+.th-flt .btn{align-self:flex-end}
+
+.th-flt{gap:6px}
+.th-flt .fl,.th-flt .fl select,.th-flt .btn{font-size:12px}
+.tb.th-flt .fl{padding-left:8px}
+.tb.th-flt .fl.fs{padding-left:0}
 </style>
 </head>
 <body>
@@ -845,6 +905,7 @@ body.nt-on .sw{overflow:visible}
       <ul>
         <li><button class="nav" data-act="to-queue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l2.2-6.2A1.5 1.5 0 016.6 4h6.8a1.5 1.5 0 011.4.8L17 11v4a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 15v-4z"/><path d="M3 11h4l1 2h4l1-2h4"/></svg><span class="lbl">Yêu cầu phê duyệt</span><span class="count" id="cntReq" aria-label="0 đề nghị chờ duyệt">0</span></button></li>
         <li id="navCaseLi"><button class="nav" data-act="to-cases"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4v8M14 8v8"/><circle cx="6" cy="14.5" r="2"/><circle cx="14" cy="5.5" r="2"/><path d="M6 12c0-2.5 8-1.5 8-4"/></svg><span class="lbl">Ca xung đột</span></button></li>
+        <li id="navThLi"><button class="nav" data-act="th-nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 5L4 8l3 3"/><path d="M4 8h8a4 4 0 010 8H8"/></svg><span class="lbl">Thu hồi đồng ý</span><span class="count" id="cntTh" aria-label="0 lệnh thu hồi chờ duyệt" hidden>0</span></button></li>
       </ul>
     </div>
     <div class="nav-grp" role="group" aria-labelledby="ng-2">
@@ -891,6 +952,7 @@ body.nt-on .sw{overflow:visible}
           <option value="vy">Chị Vy (Xử lý ca)</option>
           <option value="mai">Chị Mai (Duyệt ca)</option>
           <option value="duc">Anh Đức (Duyệt ca)</option>
+          <option value="khoa">Anh Khoa (Xử lý ca + Duyệt ca)</option>
         </select>
       </div>
     </header>
@@ -943,7 +1005,7 @@ function avatarHtml(code, name, lg){
 /* =========================================================
    Mock data
    ========================================================= */
-const USERS = { nam:{name:'Anh Nam', id:'user-nam-01'}, lan:{name:'Chị Lan', id:'user-lan-02'}, binh:{name:'Anh Bình', id:'user-binh-03'}, hoa:{name:'Chị Hoa', id:'user-hoa-04'}, thu:{name:'Chị Thu', id:'user-thu-09'}, tuan:{name:'Anh Tuấn', id:'user-tuan-05'}, vy:{name:'Chị Vy', id:'user-vy-06'}, mai:{name:'Chị Mai', id:'user-mai-07'}, duc:{name:'Anh Đức', id:'user-duc-08'}, sys:{name:'Hệ thống', id:'system'} };
+const USERS = { nam:{name:'Anh Nam', id:'user-nam-01'}, lan:{name:'Chị Lan', id:'user-lan-02'}, binh:{name:'Anh Bình', id:'user-binh-03'}, hoa:{name:'Chị Hoa', id:'user-hoa-04'}, thu:{name:'Chị Thu', id:'user-thu-09'}, tuan:{name:'Anh Tuấn', id:'user-tuan-05'}, vy:{name:'Chị Vy', id:'user-vy-06'}, mai:{name:'Chị Mai', id:'user-mai-07'}, duc:{name:'Anh Đức', id:'user-duc-08'}, khoa:{name:'Anh Khoa', id:'user-khoa-10'}, sys:{name:'Hệ thống', id:'system'} };
 const uname = u => `<span title="${USERS[u].id}">${USERS[u].name}</span>`;
 const EXISTING_CODES = ['shop_demo','book-demo','travel-demo','health-demo'];
 const EXISTING_DEEPLINKS = ['cafedemo://open'];
@@ -1234,7 +1296,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v21</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v22</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -2060,8 +2122,8 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v21';
-const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF'];
+const STORE_KEY='oneid-lab-mvp-v22';
+const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF','TH'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
   try{
@@ -2438,7 +2500,7 @@ window.addEventListener('resize', ()=>document.documentElement.style.setProperty
 /* =========================================================
    v4 — Yêu cầu phê duyệt, lát 1 (PRD-C Quy tắc 1–9)
    ========================================================= */
-const ROLE = {nam:'cfg', lan:'cfg', binh:'cfg', hoa:'content', thu:'content', tuan:'caseH', vy:'caseH', mai:'caseA', duc:'caseA'};
+const ROLE = {nam:'cfg', lan:'cfg', binh:'cfg', hoa:'content', thu:'content', tuan:'caseH', vy:'caseH', khoa:'caseH', mai:'caseA', duc:'caseA'};
 const ROLE_L = {cfg:'Cấu hình hệ thống', content:'Quản trị nội dung', caseH:'Xử lý ca', caseA:'Duyệt ca'};
 /* Bảng thẻ loại — nguồn DUY NHẤT cho hàng chờ, bộ lọc, nút trên dòng, chân hộp, xác nhận Rủi ro cao (PRD-C Quy tắc 1).
    acts: thao tác người duyệt · risk: 'normal' | 'high' | 'idrs' (Cao khi có dòng chấm điểm IDRS) · block: khối đặc thù
@@ -4920,8 +4982,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v21-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v21-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v22-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v22-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -7923,12 +7985,689 @@ function deepLink(){
   closeModal(true); S.screen='T'; gotoSection(tb, sec||null);
 }
 
-/* v21: nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
+/* =========================================================
+   v22 — Thu hồi đồng ý (PRD-H, hợp đồng v22)
+   Module gắn vào v21 bằng cách bọc render, renderProto, reset, viewStart (cùng cách các lát trước).
+   Mọi nhãn nút, tên trạng thái, câu chữ của mục nằm ở TH_T và TH_M (NT-8): đổi nhãn chỉ sửa một chỗ.
+   ========================================================= */
+/* NT-10: vai trò làm người duyệt (Checker). Đổi giá trị này thì menu, tab, nút, số đếm đổi theo.
+   Duyệt ca (chị Mai, anh Đức) là giả định, chờ công ty chốt (OI-RC-27); anh chốt 10/12/2026 18:04. */
+const TH_CHECKER = 'caseA';
+const TH_WAIT = 700, TH_LOAD = 300;
+const TH_ALPHA = '0123'+'456789'+'ABCDEFGHJKMNPQRSTVWXYZ';   // Crockford base32 in hoa
+
+/* ---------- bảng chữ duy nhất: nhãn nút, tên trạng thái, tiêu đề ---------- */
+const TH_T = {
+  menu:'Thu hồi đồng ý', tabRevoke:'Thu hồi', tabList:'Danh sách lệnh thu hồi',
+  find:'Mã OneID hoặc số điện thoại', findHint:'Nhập chính xác mã OneID hoặc số điện thoại của một khách hàng.',
+  search:'Tìm', approve:'Phê duyệt', reject:'Từ chối', withdraw:'Rút đề nghị', resend:'Gửi lại', sending:'Đang gửi…',
+  close:'Đóng', submit:'Gửi duyệt', cancel:'Huỷ', back:'Quay lại', retry:'Thử lại', reload:'Tải lại', reset:'Đặt lại',
+  st:{wait:'Chờ duyệt', doing:'Đang thu hồi', done:'Đã thu hồi', rej:'Bị từ chối', wd:'Đã rút', exp:'Hết hạn'},
+  manual:'Cần gửi tay', quick:'Cần gửi tay', inForce:'Đang hiệu lực', loginReq:'Bắt buộc cho đăng nhập',
+  rejTitle:'Từ chối lệnh thu hồi', wdTitle:'Rút đề nghị', reasonLabel:'Lý do',
+  detailTitle:'Chi tiết lệnh thu hồi', confirmTitle:'Gửi duyệt thu hồi', confirmId:'Nhập lại mã OneID của khách hàng để xác nhận',
+  noneSel:'Chưa chọn mục đích nào', histOne:'Lịch sử thu hồi của khách hàng này', histState:'Lịch sử đổi trạng thái',
+  lbReason:'Lý do gửi duyệt', lbRej:'Lý do từ chối', lbWd:'Lý do rút',
+  cols:['Mã lệnh','Thời điểm','Mã OneID','Ứng dụng','Mục đích','Người thực hiện','Tình trạng'],
+  hcols:['Thời gian','Trạng thái','Tác nhân','Ghi chú'],
+  fWho:'Người thực hiện', fSt:'Tình trạng', fApp:'Ứng dụng', fSort:'Sắp xếp', sNew:'Mới nhất trước', sOld:'Cũ nhất trước', all:'Tất cả'
+};
+const TH_M = {
+  m1:'Nhập mã OneID hoặc số điện thoại.', m2:'Không tìm thấy khách hàng khớp với thông tin đã nhập.', m3:'Chưa tìm được. Vui lòng thử lại.',
+  m4:'Số điện thoại này cần kiểm tra thêm. Vui lòng nhập mã OneID.',
+  m5:'Số điện thoại này thuộc hồ sơ đang khoá do đổi chủ số. Kiểm tra kỹ người yêu cầu trước khi thu hồi.',
+  m6:'Chỉ tìm được theo mã OneID.', m7:'Chưa tải được danh sách đồng ý. Vui lòng thử lại.', m8:'Chưa có họ tên',
+  m9:'Khách hàng không có đồng ý nào đang hiệu lực.',
+  m10:(n,m,id)=>`Gửi duyệt thu hồi ${n} mục đích của ${m} ứng dụng cho khách hàng ${id}? Lệnh chỉ gửi sang ECMP sau khi người duyệt phê duyệt. Sau khi thu hồi, chỉ khách hàng mới đồng ý lại được. Dữ liệu hồ sơ chưa xác minh đã ghi theo mục đích bị thu hồi sẽ bị xoá.`,
+  m11:app=>`Mục đích này bắt buộc để đăng nhập ${app}. Khách hàng sẽ phải đồng ý lại để tiếp tục đăng nhập.`,
+  m12:'Vui lòng nhập lý do thu hồi, từ 5 đến 500 ký tự.', m13:'Mã OneID không khớp với khách hàng đang xem.', m14:'Đã gửi duyệt.',
+  m15:'Lệnh chờ duyệt. Lệnh chỉ gửi sang ECMP sau khi được phê duyệt. Đồng ý của khách với các mục đích trên vẫn còn hiệu lực.',
+  m17:(st,hm,by)=>`Lệnh này đã chuyển sang ${st} lúc ${hm}${by?`, bởi ${by}`:''}. Thao tác của anh không được ghi nhận.`,
+  m18:'Chưa ghi được quyết định. Kiểm tra kết nối rồi thử lại.', m19:'Phiên đăng nhập đã hết. Anh đăng nhập lại rồi làm lại thao tác.',
+  m20:(p,code)=>`Mục đích ${p} vừa thuộc lệnh ${code}. Tải lại màn khách rồi chọn lại.`,
+  m21:'Bạn không phê duyệt hoặc từ chối được lệnh do chính mình gửi.', m22:'Đã thu hồi.',
+  m23:'Chưa thu hồi được. Hệ thống đang gửi lại lệnh thu hồi.', m24:'Chưa thu hồi được. Lệnh cần gửi lại bằng tay.',
+  m27:code=>`Rút đề nghị thu hồi ${code}? Lệnh sẽ không được gửi sang ECMP. Đồng ý của khách không thay đổi.`, m28:'Đã rút đề nghị.',
+  m29:'Chưa thực hiện được. Vui lòng thử lại.', m30:'Bạn không có quyền xem mục này.', m31:'Bạn không có quyền thực hiện thao tác này.',
+  m32:(code,st)=>`Thuộc lệnh ${code} ${st==='wait'?'đang chờ duyệt':'đang thu hồi'}`,
+  m33:(code,n,at,st,man)=>`Lệnh ${code} · ${n} mục đích · ${at} · ${TH_T.st[st]}`,
+  m34:'Lệnh đang thu hồi. Đồng ý của khách với các mục đích trên vẫn còn hiệu lực.',
+  m35:'Đã hết 72 giờ tự gửi lại. Lệnh cần gửi lại bằng tay. Đồng ý của khách với các mục đích trên vẫn còn hiệu lực.',
+  m36:(n,at)=>`Hệ thống đã tự gửi lại ${n} lần, lần gần nhất ${at}.`, m37:'Không có lệnh nào khớp.', m38:'Đã từ chối lệnh.',
+  m39:'Số điện thoại này đang có ca xung đột mở. Kiểm tra kỹ người yêu cầu trước khi thu hồi.'
+};
+
+/* ---------- vai trò: Khoa giữ cả Xử lý ca và vai trò người duyệt; Tú (Chỉ đọc), Hùng chưa có trong ROLE của v21 ---------- */
+const TH_ROLE_L = {cfg:'Cấu hình hệ thống', content:'Quản trị nội dung', caseH:'Xử lý ca', caseA:'Duyệt ca', ro:'Chỉ đọc'};
+const thRolesOf = u => u==='khoa' ? ['caseH', TH_CHECKER] : [({tu:'ro', hung:'cfg'})[u] || ROLE[u] || ''];
+const thSender = (u=S.user) => thRolesOf(u).includes('caseH');
+const thChecker = (u=S.user) => thRolesOf(u).includes(TH_CHECKER);
+const thReader = (u=S.user) => thRolesOf(u).includes('ro');
+const thAccess = (u=S.user) => thSender(u) || thChecker(u) || thReader(u);
+
+/* ---------- dữ liệu giả ---------- */
+const TH_APPS = {
+  'cafe-demo':{name:'Cafe Demo', ps:[
+    {id:'cf-login', name:'Đăng nhập và nhận diện tài khoản', login:true, term:'Tôi đồng ý để Cafe Demo dùng mã OneID của tôi để đăng nhập và nhận diện tài khoản.'},
+    {id:'cf-order', name:'Giao đồ uống và liên hệ đơn hàng', term:'Tôi đồng ý để Cafe Demo dùng họ tên và số điện thoại của tôi để giao đồ uống và liên hệ về đơn hàng.'},
+    {id:'cf-suggest', name:'Gợi ý đồ uống theo sở thích', term:'Tôi đồng ý để Cafe Demo dùng lịch sử đặt đồ uống của tôi để gợi ý món phù hợp.'}]},
+  'book-demo':{name:'Book Demo', ps:[
+    {id:'bk-lib', name:'Quản lý thẻ thư viện và đơn mượn sách', term:'Tôi đồng ý để Book Demo dùng họ tên và số điện thoại của tôi để quản lý thẻ thư viện và đơn mượn sách.'},
+    {id:'bk-news', name:'Nhận thông báo sách mới', term:'Tôi đồng ý nhận thông báo sách mới từ Book Demo trong ứng dụng.'}]},
+  'gao-demo':{name:'Gạo Demo', ps:[
+    {id:'go-ship', name:'Giao gạo tới địa chỉ của khách', term:'Tôi đồng ý để Gạo Demo dùng họ tên và số điện thoại của tôi để giao gạo.'},
+    {id:'go-promo', name:'Gửi ưu đãi theo đơn hàng', term:'Tôi đồng ý nhận ưu đãi theo đơn hàng từ Gạo Demo.'}]},
+  'pho-demo':{name:'Phở Demo', ps:[
+    {id:'ph-login', name:'Đăng nhập và nhận diện tài khoản', login:true, term:'Tôi đồng ý để Phở Demo dùng mã OneID của tôi để đăng nhập và nhận diện tài khoản.'},
+    {id:'ph-voucher', name:'Tích điểm và đổi quà', term:'Tôi đồng ý để Phở Demo ghi điểm tích luỹ và đổi quà cho tài khoản của tôi.'}]},
+  'tra-demo':{name:'Trà Demo', ps:[
+    {id:'tr-login', name:'Đăng nhập và nhận diện tài khoản', login:true, term:'Tôi đồng ý để Trà Demo dùng mã OneID của tôi để đăng nhập và nhận diện tài khoản.'},
+    {id:'tr-news', name:'Nhận bản tin ưu đãi', term:'Tôi đồng ý nhận bản tin ưu đãi từ Trà Demo.'}]}
+};
+const thAppName = c => (TH_APPS[c]||{name:c}).name;
+const thPDef = (app,id) => ((TH_APPS[app]||{ps:[]}).ps.find(p=>p.id===id)) || {id, name:id, term:''};
+const thPur = o => o.p.map(p=>p.name).join(', ');
+
+/* Số điện thoại giả do hợp đồng v22 quy định (B13): đổi giá trị ở đây thì dữ liệu và các nút giá trị mẫu đổi theo */
+const TH_SAMPLE = {lan:'0912345678', noName:'0987654321', lock:'0933222111', dup:'0909000111', caseOpen:'0944555666'};
+function thSeedCust(){
+  const d1='12/03/2026', d2='20/05/2026', d3='02/04/2026';
+  return {
+    'uid_7Kq2mX9pLd':{nameM:'Nguyễn ** Lan', phones:[TH_SAMPLE.lan], flag:'', cons:{'cafe-demo':{'cf-login':d1,'cf-order':d1,'cf-suggest':d2},'book-demo':{'bk-lib':d3,'bk-news':d3}}},
+    'uid_Pm40cVx8Ha':{nameM:'', phones:[TH_SAMPLE.noName,'0900000012'], flag:'', cons:{'cafe-demo':{'cf-login':d1,'cf-order':d1,'cf-suggest':d2},'gao-demo':{'go-ship':d3,'go-promo':d3}}},
+    'uid_Xb5tRw3NkY':{nameM:'Trần ** Minh', phones:[TH_SAMPLE.lock], flag:'lock', cons:{'cafe-demo':{'cf-login':d1,'cf-order':d1}}},
+    'uid_Gg55Hh66Jj':{nameM:'Phạm ** Hùng', phones:[TH_SAMPLE.caseOpen], flag:'case', cons:{'pho-demo':{'ph-voucher':d2},'book-demo':{'bk-lib':d3}}},
+    'uid_Aa11Bb22Cc':{nameM:'Lê ** Nam', phones:[TH_SAMPLE.dup], flag:'', cons:{'book-demo':{'bk-lib':d3,'bk-news':d3}}},
+    'uid_Dd33Ee44Ff':{nameM:'Võ ** Thảo', phones:[TH_SAMPLE.dup], flag:'', cons:{'tra-demo':{'tr-login':d1}}},
+    'uid_Zr81nQw5Tt':{nameM:'Đặng ** Quân', phones:['0900000021'], flag:'', cons:{}},
+    'uid_Tn72sBq9Wd':{nameM:'Hoàng ** Mai', phones:['0900000031'], flag:'', cons:{'gao-demo':{'go-ship':d3,'go-promo':d3},'cafe-demo':{'cf-login':d1,'cf-order':d1,'cf-suggest':d2}}}
+  };
+}
+const thP2 = n => String(n).padStart(2,'0');
+function thFmt(ms){ const d=new Date(ms); return `${thP2(d.getDate())}/${thP2(d.getMonth()+1)}/${d.getFullYear()} ${thP2(d.getHours())}:${thP2(d.getMinutes())}`; }
+const thAgo = h => thFmt(pT(NOW) - Math.round(h*3600000));
+const thPlus = (s, min) => thFmt(pT(s) + min*60000);
+function thCode(n){ let x=(Math.imul(n,2654435761)+97)>>>0, s=''; for(let i=0;i<8;i++){ x=(Math.imul(x,1664525)+1013904223)>>>0; s+=TH_ALPHA[(x>>>27)&31]; } return s; }
+const TH_RS = ['Khách gọi CSKH, đã xác minh chính chủ, xin thu hồi đồng ý.', 'Khách không muốn nhận thêm ưu đãi từ ứng dụng này.', 'Khách yêu cầu qua CSKH, đã xác minh bằng câu hỏi bảo mật.', 'Khách đổi số, không còn dùng ứng dụng này.', 'Khách gọi từ 09******78 yêu cầu thu hồi, đã xác minh chính chủ.'];
+function thSeedOrders(){
+  /* [mã OneID, ứng dụng, mục đích, người gửi, trạng thái, giờ trước lúc gửi, thêm] */
+  const R = [
+    ['uid_Pm40cVx8Ha','cafe-demo',['cf-order'],'khoa','wait',3,{}],
+    ['uid_Gg55Hh66Jj','pho-demo',['ph-voucher'],'tuan','wait',30,{}],
+    ['uid_Tn72sBq9Wd','gao-demo',['go-promo'],'vy','wait',50,{}],
+    ['uid_Pm40cVx8Ha','gao-demo',['go-ship'],'tuan','doing',200,{ap:'mai',apH:198,retries:14,lastH:128,manual:true}],
+    ['uid_Xb5tRw3NkY','cafe-demo',['cf-login'],'vy','doing',170,{ap:'duc',apH:168,retries:14,lastH:98,manual:true}],
+    ['uid_Tn72sBq9Wd','cafe-demo',['cf-suggest'],'tuan','doing',20,{ap:'duc',apH:18,retries:5,lastH:1}],
+    ['uid_Aa11Bb22Cc','book-demo',['bk-news'],'vy','doing',30,{ap:'mai',apH:28,retries:8,lastH:2}],
+    ['uid_Zr81nQw5Tt','cafe-demo',['cf-login','cf-order','cf-suggest'],'tuan','done',60,{ap:'mai'}],
+    ['uid_Zr81nQw5Tt','book-demo',['bk-lib','bk-news'],'tuan','done',80,{ap:'duc'}],
+    ['uid_Dd33Ee44Ff','tra-demo',['tr-news'],'vy','done',100,{ap:'mai'}],
+    ['uid_Dd33Ee44Ff','gao-demo',['go-promo'],'khoa','done',120,{ap:'duc'}],
+    ['uid_Aa11Bb22Cc','cafe-demo',['cf-suggest'],'tuan','done',140,{ap:'mai'}],
+    ['uid_Gg55Hh66Jj','pho-demo',['ph-login'],'vy','done',160,{ap:'duc'}],
+    ['uid_Xb5tRw3NkY','cafe-demo',['cf-suggest'],'tuan','done',180,{ap:'mai'}],
+    ['uid_Tn72sBq9Wd','book-demo',['bk-news'],'khoa','done',220,{ap:'duc'}],
+    ['uid_Pm40cVx8Ha','cafe-demo',['cf-suggest'],'tuan','rej',40,{dec:'mai',rt:'Khách chưa được xác minh đủ, cần gọi lại trước khi thu hồi.'}],
+    ['uid_Gg55Hh66Jj','book-demo',['bk-lib'],'vy','rej',70,{dec:'duc',rt:'Lý do gửi duyệt chưa rõ, nhờ bổ sung thông tin khách yêu cầu.'}],
+    ['uid_Dd33Ee44Ff','tra-demo',['tr-login'],'tuan','rej',110,{dec:'mai',rt:'Khách đang dùng ứng dụng để đăng nhập, cần hỏi lại khách.'}],
+    ['uid_Aa11Bb22Cc','book-demo',['bk-lib'],'khoa','rej',150,{dec:'duc',rt:'Trùng với yêu cầu đã xử lý, không cần thu hồi thêm.'}],
+    ['uid_Tn72sBq9Wd','gao-demo',['go-ship'],'tuan','wd',35,{rt:'Khách gọi lại báo chưa muốn thu hồi nữa.'}],
+    ['uid_Xb5tRw3NkY','cafe-demo',['cf-order'],'vy','wd',90,{rt:'Gửi nhầm khách, em gửi lại lệnh đúng.'}],
+    ['uid_Pm40cVx8Ha','gao-demo',['go-promo'],'khoa','wd',130,{rt:'Khách đổi ý sau khi gọi lại CSKH.'}],
+    ['uid_Gg55Hh66Jj','pho-demo',['ph-voucher'],'tuan','exp',200,{}],
+    ['uid_Dd33Ee44Ff','tra-demo',['tr-login'],'vy','exp',230,{}],
+    ['uid_Aa11Bb22Cc','book-demo',['bk-lib'],'tuan','exp',260,{}]
+  ];
+  return R.map((r,i)=>{
+    const [c,app,pids,by,st,h,x]=r, at=thAgo(h), due=thPlus(at, 7*24*60);
+    const o={id:thCode(i+1), c, app, p:pids.map(id=>({id, name:thPDef(app,id).name})), by, at, due, st, manual:!!x.manual, retries:x.retries||0, last:x.lastH?thAgo(x.lastH):'', reason:TH_RS[i%TH_RS.length], ver:1, hist:[]};
+    o.hist.push({at, st:'wait', by, note:o.reason});
+    if(st==='doing' || st==='done'){
+      const apAt=thAgo(x.apH!=null?x.apH:h-2); o.ap={by:x.ap||'mai', at:apAt};
+      o.hist.push({at:apAt, st:'doing', by:o.ap.by, note:''});
+      if(st==='doing'){
+        o.hist.push({at:thPlus(apAt,1), st:'doing', by:'sys', note:'ECMP không trả lời'});
+        const a=pT(apAt), b=pT(o.last);
+        for(let k=1;k<=o.retries;k++) o.hist.push({at:thFmt(Math.round((a+(b-a)*k/o.retries)/60000)*60000), st:'doing', by:'sys', note:k%3===0?'ECMP báo lỗi':'ECMP không trả lời'});
+      } else o.hist.push({at:thPlus(apAt,1), st:'done', by:'sys', note:'ECMP ghi thành công'});
+    }
+    if(st==='rej'){ const da=thPlus(at,90); o.dec={by:x.dec, at:da, reason:x.rt}; o.hist.push({at:da, st:'rej', by:x.dec, note:x.rt}); }
+    if(st==='wd'){ const da=thPlus(at,45); o.dec={by, at:da, reason:x.rt}; o.hist.push({at:da, st:'wd', by, note:x.rt}); }
+    if(st==='exp') o.hist.push({at:due, st:'exp', by:'sys', note:''});
+    return o;
+  });
+}
+function thSeed(){ return {clock:NOW, n:200, cust:thSeedCust(), ord:thSeedOrders(), sim:{ecmp:'ok', listDown:false, phoneOff:false, searchErr:false, logFail:false, revoked:false}}; }
+const thS = () => S.TH || (S.TH = thSeed());
+let thU = null;
+const thUi = () => thU || (thU = {tab:null, q:'', res:null, cv:null, f:{q:'', qa:'', who:'', st:'', app:'', sort:'new'}, page:1, size:10, busy:null, pb:null, open:null, loading:false, snap:null, retry:null});
+const thOrd = id => thS().ord.find(o=>o.id===id) || null;
+const thMask = s => String(s||'').replace(/(?<!\d)(?:\+?84|0)\d{9}(?!\d)/g, m=>maskPhone(m.replace('+','')));
+function thTick(){ const s=thS(), c=s.clock; s.clock=thPlus(c,1); return c; }
+const thHM = at => String(at||'').slice(11,16);
+function thNewCode(){ const s=thS(); let c; do{ c=thCode(s.n++); } while(thOrd(c)); return c; }
+function thSnap(){ const o=thS().ord, u=S.user; thUi().snap={menu: thChecker(u) ? o.filter(x=>x.st==='wait' && x.by!==u).length : 0, doing:o.filter(x=>x.st==='doing').length}; }
+const thSnapGet = () => { if(!thUi().snap) thSnap(); return thUi().snap; };
+function thTab(){ const u=thUi(); if(!u.tab || (u.tab==='revoke' && !thSender())) u.tab = thSender() ? 'revoke' : 'list'; return u.tab; }
+const thLock = (cid, app, pid) => thS().ord.find(o=>o.c===cid && o.app===app && ['wait','doing'].includes(o.st) && o.p.some(p=>p.id===pid)) || null;
+function thRevokeCons(o){ const c=thS().cust[o.c]; if(!c || !c.cons[o.app]) return; o.p.forEach(p=>{ delete c.cons[o.app][p.id]; }); if(!Object.keys(c.cons[o.app]).length) delete c.cons[o.app]; }
+const thUname = u => USERS[u] ? USERS[u].name : u;
+
+/* ---------- tải màn khách (ECMP đọc mỗi lần mở) ---------- */
+function thLoadCv(cid){
+  const c=thS().cust[cid], cv={id:cid, nameM:c.nameM, phones:c.phones, flag:c.flag, sel:{}, reason:'', rerr:'', apps:[], bands:[], err:''};
+  if(thS().sim.listDown){ cv.err='list'; return cv; }
+  Object.keys(TH_APPS).forEach(app=>{
+    const cons=c.cons[app]; if(!cons) return;
+    const ps=TH_APPS[app].ps.filter(p=>cons[p.id]).map(p=>{ const lk=thLock(cid,app,p.id); return {id:p.id, name:p.name, term:p.term, login:!!p.login, date:cons[p.id], lock:lk?lk.id:'', lockSt:lk?lk.st:''}; });
+    if(ps.length) cv.apps.push({code:app, name:TH_APPS[app].name, ps});
+  });
+  thS().ord.filter(o=>o.c===cid && ['wait','doing'].includes(o.st)).sort((a,b)=>pT(b.at)-pT(a.at)||(a.id<b.id?-1:1)).forEach(o=>cv.bands.push({id:o.id, app:o.app, n:o.p.length, at:o.at, st:o.st, manual:o.manual, by:o.by}));
+  return cv;
+}
+
+/* ---------- tìm khách (Quy tắc 1) ---------- */
+const thReUid = /^uid_[A-Za-z0-9]{10}$/, thRePhone = /^0\d{9}$/;
+function thSearch(){
+  const u=thUi(), v=(u.q||'').trim(), s=thS();
+  u.cv=null; u.pb=null;
+  if(!thReUid.test(v) && !thRePhone.test(v)){ u.res={err:TH_M.m1}; return thPaint(); }
+  if(s.sim.logFail){ u.res={err:TH_M.m29, retry:true}; return thPaint(); }
+  const isPhone=thRePhone.test(v);
+  if(isPhone && s.sim.phoneOff){ u.res={err:TH_M.m6}; return thPaint(); }
+  if(s.sim.searchErr){ u.res={err:TH_M.m3, retry:true}; return thPaint(); }
+  const hits = isPhone ? Object.keys(s.cust).filter(id=>s.cust[id].phones.includes(v)) : (s.cust[v] ? [v] : []);
+  if(!hits.length){ u.res={err:TH_M.m2}; return thPaint(); }
+  if(hits.length>1){ u.res={err:TH_M.m4}; return thPaint(); }
+  u.res=null; u.loading=true; thPaint();
+  setTimeout(()=>{ u.loading=false; u.cv=thLoadCv(hits[0]); thPaint(); }, TH_LOAD);
+}
+function thPaint(){ rerenderKeepScroll(); }
+
+/* ---------- giao diện ---------- */
+const thPill = o => { const cl={wait:'wait',doing:'new',done:'active',rej:'err',wd:'off',exp:'off'}[o.st]; return `<span class="pill ${cl}">${esc(TH_T.st[o.st])}</span>${o.st==='doing' && o.manual ? ` <span class="pill err">${esc(TH_T.manual)}</span>` : ''}`; };
+function thBusyBtn(id, kind, cls, label){ const b=thUi().busy, on=b && b.id===id && b.kind===kind;
+  return `<button type="button" class="btn ${cls}" data-act="th-${kind}" data-id="${id}" ${on?'aria-disabled="true"':''}>${esc(on?TH_T.sending:label)}</button>`; }
+function thHead(){
+  const tab=thTab(), sn=thSnapGet(), t=TH_T;
+  const tabs=[]; if(thSender()) tabs.push(['revoke', t.tabRevoke]); tabs.push(['list', t.tabList + (sn.doing>0 ? ` (${sn.doing})` : '')]);
+  const sw=`<div class="sw th-sw" role="radiogroup" aria-label="${esc(t.menu)}">${tabs.map(([k,l])=>`<button type="button" class="sw-b" role="radio" aria-checked="${tab===k}" tabindex="${tab===k?0:-1}" data-act="th-tab" data-tab="${k}">${esc(l)}</button>`).join('')}</div>`;
+  return `<div class="qhead qh1"><h1 class="th-h1">${esc(t.menu)}</h1>${sw}</div>`;
+}
+const thPageBanner = () => { const p=thUi().pb; return p ? `<div class="banner err th-err" role="alert">${I.bad}<div class="grow">${esc(p.m)}</div>${p.retry?`<button type="button" class="btn sm" data-act="th-retry">${esc(TH_T.retry)}</button>`:''}</div>` : ''; };
+function thView(){
+  if(!thAccess()) return `<div class="content"><div class="qhead qh1"><h1 class="th-h1">${esc(TH_T.menu)}</h1></div><div class="banner err th-err" role="alert">${I.bad}<div class="grow">${esc(TH_M.m30)}</div></div></div>`;
+  return thTab()==='revoke' ? thViewRevoke() : thViewList();
+}
+function thViewRevoke(){
+  const u=thUi(), t=TH_T, r=u.res;
+  const err = r ? `<div class="err th-err" role="alert" id="thFindErr">${I.bad}<span>${esc(r.err)}</span>${r.retry?` <button type="button" class="btn sm" data-act="th-search">${esc(t.retry)}</button>`:''}</div>` : '';
+  const find=`<section class="card th-find"><div class="field"><label class="lbl" for="thQ">${esc(t.find)}</label>
+    <div class="inline"><input id="thQ" class="inp mono" type="text" value="${esc(u.q)}" autocomplete="off" spellcheck="false" aria-describedby="thQH"><button type="button" class="btn primary" data-act="th-search">${esc(t.search)}</button></div>
+    <div class="help" id="thQH"><span>${esc(t.findHint)}</span></div>${err}</div></section>`;
+  let body='';
+  if(u.loading) body=`<section class="card th-sk" role="status" aria-busy="true"><span class="sr">Đang tải danh sách đồng ý</span><div class="skb" style="width:30%"></div><div class="skb" style="width:55%;margin-top:10px"></div><div class="skb" style="width:80%;margin-top:10px"></div></section>`;
+  else if(u.cv) body=thViewCust();
+  return `<div class="content th-content">${thHead()}${thPageBanner()}${find}${body}</div>`;
+}
+function thViewCust(){
+  const u=thUi(), cv=u.cv, t=TH_T;
+  const warn = cv.flag==='lock' ? TH_M.m5 : cv.flag==='case' ? TH_M.m39 : '';
+  const info=`<section class="card th-cust" data-nt="NT-3"><dl class="metaline"><dt>Mã OneID</dt><dd class="mono">${esc(cv.id)}</dd><dt>Họ tên</dt><dd>${cv.nameM?esc(cv.nameM):`<span class="muted">${esc(TH_M.m8)}</span>`}</dd><dt>Số điện thoại</dt><dd class="mono">${cv.phones.map(p=>esc(maskPhone(p))).join(', ')}</dd></dl></section>`;
+  let main='';
+  if(cv.err==='list') main=`<div class="banner err th-err" role="alert">${I.bad}<div class="grow">${esc(TH_M.m7)}</div><button type="button" class="btn sm" data-act="th-cv-retry">${esc(t.retry)}</button></div>`;
+  else if(!cv.apps.length) main=`<div class="banner info" role="status">${I.info}<div class="grow">${esc(TH_M.m9)}</div></div>`;
+  else main=cv.apps.map(a=>{
+    const bands=cv.bands.filter(b=>b.app===a.code);
+    return `<section class="card th-app" aria-label="${esc(a.name)}"><div class="th-app-h">${avatarHtml(a.code,a.name)}<h2>${esc(a.name)}</h2></div>
+      ${bands.map(b=>{ const mine=b.by===S.user && b.st==='wait' && thSender(), rs=b.st==='doing' && thSender();
+        return `<div class="th-band"><span>Lệnh</span><button type="button" class="btn link sm mono" data-act="th-open" data-id="${b.id}">${esc(b.id)}</button><span>${esc(TH_M.m33(b.id,b.n,b.at,b.st).slice(('Lệnh '+b.id).length))}</span>${b.st==='doing'&&b.manual?` <span class="pill err">${esc(t.manual)}</span>`:''}
+          ${mine?`<button type="button" class="btn sm" data-act="th-withdraw" data-id="${b.id}" data-from="band" data-st="${b.st}">${esc(t.withdraw)}</button>`:''}${rs?thBusyBtn(b.id,'resend','sm',t.resend).replace('data-act="th-resend"',`data-act="th-resend" data-from="band" data-st="${b.st}"`):''}</div>`; }).join('')}
+      <ul class="th-pl">${a.ps.map(p=>{ const k=`${a.code}|${p.id}`, id='thp-'+k.replace('|','-');
+        return `<li class="th-pur${p.lock?' locked':''}"><div class="th-pk">${p.lock?'<span class="th-nochk" aria-hidden="true"></span>':`<input type="checkbox" id="${id}" data-thp="${k}" ${cv.sel[k]?'checked':''}>`}</div>
+          <div class="th-pb"><label ${p.lock?'':`for="${id}"`} class="th-pn">${esc(p.name)}</label>${p.login?` <span class="pill new">${esc(t.loginReq)}</span>`:''}
+          <div class="th-pt">${esc(p.term)}</div>
+          <div class="th-pm"><span>Đồng ý ngày ${esc(p.date)}</span><span class="pill active">${esc(t.inForce)}</span></div>
+          ${p.lock?`<div class="th-pnote">${esc(TH_M.m32(p.lock,p.lockSt))}</div>`:''}</div></li>`; }).join('')}</ul></section>`; }).join('');
+  const hist=thS().ord.filter(o=>o.c===cv.id).sort(thSortFn('new'));
+  const histCard=`<section class="card th-hist" data-nt="NT-3"><h2 class="th-h2">${esc(t.histOne)}</h2>${hist.length?`<div class="th-tw">${thTable(hist)}</div>`:`<p class="muted" style="padding:12px 16px;margin:0">${esc(TH_M.m37)}</p>`}</section>`;
+  const bar = (cv.err || !cv.apps.length) ? '' : thBar();
+  return `${warn?`<div class="banner warn th-warn" role="note">${I.info}<div class="grow">${esc(warn)}</div></div>`:''}${info}${main}${histCard}${bar}`;
+}
+function thSelN(){ return Object.keys(thUi().cv.sel).filter(k=>thUi().cv.sel[k]).length; }
+function thBar(){
+  const cv=thUi().cv, n=thSelN(), len=(cv.reason||'').length;
+  return `<div class="th-bar" role="region" aria-label="Gửi duyệt" data-nt="NT-3"><div class="th-bn" id="thBn" aria-live="polite">${n?`Đã chọn ${n} mục đích`:esc(TH_T.noneSel)}</div>
+    <div class="th-br"><label class="sr" for="thRs">${esc(TH_T.lbReason)}</label><textarea id="thRs" class="inp ${cv.rerr?'has-err':''}" rows="2" placeholder="${esc(TH_T.lbReason)}" aria-describedby="thRsC">${esc(cv.reason)}</textarea>
+      <div class="th-bc"><span id="thRsE">${cv.rerr?`<span class="err-t">${esc(cv.rerr)}</span>`:''}</span><span id="thRsC" class="${len>500?'over':''}">${len}/500</span></div></div>
+    <button type="button" class="btn primary" id="thSend" data-act="th-send" ${n?'':'aria-disabled="true"'}>${esc(TH_T.submit)}</button></div>`;
+}
+function thBarUpdate(){
+  const cv=thUi().cv; if(!cv) return; const n=thSelN(), len=(cv.reason||'').length;
+  const bn=document.getElementById('thBn'); if(bn) bn.textContent = n?`Đã chọn ${n} mục đích`:TH_T.noneSel;
+  const sb=document.getElementById('thSend'); if(sb){ if(n) sb.removeAttribute('aria-disabled'); else sb.setAttribute('aria-disabled','true'); }
+  const c=document.getElementById('thRsC'); if(c){ c.textContent=`${len}/500`; c.classList.toggle('over', len>500); }
+}
+/* bảng lệnh dùng chung cho Danh sách lệnh thu hồi và Lịch sử của khách */
+function thTable(rows){
+  const t=TH_T, snd=thSender();
+  const head=`<thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}${snd?`<th class="q-act"><span class="sr">Thao tác</span></th>`:''}</tr></thead>`;
+  const body=rows.map(o=>`<tr class="q-row" data-act="th-open" data-id="${o.id}"><td class="mono nw"><b>${o.id}</b></td><td class="nowrap-d">${esc(o.at)}</td><td class="mono small">${esc(o.c)}</td><td class="nw">${esc(thAppName(o.app))}</td><td class="th-pc" title="${esc(thPur(o))}">${esc(thPur(o))}</td><td class="nw">${esc(thUname(o.by))}</td><td class="nw">${thPill(o)}</td>${snd?`<td class="q-act">${o.st==='doing'?thBusyBtn(o.id,'resend','sm',t.resend).replace('data-act="th-resend"','data-act="th-resend" data-from="row"'):''}</td>`:''}</tr>`).join('');
+  return `<table class="q th-t">${head}<tbody>${body}</tbody></table>`;
+}
+const thSortFn = k => (a,b) => (k==='old' ? 1 : -1)*(pT(a.at)-pT(b.at)) || (a.id<b.id?-1:1);
+function thRows(){
+  const f=thUi().f; let r=thS().ord.slice();
+  if(f.qa){ const q=f.qa.trim(); r=r.filter(o=>o.id===q.toUpperCase() || o.c===q); }
+  if(f.who) r=r.filter(o=>o.by===f.who);
+  if(f.st) r=r.filter(o=> f.st==='manual' ? (o.st==='doing' && o.manual) : o.st===f.st);
+  if(f.app) r=r.filter(o=>o.app===f.app);
+  return r.sort(thSortFn(f.sort));
+}
+function thViewList(){
+  const u=thUi(), f=u.f, t=TH_T, all=thRows();
+  const pages=Math.max(1,Math.ceil(all.length/u.size)); if(u.page>pages) u.page=pages;
+  const rows=all.slice((u.page-1)*u.size, u.page*u.size);
+  const sel=(k,pairs,lab)=>{ const cur=f[k]||'', hit=pairs.find(x=>x[0]===cur)||pairs[0]; return `<select data-thf="${k}" aria-label="${esc(lab)}" class="${cur && !(k==='sort' && cur==='new')?'on':''}" title="${esc(hit[1])}">${pairs.map(([v,l])=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`).join('')}</select>`; };
+  const fl=(lab,inner)=>`<label class="fl"><span class="fk">${esc(lab)}:</span>${inner}</label>`;
+  const nManual=thS().ord.filter(o=>o.st==='doing' && o.manual).length, quickOn = f.st==='manual' && f.sort==='old';
+  const filtering = f.qa || f.who || f.st || f.app || f.sort!=='new';
+  const bar=`<div class="qbar tb th-flt" data-nt="NT-6"><label class="fl fs"><span class="sr">${esc(t.search)}</span><input type="search" data-thf="q" aria-label="Mã lệnh hoặc mã OneID" value="${esc(f.q)}" placeholder="Mã lệnh hoặc mã OneID" title="Mã lệnh hoặc mã OneID" autocomplete="off"></label>
+    <button type="button" class="btn sm" data-act="th-lsearch">${esc(t.search)}</button>
+    ${fl(t.fWho, sel('who',[['',t.all],...['tuan','vy','khoa'].map(x=>[x,thUname(x)])],t.fWho))}
+    ${fl(t.fSt, sel('st',[['',t.all],...Object.entries(t.st),['manual',t.manual]],t.fSt))}
+    ${fl(t.fApp, sel('app',[['',t.all],...Object.keys(TH_APPS).map(x=>[x,thAppName(x)])],t.fApp))}
+    ${fl(t.fSort, sel('sort',[['new',t.sNew],['old',t.sOld]],t.fSort))}
+    <button type="button" class="btn sm th-quick" data-nt="NT-5" data-act="th-quick" aria-pressed="${quickOn}">${esc(t.quick)} (${nManual})</button>
+    ${filtering?`<button type="button" class="btn sm" data-act="th-lreset">${esc(t.reset)}</button>`:''}</div>`;
+  const empty=`<tbody><tr><td colspan="${thSender()?8:7}" class="empty">${esc(TH_M.m37)}</td></tr></tbody>`;
+  const tbl = rows.length ? thTable(rows) : thTable([]).replace('<tbody></tbody>', empty);
+  const pager=`<div class="qpage"><label class="lsize"><span>Số dòng mỗi trang</span><select data-thf="size">${[10,15,20].map(n=>`<option ${u.size===n?'selected':''}>${n}</option>`).join('')}</select></label><span class="muted">${all.length} lệnh</span>
+    <div class="qpg"><button type="button" class="btn sm" data-act="th-page" data-p="${u.page-1}" ${u.page<=1?'aria-disabled="true"':''}>Trang trước</button><span>Trang ${u.page}/${pages}</span><button type="button" class="btn sm" data-act="th-page" data-p="${u.page+1}" ${u.page>=pages?'aria-disabled="true"':''}>Trang sau</button></div></div>`;
+  return `<div class="content th-content">${thHead()}${thPageBanner()}${bar}<div class="card qtbl th-lt" data-nt="NT-6">${tbl}${pager}</div></div>`;
+}
+
+/* ---------- hộp chi tiết lệnh (Quy tắc 10) ---------- */
+function thOpen(id, o2={}){
+  const o=thOrd(id); if(!o) return;
+  const t=TH_T, me=S.user, u=thUi(), busy=u.busy && u.busy.id===id ? u.busy.kind : '';
+  u.open={id, st:(o2.st || o.st)};
+  if(o2.fresh!==false) u.open.st=o.st;
+  const canDecide = o.st==='wait' && thChecker() && o.by!==me, isMine = o.by===me;
+  const conflict = o2.conflict ? `<div class="banner err th-err" role="alert">${I.bad}<div class="grow">${esc(o2.conflict.m)}${o2.conflict.reason?`<label class="lbl" for="thKeep" style="margin:8px 0 4px">${esc(t.reasonLabel)}</label><textarea id="thKeep" class="inp" rows="2" readonly>${esc(o2.conflict.reason)}</textarea>`:''}</div></div>` : '';
+  const res = o2.res ? `<div class="banner ${o2.res.ok?'info':'err'} th-err" role="${o2.res.ok?'status':'alert'}">${o2.res.ok?I.ok:I.bad}<div class="grow">${esc(o2.res.m)}</div></div>` : '';
+  const rm = o.st==='wait' ? remain(o.due, thS().clock) : null;
+  const head=`<div class="rq-head th-head" data-nt="NT-4"><div class="rq-tgt"><span><b class="mono">${esc(o.id)}</b></span></div><div class="rq-pills">${thPill(o)}</div>
+    <dl class="metaline"><dt>Người gửi</dt><dd>${uname(o.by)} · ${esc(TH_ROLE_L.caseH)}</dd><dt>Gửi duyệt lúc</dt><dd>${esc(o.at)}</dd>${o.st==='wait'?`<dt>Hạn chờ duyệt</dt><dd>${esc(o.due)}${rm&&!rm.exp?` (${esc(rm.txt.toLowerCase())})`:''}</dd>`:''}</dl></div>`;
+  const dec = (o.st==='rej' || o.st==='wd') && o.dec ? `<div class="banner warn th-dec" role="note">${I.info}<div class="grow"><b>${esc(o.st==='rej'?t.lbRej:t.lbWd)}</b> · ${esc(thUname(o.dec.by))}<div>${esc(o.dec.reason)}</div></div></div>` : '';
+  let sent='';
+  if(o.st==='wait' && thChecker()) sent=`<div class="note-box">${I.info} ${esc(TH_M.m15)}</div>`;
+  if(o.st==='doing') sent=`<div class="note-box">${I.info} ${esc(o.manual?TH_M.m35:TH_M.m34)}${o.retries>0?`<div style="margin-top:6px">${esc(TH_M.m36(o.retries, o.last))}</div>`:''}</div>`;
+  const self = o.st==='wait' && thChecker() && isMine ? `<div class="note-box th-self">${I.info} ${esc(TH_M.m21)}</div>` : '';
+  const body=`${conflict}${res}${head}${dec}
+    <div class="rq-sec"><h3>${esc(t.lbReason)}</h3><p style="margin:0">${esc(o.reason)}</p></div>
+    <div class="rq-sec"><h3>Nội dung</h3><dl class="metaline"><dt>Mã OneID</dt><dd class="mono">${esc(o.c)}</dd><dt>Ứng dụng</dt><dd>${esc(thAppName(o.app))}</dd><dt>Mục đích</dt><dd><ul class="th-ul">${o.p.map(p=>`<li>${esc(p.name)}</li>`).join('')}</ul></dd></dl></div>
+    ${sent}${self}
+    <div class="rq-sec"><h3>${esc(t.histState)}</h3><table class="th-ht"><thead><tr>${t.hcols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${o.hist.map(h=>`<tr><td class="nw">${esc(h.at)}</td><td class="nw">${esc(t.st[h.st])}</td><td class="nw">${esc(thUname(h.by))}</td><td>${h.note?esc(h.note):'<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+  let foot;
+  if(canDecide) foot=`<div class="m-f th-mf" data-nt="NT-4"><button type="button" class="btn danger" data-act="th-reject" data-id="${id}">${esc(t.reject)}</button><div class="btns"><button type="button" class="btn primary" data-act="th-approve" data-id="${id}" ${busy==='approve'?'aria-disabled="true"':''}>${esc(busy==='approve'?t.sending:t.approve)}</button></div></div>`;
+  else if(o.st==='wait' && isMine && thSender()) foot=`<div class="m-f th-mf" data-nt="NT-4"><button type="button" class="btn" data-act="th-withdraw" data-id="${id}" data-from="box">${esc(t.withdraw)}</button><div class="btns"><button type="button" class="btn" data-act="close">${esc(t.close)}</button></div></div>`;
+  else if(o.st==='doing' && thSender()) foot=`<div class="m-f th-mf" data-nt="NT-4"><div class="btns"><button type="button" class="btn" data-act="close">${esc(t.close)}</button>${thBusyBtn(id,'resend','primary',t.resend).replace('data-act="th-resend"','data-act="th-resend" data-from="box"')}</div></div>`;
+  else foot=`<div class="m-f th-mf" data-nt="NT-4"><div class="btns"><button type="button" class="btn" data-act="close">${esc(t.close)}</button></div></div>`;
+  openModal(`${mHead(esc(t.detailTitle))}<div class="m-b">${body}</div>${foot}`, true);
+  curModal='th:'+id;
+}
+function thReasonDlg(kind, id, from, st0){
+  const o=thOrd(id); if(!o) return; const t=TH_T, rej=kind==='reject';
+  openReason({title:rej?t.rejTitle:t.wdTitle, intro:rej?'':`<p style="margin:0 0 12px">${esc(TH_M.m27(o.id))}</p>`, label:t.reasonLabel, confirm:rej?t.reject:t.withdraw, danger:rej, back: from==='box' ? ()=>thOpen(id,{fresh:false, st:st0}) : null, onOk:()=>{}});
+  curModal='th-reason'; thUi().open={id, st:st0};
+  const m=document.querySelector('.modal'); if(m) m.setAttribute('data-nt','NT-10');
+  MH.ok=()=>{ const ta=document.getElementById('mReason'); if(!ta || ta.value.trim().length<10) return; thRun(kind, id, {st:st0, reason:ta.value.trim(), from}); };
+}
+
+/* ---------- thao tác (Quy tắc 4, 6, 13, 14) ---------- */
+function thConflictMsg(o){   // người xử lý = người làm thao tác gần nhất; ECMP ghi xong sau phê duyệt vẫn nêu người phê duyệt
+  const h=o.hist[o.hist.length-1]; let by=h.by;
+  if(by==='sys' && (o.st==='doing' || o.st==='done')){ const hh=[...o.hist].reverse().find(x=>x.by!=='sys'); by=hh?hh.by:'sys'; }
+  return TH_M.m17(TH_T.st[o.st], thHM(h.at), by==='sys' ? '' : thUname(by));
+}
+function thFail(m, retry, ctx, kind, id){
+  const u=thUi(), inModal=!!document.querySelector('.modal');
+  u.retry = retry ? {kind, id, ctx} : null;
+  if(inModal){ modalErr(m); if(retry){ const w=document.querySelector('#wErr .grow'); if(w) w.insertAdjacentHTML('afterend', `<button type="button" class="btn sm" data-act="th-retry">${esc(TH_T.retry)}</button>`); const e=document.getElementById('wErr'); if(e) e.classList.add('th-err'); } }
+  else { u.pb={m, retry:!!retry}; thPaint(); }
+}
+function thRun(kind, id, ctx={}){
+  const o=thOrd(id), u=thUi(), s=thS(), me=S.user; if(!o) return;
+  if(u.busy) return;                                         // bấm lặp khi đang gửi: không gọi thêm (Quy tắc 6)
+  u.pb=null;
+  const needSt = kind==='resend' ? 'doing' : 'wait';
+  if(S.sessOff) return thFail(TH_M.m19, false, ctx, kind, id);
+  if(S.netOff) return thFail(TH_M.m18, false, ctx, kind, id);
+  if(s.sim.revoked) return thFail(TH_M.m31, false, ctx, kind, id);
+  if((ctx.st && o.st!==ctx.st) || o.st!==needSt){
+    const m=thConflictMsg(o), reason=ctx.reason||'';
+    closeModal(true); thOpen(id,{conflict:{m, reason}}); return;
+  }
+  if(s.sim.logFail) return thFail(TH_M.m29, true, ctx, kind, id);
+  if(kind==='reject' || kind==='withdraw'){
+    const reason=thMask(ctx.reason), at=thTick(), rej=kind==='reject';
+    o.st=rej?'rej':'wd'; o.dec={by:me, at, reason}; o.hist.push({at, st:o.st, by:me, note:reason}); o.ver++;
+    thSnap(); saveState(); closeModal(true);
+    toast(rej?TH_M.m38:TH_M.m28);
+    if(thUi().cv) thUi().cv=thReloadKeep();
+    thPaint();
+    if(ctx.from==='box') thOpen(id,{});
+    return;
+  }
+  /* Phê duyệt, Gửi lại: nút "Đang gửi…", gọi ECMP theo giả lập */
+  u.busy={id, kind}; thPaintBusy();
+  setTimeout(()=>thFinish(kind, id, ctx), TH_WAIT);
+}
+function thPaintBusy(){
+  const b=thUi().busy; if(!b) return;
+  document.querySelectorAll(`[data-act="th-${b.kind}"][data-id="${b.id}"]`).forEach(x=>{ x.textContent=TH_T.sending; x.setAttribute('aria-disabled','true'); });
+}
+function thFinish(kind, id, ctx){
+  const u=thUi(), s=thS(), me=S.user, o=thOrd(id); u.busy=null; if(!o) return;
+  let res;
+  if(kind==='approve'){ const at=thTick(); o.st='doing'; o.ap={by:me, at}; o.manual=false; o.hist.push({at, st:'doing', by:me, note:''}); }
+  const at2=thTick(), by = kind==='approve' ? 'sys' : me, r=s.sim.ecmp;
+  if(r==='ok'){ o.st='done'; o.manual=false; o.hist.push({at:at2, st:'done', by, note:'ECMP ghi thành công'}); thRevokeCons(o); res={ok:true, m:TH_M.m22}; }
+  else { o.hist.push({at:at2, st:'doing', by, note:r==='timeout'?'ECMP không trả lời':'ECMP báo lỗi'}); res={ok:false, m:o.manual?TH_M.m24:TH_M.m23}; }
+  o.ver++; thSnap(); saveState();
+  const inBox = document.querySelector('.modal') && curModal==='th:'+id;
+  if(ctx.from==='band' && u.cv) u.cv=thReloadKeep();
+  if(res.ok || !inBox) toast(res.m);
+  thPaint();
+  if(inBox) thOpen(id, res.ok ? {} : {res});
+}
+function thReloadKeep(){ const old=thUi().cv; if(!old) return null; const cv=thLoadCv(old.id); return cv; }
+
+/* ---------- Gửi duyệt (Quy tắc 3) ---------- */
+function thSendOpen(){
+  const u=thUi(), cv=u.cv; if(!cv || thSelN()===0) return;
+  const r=(cv.reason||'').trim(); cv.rerr='';
+  if(r.length<5 || r.length>500){ cv.rerr=TH_M.m12; const e=document.getElementById('thRsE'); if(e) e.innerHTML=`<span class="err-t">${esc(cv.rerr)}</span>`; const ta=document.getElementById('thRs'); if(ta){ ta.classList.add('has-err'); ta.focus(); } return; }
+  const groups=[]; cv.apps.forEach(a=>{ const ps=a.ps.filter(p=>cv.sel[`${a.code}|${p.id}`]); if(ps.length) groups.push({a, ps}); });
+  const n=groups.reduce((x,g)=>x+g.ps.length,0), m=groups.length;
+  const warns=[]; groups.forEach(g=>g.ps.forEach(p=>{ if(p.login) warns.push(g.a.name); }));
+  openModal(`${mHead(esc(TH_T.confirmTitle))}<div class="m-b" data-nt="NT-3"><p style="margin:0 0 12px">${esc(TH_M.m10(n,m,cv.id))}</p>
+    ${groups.map(g=>`<div class="th-cg"><b>${esc(g.a.name)}</b><ul class="th-ul">${g.ps.map(p=>`<li>${esc(p.name)}</li>`).join('')}</ul></div>`).join('')}
+    ${warns.map(w=>`<div class="banner warn th-warn" role="note">${I.info}<div class="grow">${esc(TH_M.m11(w))}</div></div>`).join('')}
+    <div class="field"><label class="lbl" for="thCid">${esc(TH_T.confirmId)}</label><input id="thCid" class="inp mono" autocomplete="off" spellcheck="false" aria-describedby="thCidE"><div id="thCidE"></div></div></div>
+    <div class="m-f"><div class="btns"><button type="button" class="btn" data-act="close">${esc(TH_T.cancel)}</button><button type="button" class="btn primary" id="thSendOk" data-act="th-send-ok" aria-disabled="true">${esc(TH_T.submit)}</button></div></div>`);
+  curModal='th-send';
+}
+function thSendOk(){
+  const u=thUi(), cv=u.cv, s=thS(), me=S.user; if(!cv || u.busy) return;
+  const v=(document.getElementById('thCid')||{}).value||'';
+  if(v.trim()!==cv.id) return;
+  if(S.sessOff) return thFail(TH_M.m19,false,{},'send',cv.id);
+  if(S.netOff) return thFail(TH_M.m18,false,{},'send',cv.id);
+  if(s.sim.revoked) return thFail(TH_M.m31,false,{},'send',cv.id);
+  if(s.sim.logFail) return thFail(TH_M.m29,true,{},'send',cv.id);
+  /* mục đích vừa thuộc lệnh khác sau lúc mở màn khách (B11.20) */
+  for(const a of cv.apps){ for(const p of a.ps){ if(!cv.sel[`${a.code}|${p.id}`]) continue; const lk=thLock(cv.id,a.code,p.id);
+    if(lk && lk.id!==p.lock){ modalErr(TH_M.m20(p.name, lk.id)); const w=document.querySelector('#wErr .grow'); if(w) w.insertAdjacentHTML('afterend', `<button type="button" class="btn sm" data-act="th-cv-retry">${esc(TH_T.reload)}</button>`); return; } } }
+  const reason=thMask(cv.reason.trim()), made=[];
+  cv.apps.forEach(a=>{ const ps=a.ps.filter(p=>cv.sel[`${a.code}|${p.id}`]); if(!ps.length) return;
+    const at=thTick(), o={id:thNewCode(), c:cv.id, app:a.code, p:ps.map(p=>({id:p.id, name:p.name})), by:me, at, due:thPlus(at,7*24*60), st:'wait', manual:false, retries:0, last:'', reason, ver:1, hist:[{at, st:'wait', by:me, note:reason}]};
+    s.ord.push(o); made.push(o); });
+  thSnap(); saveState(); closeModal(true);
+  u.cv=thLoadCv(cv.id); toast(TH_M.m14); thPaint();
+}
+
+/* ---------- giả lập (bảng thử) ---------- */
+function thSimAuto(){
+  const u=thUi(), s=thS(); let o = u.open && thOrd(u.open.id); if(!(o && o.st==='doing' && !o.manual)) o=s.ord.filter(x=>x.st==='doing' && !x.manual).sort(thSortFn('new'))[0];
+  if(!o){ toast('Không có lệnh Đang thu hồi nào để giả lập.'); return; }
+  const at=thTick(); o.retries++; o.last=at; o.st='done'; o.manual=false; o.hist.push({at, st:'done', by:'sys', note:'ECMP ghi thành công'}); thRevokeCons(o); o.ver++; saveState();
+  toast(`Giả lập: hệ thống tự gửi lại thành công lệnh ${o.id}. Số trên tab và menu đúng sau khi tải lại.`);
+  if(S.screen==='TH' && !document.querySelector('.modal')) thPaint();
+}
+function thSim72(){
+  /* lệnh vừa được phê duyệt (hoặc đang mở trong hộp) hết 72 giờ tự gửi lại: có dấu Cần gửi tay */
+  const u=thUi(), s=thS(); let o=u.open && thOrd(u.open.id); if(!(o && o.st==='doing' && !o.manual && document.querySelector('.modal'))) o=s.ord.filter(x=>x.st==='doing' && !x.manual).sort((a,b)=>pT((b.ap||{}).at||b.at)-pT((a.ap||{}).at||a.at))[0];
+  if(!o){ toast('Không có lệnh Đang thu hồi nào còn trong 72 giờ.'); return; }
+  o.manual=true; o.ver++; saveState(); toast(`Giả lập: lệnh ${o.id} đã hết 72 giờ tự gửi lại, có dấu ${TH_T.manual}.`);
+  if(S.screen==='TH' && !document.querySelector('.modal')) thPaint();
+}
+function thSim7d(){
+  const o=thS().ord.filter(x=>x.st==='wait').sort(thSortFn('old'))[0]; if(!o){ toast('Không có lệnh Chờ duyệt nào.'); return; }
+  o.st='exp'; o.hist.push({at:thTick(), st:'exp', by:'sys', note:''}); o.ver++; saveState();
+  toast(`Giả lập: lệnh ${o.id} đã quá 7 ngày chờ duyệt, chuyển sang Hết hạn.`);
+  if(S.screen==='TH' && !document.querySelector('.modal')) thPaint();
+}
+function thSimOther(what){
+  const u=thUi(), o=u.open && thOrd(u.open.id); if(!o || o.st!=='wait' || !document.querySelector('.modal')){ toast('Mở trước một lệnh Chờ duyệt ở hộp chi tiết, rồi bấm giả lập.'); return; }
+  if(what==='approve'){
+    const by=['duc','mai'].find(x=>x!==S.user && x!==o.by) || 'duc', at=thTick(); o.st='doing'; o.ap={by, at}; o.manual=false; o.hist.push({at, st:'doing', by, note:''});
+    const at2=thTick(); if(thS().sim.ecmp==='ok'){ o.st='done'; o.hist.push({at:at2, st:'done', by:'sys', note:'ECMP ghi thành công'}); thRevokeCons(o); } else o.hist.push({at:at2, st:'doing', by:'sys', note:'ECMP không trả lời'});
+    toast(`Giả lập: ${thUname(by)} vừa phê duyệt lệnh ${o.id}.`);
+  } else {
+    const at=thTick(), reason='Khách đổi ý, không cần thu hồi nữa.'; o.st='wd'; o.dec={by:o.by, at, reason}; o.hist.push({at, st:'wd', by:o.by, note:reason});
+    toast(`Giả lập: ${thUname(o.by)} vừa rút lệnh ${o.id}.`);
+  }
+  o.ver++; saveState();
+}
+function thSimVy(){
+  const u=thUi(), cv=u.cv; if(!cv || cv.err){ toast('Mở màn khách (tab Thu hồi) trước, rồi bấm giả lập.'); return; }
+  for(const a of cv.apps){ for(const p of a.ps){ if(thLock(cv.id,a.code,p.id)) continue; const at=thTick(), reason=TH_RS[0], o={id:thNewCode(), c:cv.id, app:a.code, p:[{id:p.id, name:p.name}], by:'vy', at, due:thPlus(at,7*24*60), st:'wait', manual:false, retries:0, last:'', reason, ver:1, hist:[{at, st:'wait', by:'vy', note:reason}]};
+    thS().ord.push(o); saveState(); toast(`Giả lập: chị Vy vừa gửi duyệt mục đích "${p.name}" (lệnh ${o.id}). Màn khách chưa tải lại.`); return; } }
+  toast('Khách này không còn mục đích nào chưa thuộc lệnh.');
+}
+function thGoDirect(){ closeModal(true); S.screen='TH'; render(); window.scrollTo(0,0); }
+
+/* ---------- nối vào v21: render, renderProto, reset, menu ---------- */
+function thNav(){
+  const li=document.getElementById('navThLi'); if(li) li.hidden=!thAccess();
+  const n=thSnapGet().menu, el=document.getElementById('cntTh');
+  if(el){ el.textContent=n; el.classList.toggle('has', n>0); el.hidden=n===0; el.setAttribute('aria-label', `${n} lệnh thu hồi chờ duyệt`); }
+}
+const _renderTh = render;
+render = function(){
+  if(S.screen!=='TH'){ _renderTh(); thNav(); return; }
+  if(S.bound) unbindTenant();
+  document.body.classList.toggle('nt-on', !!S.nt);
+  renderProto();
+  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  thNav();
+  setCrumb([{t:'Việc cần xử lý'},{t:TH_T.menu}]);
+  document.getElementById('view').innerHTML = thView();
+  document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
+  const nv=document.querySelector('.side .nav[data-act=th-nav]'); if(nv) nv.setAttribute('aria-current','page');
+  lfFrame(); saveState(); renderRunner();
+};
+const _resetTh = reset;
+reset = function(){ _resetTh(); S.TH=thSeed(); thU=null; };
+const _renderProtoTh = renderProto;
+renderProto = function(){
+  _renderProtoTh();
+  const s=thS(); if(!document.getElementById('simMenu')) return;
+  const ck=(id,on,lab)=>`<label><input type="checkbox" id="${id}" ${on?'checked':''}> ${lab}</label>`;
+  const rd=(v,lab)=>`<label><input type="radio" name="thEcmp" value="${v}" ${s.sim.ecmp===v?'checked':''}> ${lab}</label>`;
+  const fills=[['uid_7Kq2mX9pLd','mã OneID chị Lan'],[TH_SAMPLE.lan,'số chị Lan'],[TH_SAMPLE.dup,'số khớp hai hồ sơ'],[TH_SAMPLE.lock,'hồ sơ Khoá do đổi chủ số'],[TH_SAMPLE.caseOpen,'số có ca xung đột mở'],[TH_SAMPLE.noName,'hồ sơ không họ tên'],['uid_Zr81nQw5Tt','khách không còn đồng ý'],['0900000000','không tìm thấy'],['abc','sai dạng']];
+  const sm=document.getElementById('simMenu'); sm.insertAdjacentHTML('afterbegin', `<div class="psim-h">Thu hồi đồng ý (PRD-H)</div>
+    <div class="th-simgrp" role="radiogroup" aria-label="ECMP khi gửi lệnh"><span class="psim-s">ECMP khi gửi lệnh:</span>${rd('ok','Ghi được ngay')}${rd('timeout','Không trả lời')}${rd('err','Báo lỗi')}</div>
+    ${ck('thListDown',s.sim.listDown,'Giả lập ECMP không trả được danh sách đồng ý')}${ck('thPhoneOff',s.sim.phoneOff,'Giả lập tắt tìm theo số điện thoại')}${ck('thSearchErr',s.sim.searchErr,'Giả lập lỗi tạm khi tìm')}${ck('thLogFail',s.sim.logFail,'Giả lập nhật ký không ghi được')}${ck('thRevoked',s.sim.revoked,'Giả lập bị gỡ vai trò (thao tác trả câu không có quyền)')}
+    <button type="button" data-act="th-sim-auto">Giả lập: hệ thống tự gửi lại thành công</button><button type="button" data-act="th-sim-72">Giả lập: hết 72 giờ tự gửi lại</button><button type="button" data-act="th-sim-7d">Giả lập: một lệnh Chờ duyệt quá 7 ngày</button>
+    <button type="button" data-act="th-sim-approve">Giả lập: người duyệt khác vừa phê duyệt lệnh đang mở</button><button type="button" data-act="th-sim-wd">Giả lập: người gửi vừa rút lệnh đang mở</button><button type="button" data-act="th-sim-vy">Giả lập: chị Vy vừa gửi duyệt mục đích của khách đang xem</button>
+    <button type="button" data-act="th-sim-direct">Mở thẳng mục Thu hồi đồng ý (không qua menu)</button>
+    <div class="psim-h">Giá trị mẫu: bấm để điền ô tìm</div><div class="th-fills">${fills.map(([v,l])=>`<button type="button" data-act="th-fill" data-v="${esc(v)}" title="${esc(l)}">${esc(v)}</button>`).join('')}<button type="button" data-act="th-fill-ord" title="Điền mã lệnh có sẵn vào ô tìm của Danh sách lệnh">mã lệnh có sẵn</button></div>
+    <div class="psim-n" style="margin-top:2px">Người duyệt lệnh thu hồi: Duyệt ca (giả định, chờ công ty chốt)</div><hr class="pf-hr">`);
+  const on = s.sim.ecmp!=='ok' || s.sim.listDown || s.sim.phoneOff || s.sim.searchErr || s.sim.logFail || s.sim.revoked;
+  if(on){ const b=document.getElementById('simBtn'); if(b) b.classList.add('on'); }
+};
+
+/* ---------- sự kiện ---------- */
+document.addEventListener('click', e=>{
+  const t=e.target.closest && e.target.closest('[data-act]'); if(!t || !String(t.dataset.act).startsWith('th-')) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if(S.simOpen && !e.target.closest('.psim')){ S.simOpen=false; renderProto(); }
+  if(t.getAttribute('aria-disabled')==='true') return;
+  const a=t.dataset.act, d=t.dataset, u=thUi();
+  switch(a){
+    case 'th-nav': case 'th-start': if(!thAccess()) setUser('tuan'); closeModal(true); S.screen='TH'; u.res=null; u.cv=null; u.pb=null; thSnap(); render(); window.scrollTo(0,0); break;
+    case 'th-tab': u.tab=d.tab; u.cv=null; u.res=null; u.pb=null; u.page=1; render(); { const b=document.querySelector(`[data-act=th-tab][data-tab="${d.tab}"]`); if(b) b.focus(); } break;
+    case 'th-search': { const q=document.getElementById('thQ'); if(q) u.q=q.value; thSearch(); break; }
+    case 'th-cv-retry': closeModal(true); if(u.cv){ u.loading=true; thPaint(); setTimeout(()=>{ u.loading=false; u.cv=thLoadCv(u.cv.id); thPaint(); }, TH_LOAD); } break;
+    case 'th-send': thSendOpen(); break;
+    case 'th-send-ok': thSendOk(); break;
+    case 'th-open': thOpen(d.id); break;
+    case 'th-approve': thRun('approve', d.id, {st:(u.open&&u.open.id===d.id)?u.open.st:undefined, from:'box'}); break;
+    case 'th-reject': thReasonDlg('reject', d.id, 'box', (u.open&&u.open.id===d.id)?u.open.st:thOrd(d.id).st); break;
+    case 'th-withdraw': thReasonDlg('withdraw', d.id, d.from||'box', d.st || ((u.open&&u.open.id===d.id)?u.open.st:thOrd(d.id).st)); break;
+    case 'th-resend': thRun('resend', d.id, {st:d.st || ((u.open&&u.open.id===d.id&&d.from==='box')?u.open.st:undefined), from:d.from||'row'}); break;
+    case 'th-retry': { const r=u.retry; if(!r) break; const w=document.getElementById('wErr'); if(w) w.remove(); u.pb=null; u.retry=null; if(r.kind==='send') thSendOk(); else if(r.kind==='search') thSearch(); else thRun(r.kind, r.id, r.ctx); break; }
+    case 'th-lsearch': { const q=document.querySelector('[data-thf=q]'); u.f.q=q?q.value:u.f.q; u.f.qa=u.f.q.trim(); u.page=1; thPaint(); break; }
+    case 'th-quick': { const on=u.f.st==='manual' && u.f.sort==='old'; u.f.st=on?'':'manual'; u.f.sort=on?'new':'old'; u.page=1; thPaint(); break; }
+    case 'th-lreset': u.f={q:'', qa:'', who:'', st:'', app:'', sort:'new'}; u.page=1; thPaint(); break;
+    case 'th-page': u.page=Number(d.p); thPaint(); break;
+    case 'th-sim-auto': thSimAuto(); break;
+    case 'th-sim-72': thSim72(); break;
+    case 'th-sim-7d': thSim7d(); break;
+    case 'th-sim-approve': thSimOther('approve'); break;
+    case 'th-sim-wd': thSimOther('wd'); break;
+    case 'th-sim-vy': thSimVy(); break;
+    case 'th-sim-direct': thGoDirect(); break;
+    case 'th-fill': { const el=document.getElementById('thQ'); if(el){ el.value=d.v; u.q=d.v; el.focus(); } else { const l=document.querySelector('[data-thf=q]'); if(l){ l.value=d.v; u.f.q=d.v; l.focus(); } else toast('Mở mục Thu hồi đồng ý, tab Thu hồi, rồi bấm lại giá trị mẫu.'); } break; }
+    case 'th-fill-ord': { const l=document.querySelector('[data-thf=q]'); const v=thS().ord[8].id; if(l){ l.value=v; u.f.q=v; l.focus(); } else toast(`Mở tab Danh sách lệnh thu hồi để điền. Mã lệnh có sẵn: ${v}`); break; }
+  }
+}, true);
+document.addEventListener('input', e=>{
+  const t=e.target, u=thUi(); if(!t || !t.id && !(t.dataset&&t.dataset.thf)) return;
+  if(t.id==='thQ'){ u.q=t.value; return; }
+  if(t.dataset && t.dataset.thf==='q'){ u.f.q=t.value; return; }
+  if(t.id==='thRs' && u.cv){ u.cv.reason=t.value; if(u.cv.rerr){ u.cv.rerr=''; const e2=document.getElementById('thRsE'); if(e2) e2.innerHTML=''; t.classList.remove('has-err'); } thBarUpdate(); return; }
+  if(t.id==='thCid' && u.cv){ const ok=t.value.trim()===u.cv.id, b=document.getElementById('thSendOk'), er=document.getElementById('thCidE');
+    if(b){ if(ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled','true'); }
+    if(er) er.innerHTML = (!ok && t.value) ? `<div class="err th-err" role="alert">${I.bad}<span>${esc(TH_M.m13)}</span></div>` : ''; }
+}, true);
+document.addEventListener('change', e=>{
+  const t=e.target, u=thUi(), s=thS();
+  if(t.dataset && t.dataset.thp && u.cv){ u.cv.sel[t.dataset.thp]=t.checked; thBarUpdate(); return; }
+  if(t.dataset && t.dataset.thf && t.dataset.thf!=='q'){ const k=t.dataset.thf; if(k==='size'){ u.size=Number(t.value); } else { u.f[k]=t.value; } u.page=1; thPaint(); const el=document.querySelector(`[data-thf="${k}"]`); if(el) el.focus(); return; }
+  if(t.name==='thEcmp'){ s.sim.ecmp=t.value; saveState(); renderProto(); return; }
+  const m={thListDown:'listDown', thPhoneOff:'phoneOff', thSearchErr:'searchErr', thLogFail:'logFail', thRevoked:'revoked'}[t.id];
+  if(m){ s.sim[m]=t.checked; saveState(); const b=document.getElementById('simBtn'); if(b) b.classList.toggle('on', s.sim.ecmp!=='ok' || s.sim.listDown || s.sim.phoneOff || s.sim.searchErr || s.sim.logFail || s.sim.revoked || S.ecmpDown || S.cartFail || S.netOff || S.sessOff); return; }
+  if(t.id==='whoSel'){ thU=null; thSnap(); if(S.screen==='TH') render(); else thNav(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Enter') return; const t=e.target;
+  if(t && t.id==='thQ'){ e.preventDefault(); const b=document.querySelector('[data-act=th-search]'); if(b) b.click(); }
+  if(t && t.dataset && t.dataset.thf==='q'){ e.preventDefault(); const b=document.querySelector('[data-act=th-lsearch]'); if(b) b.click(); }
+  if(t && t.id==='thCid'){ e.preventDefault(); const b=document.getElementById('thSendOk'); if(b && b.getAttribute('aria-disabled')!=='true') b.click(); }
+});
+
+/* ---------- chú thích NT của v22 (thay nhãn NT của hợp đồng v21) ---------- */
+function ntV22(){
+  if(!S.nt) return;
+  document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
+  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
+  all('.side .nav[data-act=th-nav]','NT-1'); all('.th-sw','NT-1'); all('.th-find','NT-2'); all('.th-cust, .th-app, .th-hist, .th-bar','NT-3');
+  all('.th-head','NT-4'); all('.th-quick','NT-5'); all('.th-flt, .th-lt','NT-6'); all('.th-err','NT-7'); all('.th-h1','NT-8'); all('.modal [id=mReason]','NT-10');
+}
+
+/* ---------- Bắt đầu, Checklist, Chạy trọn luồng, màn dựng sẵn ---------- */
+const _viewStartTh = viewStart;
+viewStart = function(){
+  const h=_viewStartTh().replace('Yêu cầu phê duyệt và Ca xung đột.', 'Yêu cầu phê duyệt, Ca xung đột và Thu hồi đồng ý.');
+  const card=`<section class="card ct-card"><h2>Thu hồi đồng ý</h2><p class="ct-note">Tìm khách, gửi duyệt, phê duyệt hoặc từ chối, rút, gửi lại, danh sách lệnh. Người duyệt: Duyệt ca (giả định, chờ công ty chốt).</p><div style="margin-top:8px"><button class="btn primary" data-act="th-start">Vào Thu hồi đồng ý</button></div></section>`;
+  return h.replace(/<\/div><\/div>$/, card+'</div></div>');
+};
+const thBase = (u, tab) => { reset(); S.user=u; S.screen='TH'; thUi().tab=tab||null; };
+const thSend = (cust, picks, reason, by) => {   // đường tắt cho màn dựng sẵn: gửi duyệt như L2
+  thUi().cv=thLoadCv(cust); picks.forEach(k=>{ thUi().cv.sel[k]=true; }); thUi().cv.reason=reason;
+  const keep=S.user; if(by) S.user=by;
+  const cv=thUi().cv, s=thS();
+  cv.apps.forEach(a=>{ const ps=a.ps.filter(p=>cv.sel[`${a.code}|${p.id}`]); if(!ps.length) return; const at=thTick(), o={id:thNewCode(), c:cust, app:a.code, p:ps.map(p=>({id:p.id, name:p.name})), by:S.user, at, due:thPlus(at,7*24*60), st:'wait', manual:false, retries:0, last:'', reason:thMask(reason), ver:1, hist:[{at, st:'wait', by:S.user, note:thMask(reason)}]}; s.ord.push(o); });
+  S.user=keep; thUi().cv=null;
+};
+const thSeedLan = by => thSend('uid_7Kq2mX9pLd', ['cafe-demo|cf-order','cafe-demo|cf-suggest','book-demo|bk-lib'], 'Khách gọi CSKH, đã xác minh chính chủ, xin thu hồi đồng ý.', by||'tuan');
+const thOpenLan = () => { const u=thUi(); u.tab='revoke'; u.q='uid_7Kq2mX9pLd'; u.cv=thLoadCv('uid_7Kq2mX9pLd'); };
+const thLanOrder = app => thS().ord.find(o=>o.c==='uid_7Kq2mX9pLd' && o.app===app);
+const TH_PRESETS = {
+  TH1:{g:'Z', t:'Thu hồi đồng ý: tìm khách, màn khách (L1, L2)', vars:[
+      ['a','(a) Anh Tuấn, tab Thu hồi: ô tìm trống'],['b','(b) Màn khách chị Lan, chưa tick gì'],['c','(c) Đã tick 2 mục đích Cafe Demo và 1 Book Demo, đã nhập lý do'],['d','(d) Hộp xác nhận gửi duyệt'],
+      ['e','(e) Sau khi gửi duyệt: hai lệnh Chờ duyệt, dải báo lệnh, lịch sử có hai dòng'],['f','(f) Hồ sơ không họ tên, hai số'],['g','(g) Hồ sơ Khoá do đổi chủ số'],['h','(h) Số đang có ca xung đột mở'],
+      ['i','(i) Khách không còn đồng ý'],['j','(j) ECMP không trả được danh sách đồng ý'],['k','(k) Số khớp hai hồ sơ'],['l','(l) Tắt tìm theo số điện thoại']],
+    run(v){ thBase('tuan','revoke'); const u=thUi(), s=thS();
+      if(v==='b'||v==='c'||v==='d') thOpenLan();
+      if(v==='c'||v==='d'){ ['cafe-demo|cf-order','cafe-demo|cf-suggest','book-demo|bk-lib'].forEach(k=>{ u.cv.sel[k]=true; }); u.cv.reason='Khách gọi CSKH, đã xác minh chính chủ, xin thu hồi đồng ý.'; }
+      if(v==='e'){ thSeedLan('tuan'); thOpenLan(); }
+      if(v==='f'){ u.q=TH_SAMPLE.noName; u.cv=thLoadCv('uid_Pm40cVx8Ha'); }
+      if(v==='g'){ u.q=TH_SAMPLE.lock; u.cv=thLoadCv('uid_Xb5tRw3NkY'); }
+      if(v==='h'){ u.q=TH_SAMPLE.caseOpen; u.cv=thLoadCv('uid_Gg55Hh66Jj'); }
+      if(v==='i'){ u.q='uid_Zr81nQw5Tt'; u.cv=thLoadCv('uid_Zr81nQw5Tt'); }
+      if(v==='j'){ s.sim.listDown=true; thOpenLan(); }
+      if(v==='k'){ u.q=TH_SAMPLE.dup; u.res={err:TH_M.m4}; }
+      if(v==='l'){ s.sim.phoneOff=true; u.q=TH_SAMPLE.lan; u.res={err:TH_M.m6}; }
+      thSnap(); },
+    after(){ if(S.variant==='d'){ thSendOpen(); } } },
+  TH2:{g:'Z', t:'Thu hồi đồng ý: chị Mai duyệt (L3, L4)', vars:[
+      ['a','(a) Chị Mai, Danh sách lệnh: số trên menu, lệnh Chờ duyệt của anh Tuấn'],['b','(b) Hộp chi tiết lệnh Chờ duyệt: Từ chối, Phê duyệt'],['c','(c) Hộp lý do Từ chối'],['d','(d) Sau Phê duyệt: lệnh Đã thu hồi; anh Tuấn mở lại màn chị Lan'],
+      ['e','(e) Sau Từ chối: lệnh Bị từ chối, mục đích tick lại được'],['f','(f) Anh Tuấn mở lệnh của mình: Rút đề nghị, hộp lý do Rút'],['g','(g) Lệnh Hết hạn (quá 7 ngày, tác nhân Hệ thống)']],
+    run(v){ thSeedLan0(); const u=thUi();
+      if(v==='f'){ S.user='tuan'; u.tab='list'; } else { S.user='mai'; u.tab='list'; }
+      if(v==='d'){ const o=thLanOrder('cafe-demo'); o.st='doing'; o.ap={by:'mai',at:thTick()}; o.hist.push({at:o.ap.at, st:'doing', by:'mai', note:''}); const a2=thTick(); o.st='done'; o.hist.push({at:a2, st:'done', by:'sys', note:'ECMP ghi thành công'}); thRevokeCons(o); o.ver++; S.user='tuan'; thOpenLan(); }
+      if(v==='e'){ const o=thLanOrder('cafe-demo'), at=thTick(); o.st='rej'; o.dec={by:'mai', at, reason:'Khách chưa được xác minh đủ, cần gọi lại.'}; o.hist.push({at, st:'rej', by:'mai', note:o.dec.reason}); o.ver++; S.user='tuan'; thOpenLan(); }
+      if(v==='g'){ u.f.q=thLanOrder('cafe-demo').id; u.f.qa=u.f.q; const o=thLanOrder('cafe-demo'); o.st='exp'; o.hist.push({at:o.due, st:'exp', by:'sys', note:''}); o.ver++; }
+      thSnap(); },
+    after(){ const v=S.variant, o=thLanOrder('cafe-demo');
+      if(v==='b'||v==='c'||v==='g'||v==='f'){ thOpen(o.id); }
+      if(v==='c'){ thReasonDlg('reject', o.id, 'box', 'wait'); }
+      if(v==='f'){ thReasonDlg('withdraw', o.id, 'box', 'wait'); } } },
+  TH3:{g:'Z', t:'Thu hồi đồng ý: anh Khoa, chặn tự duyệt (L5)', vars:[['a','(a) Anh Khoa mở lệnh do chính mình gửi: có Rút đề nghị, không có Phê duyệt, Từ chối'],['b','(b) Anh Khoa mở lệnh Chờ duyệt của anh Tuấn: có Từ chối, Phê duyệt']],
+    run(v){ thBase('khoa','list'); thSnap(); },
+    after(){ const own=thS().ord.find(o=>o.st==='wait' && o.by==='khoa'), oth=thS().ord.find(o=>o.st==='wait' && o.by==='tuan'); thOpen((S.variant==='b'?oth:own).id); } },
+  TH4:{g:'Z', t:'Thu hồi đồng ý: ECMP lỗi, Cần gửi tay, Gửi lại (L6)', vars:[['a','(a) ECMP không trả lời, chị Mai vừa Phê duyệt: lệnh Đang thu hồi'],['b','(b) Đã hết 72 giờ: dấu Cần gửi tay, lọc nhanh bật'],['c','(c) Anh Tuấn mở lệnh Cần gửi tay: B11.35, B11.36, Gửi lại'],['d','(d) ECMP vẫn lỗi, anh Tuấn Gửi lại lệnh Cần gửi tay']],
+    run(v){ thSeedLan0(); const s=thS(), u=thUi(); s.sim.ecmp='timeout'; S.user='mai'; u.tab='list'; const o=thLanOrder('cafe-demo');
+      o.st='doing'; o.ap={by:'mai', at:thTick()}; o.manual=false; o.hist.push({at:o.ap.at, st:'doing', by:'mai', note:''}); o.hist.push({at:thTick(), st:'doing', by:'sys', note:'ECMP không trả lời'}); o.ver++;
+      if(v!=='a'){ S.user='tuan'; u.tab='list'; o.manual=true; u.f.st='manual'; u.f.sort='old'; }
+      thSnap(); },
+    after(){ const o=thLanOrder('cafe-demo'); if(S.variant==='c'||S.variant==='d') thOpen(o.id); if(S.variant==='d'){ thRun('resend', o.id, {st:'doing', from:'box'}); } } },
+  TH5:{g:'Z', t:'Thu hồi đồng ý: danh sách lệnh, anh Tú (L7)', vars:[['a','(a) Anh Tú, tab Danh sách lệnh thu hồi: 25 lệnh, trang 1'],['b','(b) Tìm theo mã OneID chị Lan'],['c','(c) Lọc Tình trạng Bị từ chối'],['d','(d) Không có lệnh khớp'],['e','(e) Trang 3, 5 dòng']],
+    run(v){ thSeedLan0(); S.user='tu'; const u=thUi(); u.tab='list'; if(v==='b'){ u.f.q=u.f.qa='uid_7Kq2mX9pLd'; } if(v==='c') u.f.st='rej'; if(v==='d'){ u.f.q=u.f.qa='ZZZZZZZZ'; } if(v==='e') u.page=3; thSnap(); } },
+  TH6:{g:'Z', t:'Thu hồi đồng ý: lệnh đổi trạng thái khi đang xem, quyết định không ghi được (L9)', vars:[['a','(a) Chị Mai mở lệnh Chờ duyệt; bấm Giả lập "người duyệt khác vừa phê duyệt", rồi Phê duyệt'],['b','(b) Mất kết nối, chị Mai bấm Phê duyệt'],['c','(c) Hết phiên đăng nhập, anh Tuấn bấm Rút đề nghị'],['d','(d) Nhật ký không ghi được, chị Mai bấm Phê duyệt']],
+    run(v){ thSeedLan0(); const s=thS(), u=thUi(); S.user=v==='c'?'tuan':'mai'; u.tab='list'; if(v==='b') S.netOff=true; if(v==='c') S.sessOff=true; if(v==='d') s.sim.logFail=true; thSnap(); },
+    after(){ thOpen(thLanOrder('cafe-demo').id); } },
+  TH7:{g:'Z', t:'Thu hồi đồng ý: quyền và lỗi chung (L8)', vars:[['a','(a) Anh Nam mở thẳng mục: không có quyền'],['b','(b) Chị Hoa mở thẳng mục: không có quyền'],['c','(c) Chị Mai: chỉ tab Danh sách lệnh, không Gửi lại'],['d','(d) Anh Tuấn bị gỡ vai trò, bấm Gửi lại'],['e','(e) ECMP không trả được danh sách (màn chị Lan)']],
+    run(v){ thSeedLan0(); const s=thS(), u=thUi(); S.user=({a:'nam',b:'hoa',c:'mai',d:'tuan',e:'tuan'})[v]; u.tab=(v==='d')?'list':(v==='e'?'revoke':null); S.screen='TH'; if(v==='d') s.sim.revoked=true; if(v==='e'){ s.sim.listDown=true; thOpenLan(); } thSnap(); } }
+};
+function thSeedLan0(){ reset(); thSeedLan('tuan'); S.screen='TH'; }
+Object.keys(TH_PRESETS).forEach(k=>{ if(PRESETS[k]) throw new Error('Id màn dựng sẵn trùng: '+k); });
+Object.assign(PRESETS, TH_PRESETS);
+PROTO_GROUPS.splice(PROTO_GROUPS.length-1, 0, ['Z','PRD-H Thu hồi đồng ý']);
+STEPS.push(
+  ['Anh Tuấn (Xử lý ca) mở Thu hồi đồng ý, tab Thu hồi; nhập mã OneID của chị Lan, bấm Tìm: màn khách hiện dữ liệu che, không ô nào tick sẵn', ()=>{ closeModal(true); thBase('tuan','revoke'); thUi().q='uid_7Kq2mX9pLd'; thSearch(); }],
+  ['Tick 2 mục đích Cafe Demo, 1 mục đích Book Demo, nhập lý do; bấm Gửi duyệt: hộp xác nhận, gõ lại mã OneID', ()=>{ closeModal(true); thBase('tuan','revoke'); thOpenLan(); ['cafe-demo|cf-order','cafe-demo|cf-suggest','book-demo|bk-lib'].forEach(k=>{ thUi().cv.sel[k]=true; }); thUi().cv.reason='Khách gọi CSKH, đã xác minh chính chủ, xin thu hồi đồng ý.'; render(); thSendOpen(); }],
+  ['Gửi duyệt xong: hai lệnh Chờ duyệt, mỗi ứng dụng một lệnh; hai thẻ có dải báo lệnh; lịch sử của khách có hai dòng', ()=>{ closeModal(true); thSeedLan0(); S.user='tuan'; thOpenLan(); thSnap(); render(); }],
+  ['Chị Mai (Duyệt ca) thấy số trên menu; mở lệnh Chờ duyệt của anh Tuấn: Từ chối, Phê duyệt', ()=>{ closeModal(true); thSeedLan0(); S.user='mai'; thUi().tab='list'; thSnap(); render(); thOpen(thLanOrder('cafe-demo').id); }],
+  ['Chị Mai bấm Phê duyệt (ECMP ghi được): "Đang gửi…", rồi lệnh Đã thu hồi', ()=>{ closeModal(true); thSeedLan0(); S.user='mai'; thUi().tab='list'; thSnap(); render(); thOpen(thLanOrder('cafe-demo').id); thRun('approve', thLanOrder('cafe-demo').id, {st:'wait', from:'box'}); }],
+  ['Chị Mai Từ chối lệnh Book Demo kèm lý do; anh Tuấn mở lại màn chị Lan: mục đích tick lại được', ()=>{ closeModal(true); thSeedLan0(); const o=thLanOrder('book-demo'), at=thTick(); o.st='rej'; o.dec={by:'mai', at, reason:'Khách chưa được xác minh đủ, cần gọi lại.'}; o.hist.push({at, st:'rej', by:'mai', note:o.dec.reason}); o.ver++; S.user='tuan'; thOpenLan(); thSnap(); render(); }],
+  ['Anh Khoa mở lệnh do chính mình gửi: câu chặn tự duyệt, có Rút đề nghị', ()=>{ closeModal(true); thBase('khoa','list'); thSnap(); render(); thOpen(thS().ord.find(o=>o.st==='wait' && o.by==='khoa').id); }],
+  ['ECMP không trả lời: Phê duyệt xong lệnh Đang thu hồi; hết 72 giờ có dấu Cần gửi tay', ()=>{ closeModal(true); PRESETS.TH4.run('b'); render(); }],
+  ['Anh Tú (Chỉ đọc) mở Danh sách lệnh thu hồi: lọc, tìm, không có nút nào', ()=>{ closeModal(true); PRESETS.TH5.run('a'); render(); }]
+);
+CL_ROWS.push(
+ ['VC-84','Thu hồi đồng ý: menu, hai tab, số trên menu và tab, quyền xem','PRD-H quyết định 1, 2, 4, 10','Đổi 11 người ở ô "Đang đăng nhập": anh Tuấn, chị Mai, anh Khoa, anh Tú, anh Nam, chị Hoa','Thấy mục Thu hồi đồng ý (dưới Ca xung đột) với Xử lý ca, Duyệt ca, Chỉ đọc; Cấu hình hệ thống và Quản trị nội dung không thấy; chỉ Xử lý ca có tab Thu hồi',['TH7','c']],
+ ['VC-85','Tìm khách bằng mã OneID hoặc số điện thoại','PRD-H B6.3 mục 1, B10.1','Anh Tuấn, tab Thu hồi: bấm các giá trị mẫu ở Giả lập, bấm Tìm','Đúng một khách hoặc một câu báo; không bao giờ ra danh sách; chuỗi gõ không lên địa chỉ trang',['TH1','a']],
+ ['VC-86','Màn khách và Gửi duyệt','PRD-H B6.3 mục 2, 3, B10.2','Mở màn chị Lan, tick mục đích, nhập lý do, Gửi duyệt, gõ lại mã','Dữ liệu che; không tick sẵn; hộp xác nhận; mỗi ứng dụng một lệnh; dải báo lệnh; lịch sử của khách',['TH1','c']],
+ ['VC-87','Phê duyệt, Từ chối, Rút, Hết hạn','PRD-H B6.3 mục 4, 10, 12, B10.3','Chị Mai mở lệnh Chờ duyệt: Phê duyệt, Từ chối kèm lý do; anh Tuấn Rút đề nghị','Ba trạng thái cuối đúng; mục đích tick lại được sau Từ chối, Rút; lịch sử đúng tác nhân',['TH2','b']],
+ ['VC-88','Chặn tự duyệt theo người','PRD-H B6.3 mục 5, B10.3.10','Anh Khoa mở lệnh của mình rồi lệnh của anh Tuấn','Lệnh của mình: câu chặn, không Phê duyệt, Từ chối, có Rút đề nghị; lệnh người khác có đủ nút',['TH3','a']],
+ ['VC-89','ECMP lỗi, tự gửi lại, Cần gửi tay, Gửi lại','PRD-H B6.3 mục 6, B10.4','Bật ECMP không trả lời, Phê duyệt, bấm "Giả lập: hết 72 giờ", lọc nhanh, Gửi lại','Đang thu hồi; dấu Cần gửi tay; lọc nhanh bật rồi tắt; Gửi lại không mở hộp; bấm lặp chỉ một lần gọi',['TH4','a']],
+ ['VC-90','Danh sách lệnh: tìm, lọc, sắp xếp, phân trang','PRD-H B6.3 mục 9, B10.6','Anh Tú tìm mã lệnh, mã OneID; lọc Người thực hiện, Tình trạng, Ứng dụng; đổi Sắp xếp','10 dòng mỗi trang; khung lọc đứng yên; "Không có lệnh nào khớp."; không có nút nào cho Chỉ đọc',['TH5','a']],
+ ['VC-91','Lệnh đổi trạng thái khi đang xem; quyết định không ghi được','PRD-H Quy tắc 13, 14, B10.7','Mở lệnh Chờ duyệt, bấm "Giả lập: người duyệt khác vừa phê duyệt", Phê duyệt; bật mất kết nối, hết phiên, nhật ký lỗi','Câu lệnh đã chuyển trạng thái kèm lý do đã gõ; câu không ghi được; hộp và lý do giữ nguyên; trạng thái không đổi',['TH6','a']],
+ ['VC-92','Quyền và lỗi chung của mục','PRD-H B6.4, B10.5','Anh Nam, chị Hoa mở thẳng mục; anh Tuấn bị gỡ vai trò rồi Gửi lại; ECMP không trả danh sách','Câu không có quyền, không lộ dữ liệu khách; thao tác không xảy ra',['TH7','a']]
+);
+
+/* v21 (thay bằng ntV22 ở v22): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
 function ntV21(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
   const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
-  all('.avatar.logo','NT-1'); all('table.lt thead .c-app, table.lt thead .c-menu','NT-2'); all('.qpage','NT-4');
+  ntV22();
 }
 { const _r=render; render=function(){ _r.apply(this,arguments); ntV21(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV21(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV21(); }; }
 if(!loadState()) runPreset('S0');
