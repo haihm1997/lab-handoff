@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "PRD-H Thu hồi đồng ý thay khách — OneID Admin Portal revamp (Epic JIRA-01)"
-phien_ban: v1.0
+phien_ban: v1.1
 ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab (nháp v0.3; Happy Hogan vòng 2 Đạt có điều kiện 91,25, điều kiện đã đủ; quyết định 6, 9 theo lời anh 10/12/2026 17:35, 18:04), chờ anh final check MVP v22"
+trang_thai: "Đã chốt ở Lab (nháp v0.5): anh duyệt v1.0 lúc 10/12/2026 22:15 và đồng ý câu B11.41; A5 MVP v23, chờ anh final check MVP v23"
 anh_chup_nguon: "PRD tổng hợp Thu hồi đồng ý v0.1 (anh duyệt 10/12/2026 16:57), đọc repo PRISM sprint/6 commit d713713f ngày 10/12/2026: FR-057, US-102…US-111, BR-088…BR-092, sổ hoãn OI-TH, RISK-006, OI-RC-27; giao diện mô phỏng EP-005 v0.1 (20/11/2026); gói đã chốt ở Lab PRD-C v1.11 (quyết định 30, 35, 40, 41, 47, 52, 53; Quy tắc 6)"
 dich_o_cong_ty: "OneID-phase0/<thư mục Admin portal revamp>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v22.html (Đạt vòng 1, biên bản 04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v22_nghiem-thu.md; chờ anh final check)"
+nguyen_mau: "04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23.html (câu B11.41 và 3 sửa bảng giả lập; Đạt vòng 2, biên bản 04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23_nghiem-thu.md; chờ anh final check); 04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v22.html (Đạt vòng 1, biên bản 04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v22_nghiem-thu.md; anh duyệt 10/12/2026 22:15)"
 ---
 
 # Gói đề xuất — Thu hồi đồng ý thay khách (PRD-H)
@@ -80,13 +80,13 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 
 ### A4. Quyết định đã chốt ở Lab
 
-Nghiệp vụ (phần A của PRD tổng hợp v0.1) anh duyệt 10/12/2026 16:57. Các quyết định dưới đây là cách đặt vào portal. Cột Loại: A có nguồn, B Vision tự quyết theo tiền lệ của gói đã chốt (đề xuất, chờ anh xác nhận ở lần final check), D chờ anh trả lời, Anh là lời anh.
+Nghiệp vụ (phần A của PRD tổng hợp v0.1) anh duyệt 10/12/2026 16:57. Các quyết định dưới đây là cách đặt vào portal. Cột Loại: A có nguồn, B Vision tự quyết theo tiền lệ của gói đã chốt (anh xác nhận cả nhóm ở final check 10/12/2026 22:15: "Đạt, đóng việc"), D chờ anh trả lời, Anh là lời anh.
 
 | # | Ngày | Quyết định | Loại | Lý do |
 |---|---|---|---|---|
 | 1 | 10/12/2026 | Mục **Thu hồi đồng ý** nằm trong nhóm Việc cần xử lý, ngay dưới Ca xung đột | A | Giao diện mô phỏng EP-005 v0.1; PRD tổng hợp mục 10 |
 | 2 | 10/12/2026 | Hai tab **Thu hồi** và **Danh sách lệnh thu hồi**. Tab mặc định: Xử lý ca vào Thu hồi; vai trò khác vào Danh sách lệnh thu hồi (vai trò khác không có tab Thu hồi) | A, B | BR-090 bảng quyền; tab mặc định là B |
-| 3 | 10/12/2026 | Lệnh thu hồi **không vào hàng chờ Yêu cầu phê duyệt**. Người duyệt mở lệnh Chờ duyệt từ Danh sách lệnh thu hồi và duyệt trong hộp chi tiết lệnh. Đây là ngoại lệ của luật "một hàng chờ cho mọi loại" của PRD-C | B | PRD tổng hợp 4.8 (bảng duyệt mở từ danh sách lệnh, viết khi chưa có hàng chờ chung); bảng quyền mục 3 (Cấu hình hệ thống, Quản trị nội dung không mở được mục). Tiền lệ gần: PRD-C quyết định 40 (đề nghị của ca duyệt ở trang ca, theo lời anh). Chờ anh xác nhận ở final check |
+| 3 | 10/12/2026 | Lệnh thu hồi **không vào hàng chờ Yêu cầu phê duyệt**. Người duyệt mở lệnh Chờ duyệt từ Danh sách lệnh thu hồi và duyệt trong hộp chi tiết lệnh. Đây là ngoại lệ của luật "một hàng chờ cho mọi loại" của PRD-C | B | PRD tổng hợp 4.8 (bảng duyệt mở từ danh sách lệnh, viết khi chưa có hàng chờ chung); bảng quyền mục 3 (Cấu hình hệ thống, Quản trị nội dung không mở được mục). Tiền lệ gần: PRD-C quyết định 40 (đề nghị của ca duyệt ở trang ca, theo lời anh). Anh xác nhận ở final check 10/12/2026 22:15 |
 | 4 | 10/12/2026 | Số trên menu Thu hồi đồng ý đếm lệnh Chờ duyệt mà người đăng nhập duyệt được (người khác gửi). Số trên tab Danh sách lệnh thu hồi đếm lệnh Đang thu hồi (kể cả Cần gửi tay), chỉ hiện khi > 0 | A, B | Tab: PRD tổng hợp 4.8. Menu: theo PRD-C quyết định 41 |
 | 5 | 10/12/2026 | **Hộp chi tiết lệnh** gộp chi tiết lệnh và bảng duyệt, theo khung hộp chung: đầu hộp → lý do gửi duyệt → nội dung lệnh → lịch sử đổi trạng thái → chân hộp theo vai trò và người xem | B | PRD tổng hợp mục 10 để tự do kiểu mở; PRD-C Quy tắc 5 (khung hộp chung) |
 | 6 | 10/12/2026 | Nút của người duyệt: **"Phê duyệt" · "Từ chối"**, trạng thái cuối **"Bị từ chối"**; không có Trả lại (lệnh không gửi về để sửa). Thay nhãn "Duyệt", "Trả lại", "Bị trả lại" của repo. Câu B11.10, 11.15, 11.16, 11.21, 11.26, 11.38 đổi theo | Anh | Lời anh 10/12/2026 17:35 (qua Jarvis): "Đổi thành Phê duyệt / Từ chối (Bị từ chối) cho đồng nhất portal". Ở công ty sửa FR-057 và AC liên quan (C1 dòng 8) |
@@ -101,7 +101,7 @@ Nghiệp vụ (phần A của PRD tổng hợp v0.1) anh duyệt 10/12/2026 16:5
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-MVP v22 (`04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v22.html`) Đạt vòng 1 ngày 10/12/2026, chờ anh final check. Vision tự đi bằng thao tác thật đủ 9 luồng của B10.1–B10.7 và 4 luồng cũ bị ảnh hưởng; không có lỗi JS, không gọi mạng. Nguyên mẫu chứng minh:
+MVP v22 (`04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v22.html`) Đạt vòng 1 ngày 10/12/2026, anh duyệt 22:15 ("Đạt, đóng việc", qua Jarvis). Vision tự đi bằng thao tác thật đủ 9 luồng của B10.1–B10.7 và 4 luồng cũ bị ảnh hưởng; không có lỗi JS, không gọi mạng. Nguyên mẫu chứng minh:
 
 - **Menu và quyền:** mục Thu hồi đồng ý nằm ngay dưới Ca xung đột. Số trên menu đếm lệnh Chờ duyệt do người khác gửi (người giữ cả hai vai trò không thấy lệnh của mình trong số này). Xử lý ca có hai tab Thu hồi và Danh sách lệnh thu hồi, vào Thu hồi trước. Duyệt ca và Chỉ đọc chỉ có Danh sách lệnh thu hồi. Cấu hình hệ thống, Quản trị nội dung không thấy mục; mở thẳng thì chỉ có câu B11.30. Yêu cầu phê duyệt không có lệnh thu hồi nào.
 - **Tìm khách:** một ô "Mã OneID hoặc số điện thoại", nút Tìm, gợi ý "Nhập chính xác mã OneID hoặc số điện thoại của một khách hàng."; không có ô chọn loại; kết quả hiện ngay dưới ô tìm, không bao giờ là danh sách; địa chỉ trang không đổi.
@@ -112,6 +112,10 @@ MVP v22 (`04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v22.html`) Đạt vòn
 - **Hộp lý do Từ chối và Rút đề nghị:** mẫu chung của portal (tiêu đề, "Lý do", "Tối thiểu 10 ký tự", N/1000, nút tắt dưới 10 ký tự, "Quay lại" xoá lý do).
 - **Trạng thái đã đi được:** đủ 6 trạng thái và dấu Cần gửi tay; "Đang gửi…" khi chờ ECMP; bấm lặp Gửi lại chỉ một lượt gọi; số điện thoại trong mọi lý do hiện dạng che; B11.17 kèm lý do trong ô chỉ đọc; B11.18, 11.19, 11.29, 11.31.
 - Ba đề nghị nhỏ ở bảng giả lập của nguyên mẫu (không thuộc giao diện portal) dời sang lần dựng kế tiếp.
+
+MVP v23 (`04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23.html`) Đạt vòng 2 ngày 10/12/2026 (biên bản v23, chờ anh final check) chứng minh thêm:
+- **Lịch sử lệnh của khách trống:** cuối màn khách ghi B11.41 "Khách hàng này chưa có lệnh thu hồi nào."; danh sách lệnh tìm không ra vẫn ghi B11.37.
+- **Bảng giả lập:** giả lập người khác vừa gửi duyệt lấy mục đích đang tick, nên kịch bản B11.20 chạy được; giả lập hết 72 giờ vẽ lại hộp đang mở ngay, có B11.35 và B11.36; giả lập quá 7 ngày chọn lệnh Chờ duyệt cũ nhất và nêu mã lệnh.
 
 ## B. Nháp gần solution brief (khung v0.2)
 
@@ -462,6 +466,7 @@ Giữ nguyên câu chữ của FR-057 (theo ảnh chụp 10/12/2026). Câu nháp
 | 11.38 | Từ chối xong (nháp) | "Đã từ chối lệnh." | — |
 | 11.39 | Số đang có ca xung đột mở (nháp, chờ OI-TH-12) | "Số điện thoại này đang có ca xung đột mở. Kiểm tra kỹ người yêu cầu trước khi thu hồi." | — |
 | 11.40 | Nhãn lý do trong hộp chi tiết (nháp) | "Lý do gửi duyệt" · "Lý do từ chối" · "Lý do rút" | — |
+| 11.41 | Lịch sử lệnh của khách trống (anh đồng ý 10/12/2026 22:15) | "Khách hàng này chưa có lệnh thu hồi nào." | — |
 
 Câu 11.39 là nháp tới khi OI-TH-12 có câu chính thức.
 
@@ -589,4 +594,5 @@ FR-057, FR-059; US-102…US-111; BR-088…BR-092; BR-010, BR-014, BR-015, BR-030
 | 10/12/2026 | v0.1 | Tạo gói từ PRD tổng hợp v0.1 và luật chung của portal |
 | 10/12/2026 | v0.2 | Áp lời anh 17:35 (Phê duyệt, Từ chối, Bị từ chối; quyết định 6). Sửa theo chấm Happy Hogan vòng 1 (55/100): che số ở mọi ô lý do; chống gọi lặp đủ câu nguồn; Checker theo lời owner 08/12 thành câu D (B15 câu 2); quyết định 3 loại B, ghi ngoại lệ PRD-C; hộp lý do theo mẫu chung; B16 đủ mã; Quy tắc 13, 14 kế thừa PRD-C 9, 9b; bốn ca biên của nguồn; B10 tách một hành động mỗi kịch bản, thêm B10.6–B10.8; lý do từ chối, rút hiện ở đầu hộp và lịch sử. Sửa M1, M2 của chấm vòng 2 (91,25, Đạt có điều kiện): sơ đồ B6.5, B10.3.4, B10.3.6b, B10.4.6b, B13. Áp lời anh 18:04: người duyệt là Duyệt ca (quyết định 9, B15 câu 2) |
 | 10/12/2026 | v0.3 | MVP v22 nghiệm thu Đạt vòng 1 (biên bản v22): điền A5; B13 ghi chị Lan khách khác chị Lan nhân sự |
-| 10/12/2026 | v1.0 | Bản chốt ở Lab từ nháp v0.3, chờ anh final check MVP v22 |
+| 10/12/2026 | v0.5 | MVP v23 Đạt vòng 2: A5 ghi B11.41 và 3 sửa bảng giả lập; bỏ chữ "nháp" ở B11.41 |
+| 10/12/2026 | v0.4 | Anh final check MVP v22 lúc 22:15 ("Đạt, đóng việc"), xác nhận quyết định loại B; thêm câu nháp 11.41 cho lịch sử lệnh của khách trống (anh đồng ý 22:15, đưa vào v23) |

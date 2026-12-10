@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v22</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v23</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -888,6 +888,20 @@ body.nt-on .sw{overflow:visible}
 .th-flt .fl,.th-flt .fl select,.th-flt .btn{font-size:12px}
 .tb.th-flt .fl{padding-left:8px}
 .tb.th-flt .fl.fs{padding-left:0}
+
+/* v23: thẻ Tham số đặt riêng, ô token, đánh dấu dòng, đường quay lại */
+.ov-tbl{table-layout:auto}
+.ov-tbl th,.ov-tbl td{padding:8px 10px;overflow-wrap:anywhere}
+.ov-tbl td:nth-child(n+2){white-space:nowrap}
+.ov-tbl .btn.link{padding:0;height:auto;text-align:left;white-space:normal}
+.ov-empty{margin:0;color:var(--text-2)}
+.ov-line{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.ov-own{margin-top:1px}
+.ov-back{margin:0 0 8px}
+@keyframes ovhl{0%{background:var(--accent-soft)}100%{background:transparent}}
+@keyframes ovhl1{0%{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
+tr.ov-hl td{animation:ovhl 2.2s ease-out}
+tr.ov-hl td:first-child{animation:ovhl1 2.2s ease-out}
 </style>
 </head>
 <body>
@@ -1030,7 +1044,7 @@ function fullCfg(){ return {
 function emptyCfg(name,desc,type){ return {
   name, desc, type, mini:'', miniDesc:'', host:'', jwks:'', tp:'', term:'', cSSO:'', cApp:'', cOneid:'',
   ios:'', android:'', idrsUrl:'', idrsKey:'',
-  loginOn:false, logoutUrl:'', atTtl:15, waitTtl:30, refreshN:5,
+  loginOn:false, logoutUrl:'', atTtl:ovGenNow('atTtl'), waitTtl:ovGenNow('waitTtl'), refreshN:5,
   nhanLienKet:false, verifyKey:false, ...scoreDef(),
   formFields:{'Địa chỉ giao hàng':'none','Sở thích đồ uống':'none','Mã giới thiệu':'none','Nghề nghiệp':'none'}
 };}
@@ -1296,7 +1310,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v22</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v23</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -1711,6 +1725,7 @@ function tabOverview(){
       <div class="k">Avatar app</div><div class="v">${avatarHtml(t.code,t.cfg.name)}${AV_SVG[t.code]?'':' <span class="muted small">Avatar chữ, chưa tải ảnh</span>'}</div></div>`)}
     <section class="card"><div class="sec-h"><h2>Kiểu danh tính</h2>${canEdit()?`<button class="btn link sm" data-act="goto" data-tab="launch" data-sec="type">Sửa ở Khởi chạy &amp; kết nối</button>`:''}</div>
       <div class="sec-b"><div class="kv"><div class="k">Kiểu danh tính</div><div class="v">${valCell('type')}</div></div></div></section>
+    ${ovCard()}
     ${t.status!=='new'?recentCard():''}</div>`;
   return `${parts.join('')}<div class="cols">${left}<aside class="aside card" id="statusCard" aria-label="Tình trạng">${statusCard()}</aside></div>`;
 }
@@ -1763,7 +1778,7 @@ function valCell(k){
   if(p) return `<div class="tagrow">${show(k,c[k])}<span class="pill wait">${I.wait}Đang chờ duyệt</span></div><span class="was">Giá trị mới trong đề nghị: ${esc(fmt(k,p.new)||'Chưa có')}</span>`;
   return show(k,c[k]);
 }
-function kvRows(keys){ return keys.filter(k=>!(F[k].linkOnly && !linkType())).map(k=>`<div class="k">${F[k].l}</div><div class="v">${valCell(k)}</div>`).join(''); }
+function kvRows(keys){ return keys.filter(k=>!(F[k].linkOnly && !linkType())).map(k=>`<div class="k">${F[k].l}</div><div class="v"${OV_KEYS[k]?` data-tok="${k}"`:''}>${ovTok(k, valCell(k))}</div>`).join(''); }
 function sectionCard(sec, inner, sub){
   const dirty = sec.f && sec.f.some(k=>inCart(k));
   return `<section class="card sec" id="sec-${sec.id}" aria-labelledby="h-${sec.id}"><div class="sec-h"><h2 id="h-${sec.id}">${sec.l}${sub?` <span class="sub">${sub}</span>`:''}</h2>
@@ -2122,7 +2137,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v22';
+const STORE_KEY='oneid-lab-mvp-v23';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF','TH'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2581,7 +2596,7 @@ function seedQ(){ return [
   {id:'q7', card:'sys', tgt:{name:'Thông số hệ thống', code:''}, by:'binh', at:'30/11/2026 15:00', due:'07/12/2026 15:00', status:'pending', items:[{label:'Thời gian chờ xác thực', old:'60 giây', new:'90 giây', grp:'Thông số hệ thống'}], reason:'Giảm lỗi hết giờ khi mạng chậm.', hist:[H('Gửi đề nghị','binh','30/11/2026 15:00')]},
   {id:'q8', card:'config', tgt:{name:'Shop Demo', code:'shop-demo'}, by:'nam', at:'20/11/2026 09:00', due:'27/11/2026 09:00', status:'expired', items:[{key:'tp', old:'TP-SHOP-DEMO', new:'TP-SHOP-DEMO-2'}], reason:'Đổi mã touchpoint theo hợp đồng mới.', hist:[H('Gửi đề nghị','nam','20/11/2026 09:00'), H('Hết hạn','sys','27/11/2026 09:00')]},
   {id:'q9', card:'activate', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'binh', at:'26/11/2026 10:00', due:'03/12/2026 10:00', status:'approved', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện kích hoạt.', hist:[H('Gửi đề nghị','binh','26/11/2026 10:00'), H('Phê duyệt','lan','26/11/2026 15:00')]},
-  {id:'q10', card:'config', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'nam', at:'24/11/2026 09:00', due:'01/12/2026 09:00', status:'rejected', items:[{key:'atTtl', old:15, new:60}], reason:'Đối tác muốn phiên dài hơn.', hist:[H('Gửi đề nghị','nam','24/11/2026 09:00'), H('Từ chối','lan','24/11/2026 14:00','Hạn 60 phút vượt mức an toàn đã thống nhất.')]},
+  {id:'q10', card:'config', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'nam', at:'24/11/2026 09:00', due:'01/12/2026 09:00', status:'rejected', items:[{key:'atTtl', old:10, new:60}], reason:'Đối tác muốn phiên dài hơn.', hist:[H('Gửi đề nghị','nam','24/11/2026 09:00'), H('Từ chối','lan','24/11/2026 14:00','Hạn 60 phút vượt mức an toàn đã thống nhất.')]},
   {id:'q11', card:'config', tgt:{name:'Phở Demo', code:'pho-demo'}, by:'lan', at:'27/11/2026 13:00', due:'04/12/2026 13:00', status:'withdrawn', items:[{key:'miniDesc', old:'Phở nóng mỗi ngày', new:'Phở nóng giao tận nơi'}], reason:'Cập nhật mô tả theo chiến dịch.', hist:[H('Gửi đề nghị','lan','27/11/2026 13:00'), H('Rút','lan','27/11/2026 16:00','Chiến dịch lùi sang tháng sau.')]},
   {id:'q12', card:'activate', tgt:{name:'Phở Demo', code:'pho-demo'}, by:'nam', at:'23/11/2026 09:00', due:'30/11/2026 09:00', status:'cancelled', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện kích hoạt.', hist:[H('Gửi đề nghị','nam','23/11/2026 09:00'), H('Huỷ','sys','24/11/2026 10:00', MSG_CANCEL)]},
   {id:'q13', card:'suspend', tgt:{name:'Book Demo', code:'book-demo'}, by:'nam', at:'22/11/2026 10:00', due:'29/11/2026 10:00', status:'rejected', items:null, prevTxt:'Hoạt động', reason:'Đối tác dừng hợp tác từ tháng 12.', hist:[H('Gửi đề nghị','nam','22/11/2026 10:00'), H('Từ chối','lan','23/11/2026 09:00','Đối tác còn hợp đồng đến hết tháng 12, chưa ngưng được.')]}
@@ -3050,7 +3065,7 @@ Object.assign(PRESETS, C_PRESETS);
    ========================================================= */
 /* 11 tenant giả ngoài Cafe Demo (đầu vào mục 2.2). Cấu hình đủ trường để tính checklist bằng cùng hàm với Cafe Demo */
 function mkTenant(code, name, desc, type, status, blank, extra, upd, content){
-  const cfg=Object.assign(fullCfg(), {name, desc, type, nhanLienKet:true, ios:`${code}://ios`, android:`${code}://android`}, extra||{});
+  const cfg=Object.assign(fullCfg(), {name, desc, type, atTtl:10, nhanLienKet:true, ios:`${code}://ios`, android:`${code}://android`}, extra||{});
   (blank||[]).forEach(k=>cfg[k]='');
   if(type==='oneid'){ cfg.term=''; cfg.idrsKey=''; }
   return {code, status, cfg, killOff:true, gateOpen:true, oidc:status!=='new', authom:false, off:null, unsent:null, content, upd, log:[]};
@@ -4982,8 +4997,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v22-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v22-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v23-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v23-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -6983,8 +6998,8 @@ reqChanges = function(r){
 const _reqBlock3 = reqBlock;
 reqBlock = function(r){
   if(!(r.pf && r.card==='sys')) return _reqBlock3(r);
-  const own=r.pf.rows.filter(x=>x.k==='s' && sysMeta(x.key).own.length);
-  return own.length ? `<div class="rq-sec" id="pfOwn"><h3>Ứng dụng đặt riêng</h3><ul class="pf-aff">${own.map(x=>`<li><b>${esc(sysMeta(x.key).name)}</b> · ${sysMeta(x.key).own.map(a=>`${esc(a[0])} · ${esc(String(a[1]))} ${esc(sysMeta(x.key).unit)}`).join('; ')}</li>`).join('')}</ul></div>` : '';
+  const own=r.pf.rows.filter(x=>x.k==='s' && ovOwnOf(sysMeta(x.key)).length);
+  return own.length ? `<div class="rq-sec" id="pfOwn"><h3>Ứng dụng đặt riêng</h3><ul class="pf-aff">${own.map(x=>`<li><b>${esc(sysMeta(x.key).name)}</b> · ${ovOwnOf(sysMeta(x.key)).map(a=>`${esc(a[0])} · ${esc(String(a[1]))} ${esc(sysMeta(x.key).unit)}`).join('; ')}</li>`).join('')}</ul></div>` : '';
 };
 const _sourceUrl12 = sourceUrl;
 sourceUrl = function(r){
@@ -7032,7 +7047,7 @@ function sysTable(){
     const last=m.last, who=last.by?USERS[last.by].name:'—';
     return `<tr data-sys="${m.key}"><td>${esc(m.name)} ${r?pfUnsent:''}<div class="pf-sub mono">${esc(m.env)}${m.dir==='prefix'?'':` · ${m.min}–${m.max} ${esc(m.unit)}`}</div></td>
       <td>${r?`${esc(sysFmt(m.key,r.new))}<div class="pf-sub">Đang hiệu lực: ${esc(val)}</div>`:esc(val)}${m.runtime?'':`<div class="pf-sub">${P12.tech}</div>`}</td>
-      <td>${m.own.length?`<button class="btn link sm" data-act="pf12-own" data-k="${m.key}">${m.own.length} ứng dụng</button>`:'<span class="muted">—</span>'}</td>
+      <td>${ovOwnOf(m).length?`<button class="btn link sm" data-act="pf12-own" data-k="${m.key}">${ovOwnOf(m).length} ứng dụng</button>`:'<span class="muted">—</span>'}</td>
       <td class="small">${fT(last.at)} · ${esc(who)}<div class="pf-sub">${esc(last.reason||'')}</div>${last.req?`<button class="btn link sm" data-act="pf12-view" data-id="${esc(last.req)}">Mở đề nghị</button>`:''}</td>
       <td class="act">${ed && m.runtime?`<button class="btn sm" data-act="pf12-sysed" data-k="${m.key}">Sửa</button>`:''}</td></tr>`; }).join('');
   return `<div class="pf12-chips" role="group" aria-label="Nhóm thông số"><button data-act="pf12-chip" data-g="" aria-pressed="${!P.sysChip}">Tất cả</button>${SYS_GROUPS.map(g=>`<button data-act="pf12-chip" data-g="${esc(g)}" aria-pressed="${P.sysChip===g}">${esc(g)}</button>`).join('')}</div>
@@ -7209,8 +7224,8 @@ ctAct = function(a, t){
     case 'pf12-go-rc': go('PR','b'); break;
     case 'pf12-tab': P.tab.PS=d.tab; render(); break;
     case 'pf12-chip': P.sysChip=d.g; render(); break;
-    case 'pf12-own': { const m=sysMeta(d.k); openModal(`${mHead(`Ứng dụng đặt riêng · ${esc(m.name)}`)}<div class="m-b"><div class="card"><table class="pf-tbl"><thead><tr><th>Ứng dụng</th><th>Giá trị</th><th></th></tr></thead><tbody>${m.own.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(String(a[1]))} ${esc(m.unit)}</td><td class="act"><button class="btn sm" data-act="pf12-tenant">Mở trang tenant</button></td></tr>`).join('')}</tbody></table></div></div><div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button></div></div>`); curModal='pf12-own'; break; }
-    case 'pf12-tenant': pf12Open('view=tenant&tab=overview'); break;
+    case 'pf12-own': { const m=sysMeta(d.k); openModal(`${mHead(`Ứng dụng đặt riêng · ${esc(m.name)}`)}<div class="m-b"><div class="card"><table class="pf-tbl"><thead><tr><th>Ứng dụng</th><th>Giá trị</th><th></th></tr></thead><tbody>${ovOwnOf(m).map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(String(a[1]))} ${esc(m.unit)}</td><td class="act"><button class="btn sm" data-act="pf12-tenant" data-code="${esc(a[2]||'')}">Mở trang tenant</button></td></tr>`).join('')}</tbody></table></div></div><div class="m-f"><div class="btns"><button class="btn" data-act="close">Đóng</button></div></div>`); curModal='pf12-own'; break; }
+    case 'pf12-tenant': pf12Open('view=tenant&tab=overview&code='+encodeURIComponent(d.code||'cafe-demo')+'&focus=own'); break;
     case 'pf12-sysed': sysOpenEdit(d.k); break;
     case 'pf12-view': openReq(d.id, {view:true}); break;
     case 'pf12-nlreq': {
@@ -7509,7 +7524,7 @@ Object.assign(CARDS, {
 /* tham số Đăng nhập & phiên: key, tab, tên, tên biến, min, max, đơn vị, giá trị, hướng nới lỏng, áp lúc chạy, đặt riêng */
 const TAB_DNP = ['Token & phiên','Giới hạn làm mới','Gọi AuthOM','VNeID'];
 const DNP0 = [
-  ['acc_ttl','Token & phiên','Hạn access token khi OneID tự cấp','ONEID_ACCESS_TTL_MIN',5,60,'phút',10,'up',true,[['Cafe Demo',15]]],
+  ['acc_ttl','Token & phiên','Hạn access token khi OneID tự cấp','ONEID_ACCESS_TTL_MIN',5,60,'phút',10,'up',true,[]],
   ['wait_ttl','Token & phiên','Hạn lượt đăng nhập chờ "Bổ sung thông tin"','ONEID_LOGIN_WAIT_MIN',5,120,'phút',30,'up',true,[]],
   ['dpop','Token & phiên','Cửa sổ proof DPoP','ONEID_DPOP_WINDOW_SEC',30,300,'giây',60,'up',true,[]],
   ['vneid_web','Token & phiên','Trang VNeID dự phòng trên web','ONEID_VNEID_WEB_FALLBACK',null,null,'',true,'tgNone',true,[]],
@@ -7582,8 +7597,8 @@ reqChanges = function(r){
 const _reqBlock13 = reqBlock;
 reqBlock = function(r){
   if(r.pf && r.card==='dnp'){
-    const own=r.pf.rows.filter(x=>x.k==='s' && sysMeta(x.key).own.length);
-    return own.length ? `<div class="rq-sec" id="pfOwn" data-nt="NT-4"><h3>Ứng dụng đặt riêng</h3><p class="small" style="margin:0 0 4px">${F2.own}</p><ul class="pf-aff">${own.map(x=>`<li><b>${esc(sysMeta(x.key).name)}</b> · ${sysMeta(x.key).own.map(a=>`${esc(a[0])} · ${a[1]} ${esc(sysMeta(x.key).unit)}`).join('; ')}</li>`).join('')}</ul></div>` : '';
+    const own=r.pf.rows.filter(x=>x.k==='s' && ovOwnOf(sysMeta(x.key)).length);
+    return own.length ? `<div class="rq-sec" id="pfOwn" data-nt="NT-4"><h3>Ứng dụng đặt riêng</h3><p class="small" style="margin:0 0 4px">${F2.own}</p><ul class="pf-aff">${own.map(x=>`<li><b>${esc(sysMeta(x.key).name)}</b> · ${ovOwnOf(sysMeta(x.key)).map(a=>`${esc(a[0])} · ${a[1]} ${esc(sysMeta(x.key).unit)}`).join('; ')}</li>`).join('')}</ul></div>` : '';
   }
   if(r.pf && caCard(r)){ const c=connOf(r.card.split(':')[1]); return `<div class="rq-sec" id="pfConnApps" data-nt="NT-4"><h3>Ứng dụng dùng connection</h3>${c.apps.length?`<ul class="pf-aff">${c.apps.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Chưa có ứng dụng nào.</p>'}</div>`; }
   return _reqBlock13(r);
@@ -7691,7 +7706,7 @@ function dnpTable(tab){
   const body=list.map(m=>{ const r=rows.find(x=>x.key===m.key), val=sysFmt(m.key,m.val);
     return `<tr data-sys="${m.key}"><td>${esc(m.name)} ${r?pfUnsent:''}<div class="pf-sub mono">${m.env?esc(m.env):''}${m.min!==null?` · ${m.min}–${m.max} ${esc(m.unit)}`:''}</div></td>
       <td>${r?`${esc(sysFmt(m.key,r.new))}<div class="pf-sub">Đang hiệu lực: ${esc(val)}</div>`:esc(val)}${m.runtime?'':`<div class="pf-sub">${P12.tech}</div>`}</td>
-      <td>${m.own.length?`<button class="btn link sm" data-act="pf12-own" data-k="${m.key}">${m.own.length} ứng dụng đặt riêng</button>`:'<span class="muted">—</span>'}</td>
+      <td>${ovOwnOf(m).length?`<button class="btn link sm" data-act="pf12-own" data-k="${m.key}">${ovOwnOf(m).length} ứng dụng đặt riêng</button>`:'<span class="muted">—</span>'}</td>
       <td class="act">${ed && m.runtime?`<button class="btn sm" data-act="pf12-sysed" data-k="${m.key}">Sửa</button>`:''}</td></tr>`; }).join('');
   return `<div class="card"><table class="pf-tbl"><thead><tr><th>Ô</th><th>Giá trị</th><th>Ứng dụng đặt riêng</th><th><span class="sr">Sửa</span></th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -8034,7 +8049,7 @@ const TH_M = {
   m34:'Lệnh đang thu hồi. Đồng ý của khách với các mục đích trên vẫn còn hiệu lực.',
   m35:'Đã hết 72 giờ tự gửi lại. Lệnh cần gửi lại bằng tay. Đồng ý của khách với các mục đích trên vẫn còn hiệu lực.',
   m36:(n,at)=>`Hệ thống đã tự gửi lại ${n} lần, lần gần nhất ${at}.`, m37:'Không có lệnh nào khớp.', m38:'Đã từ chối lệnh.',
-  m39:'Số điện thoại này đang có ca xung đột mở. Kiểm tra kỹ người yêu cầu trước khi thu hồi.'
+  m39:'Số điện thoại này đang có ca xung đột mở. Kiểm tra kỹ người yêu cầu trước khi thu hồi.', m41:'Khách hàng này chưa có lệnh thu hồi nào.'
 };
 
 /* ---------- vai trò: Khoa giữ cả Xử lý ca và vai trò người duyệt; Tú (Chỉ đọc), Hùng chưa có trong ROLE của v21 ---------- */
@@ -8103,7 +8118,7 @@ function thSeedOrders(){
     ['uid_Zr81nQw5Tt','book-demo',['bk-lib','bk-news'],'tuan','done',80,{ap:'duc'}],
     ['uid_Dd33Ee44Ff','tra-demo',['tr-news'],'vy','done',100,{ap:'mai'}],
     ['uid_Dd33Ee44Ff','gao-demo',['go-promo'],'khoa','done',120,{ap:'duc'}],
-    ['uid_Aa11Bb22Cc','cafe-demo',['cf-suggest'],'tuan','done',140,{ap:'mai'}],
+    ['uid_Aa11Bb22Cc','cafe-demo',['cf-suggest'],'tuan','done',140,{ap:'mai',retries:2}],
     ['uid_Gg55Hh66Jj','pho-demo',['ph-login'],'vy','done',160,{ap:'duc'}],
     ['uid_Xb5tRw3NkY','cafe-demo',['cf-suggest'],'tuan','done',180,{ap:'mai'}],
     ['uid_Tn72sBq9Wd','book-demo',['bk-news'],'khoa','done',220,{ap:'duc'}],
@@ -8129,7 +8144,7 @@ function thSeedOrders(){
         o.hist.push({at:thPlus(apAt,1), st:'doing', by:'sys', note:'ECMP không trả lời'});
         const a=pT(apAt), b=pT(o.last);
         for(let k=1;k<=o.retries;k++) o.hist.push({at:thFmt(Math.round((a+(b-a)*k/o.retries)/60000)*60000), st:'doing', by:'sys', note:k%3===0?'ECMP báo lỗi':'ECMP không trả lời'});
-      } else o.hist.push({at:thPlus(apAt,1), st:'done', by:'sys', note:'ECMP ghi thành công'});
+      } else { for(let k=1;k<=o.retries;k++) o.hist.push({at:thPlus(apAt,k*20), st:'doing', by:'sys', note:k%2?'ECMP không trả lời':'ECMP báo lỗi'}); if(o.retries) o.last=thPlus(apAt,o.retries*20); o.hist.push({at:thPlus(apAt,o.retries?o.retries*20+5:1), st:'done', by:'sys', note:'ECMP ghi thành công'}); }
     }
     if(st==='rej'){ const da=thPlus(at,90); o.dec={by:x.dec, at:da, reason:x.rt}; o.hist.push({at:da, st:'rej', by:x.dec, note:x.rt}); }
     if(st==='wd'){ const da=thPlus(at,45); o.dec={by, at:da, reason:x.rt}; o.hist.push({at:da, st:'wd', by, note:x.rt}); }
@@ -8230,7 +8245,7 @@ function thViewCust(){
           <div class="th-pm"><span>Đồng ý ngày ${esc(p.date)}</span><span class="pill active">${esc(t.inForce)}</span></div>
           ${p.lock?`<div class="th-pnote">${esc(TH_M.m32(p.lock,p.lockSt))}</div>`:''}</div></li>`; }).join('')}</ul></section>`; }).join('');
   const hist=thS().ord.filter(o=>o.c===cv.id).sort(thSortFn('new'));
-  const histCard=`<section class="card th-hist" data-nt="NT-3"><h2 class="th-h2">${esc(t.histOne)}</h2>${hist.length?`<div class="th-tw">${thTable(hist)}</div>`:`<p class="muted" style="padding:12px 16px;margin:0">${esc(TH_M.m37)}</p>`}</section>`;
+  const histCard=`<section class="card th-hist" data-nt="NT-3"><h2 class="th-h2">${esc(t.histOne)}</h2>${hist.length?`<div class="th-tw">${thTable(hist)}</div>`:`<p class="muted" style="padding:12px 16px;margin:0">${esc(TH_M.m41)}</p>`}</section>`;
   const bar = (cv.err || !cv.apps.length) ? '' : thBar();
   return `${warn?`<div class="banner warn th-warn" role="note">${I.info}<div class="grow">${esc(warn)}</div></div>`:''}${info}${main}${histCard}${bar}`;
 }
@@ -8662,12 +8677,215 @@ CL_ROWS.push(
  ['VC-92','Quyền và lỗi chung của mục','PRD-H B6.4, B10.5','Anh Nam, chị Hoa mở thẳng mục; anh Tuấn bị gỡ vai trò rồi Gửi lại; ECMP không trả danh sách','Câu không có quyền, không lộ dữ liệu khách; thao tác không xảy ra',['TH7','a']]
 );
 
-/* v21 (thay bằng ntV22 ở v22): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
+/* =========================================================
+   v23 — Tham số đặt riêng (PRD-B Quy tắc 18, hợp đồng v23) và 3 sửa bảng thử Thu hồi đồng ý
+   Một nguồn dữ liệu: giá trị riêng của app nằm ở t.cfg.atTtl và t.cfg.waitTtl của từng tenant.
+   "Đặt riêng" = giá trị của app khác giá trị chung đang hiệu lực (PFS().eff.dnp.*.val). Không giữ danh sách nào khác.
+   Thẻ, ô Trải nghiệm khách, cột và hộp "Ứng dụng đặt riêng", khối trong hộp duyệt đều tính từ chỗ đó (ovRows, ovOwnOf).
+   Riêng Thông số hệ thống: giữ danh sách đặt riêng của v22 (m.own), vì chưa có nơi sửa; thẻ và cột đọc cùng danh sách này.
+   ========================================================= */
+const OV_KEYS = {atTtl:'acc_ttl', waitTtl:'wait_ttl'};    // trường cấu hình của tenant → thông số chung ở Đăng nhập & phiên
+const OV_FIELD = {acc_ttl:'atTtl', wait_ttl:'waitTtl'};
+const OV_SEED_GEN = {atTtl:10, waitTtl:30};
+/* giá trị chung hiện hành; dùng khi tạo tenant mới (emptyCfg) để app mới theo cấu hình chung */
+function ovGenNow(f){ try{ return PFS().eff.dnp[OV_KEYS[f]].val; }catch(err){ return OV_SEED_GEN[f]; } }
+/* mọi tenant đang có trong nguyên mẫu: Cafe Demo (đang mở, hoặc bản ảo khi chưa mở) rồi 11 tenant còn lại */
+function ovTenants(write){
+  const cafe = (S.bound ? S.bound.T : S.T) || (write && !S.bound ? ensureCafe() : cafeVirtual());
+  return [cafe, ...(S.TN||[])];
+}
+const ovNameOf = t => isCafe(t) ? 'Cafe Demo' : t.cfg.name;
+const ovCodeOfName = n => { const t=ovTenants().find(x=>ovNameOf(x)===n); return t ? t.code : 'cafe-demo'; };
+/* danh sách "ứng dụng đặt riêng" của một thông số: [tên, giá trị, mã tenant] */
+function ovOwnOf(m){
+  const f=OV_FIELD[m.key];
+  if(m.card==='dnp' && f) return ovTenants().filter(t=>Number(t.cfg[f])!==m.val).map(t=>[ovNameOf(t), Number(t.cfg[f]), t.code]);
+  return (m.own||[]).map(a=>[a[0], a[1], a[2]||ovCodeOfName(a[0])]);
+}
+/* các dòng của thẻ cho một tenant: Đăng nhập & phiên trước, Thông số hệ thống sau, theo thứ tự dòng của từng trang */
+function ovRows(t){
+  const P=PFS(), rows=[], nm=ovNameOf(t);
+  ['atTtl','waitTtl'].forEach(f=>{ const m=P.eff.dnp[OV_KEYS[f]], v=Number(t.cfg[f]); if(v!==m.val) rows.push({page:'dnp', key:m.key, name:m.name, grp:m.group, own:v, gen:m.val, edit:true}); });
+  Object.values(P.eff.sys).forEach(m=>{ const a=(m.own||[]).find(x=>x[0]===nm); if(a) rows.push({page:'sys', key:m.key, name:m.name, grp:m.group, own:a[1], gen:m.val, edit:false}); });
+  return rows;
+}
+/* đổi giá trị chung: app không đặt riêng đi theo giá trị mới, app đặt riêng giữ giá trị riêng (PRD-F lát 2 B11.5) */
+function ovFollow(key, old, nw){
+  const f=OV_FIELD[key]; if(!f || old===nw) return;
+  ovTenants(true).forEach(t=>{ if(Number(t.cfg[f])===old) t.cfg[f]=nw; });
+}
+function ovSetGen(key, nw){ const m=sysMeta(key), old=m.val; m.val=nw; ovFollow(key, old, nw); }
+const _pfApplyReqOv = pfApplyReq;
+pfApplyReq = function(r){
+  const olds={}; if(r.card==='dnp') r.pf.rows.forEach(x=>{ if(x.k==='s' && OV_FIELD[x.key]) olds[x.key]=sysMeta(x.key).val; });
+  _pfApplyReqOv(r);
+  Object.keys(olds).forEach(k=>ovFollow(k, olds[k], sysMeta(k).val));
+};
+
+/* ---------- thẻ ở tab Tổng quan ---------- */
+function ovCard(){
+  const t=S.T, rows=ovRows(t), n=rows.length, ed=canEdit();
+  const sub = n ? ` <span class="sub">${n} giá trị riêng</span>` : '';
+  const body = !n ? `<p class="ov-empty">Theo cấu hình chung. Ứng dụng này không đặt riêng thông số nào.</p>`
+    : `<table class="pf-tbl ov-tbl"><thead><tr><th>Thông số</th><th>Giá trị đặt riêng</th><th>Giá trị chung</th></tr></thead><tbody>${rows.map(r=>`<tr data-ov="${r.key}"><td><b>${esc(r.name)}</b>
+      <div class="pf-sub"><button type="button" class="btn link sm" data-act="ov-go" data-page="${r.page}" data-key="${r.key}">${r.page==='dnp'?'Đăng nhập &amp; phiên':'Thông số hệ thống'} · ${esc(r.grp)}</button></div>
+      ${r.edit && ed ? `<div class="pf-sub"><button type="button" class="btn link sm" data-act="goto" data-tab="experience" data-sec="login">Sửa ở Trải nghiệm khách</button></div>` : ''}</td>
+      <td>${esc(sysFmt(r.key, r.own))}</td><td>${esc(sysFmt(r.key, r.gen))}</td></tr>`).join('')}</tbody></table>`;
+  return `<section class="card sec" id="sec-own" aria-labelledby="h-own"><div class="sec-h"><h2 id="h-own">Tham số đặt riêng${sub}</h2></div><div class="sec-b">${body}</div></section>`;
+}
+/* ô token ở Trải nghiệm khách: dòng phụ "Giá trị chung" và nhãn "Đặt riêng" (B11.47) */
+function ovTok(k, inner){
+  const key=OV_KEYS[k]; if(!key || !S.T) return inner;
+  const g=sysMeta(key).val, own=Number(S.T.cfg[k])!==g;
+  return `<div class="ov-line"><div class="ov-val">${inner}</div>${own?'<span class="pill unsent ov-own">Đặt riêng</span>':''}</div><span class="was ov-was">Giá trị chung: ${esc(sysFmt(key, g))}</span>`;
+}
+
+/* Lần đầu mở Cafe Demo (chưa có S.T): v22 chạy runPreset('B1'), mà reset() đặt người đăng nhập về anh Nam và nạp lại dữ liệu gốc.
+   v23 vòng 2: dựng Cafe Demo bằng ensureCafe() (cùng tenantBase('active') và seedLogActive() như B1), giữ người đang đăng nhập và dữ liệu đang có. */
+const _t13OpenOv = t13Open;
+t13Open = function(code){
+  const u=S.user;
+  if((!code || code==='cafe-demo') && !S.T && !S.bound){ ensureCafe(); S.preset='B1'; S.variant=null; }
+  _t13OpenOv(code);
+  if(S.user!==u){ setUser(u); render(); }
+};
+
+/* ---------- đi từ thẻ sang trang thông số chung, và quay lại ---------- */
+function ovMark(sel){ const el=document.querySelector(sel); if(!el) return; el.scrollIntoView({block:'center'}); el.classList.add('ov-hl'); setTimeout(()=>el.classList.remove('ov-hl'), 2200); }
+function ovGo(page, key){
+  const t=S.T, P=PFS(), m=sysMeta(key); S.ovFrom={code:t.code, name:t.cfg.name};
+  closeModal(true);
+  if(page==='dnp'){ P.tab.PD=m.group; S.screen='PD'; } else { P.sysChip=m.group; P.sysQ=''; P.tab.PS='tp'; S.screen='PS'; }
+  render(); window.scrollTo(0,0); ovMark(`tr[data-sys="${key}"]`);
+}
+/* mở đúng app, tab Tổng quan, cuộn tới thẻ và đánh dấu thẻ (B10.4.23) */
+function ovOpenTenant(code){ t13Open(code||'cafe-demo'); gotoSection('overview','own'); }
+const _renderOv = render;
+render = function(){
+  _renderOv.apply(this, arguments);
+  const onGen = S.screen==='PD' || S.screen==='PS';
+  if(S.ovFrom && onGen){ const c=document.querySelector('#view .content'); if(c && !c.querySelector('.ov-back')) c.insertAdjacentHTML('afterbegin', `<div class="ov-back"><button type="button" class="btn link sm" data-act="ov-back">← Quay lại ${esc(S.ovFrom.name)}</button></div>`); }
+  else if(!onGen) S.ovFrom=null;
+};
+const _deepLinkOv = deepLink;
+deepLink = function(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('view')==='tenant' && q.get('code') && q.get('focus')==='own'){ closeModal(true); ovOpenTenant(q.get('code')); return; }
+  _deepLinkOv();
+};
+document.addEventListener('click', e=>{
+  const t=e.target.closest && e.target.closest('[data-act]'); if(!t || !String(t.dataset.act).startsWith('ov-')) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if(S.simOpen && !e.target.closest('.psim')){ S.simOpen=false; renderProto(); }
+  const a=t.dataset.act, d=t.dataset;
+  if(a==='ov-go') ovGo(d.page, d.key);
+  else if(a==='ov-back'){ const c=S.ovFrom && S.ovFrom.code; S.ovFrom=null; ovOpenTenant(c); }
+  else if(a==='ov-start') runPreset('OV1','a');
+});
+
+/* ---------- Thu hồi đồng ý: 3 sửa bảng thử (biên bản v22, mục "Ba đề nghị nhỏ") ---------- */
+/* 1. Chị Vy lấy mục đích người xem đang tick (đầu tiên trong số đang tick); chưa tick gì thì lấy mục đích trống đầu tiên */
+thSimVy = function(){
+  const u=thUi(), cv=u.cv; if(!cv || cv.err){ toast('Mở màn khách (tab Thu hồi) trước, rồi bấm giả lập.'); return; }
+  const cand=[]; cv.apps.forEach(a=>a.ps.forEach(p=>{ if(!thLock(cv.id,a.code,p.id)) cand.push({a, p, tick:!!cv.sel[`${a.code}|${p.id}`]}); }));
+  const pick=cand.find(x=>x.tick) || cand[0];
+  if(!pick){ toast('Khách này không còn mục đích nào chưa thuộc lệnh.'); return; }
+  const at=thTick(), reason=TH_RS[0], o={id:thNewCode(), c:cv.id, app:pick.a.code, p:[{id:pick.p.id, name:pick.p.name}], by:'vy', at, due:thPlus(at,7*24*60), st:'wait', manual:false, retries:0, last:'', reason, ver:1, hist:[{at, st:'wait', by:'vy', note:reason}]};
+  thS().ord.push(o); saveState(); toast(`Giả lập: chị Vy vừa gửi duyệt mục đích "${pick.p.name}" (lệnh ${o.id}). Màn khách chưa tải lại.`);
+};
+/* 2. Hết 72 giờ: vẽ lại hộp đang mở ngay; thêm dòng "Hệ thống" tự gửi lại trong 72 giờ và dòng chuyển Cần gửi tay (B11.35, B11.36) */
+thSim72 = function(){
+  const u=thUi(), s=thS(), boxOpen=!!document.querySelector('.modal');
+  let o=u.open && thOrd(u.open.id); if(!(o && o.st==='doing' && !o.manual && boxOpen)) o=s.ord.filter(x=>x.st==='doing' && !x.manual).sort((a,b)=>pT((b.ap||{}).at||b.at)-pT((a.ap||{}).at||a.at))[0];
+  if(!o){ toast('Không có lệnh Đang thu hồi nào còn trong 72 giờ.'); return; }
+  const base=(o.ap||{}).at||o.at;
+  [[24,'ECMP không trả lời'],[48,'ECMP báo lỗi'],[71,'ECMP không trả lời']].forEach(([h,note])=>o.hist.push({at:thPlus(base,h*60), st:'doing', by:'sys', note}));
+  o.retries=(o.retries||0)+3; o.last=thPlus(base,71*60);
+  o.manual=true; o.hist.push({at:thPlus(base,72*60), st:'doing', by:'sys', note:'Hết 72 giờ tự gửi lại, cần gửi tay'}); o.ver++; saveState();
+  toast(`Giả lập: lệnh ${o.id} đã hết 72 giờ tự gửi lại, có dấu ${TH_T.manual}.`);
+  if(S.screen==='TH'){ if(boxOpen){ if(u.open && u.open.id===o.id) thOpen(o.id); } else thPaint(); }
+};
+/* 3. Quá 7 ngày: lệnh Chờ duyệt có thời điểm gửi cũ nhất; toast nêu mã lệnh và thời điểm gửi */
+thSim7d = function(){
+  const o=thS().ord.filter(x=>x.st==='wait').sort(thSortFn('old'))[0]; if(!o){ toast('Không có lệnh Chờ duyệt nào.'); return; }
+  o.st='exp'; o.hist.push({at:thTick(), st:'exp', by:'sys', note:''}); o.ver++; saveState();
+  toast(`Giả lập: lệnh ${o.id}, gửi lúc ${o.at}, được ép hết hạn như đã quá 7 ngày chờ duyệt, chuyển sang Hết hạn.`);
+  if(S.screen==='TH' && !document.querySelector('.modal')) thPaint();
+};
+
+/* ---------- nhãn NT-1…NT-9 của hợp đồng v23 ---------- */
+function ntV23(){
+  if(!S.nt) return;
+  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
+  all('#sec-own','NT-1'); all('#sec-own [data-act=ov-go], #sec-own [data-act=goto]','NT-2');
+  all('td:nth-child(3) [data-act=pf12-own], #pfOwn','NT-3'); all('.v[data-tok]','NT-4'); all('[data-act=pf12-tenant]','NT-5');
+  all('.th-hist, .psim [data-act=th-sim-vy], .psim [data-act=th-sim-72], .psim [data-act=th-sim-7d]','NT-7'); all('#sec-own .sec-h h2, .ov-empty, .ov-was','NT-8');
+}
+
+/* ---------- màn dựng sẵn, Bắt đầu, Chạy trọn luồng, Checklist ---------- */
+const _viewStartOv = viewStart;
+viewStart = function(){
+  const h=_viewStartOv();
+  const card=`<section class="card ct-card"><h2>Tham số đặt riêng</h2><p class="ct-note">Thẻ ở tab Tổng quan của trang tenant, một nguồn dữ liệu với ô token ở Trải nghiệm khách và cột Ứng dụng đặt riêng ở hai trang thông số chung.</p><div style="margin-top:8px"><button class="btn primary" data-act="ov-start">Xem thẻ Tham số đặt riêng</button></div></section>`;
+  return h.replace(/<\/div><\/div>$/, card+'</div></div>');
+};
+/* dựng sẵn: người dùng u, mở tenant code ở tab tab */
+function ovBase(u, code, tab, status){
+  reset(); S.user=u;
+  if(code==='cafe-demo'){ S.T=tenantBase(status||'active'); if((status||'active')==='off') S.T.off={at:'26/11/2026 17:05', by:'lan', submitter:'nam', reason:'Đối tác tạm dừng dịch vụ để nâng cấp hạ tầng.'}; S.log=seedLogActive(); S.screen='T'; S.tab=tab||'overview'; }
+  else { ensureCafe(); S.screen='M1'; t13Open(code); if(tab && tab!=='overview'){ S.tab=tab; render(); } }
+}
+const ovGenPage = (page, key) => { const m=sysMeta(key), P=PFS(); S.ovFrom=null; if(page==='dnp'){ P.tab.PD=m.group; S.screen='PD'; } else { P.sysChip=m.group; P.sysQ=''; P.tab.PS='tp'; S.screen='PS'; } };
+const OV_PRESETS = {
+  OV1:{g:'U', t:'Tham số đặt riêng: thẻ ở Tổng quan, ô token ở Trải nghiệm khách (L1, L2)', vars:[
+      ['a','(a) Anh Tú (Chỉ đọc), Cafe Demo Hoạt động: thẻ 2 giá trị riêng'],['b','(b) Anh Nam, Cafe Demo Mới tạo'],['c','(c) Anh Nam, Cafe Demo Ngưng sử dụng'],
+      ['d','(d) Anh Nam, Bánh Demo Tổng quan: thẻ trống'],['e','(e) Anh Nam, Bánh Demo, Trải nghiệm khách: ô token 10 phút, Giá trị chung'],['f','(f) Anh Nam, Cafe Demo, Trải nghiệm khách: ô token có nhãn Đặt riêng']],
+    run(v){ const m={a:['tu','cafe-demo'], b:['nam','cafe-demo','overview','new'], c:['nam','cafe-demo','overview','off'], d:['nam','banh-demo'], e:['nam','banh-demo','experience'], f:['nam','cafe-demo','experience']}[v];
+      if(v==='b'){ reset(); S.user='nam'; S.T=newTenant(); S.log=LOG_CREATED(); S.screen='T'; S.tab='overview'; } else ovBase(m[0], m[1], m[2], m[3]); },
+    after(){ if(S.variant==='e'||S.variant==='f') gotoSection('experience','login'); } },
+  OV2:{g:'U', t:'Tham số đặt riêng: đi từ thẻ sang trang thông số chung (L3)', vars:[['a','(a) Anh Nam, Cafe Demo Tổng quan, trước khi bấm đường dẫn'],['b','(b) Sau khi bấm đường dẫn Hạn access token: Đăng nhập & phiên, dòng được đánh dấu'],['c','(c) Sau khi bấm đường dẫn Hiệu lực mã: Thông số hệ thống, nhóm Mã bảo mật OTP, dòng được đánh dấu']],
+    run(v){ ovBase('nam','cafe-demo'); },
+    after(){ if(S.variant==='b') ovGo('dnp','acc_ttl'); if(S.variant==='c') ovGo('sys','otp_ttl'); } },
+  OV3:{g:'U', t:'Tham số đặt riêng: đổi qua giỏ, về theo cấu hình chung, đổi giá trị chung (L4, L5, L6)', vars:[
+      ['a','(a) Sau L4: Bánh Demo đặt riêng 20 phút, Đăng nhập & phiên ghi 2 ứng dụng đặt riêng'],['b','(b) Sau L5: Cafe Demo về 10 phút, thẻ còn 1 giá trị riêng'],['c','(c) Sau L6: giá trị chung 20 phút, Bánh Demo theo 20, Cafe Demo giữ 15']],
+    run(v){ reset(); S.user='nam'; S.T=null; S.screen='PD';
+      if(v==='a') tenantByCode('banh-demo').cfg.atTtl=20;
+      if(v==='b'){ ensureCafe().cfg.atTtl=10; }
+      if(v==='c') ovSetGen('acc_ttl',20); },
+    after(){ ovGenPage('dnp','acc_ttl'); render(); window.scrollTo(0,0); ovMark('tr[data-sys="acc_ttl"]'); } },
+  OV4:{g:'U', t:'Tham số đặt riêng: từ trang thông số chung về trang tenant (L7)', vars:[['a','(a) Thông số hệ thống, Hiệu lực mã: hộp 1 ứng dụng đặt riêng'],['b','(b) Đăng nhập & phiên, Hạn access token: hộp 1 ứng dụng đặt riêng']],
+    run(v){ reset(); S.user='nam'; S.T=null; ovGenPage(v==='a'?'sys':'dnp', v==='a'?'otp_ttl':'acc_ttl'); },
+    after(){ const k=S.variant==='a'?'otp_ttl':'acc_ttl'; const b=document.querySelector(`[data-act=pf12-own][data-k="${k}"]`); if(b) b.click(); } }
+};
+Object.keys(OV_PRESETS).forEach(k=>{ if(PRESETS[k]) throw new Error('Id màn dựng sẵn trùng: '+k); });
+if(PROTO_GROUPS.some(x=>x[0]==='U')) throw new Error('Nhóm U đã có');
+Object.assign(PRESETS, OV_PRESETS);
+PROTO_GROUPS.splice(PROTO_GROUPS.length-1, 0, ['U','PRD-B Tham số đặt riêng']);
+STEPS.push(
+  ['Anh Tú (Chỉ đọc) mở Cafe Demo, tab Tổng quan: thẻ "Tham số đặt riêng" dưới Kiểu danh tính, "2 giá trị riêng", không có "Sửa ở Trải nghiệm khách"', ()=>runPreset('OV1','a')],
+  ['Anh Nam mở Bánh Demo: thẻ ghi "Theo cấu hình chung…"; sang Trải nghiệm khách: Hạn access token 10 phút, "Giá trị chung: 10 phút", không có nhãn Đặt riêng', ()=>runPreset('OV1','e')],
+  ['Anh Nam, Cafe Demo, Tổng quan: bấm "Đăng nhập & phiên · Token & phiên" mở trang thông số chung, dòng Hạn access token được đánh dấu', ()=>runPreset('OV2','b')],
+  ['Quay lại Cafe Demo, bấm "Thông số hệ thống · Mã bảo mật OTP": nhóm Mã bảo mật OTP, dòng Hiệu lực mã được đánh dấu', ()=>runPreset('OV2','c')],
+  ['Đặt riêng mới qua giỏ: Bánh Demo Hạn access token 20 sau khi chị Lan Phê duyệt: thẻ "1 giá trị riêng", cột Ứng dụng đặt riêng ghi 2 ứng dụng', ()=>runPreset('OV3','a')],
+  ['Cafe Demo sửa Hạn access token về 10 (bằng giá trị chung): thẻ còn 1 giá trị riêng, ô mất nhãn Đặt riêng', ()=>runPreset('OV3','b')],
+  ['Đổi giá trị chung Hạn access token 10 → 20 (chị Lan Phê duyệt): Bánh Demo theo 20, Cafe Demo giữ 15', ()=>runPreset('OV3','c')],
+  ['Thông số hệ thống, Hiệu lực mã: bấm "1 ứng dụng đặt riêng", "Mở trang tenant": đúng Cafe Demo, tab Tổng quan, thẻ được đánh dấu', ()=>runPreset('OV4','a')],
+  ['Anh Tuấn tìm chị Lan chưa có lệnh nào: lịch sử ghi "Khách hàng này chưa có lệnh thu hồi nào."', ()=>runPreset('TH1','b')]
+);
+CL_ROWS.push(
+ ['VC-93','Tham số đặt riêng: thẻ ở Tổng quan','PRD-B Quy tắc 18, B10.4.19, B10.4.20, B11.45, B11.46','Mở Cafe Demo, rồi Bánh Demo, ở ba trạng thái Mới tạo, Hoạt động, Ngưng sử dụng; đổi vai trò anh Tú, anh Nam','Cafe Demo: thẻ "2 giá trị riêng", hai dòng; Bánh Demo: câu "Theo cấu hình chung…", không bảng; anh Tú không thấy "Sửa ở Trải nghiệm khách"',['OV1','a']],
+ ['VC-94','Đường dẫn từ thẻ sang trang thông số chung','PRD-B B10.4.21','Bấm đường dẫn ở dòng Hạn access token, quay lại, bấm ở dòng Hiệu lực mã, quay lại, bấm "Sửa ở Trải nghiệm khách"','Đúng tab hoặc nhóm, dòng được đánh dấu; "Sửa ở Trải nghiệm khách" mở mục Đăng nhập qua OneID',['OV2','a']],
+ ['VC-95','Một nguồn dữ liệu: giỏ, về theo chung, đổi giá trị chung','PRD-B Quy tắc 18, B10.4.22, B11.47','Bánh Demo sửa Hạn access token 20, gửi, chị Lan duyệt; Cafe Demo sửa về 10; anh Nam đổi giá trị chung 20','Thẻ, ô Trải nghiệm khách, cột và hộp Ứng dụng đặt riêng đổi cùng lúc; app không đặt riêng theo giá trị chung mới',['OV3','a']],
+ ['VC-96','Mở trang tenant từ trang thông số chung','PRD-B B10.4.23','Thông số hệ thống, Hiệu lực mã, "1 ứng dụng đặt riêng", "Mở trang tenant"; làm lại với Hạn access token','Mở đúng Cafe Demo, tab Tổng quan, cuộn tới thẻ và đánh dấu thẻ',['OV4','a']],
+ ['VC-97','Thu hồi đồng ý: lịch sử khách trống và ba giả lập','PRD-H B11.41, B11.35, B11.36','Anh Tuấn mở chị Lan; tick "Gợi ý đồ uống", giả lập chị Vy, Gửi duyệt; mở lệnh Đang thu hồi, giả lập hết 72 giờ; giả lập quá 7 ngày','"Khách hàng này chưa có lệnh thu hồi nào."; lệnh anh Tuấn ra B11.20; hộp vẽ lại có B11.35, B11.36; lệnh cũ nhất Hết hạn',['TH1','b']]
+);
+
+/* v21 (thay bằng ntV22 ở v22, ntV23 ở v23): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
 function ntV21(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
   const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
-  ntV22();
+  ntV23();
 }
 { const _r=render; render=function(){ _r.apply(this,arguments); ntV21(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV21(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV21(); }; }
 if(!loadState()) runPreset('S0');

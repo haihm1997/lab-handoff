@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-B Trang tenant gọn (mã liên quan theo ảnh chụp: SCREEN-063, US-112, US-116)"
-phien_ban: v1.7
+phien_ban: v1.8
 ngay: 2026-12-10
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 và 12:18 (phiếu Jarvis 01, 12; nháp v0.21), chờ anh final check MVP v20"
+trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 (phiếu Jarvis 32: \"Thêm vào trang chi tiết app\") và phương án một nguồn dữ liệu Jarvis quyết 22:25 theo uỷ quyền POC (nháp v0.23); loại B và câu nháp B11.45–11.47 chờ anh final check MVP v23"
 anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); enhancement tạo mới tenant v1 (27/11/2026); quyết định anh Hải 27/11–02/12/2026; gói đã chốt ở Lab PRD-A v1.0, PRD-C v1.2, PRD-E1 v1.0, PRD-E2 v1.0; feedback DS ứng dụng v13 (08/12/2026, so portal QC 08/12/2026); lời anh 10/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026, quyết định 13–21); bản đã duyệt trước: 2026-11-27_vong-doi-tenant_mvp_v2.html (27/11/2026)"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23.html (thẻ Tham số đặt riêng, một nguồn dữ liệu token; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026, quyết định 13–21); bản đã duyệt trước: 2026-11-27_vong-doi-tenant_mvp_v2.html (27/11/2026)"
 ---
 
 # Gói đề xuất — Trang tenant gọn (PRD-B)
@@ -165,6 +165,7 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | 30 | 10/12/2026 | **Thay phần thông báo nổi của quyết định 26:** bấm Ngưng sử dụng khi đã có đề nghị Ngưng sử dụng chờ duyệt thì mở hộp Ngưng sử dụng với câu B11.19 và nút "Xem đề nghị", nút Gửi tắt; cùng kiểu hộp chặn với Kích hoạt | Ảnh hưởng chéo từ PRD-E1 quyết định 16, PRD-A quyết định 49. Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi" |
 | 31 | 10/12/2026 | Ô Mã host ở tab Khởi chạy & kết nối không có nhãn "Cần để kích hoạt" và không tính vào "Còn thiếu" của nhóm Kết nối kỹ thuật | Ảnh hưởng chéo từ PRD-A quyết định 47 (theo bản gốc) |
 | 32 | 10/12/2026 | Tenant Ngưng sử dụng giữ đề nghị cấu hình đang Chờ duyệt hoặc Bị trả lại: Ngưng sử dụng được duyệt không huỷ đề nghị cấu hình; người duyệt xử lý tiếp như tenant Hoạt động; Nhật ký không có dòng "Huỷ" cho đề nghị cấu hình. Kế thừa PRD-A quyết định 51 | Lời anh 10/12/2026 12:18 (phiếu Jarvis 12): "Giữ Chờ duyệt như nội dung. ... -> Chốt theo phương án này. App đang ngừng sử dụng vẫn có thể thay đổi thông tin để chuẩn bị cho việc kích hoạt lại. context này sẽ có trong thực tế" |
+| 33 | 10/12/2026 | **Thẻ "Tham số đặt riêng" ở tab Tổng quan** (dưới thẻ Kiểu danh tính, mọi vai trò, mọi trạng thái, chỉ xem): liệt kê thông số app đang đặt giá trị riêng, kèm giá trị chung để so; không đặt riêng thì ghi "Theo cấu hình chung". Một nguồn dữ liệu với ô token ở tab Trải nghiệm khách và cột "Ứng dụng đặt riêng" của Đăng nhập & phiên, Thông số hệ thống. Không thêm tab mới (giữ quyết định 1); Danh sách ứng dụng không đưa lại cột | Feedback DS ứng dụng v13 Bảng 3 dòng 2: bản gốc có cột "N giá trị riêng" / "Theo cấu hình chung" trên danh sách. Lời anh 10/12/2026 (phiếu Jarvis 32): "Thêm vào trang chi tiết app". Một nguồn dữ liệu: Jarvis quyết 10/12/2026 22:25 theo uỷ quyền POC (phiếu Vision 35, phương án a). Vị trí thẻ, cột, cách hiện: Vision quyết loại B, chờ anh xác nhận ở final check |
 
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
@@ -174,10 +175,27 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; chờ anh final check) chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
+**MVP v23** (`2026-12-10_admin-portal-gop-day-du_mvp_v23.html`; dựng tiếp v22; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23_nghiem-thu.md`; chờ anh final check). Bản này chứng minh quyết định 33 và Quy tắc 18:
+- **Thẻ "Tham số đặt riêng"** nằm ở tab Tổng quan, cột trái, dưới thẻ Kiểu danh tính, trên thẻ Thay đổi gần nhất. Thẻ có ở cả ba trạng thái tenant và với mọi vai trò.
+  - Ví dụ Cafe Demo: đầu thẻ ghi "2 giá trị riêng". Bảng có cột Thông số · Giá trị đặt riêng · Giá trị chung. Dòng 1: Hạn access token khi OneID tự cấp, 15 phút, chung 10 phút, dòng phụ "Đăng nhập & phiên · Token & phiên". Dòng 2: Hiệu lực mã, 180 giây, chung 120 giây, dòng phụ "Thông số hệ thống · Mã bảo mật OTP".
+  - App không đặt riêng: thẻ chỉ có câu B11.46.
+  - Không có nút Sửa trên thẻ.
+- **Đường dẫn:**
+  - Dòng phụ mở trang thông số chung đúng tab hoặc nhóm, dòng thông số được đánh dấu; trang đó có "← Quay lại <tên app>".
+  - "Sửa ở Trải nghiệm khách" chỉ hiện với Cấu hình hệ thống, mở tab Trải nghiệm khách và cuộn tới mục Đăng nhập qua OneID.
+  - "Mở trang tenant" ở hộp Ứng dụng đặt riêng mở đúng app, tab Tổng quan, cuộn tới thẻ và đánh dấu thẻ. Tab mới giữ người đang đăng nhập.
+- **Một nguồn dữ liệu:**
+  - App đặt riêng mới qua giỏ (Bánh Demo 20 phút) được Phê duyệt: thẻ, ô Trải nghiệm khách (nhãn "Đặt riêng"), cột "2 ứng dụng đặt riêng" và hộp cùng đổi.
+  - Nhập bằng giá trị chung: app về theo cấu hình chung.
+  - Đổi giá trị chung 10 → 30 qua đề nghị Rủi ro cao: hộp xác nhận liệt kê đúng app đặt riêng; app theo chung đi theo 30, app đặt riêng giữ giá trị riêng.
+- **Ô token ở Trải nghiệm khách:** dòng phụ "Giá trị chung: <giá trị>" (B11.47). Ô "Số lần làm mới token" giữ như cũ.
+- **Hệ quả còn để anh biết:** danh sách đặt riêng của Thông số hệ thống là dữ liệu cố định (chưa có nơi sửa), nên Cafe Demo ở trạng thái Mới tạo vẫn hiện "1 giá trị riêng".
+
+
+**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; anh duyệt 10/12/2026 16:15: "Đạt, đóng việc") chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
 - Quyết định 32: tenant ngưng giữ đề nghị cấu hình đang mở ở khối "Đề nghị đang mở"; Nhật ký không có dòng "Huỷ" cho đề nghị cấu hình.
 
-**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; chờ anh final check) chứng minh phần feedback DS ứng dụng v13:
+**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; anh duyệt 10/12/2026 16:15 cùng MVP v20) chứng minh phần feedback DS ứng dụng v13:
 - Tenant Ngưng sử dụng (Phở Demo): đầu trang chỉ có nút "Kích hoạt lại" (quyết định 28); nút Sửa hiện ở Tổng quan, Khởi chạy & kết nối, Trải nghiệm khách; giỏ gửi được đề nghị cấu hình, tenant vẫn Ngưng sử dụng; không còn câu B11.37 (quyết định 29).
 - Nút Ngưng sử dụng khi đã có đề nghị Ngưng sử dụng chờ duyệt mở hộp chặn có "Xem đề nghị" (quyết định 30). Mục lục nhóm và chip không tính Mã host (quyết định 31).
 
@@ -343,6 +361,7 @@ stateDiagram-v2
 | 15 | Người khác mở trang thấy "Anh Nam có N thay đổi chưa gửi" | Could | Cấu hình hệ thống | — (B15) |
 | 19 | Hộp chi tiết / duyệt đề nghị theo khung chung PRD-C Quy tắc 5; thao tác theo bảng thẻ loại PRD-C Quy tắc 1; Phê duyệt Ngưng sử dụng qua hộp xác nhận Rủi ro cao (Quy tắc 14) | Must | Người duyệt | B10.3.8, B10.3.12 |
 | 20 | Chấm điểm IDRS trong đề nghị cấu hình: kiểm X1 khi sửa, khối Chấm điểm IDRS trong hộp gửi và hộp chi tiết, phiên bản tạo khi Phê duyệt, bảng Các phiên bản (Quy tắc 16) | Must | Cấu hình hệ thống, người duyệt | B10.6 |
+| 21 | Thẻ "Tham số đặt riêng" ở Tổng quan: thông số app đặt riêng, giá trị chung để so, đường dẫn tới nơi sửa và trang thông số chung (Quy tắc 18) | Should | Mọi vai trò xem | B10.4.19–B10.4.23 |
 
 **Ngoài phạm vi**
 
@@ -384,7 +403,7 @@ stateDiagram-v2
 
 | Tab | Mục (theo thứ tự) | Sửa thế nào | Hiện nay ở đâu (UD) |
 |---|---|---|---|
-| Tổng quan | Thông tin ứng dụng (avatar, mã, tên, mô tả) · Kiểu danh tính (chỉ xem) · Checklist hoặc Tình trạng (Quy tắc 8) · Đề nghị đang mở · 5 thay đổi gần nhất (khi Hoạt động) | Thông tin ứng dụng qua giỏ | UD-06, UD-07, UD-08 |
+| Tổng quan | Thông tin ứng dụng (avatar, mã, tên, mô tả) · Kiểu danh tính (chỉ xem) · Checklist hoặc Tình trạng (Quy tắc 8) · Tham số đặt riêng (chỉ xem, Quy tắc 18) · Đề nghị đang mở · 5 thay đổi gần nhất (khi Hoạt động) | Thông tin ứng dụng qua giỏ | UD-06, UD-07, UD-08 |
 | Khởi chạy & kết nối | Theo nhóm, đúng tên và thứ tự section của trang Tạo tenant (quyết định 13): **Kiểu danh tính** · **Khởi chạy Mini App** (địa chỉ, mô tả ngắn) · **Kết nối kỹ thuật**: Deeplink (iOS, Android), Host Backend (mã host, JWKS, Kiểm tra JWKS), ECMP (5 mã) · **Liên kết & IDRS**: Hộp IDRS (địa chỉ, khoá công khai; HMAC, mTLS chỉ xem; **cả nhóm ẩn khi Dùng danh tính OneID**) · **Tích hợp khác**: Client OIDC, Application trên AuthOM (liên kết), Thông tin tích hợp OneID (chỉ xem) | Qua giỏ; Đăng ký client OIDC giữ hành vi hiện có [ĐỐI CHIẾU] | UD-06, UD-10, UD-12, UD-13, UD-15 |
 | Trải nghiệm khách | Đăng nhập qua OneID (công tắc, địa chỉ nhận đăng xuất, token và phiên) · Nhận liên kết · Xác minh khi thiết lập OneID · Tham số chấm điểm IDRS · Thu thập thông tin · (mục trống chừa cho nhóm "Màn đăng nhập", không hiện) | Qua giỏ (Quy tắc 7) | UD-09, UD-11, UD-13, UD-14, UD-16 |
 | Nhật ký thay đổi | Như hiện nay; Should: Quy tắc 11 | — | UD-17 |
@@ -576,6 +595,25 @@ stateDiagram-v2
 - Nguồn gốc: hiện trạng UD-10 (QC 27/11); Vision viết theo phiếu Jarvis 13 (lời anh 03/12 17:48: "ok rồi. tiếp tục đi. anh muốn em hoàn thành hết các tính năng để anh check thực tế"); Đăng ký qua đề nghị và nhánh cấp không thành là hành vi tạm, chờ đối chiếu.
 - Kịch bản: B10.6.8–B10.6.11.
 
+**Quy tắc 18 — Thẻ "Tham số đặt riêng" ở Tổng quan**
+- Phát biểu:
+  - Tab Tổng quan, cột trái, ngay dưới thẻ Kiểu danh tính có thẻ **"Tham số đặt riêng"**. Thẻ hiện với mọi vai trò và mọi trạng thái tenant. Thẻ chỉ để xem, không có nút Sửa và không thêm vào giỏ.
+  - **Đặt riêng** nghĩa là giá trị của app khác giá trị chung đang hiệu lực. Thẻ gom từ hai trang thông số chung:
+    - Đăng nhập & phiên: "Hạn access token khi OneID tự cấp" và "Hạn lượt đăng nhập chờ "Bổ sung thông tin"". Giá trị của app chính là ô "Hạn access token" và "Hạn lượt chờ "Bổ sung thông tin"" ở tab Trải nghiệm khách, mục Đăng nhập qua OneID (UD-09).
+    - Thông số hệ thống: thông số có app đặt riêng, ví dụ Mã bảo mật OTP · Hiệu lực mã. Nơi sửa giá trị riêng của các thông số này `[CHƯA CÓ]` (PRD-G lát 2 quyết định 2), nên thẻ chỉ có đường dẫn tới trang thông số chung.
+  - Đầu thẻ: tiêu đề "Tham số đặt riêng" và số "N giá trị riêng" (B11.45). Bảng gồm cột **Thông số** (tên thông số đúng như ở trang thông số chung, dòng phụ là trang và nhóm, ví dụ "Thông số hệ thống · Mã bảo mật OTP"), **Giá trị đặt riêng** và **Giá trị chung**. Mỗi dòng có đường dẫn tới trang thông số chung, mở đúng nhóm hoặc tab và đánh dấu dòng thông số đó. Hai dòng thuộc Trải nghiệm khách có thêm "Sửa ở Trải nghiệm khách"; đường dẫn này chỉ hiện với Cấu hình hệ thống và mở tab Trải nghiệm khách, mục Đăng nhập qua OneID.
+  - App không đặt riêng thông số nào: thẻ ghi B11.46, không có bảng.
+  - **Một nguồn dữ liệu:** thẻ, ô token ở Trải nghiệm khách và cột "Ứng dụng đặt riêng" ở hai trang thông số chung đọc cùng một giá trị riêng của app.
+    - Đề nghị cấu hình đổi ô token được Phê duyệt: cả ba chỗ đổi theo.
+    - Nhập đúng bằng giá trị chung: app về "Theo cấu hình chung".
+    - Giá trị chung đổi qua đề nghị được Phê duyệt: app không đặt riêng theo giá trị mới; app đặt riêng giữ giá trị riêng (PRD-F lát 2 B11.5).
+  - Ở Trải nghiệm khách, hai ô token có dòng phụ "Giá trị chung: <giá trị>". Ô có giá trị khác giá trị chung thì có nhãn "Đặt riêng" (B11.47).
+  - Ô "Số lần làm mới token" ở Trải nghiệm khách không vào thẻ: đơn vị không khớp thông số nào ở Đăng nhập & phiên (`[ĐỐI CHIẾU]` C1 dòng 14).
+  - Ở hộp "Ứng dụng đặt riêng" của Thông số hệ thống và Đăng nhập & phiên, nút "Mở trang tenant" mở đúng app, tab Tổng quan, và cuộn tới thẻ này.
+  - Phase 1 chỉ đổi UI/UX. Dữ liệu khi tích hợp lấy theo hiện trạng API (feedback DS ứng dụng v13 Bảng 2 câu 2).
+- Nguồn gốc: quyết định 33. Bản gốc có cột "Tham số đặt riêng" ("N giá trị riêng" / "Theo cấu hình chung"); bấm vào thì mở tab Tham số (feedback DS ứng dụng v13 dòng 2). Định nghĩa "khác giá trị chung" là em suy luận, `[ĐỐI CHIẾU]` C1 dòng 14.
+- Kịch bản: B10.4.19–B10.4.23.
+
 **Quy tắc hiện có bị ảnh hưởng:** xem B16.
 
 **B6.4 Quyền theo vai trò × hành động** (vai trò theo ảnh chụp 27/11)
@@ -732,6 +770,11 @@ Dữ liệu mẫu (giả):
 | 10.4.14 | Alt | Tenant Hoạt động, Liên kết tài khoản, chặng 2 không thiếu, có 1 điều kiện chờ duyệt | Xem đầu trang | Chip vàng "Chưa nhận liên kết được: đang chờ duyệt 1 điều kiện · Xem" |
 | 10.4.15 | Happy | Tenant Hoạt động, Đăng nhập qua OneID còn 2 việc | Mở Tổng quan | Dòng "Đăng nhập qua OneID: còn 2 việc · Xem"; bấm Xem mở tab Trải nghiệm khách, mục Đăng nhập qua OneID |
 | 10.4.16 | Error | Chị Hoa (Quản trị nội dung) mở trang Cafe Demo | Xem tab Khởi chạy & kết nối | Không có nút Sửa, không có thanh giỏ |
+| 10.4.19 | Happy | Cafe Demo đặt riêng Hạn access token 15 phút (chung 10) và OTP Hiệu lực mã 180 giây (chung 120) | Anh Tú (Chỉ đọc) mở Tổng quan | Thẻ "Tham số đặt riêng · 2 giá trị riêng"; hai dòng có giá trị đặt riêng, giá trị chung và đường dẫn tới trang thông số chung; không có "Sửa ở Trải nghiệm khách" |
+| 10.4.20 | Happy | Bánh Demo không đặt riêng | Mở Tổng quan | Thẻ ghi "Theo cấu hình chung. Ứng dụng này không đặt riêng thông số nào."; tab Trải nghiệm khách ghi Hạn access token 10 phút, dòng phụ "Giá trị chung: 10 phút", không có nhãn "Đặt riêng" |
+| 10.4.21 | Happy | Như 10.4.19 | Anh Nam bấm đường dẫn Đăng nhập & phiên ở dòng Hạn access token | Mở Đăng nhập & phiên, tab Token & phiên, dòng Hạn access token được đánh dấu; cột Ứng dụng đặt riêng ghi "1 ứng dụng đặt riêng" |
+| 10.4.22 | Happy | Bánh Demo theo cấu hình chung | Anh Nam sửa Hạn access token thành 20 ở Trải nghiệm khách, gửi; chị Lan Phê duyệt | Thẻ của Bánh Demo "1 giá trị riêng" (20 phút, chung 10); cột Ứng dụng đặt riêng ở Đăng nhập & phiên thành "2 ứng dụng đặt riêng" có Bánh Demo |
+| 10.4.23 | Alt | Thông số hệ thống, dòng OTP Hiệu lực mã | Anh Nam bấm "1 ứng dụng đặt riêng" rồi "Mở trang tenant" | Mở trang Cafe Demo, tab Tổng quan, cuộn tới thẻ Tham số đặt riêng |
 
 **B10.5 Nhật ký (Should)**
 
@@ -807,6 +850,9 @@ Dữ liệu: Cafe Demo, phiên bản tham số 3 đang hiệu lực, Ngưỡng X
 | 11.27 | Dòng gọn ở các tab khác | "Có đề nghị đang chờ duyệt · <Loại> · Xem" · "Có đề nghị bị trả lại · <Loại> · Xem" | 10.4.4 |
 | 11.28 | Nhật ký: nhóm cho trường không thuộc nhóm nào | "Khác" | 10.5.1 |
 | 11.29 | Nhật ký: cột Sự kiện | "Tạo tenant" · "Gửi đề nghị" · "Rút" · "Trả lại" · "Phê duyệt" · "Từ chối" · "Huỷ" · "Hết hạn" | 10.5.1, 10.5.2 |
+| 11.45 | Thẻ Tham số đặt riêng (nháp 10/12/2026, Vision đặt, chờ anh xác nhận) | Tiêu đề "Tham số đặt riêng" · số "N giá trị riêng" (theo bản gốc) · cột "Thông số" · "Giá trị đặt riêng" · "Giá trị chung" · đường dẫn "Sửa ở Trải nghiệm khách" | 10.4.19, 10.4.21 |
+| 11.46 | Thẻ trống (nháp 10/12/2026) | "Theo cấu hình chung. Ứng dụng này không đặt riêng thông số nào." | 10.4.20 |
+| 11.47 | Ô token ở Trải nghiệm khách (nháp 10/12/2026) | Dòng phụ "Giá trị chung: <giá trị>" · nhãn "Đặt riêng" | 10.4.20, 10.4.22 |
 
 Câu chữ đã duyệt 02/12/2026 (rà câu chữ chung A, B, C, E1; `04-ui-ux/2026-12-02_ra-cau-chu_ket-qua.md`). Xưng hô "anh" theo quy ước portal [ĐỐI CHIẾU]. B11.6b, B11.30–B11.41 thêm 03/12: rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối).
 
@@ -909,6 +955,7 @@ Phạm vi đã đối chiếu pack DRAFT: chưa (Lab không truy cập repo).
 | 11 | Nhật ký có sự kiện "Hết hạn" | — | Repo DS-COMP-029 | Quy tắc 11, B11.29 |
 | 12 | **Ảnh hưởng chéo lên PRD-C v1.2 (J4):** đề nghị cấu hình (gồm Cấu hình khởi chạy) có thêm chuyển Chờ duyệt → Bị từ chối do "Hệ thống" khi lúc Phê duyệt deeplink đã thuộc tenant khác; PRD-C Quy tắc 2 (vòng đời), Quy tắc 1 (thẻ) và Quy tắc 7, 9 cần ghi nhận người thực hiện "Hệ thống" cho Bị từ chối | Lab 03/12 | Gói PRD-C v1.2 | PRD-C Quy tắc 1, 2 |
 | 13 | Công thức X1 (X > 100 × p lớn nhất) và việc chặn thêm vào giỏ khi không đạt; phiên bản tạo khi Phê duyệt đề nghị có dòng chấm điểm | 27/11 (QC: câu X1 trên hộp duyệt, bảng Các phiên bản) | Repo US-080, SCREEN-064 | Quy tắc 16 |
+| 14 | Giá trị riêng của app lưu thế nào: cờ "đặt riêng" hay so với giá trị chung; ô "Số lần làm mới token" ứng với thông số nào ở Đăng nhập & phiên; app đặt riêng được những thông số nào của Thông số hệ thống và sửa ở đâu | 10/12/2026 (nguyên mẫu v22, feedback DS ứng dụng v13 dòng 2) | Repo UD-09; API cấu hình app | Quy tắc 18 |
 
 ### C2. Ký hiệu cần thay bằng định danh thật
 
@@ -952,6 +999,8 @@ Không dùng ký hiệu thay định danh. Dữ liệu mẫu ở B10 (`cafe-demo
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
+| 10/12/2026 | v0.23 | MVP v23 nghiệm thu Đạt vòng 2: A5 ghi điều v23 chứng minh cho quyết định 33, Quy tắc 18 |
+| 10/12/2026 | v0.22 | Phiếu Jarvis 32 (lời anh 10/12: "Thêm vào trang chi tiết app"), phiếu Vision 35 (Jarvis quyết phương án a 22:25): quyết định 33, Quy tắc 18 thẻ Tham số đặt riêng, Must/Should 21, B10.4.19–10.4.23, B11.45–11.47 (nháp), C1 dòng 14 |
 | 10/12/2026 | v0.21 | Lời anh 10/12 12:18 (phiếu Jarvis 12): quyết định 32 (giữ đề nghị cấu hình khi Ngưng, theo PRD-A quyết định 51); vòng đời đề nghị cấu hình; A5 MVP v20 (nghiệm thu Đạt vòng 2) |
 | 10/12/2026 | v0.20 | Feedback DS ứng dụng v13, Bảng 1 điểm 1, 2 (lời anh 10/12 11:00, phiếu Jarvis 01): quyết định 28 (nút Kích hoạt lại), 29 (tenant Ngưng sửa và gửi được, bỏ B11.37, đóng câu hỏi mở 6), 30 (hộp chặn Ngưng sử dụng có "Xem đề nghị", thay phần thông báo nổi của 26), 31 (Mã host không là điều kiện, theo PRD-A quyết định 47); Quy tắc 8; B10.4.5, 10.4.10, 10.4.11 sửa, 10.4.17, 10.4.18 thêm; B11.19 sửa, 11.37 bỏ, 11.44 thêm; A5 MVP v19 (nghiệm thu Đạt vòng 3) |
 | 03/12/2026 | v0.19 | Chấm phần đổi UD-10 ĐẠT 90/100; sửa P1: cấp Client ID không thành (B11.43, 10.6.11), nút Đăng ký tắt khi đã có dòng; nguồn gốc ghi hành vi tạm |
