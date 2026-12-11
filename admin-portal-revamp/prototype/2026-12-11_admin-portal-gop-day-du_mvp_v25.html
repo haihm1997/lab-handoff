@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v24</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v25</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -991,6 +991,38 @@ tr.ov-hl td:first-child{animation:ovhl1 2.2s ease-out}
   .lk-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
   .db-two{grid-template-columns:1fr}
 }
+
+/* v25 — Bảng điều khiển chia tab, hàng tóm tắt cố định */
+.db-stick{position:sticky;top:var(--proto-h);z-index:6;background:var(--bg);padding:8px 0 8px;margin:-8px 0 8px;border-bottom:1px solid var(--border)}
+.db-stick .db-head{position:static;top:auto;z-index:auto;background:none;padding:0;margin:0;border:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.db-stick .db-h1{margin:0;flex-wrap:nowrap}
+.db-stick .db-h1 h1{margin:0;font-size:20px;line-height:1.25}
+.db-sum{display:flex;gap:8px;margin:8px 0}
+.db-sum-b{flex:1 1 0;min-width:128px;max-width:236px;height:56px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:4px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--text)}
+.db-sum-b:hover{border-color:var(--accent)}
+.db-sum-b:hover .db-sum-n{color:var(--accent)}
+.db-sum-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.db-sum-l{font-size:12px;line-height:16px;color:var(--text-2)}
+.db-sum-v{display:flex;align-items:center;min-height:26px}
+.db-sum-n{font-size:22px;font-weight:700;line-height:26px}
+.db-sum-n.red{color:var(--err)}
+.db-sum-sk{display:block;width:44px;height:20px}
+.db-sum-e{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--err);color:#fff;font-size:11px;font-weight:700;margin-left:6px}
+.db-tabs{margin-top:2px}
+.sw-b[aria-selected="true"]{background:var(--accent);color:#fff;font-weight:600}
+.sw-b[role="tab"]:focus-visible{box-shadow:inset 0 0 0 2px #fff,0 0 0 3px rgba(29,78,216,.55)}
+.db-panel{outline:none}
+.db-grp{margin:10px 0 0}
+.db-panel>.db-grp:first-child{margin-top:0}
+.db-gt{font-size:13px;font-weight:600;color:var(--text-2);margin:0 0 6px}
+.db-grp>.db-cards+.db-chart{margin-top:12px}
+.db-chart{min-height:0}
+.db-card,.db-bar,.db-seg,.db-list,.db-blk,#dbPanel{scroll-margin-top:calc(var(--proto-h) + var(--db-top-h,150px) + 8px)}
+@media (max-width:1100px){ .db-sum{flex-wrap:wrap} .db-sum-b{min-width:140px} }
+.db-sum-lo{font-size:18px}
+@keyframes dbflash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+.db-card.db-flash{animation:dbflash 1.4s ease-out}
+@media (prefers-reduced-motion:reduce){.db-card.db-flash{animation:none;box-shadow:0 0 0 3px var(--accent)}}
 </style>
 </head>
 <body>
@@ -1392,7 +1424,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v24</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v25</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -2219,7 +2251,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v24';
+const STORE_KEY='oneid-lab-mvp-v25';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF','TH'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2227,6 +2259,7 @@ function loadState(){
     const raw=localStorage.getItem(STORE_KEY); if(!raw) return false;
     const o=JSON.parse(raw); if(!o || !o.screen) return false;
     SAVE_KEYS.forEach(k=>{ if(k in o) S[k]=o[k]; });
+    if(S.DB){ const sim=S.DB.sim; S.DB=dbBlank(); if(sim) S.DB.sim=sim; }
     if(S.screen==='T' && !S.T) return false;
     if(S.screen==='M2' && !S.F) return false;
     if(!S.Q || !S.qSort || !S.qf || !S.TN || !S.lf || !S.CS || !S.cf || !S.CT || !S.ctf || !S.hid || !S.HS || !S.OF || !S.cat) return false;
@@ -5079,8 +5112,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v24-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v24-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v25-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v25-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -8979,8 +9012,8 @@ const DB_MSG = {
   roVai:'Vai trò của bạn không có việc cần duyệt hay xử lý. Các số bên dưới để theo dõi.',
   blocks:['Việc cần làm','Số hiện tại','Sự cố liên kết & tích hợp','Cảnh báo cấu hình'],
   at:s=>`Tính đến ${s}`, sys:'Toàn hệ thống', err:'Chưa tải được số này.', perOrder:'Đến ngày phải sau Từ ngày.',
-  noInc:'Không có lượt liên kết thất bại, ca thi hành lỗi hay lệnh thu hồi treo trong kỳ này.', noWarn:'Không có cảnh báo cấu hình.',
-  scopeInc:'Theo lượt liên kết, ca và lệnh thu hồi. Tình trạng kết nối các hệ thống xem ở công cụ giám sát của kỹ thuật.',
+  noInc:'Không có lượt liên kết thất bại hay ca thi hành lỗi trong kỳ này.', noWarn:'Không có cảnh báo cấu hình.',
+  scopeInc:'Theo lượt liên kết và ca. Tình trạng kết nối các hệ thống xem ở công cụ giám sát của kỹ thuật.',
   lkNone:'Không có lượt liên kết nào trong kỳ này.', lkKpi:['Lượt kết thúc','Thành công','Thất bại','Tỷ lệ thất bại','Khách bỏ dở'],
   steps:['Xác minh số điện thoại','Đồng ý điều khoản (ECMP)','Đối khớp IDRS','Khách xác nhận','Ghi liên kết'],
   causes:['Lỗi hệ thống hoặc bên thứ ba','Bị chặn theo luật','Không tìm được tài khoản phù hợp','Khách bỏ dở'],
@@ -9137,7 +9170,7 @@ const LK_RC = [['Hộp IDRS không phản hồi','Hết thời gian chờ'], ['K
 const LK_RC_ORDER = [2,1,0];   // nhóm 0 = lỗi hệ thống … ; bảng trên đã đặt theo thứ tự nhóm 0,1,2 (xem LK_RC)
 
 /* ---------- trạng thái ---------- */
-const dbBlank = () => ({per:'7', from:'', to:'', last:null, scope:'', snap:null, tick:0, loading:false, wAll:false, wf:'', sim:{c10:false, hang:false, lk:false, none:false}, perErr:''});
+const dbBlank = () => ({tab:'', per:'7', from:'', to:'', last:null, scope:'', snap:null, tick:0, loading:false, wAll:false, wf:'', sim:{c10:false, hang:false, lk:false, none:false}, perErr:''});
 const lkBlank = () => ({per:'7', from:'', to:'', last:null, scope:'', step:-1, grp:-1, perErr:'', err:false, loading:false});
 const dbOf = () => S.DB || (S.DB=dbBlank());
 const lkOf = () => S.LK || (S.LK=lkBlank());
@@ -9372,7 +9405,7 @@ function dbComputeIn(){
   c.cb = g('cb', ()=>{ lkx(); const a=lkAgg({from:rg.from, to:rg.to, scope:sc}), days=[]; for(let d=rg.from; d<=rg.to; d=dbAddIso(d,1)) days.push(d); return {days, byD:a.byD, tot:a.allFail}; });
   return snap;
 }
-function dbEnsure(){ const D=dbOf(); if(!D.snap || D.snap.u!==S.user) D.snap=dbCompute(); return D.snap; }
+function dbEnsure(){ const D=dbOf(); if(!D.snap || D.snap.u!==S.user){ if(D.snap) D.tab=''; D.snap=dbCompute(); } return D.snap; }
 function dbRefresh(){
   const D=dbOf(); if(D.loading) return; D.loading=true; D.sim.c10 = D.sim.c10;   // giữ cờ giả lập
   if(S.screen==='DB') render();
@@ -9421,7 +9454,7 @@ function dbChartA(s){
   const st=s.c.c5;
   const inner = v => {
     if(!v.length) return `<p class="db-empty">${DB_MSG.noneChart}</p>`;
-    const mx=Math.max(...v.map(x=>x.n)), W=420, rowH=30, H=v.length*rowH+6;
+    const mx=Math.max(...v.map(x=>x.n)), W=900, rowH=26, H=v.length*rowH+6;
     return `<svg viewBox="0 0 ${W} ${H}" class="db-svg" role="img" aria-label="Đề nghị chờ duyệt theo loại">${v.map((x,i)=>{ const y=i*rowH+4, w=Math.max(3, Math.round((W-170)*x.n/mx));
       return `<g class="db-bar" role="button" tabindex="0" data-act="db-go" data-k="c5|${esc(x.t)}" aria-label="${esc(x.label)}: ${x.n} đề nghị"><title>${esc(x.label)}: ${x.n} đề nghị chờ duyệt</title><rect x="0" y="${y-3}" width="${W}" height="${rowH-2}" style="fill:transparent;pointer-events:all"/><text x="0" y="${y+16}" class="db-bl">${esc(x.label)}</text><rect x="140" y="${y}" width="${w}" height="20" rx="3" style="fill:var(--accent)"/><text x="${140+w+6}" y="${y+15}" class="db-bn">${x.n}</text></g>`; }).join('')}</svg>`;
   };
@@ -9430,7 +9463,7 @@ function dbChartA(s){
 function dbChartB(s){
   const inner = v => {
     if(!v.tot) return `<p class="db-empty">${DB_MSG.lkNone}</p>`;
-    const W=520, H=190, padL=34, padB=28, n=v.days.length, bw=Math.max(4,Math.floor((W-padL-8)/n)-(n>30?1:6)), step=(W-padL-8)/n;
+    const W=960, H=190, padL=34, padB=28, n=v.days.length, bw=Math.min(56,Math.max(4,Math.floor((W-padL-8)/n)-(n>30?1:6))), step=(W-padL-8)/n;
     const tot=d=>(v.byD[d]||[0,0,0,0,0]).reduce((a,b)=>a+b,0), mx=Math.max(1,...v.days.map(tot)), ph=H-padB-8;
     const cols=v.days.map((d,i)=>{ const a=v.byD[d]||[0,0,0,0,0]; let y=H-padB; const x=padL+i*step+(step-bw)/2;
       const segs=a.map((q,si)=>{ if(!q) return ''; const h=Math.max(2,Math.round(ph*q/mx)); y-=h;
@@ -9493,19 +9526,6 @@ function dbHead(o, id, perErr){
   const sc=fl('Phạm vi', `<select data-${key}="scope" aria-label="Phạm vi">${opt('','Tất cả ứng dụng',o.scope)}${dbTn().map(t=>opt(t.code, ovNameOf(t), o.scope)).join('')}</select>`);
   return `${sc}${per}${dr}${perErr?`<span class="db-perr" role="alert">${esc(perErr)}</span>`:''}`;
 }
-function viewDash(){
-  const D=dbOf(), s=dbEnsure(), u=S.user;
-  const head=`<div class="db-head"><div class="db-h1"><h1>Bảng điều khiển</h1><span class="db-at">${DB_MSG.at(s.at)}</span></div>
-    <div class="db-tools tb" role="group" aria-label="Kỳ và phạm vi">${dbHead(D,'db',D.perErr)}<button type="button" class="btn sm" data-act="db-refresh" ${D.loading?'aria-disabled="true"':''}>Làm mới</button></div></div>`;
-  const blk=(t,inner,id)=>`<section class="db-blk" aria-labelledby="dbh-${id}"><h2 id="dbh-${id}" class="db-bh">${t}</h2>${inner}</section>`;
-  return `<div class="content db-page">${head}
-    ${blk(DB_MSG.blocks[0], dbWorkBlock(s), 'w')}
-    ${blk(DB_MSG.blocks[1], dbNowBlock(s), 'n')}
-    <div class="db-two">${dbChartA(s)}${dbChartB(s)}</div>
-    ${blk(DB_MSG.blocks[2], dbIncBlock(s), 'i')}
-    ${blk(DB_MSG.blocks[3], dbWarnBlock(s), 'c')}</div>`;
-}
-
 /* ---------- Lượt liên kết ---------- */
 function lkRcLink(g){ return `<button type="button" class="btn link sm" data-act="lk-rc" data-g="${g}">Xem trong Đối soát IDRS</button>`; }
 function viewLk(){
@@ -9613,6 +9633,9 @@ document.addEventListener('click', e=>{
     case 'lk-nav': leaveTenantTo(()=>{ closeModal(true); S.dbx=null; lkSyncFromDb(); lkLoad(); S.screen='LK'; render(); window.scrollTo(0,0); }); break;
     case 'db-go': { const dest=dbDest(d.k); dbGo(d.k); if(dest && dest.scr==='LK'){ lkLoad(); render(); } break; }
     case 'db-work': D.wf=d.wf||''; D.wAll=!!D.wf; render(); if(D.wf){ const el=document.getElementById('dbWork'); if(el) el.scrollIntoView({block:'nearest'}); } break;
+    case 'db-tab': dbPickTab(d.tab, null); break;
+    case 'db-sum': dbPickTab(DB_SUMTAB[d.k], d.k); break;
+    case 'db-reload': saveState(); location.reload(); break;
     case 'db-expand': D.wAll=!D.wAll; render(); break;
     case 'db-refresh': dbRefresh(); break;
     case 'db-retry': { const id=d.id; if(id==='c10'){ D.sim.c10=false; D.sim.hang=false; } if(['c31','c32','cb'].includes(id)) D.sim.lk=false;
@@ -9659,7 +9682,7 @@ document.addEventListener('change', e=>{
     else if(k==='grp') L.grp=Number(t.value);
     render(); return;
   }
-  const m={dbSimC10:'c10', dbSimHang:'hang', dbSimLk:'lk', dbSimNone:'none'}[t.id];
+  const m={dbSimC10:'c10', dbSimHang:'hang', dbSimLk:'lk', dbSimNone:'none', dbSimNoWarn:'nowarn', dbSimNoInc:'noinc'}[t.id];
   if(m){ const D=dbOf(); D.sim[m]=t.checked; if(D.snap) D.snap=dbCompute(); S.simOpen=true; render(); }
 });
 document.addEventListener('keydown', e=>{
@@ -9740,7 +9763,7 @@ CL_ROWS.push(
 const _viewStartDb = viewStart;
 viewStart = function(){
   const h=_viewStartDb();
-  const card=`<section class="card ct-card"><h2>Bảng điều khiển</h2><p class="ct-note">Trang mở đầu của portal: việc cần làm, số hiện tại, hai biểu đồ, sự cố liên kết, cảnh báo cấu hình; mọi số bấm được và mở màn đích đã lọc. Có thêm màn Lượt liên kết.</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="db-nav">Mở Bảng điều khiển</button><button class="btn" data-act="lk-nav">Mở Lượt liên kết</button></div></section>`;
+  const card=`<section class="card ct-card"><h2>Bảng điều khiển</h2><p class="ct-note">Trang mở đầu của portal: hàng tóm tắt năm số cố định và bốn tab (Việc của tôi, Hàng chờ &amp; ca, Liên kết &amp; sự cố, Cảnh báo cấu hình); mọi số trên thẻ bấm được và mở màn đích đã lọc. Có thêm màn Lượt liên kết.</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="db-nav">Mở Bảng điều khiển</button><button class="btn" data-act="lk-nav">Mở Lượt liên kết</button></div></section>`;
   return h.replace(/<\/div><\/div>$/, card+'</div></div>');
 };
 /* ---------- nhãn NT-1…NT-12 của hợp đồng v24 ---------- */
@@ -9752,12 +9775,171 @@ function ntV24(){
   all('.side [data-act=pf12-go-sys]','NT-10'); all('.db-two','NT-8'); all('.db-attn, #dbRotCols, #dbRotSrv, .db-ov','NT-12');
 }
 
-/* v21 (thay bằng ntV22 ở v22, ntV23 ở v23, ntV24 ở v24): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
+
+/* =========================================================
+   v25: Bảng điều khiển chia tab, hàng tóm tắt 5 số cố định (hợp đồng v25; gói PRD-I v0.7, Quy tắc 1)
+   Chỉ đổi bố cục trang. Chỉ số, màn đích, quyền, dữ liệu giữ như v24.
+   ========================================================= */
+const DB_TABS = [['work','Việc của tôi'],['queue','Hàng chờ & ca'],['link','Liên kết & sự cố'],['warn','Cảnh báo cấu hình']];   // B11.26
+const DB_GRP = ['Yêu cầu phê duyệt','Ca và thu hồi đồng ý','Ứng dụng'];                                                           // B11.4
+const DB_SUMTAB = {c1:'work', c2:'work', c11:'queue', c32:'link', warn:'warn'};
+const DB_SUMLBL = {c1:'Chờ tôi duyệt', c2:'Sắp quá hạn', c11:'Ca quá hạn', c32:'Tỷ lệ liên kết thất bại', warn:'Cảnh báo cấu hình'};  // B11.27
+const DB_WARN_IDS = ['c21','c22','c24','c28'];
+const dbTabsFor = (u=S.user) => DB_TABS.filter(([k]) => k!=='work' || dbHasWork(u));
+function dbTabCur(){ const D=dbOf(), ts=dbTabsFor().map(x=>x[0]); if(!ts.includes(D.tab)) D.tab=ts[0]; return D.tab; }
+
+/* trạng thái một thẻ gốc: đọc cùng nguồn với thẻ (snapshot), không đếm riêng */
+function dbCardState(id){
+  const D=dbOf(), s=D.snap, st=(s&&s.c[id])||{err:true};
+  if(D.loading) return 'load';
+  if(st.hang) return (10000-(Date.now()-st.t0))>0 ? 'load' : 'err';
+  return st.err ? 'err' : 'ok';
+}
+function dbSumItems(s){
+  const u=S.user, c=s.c, out=[];
+  const add=(key, vis, val, red)=>{ if(!vis) return; const stt=dbCardState(key); const v=stt==='ok'?c[key].v:null;
+    out.push({key, label:DB_SUMLBL[key], stt, txt: stt==='ok' ? val(v) : '', red: stt==='ok' && !!red && red(v)}); };
+  add('c1', dbVis.c1a(u)||dbVis.c1b(u)||dbVis.c1c(u), v=>dbNum(v.n));
+  add('c2', dbVis.c1a(u)||dbVis.c1b(u)||dbVis.c1c(u)||dbVis.c4(u), v=>dbNum(v), v=>v>0);
+  add('c11', dbVis.case(u), v=>dbNum(v.n));
+  add('c32', true, v=>v.none ? '0 lượt' : !v.fin ? '—' : dbPct(v.rate), v=>v.fin>0 && v.fail>0);   // B11.27: không có lượt nào '0 lượt'; có lượt nhưng 0 lượt kết thúc '—' như thẻ 32
+  const sts=DB_WARN_IDS.map(dbCardState), stt = sts.includes('load') ? 'load' : sts.includes('err') ? 'err' : 'ok';
+  const pos=k=>{ const v=c[k] && c[k].v; return v!=null && (typeof v==='number' ? v>0 : v.n>0); };
+  out.push({key:'warn', label:DB_SUMLBL.warn, stt, txt: stt==='ok' ? String(DB_WARN_IDS.filter(pos).length) : '', red:false});
+  return out;
+}
+function dbSumHtml(s){
+  return `<div class="db-sum" role="group" aria-label="Tóm tắt">${dbSumItems(s).map(it=>{
+    let val, aria;
+    if(it.stt==='load'){ val=`<span class="db-sum-v"><span class="skb db-sum-sk" aria-hidden="true"></span></span>`; aria=`${it.label}: đang tải`; }
+    else if(it.stt==='err'){ val=`<span class="db-sum-v"><span class="db-sum-n db-sum-lo">Lỗi</span><span class="db-sum-e" title="${esc(DB_MSG.err)}" aria-hidden="true">!</span></span>`; aria=`${it.label}: Lỗi. ${DB_MSG.err}`; }
+    else { val=`<span class="db-sum-v"><span class="db-sum-n ${it.red?'red':''}">${esc(it.txt)}</span></span>`; aria = it.txt==='—' ? `${it.label}: không có lượt kết thúc` : `${it.label} ${it.txt}`; }
+    return `<button type="button" class="db-sum-b" data-act="db-sum" data-k="${it.key}" aria-label="${esc(aria)}"><span class="db-sum-l">${esc(it.label)}</span>${val}</button>`; }).join('')}</div>`;
+}
+function dbTabsHtml(){
+  const cur=dbTabCur();
+  return `<div class="sw db-tabs" role="tablist" aria-label="Nội dung Bảng điều khiển">${dbTabsFor().map(([k,l])=>`<button type="button" class="sw-b" role="tab" id="dbtab-${k}" aria-selected="${cur===k}" aria-controls="dbPanel" tabindex="${cur===k?0:-1}" data-act="db-tab" data-tab="${k}">${esc(l)}</button>`).join('')}</div>`;
+}
+const dbGrp = (i, cards, extra='') => (cards.length||extra) ? `<section class="db-grp" aria-labelledby="dbg-${i}"><h2 id="dbg-${i}" class="db-gt">${DB_GRP[i]}</h2>${cards.length?`<div class="db-cards">${cards.join('')}</div>`:''}${extra}</section>` : '';
+/* tab Hàng chờ & ca: ba nhóm (B11.4), nhóm không còn thẻ thì ẩn */
+function dbQueueTab(s){
+  const u=S.user, g1=[], g2=[], g3=[];
+  g1.push(dbCardHtml('c6','Rủi ro cao đang chờ', v=>dbNumBtn(v,'c6','Rủi ro cao đang chờ')));
+  g1.push(dbCardHtml('c7','Hết hạn trong kỳ', v=>`${dbNumBtn(v,'c7','Hết hạn trong kỳ')}<div class="db-sub">${esc(dbPerLabel(dbOf()))}</div>`));
+  g1.push(dbCardHtml('c19','Nội dung chờ phát hành', v=>dbNumBtn(v,'c19','Nội dung chờ phát hành')));
+  if(dbVis.case(u)){
+    g2.push(dbCardHtml('c10','Ca chưa đóng', v=>`${dbNumBtn(v.n,'c10|open','Ca chưa đóng')}<div class="db-parts">${v.s.map(([k,n])=>dbPartBtn(STEP_L[k], n, 'c10|'+k)).join('<span class="db-dot">·</span>')}</div>`));
+    g2.push(dbCardHtml('c11','Ca quá hạn', v=>`${dbNumBtn(v.n,'c11','Ca quá hạn')}${v.n?`<div class="db-sub">Quá hạn lớn nhất ${v.mx} ngày</div>`:''}`));
+  }
+  if(dbVis.th(u)) g2.push(dbCardHtml('c15','Lệnh thu hồi đang treo', v=>`${dbNumBtn(v.n,'c15|doing','Lệnh thu hồi đang treo')}<div class="db-parts">${dbPartBtn('Cần gửi tay', v.man, 'c15|manual')}</div>`));
+  g3.push(dbCardHtml('c16','Ứng dụng', v=>`<div class="db-tri">${[['active','Hoạt động'],['new','Mới tạo'],['off','Ngưng sử dụng']].map(([k,l])=>`<button type="button" class="db-tri-b" data-act="db-go" data-k="c16|${k}"><b>${dbNum(v[k])}</b><span>${l}</span></button>`).join('')}</div>`));
+  g3.push(dbCardHtml('c17','Kẹt kích hoạt', v=>`${dbNumBtn(v.n,'c17','Kẹt kích hoạt')}${v.names.length?`<ul class="db-nm">${v.names.map(x=>`<li><button type="button" class="btn link sm" data-act="db-tenant" data-code="${x.code}">${esc(x.name)}</button> · còn ${x.n} điều kiện</li>`).join('')}</ul>`:''}`));
+  return dbGrp(0, g1, dbChartA(s)) + dbGrp(1, g2) + dbGrp(2, g3);
+}
+/* tab Liên kết & sự cố: 32, 31, biểu đồ hai, 12, câu phạm vi (Quy tắc 1 mục 6) */
+function dbLinkTab(s){
+  const u=S.user, c=s.c, D=dbOf(), cards=[], z=k=>c[k] && c[k].v;
+  cards.push(dbCardHtml('c32','Lượt liên kết thất bại', v=>{
+    if(v.none) return `<p class="db-empty">${DB_MSG.lkNone}</p>`;
+    const num = v.fin ? `<button type="button" class="db-num ${v.fail?'red':''}" data-act="db-go" data-k="c32" aria-label="Lượt liên kết thất bại ${dbPct(v.rate)}">${dbPct(v.rate)}</button>` : `<button type="button" class="db-num" data-act="db-go" data-k="c32" aria-label="Lượt liên kết thất bại: không có lượt kết thúc">—</button>`;
+    return `${num}<div class="db-sub">${dbNum(v.fail)} lượt thất bại · ${dbNum(v.drop)} lượt bỏ dở</div><div class="db-sub">${esc(dbPerLabel(D))}</div>`; }));
+  if(!D.scope) cards.push(dbCardHtml('c31','Ứng dụng liên kết thất bại cao nhất', v=>{
+    if(!v.rows.length) return `<p class="db-empty">${DB_MSG.noThr}</p>`;
+    return `<ul class="db-top">${v.rows.map(r=>`<li><button type="button" class="btn link sm" data-act="db-go" data-k="c31|${r.t}">${esc(dbName(r.t))}</button><b>${dbPct(r.rate)}</b><span>${dbNum(r.fin)} lượt kết thúc</span></li>`).join('')}</ul><p class="db-note">${DB_MSG.thr}</p>`; }));
+  const f12=z('c12'); let c12='';
+  if(dbVis.case(u) && f12 && f12.failed+f12.exec>0) c12=dbCardHtml('c12','Ca thi hành lỗi', v=>`${dbNumBtn(v.failed+v.exec,'c12','Ca thi hành lỗi')}<div class="db-parts">${dbPartBtn('Thi hành lỗi', v.failed, 'c12|failed')}<span class="db-dot">·</span>${dbPartBtn('Chờ thi hành', v.exec, 'c12|exec')}</div>`);
+  else if(dbVis.case(u) && c.c12 && c.c12.err) c12=dbCardHtml('c12','Ca thi hành lỗi', ()=>'');
+  const v32=z('c32'), none = v32 && !v32.none && v32.fail===0 && !(dbVis.case(u) && f12 && f12.failed+f12.exec>0);
+  return `<div class="db-cards">${cards.join('')}</div>${none?`<p class="db-empty db-inc0">${DB_MSG.noInc}</p>`:''}<div class="db-grp">${dbChartB(s)}</div>${c12?`<div class="db-cards db-grp">${c12}</div>`:''}<p class="db-note db-scope">${DB_MSG.scopeInc}</p>`;
+}
+function dbPanelHtml(s, tab){
+  if(tab==='work') return dbWorkBlock(s);
+  if(tab==='queue') return dbQueueTab(s);
+  if(tab==='link') return dbLinkTab(s);
+  return dbWarnBlock(s);
+}
+function viewDash(){
+  const D=dbOf(), s=dbEnsure(), tab=dbTabCur();       // dbEnsure trước: đổi người đăng nhập thì mở tab mặc định
+  const head=`<div class="db-head"><div class="db-h1"><h1>Bảng điều khiển</h1><span class="db-at">${DB_MSG.at(s.at)}</span></div>
+    <div class="db-tools tb" role="group" aria-label="Kỳ và phạm vi">${dbHead(D,'db',D.perErr)}<button type="button" class="btn sm" data-act="db-refresh" ${D.loading?'aria-disabled="true"':''}>Làm mới</button></div></div>`;
+  return `<div class="content db-page"><div class="db-stick">${head}${dbSumHtml(s)}${dbTabsHtml()}</div>
+    <div class="db-panel" id="dbPanel" role="tabpanel" aria-labelledby="dbtab-${tab}" tabindex="-1">${dbPanelHtml(s, tab)}</div></div>`;
+}
+/* chọn tab; từ hàng tóm tắt thì cuộn tới thẻ (quyết định 28), không mở màn đích */
+function dbPickTab(tab, k){
+  const D=dbOf(); D.tab=tab; render();
+  if(!k){ window.scrollTo(0,0); const b=document.getElementById('dbtab-'+tab); if(b) b.focus({preventScroll:true}); return; }
+  const el = k==='warn' ? (document.querySelector('#dbPanel .db-card') || document.getElementById('dbPanel')) : document.querySelector(`#dbPanel [data-card="${k}"]`);
+  if(el){ el.scrollIntoView({block:'start'}); const f=el.querySelector('button'); if(f) f.focus({preventScroll:true});
+    if(k!=='warn'){ el.classList.add('db-flash'); setTimeout(()=>el.classList.remove('db-flash'), 1400); } }
+}
+function dbSyncTop(){ const n=document.querySelector('.db-stick'); if(n) document.documentElement.style.setProperty('--db-top-h', Math.ceil(n.getBoundingClientRect().height)+'px'); }
+{ const _r=render; render=function(){ _r.apply(this, arguments); if(S.screen==='DB') dbSyncTop(); }; }
+window.addEventListener('resize', ()=>{ if(S.screen==='DB') dbSyncTop(); });
+document.addEventListener('keydown', e=>{
+  const t=e.target; if(!t || !t.getAttribute || t.getAttribute('role')!=='tab' || !t.closest('.db-tabs')) return;
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return; e.preventDefault();
+  const tabs=[...t.parentNode.querySelectorAll('[role=tab]')]; let i=tabs.indexOf(t);
+  i = e.key==='Home' ? 0 : e.key==='End' ? tabs.length-1 : (i + (e.key==='ArrowRight'?1:-1) + tabs.length) % tabs.length;
+  tabs[i].click();
+});
+
+/* ---------- giả lập thêm: không có cảnh báo, không có sự cố (để thấy B11.12, B11.13; v24 không có dữ liệu rỗng này) ---------- */
+{ const _c=dbCompute;
+  dbCompute=function(){
+    const snap=_c.apply(this, arguments), sim=dbOf().sim||{};
+    if(sim.nowarn){ const w=snap.c;
+      w.c21={v:{n:0, khai:w.c21&&w.c21.v?w.c21.v.khai:0, tot:w.c21&&w.c21.v?w.c21.v.tot:0}}; w.c22={v:0}; w.c24={v:{n:0, srv:0}}; w.c28={v:0}; }
+    if(sim.noinc){ const w=snap.c, days=[]; for(let d=snap.rng.from; d<=snap.rng.to; d=dbAddIso(d,1)) days.push(d);
+      w.c32={v:{fin:240, fail:0, drop:0, rate:0, none:false}}; w.c31={v:{rows:[], any:true}}; w.cb={v:{days, byD:{}, tot:0}}; w.c12={v:{failed:0, exec:0}}; }
+    return snap;
+  };
+}
+{ const _p=renderProto;
+  renderProto=function(){
+    _p.apply(this, arguments);
+    const D=dbOf(), a=document.getElementById('dbSimNone'); if(!a) return;
+    a.closest('label').insertAdjacentHTML('afterend', `<label><input type="checkbox" id="dbSimNoWarn" ${D.sim.nowarn?'checked':''}> Giả lập không có cảnh báo cấu hình</label><label><input type="checkbox" id="dbSimNoInc" ${D.sim.noinc?'checked':''}> Giả lập không có sự cố liên kết</label><button type="button" class="btn sm" id="dbSimReload" data-act="db-reload" style="margin-top:6px">Tải lại trang</button>`);
+    const b=document.getElementById('simBtn'); if(b && (D.sim.nowarn||D.sim.noinc)) b.classList.add('on');
+  };
+}
+/* ---------- màn dựng sẵn: chia tab ---------- */
+if(PRESETS.DB6) throw new Error('Id màn dựng sẵn trùng: DB6');
+PRESETS.DB6={g:'DB', t:'Bảng điều khiển chia tab (v25: L2, L5, L7, L8)', vars:[['a','(a) Anh Nam, tab Cảnh báo cấu hình'],['b','(b) Anh Nam, tab Liên kết & sự cố'],['c','(c) Anh Nam, tab Hàng chờ & ca'],['d','(d) Anh Tuấn, tab Hàng chờ & ca'],['e','(e) Anh Nam, giả lập không có cảnh báo cấu hình'],['f','(f) Anh Nam, giả lập không có sự cố liên kết'],['g','(g) Anh Nam, thẻ 32 lỗi khi đang ở tab Việc của tôi']],
+  run(v){ dbBase(v==='d'?'tuan':'nam'); const D=S.DB;
+    if(v==='a'||v==='e') D.tab='warn'; if(v==='b'||v==='f') D.tab='link'; if(v==='c'||v==='d') D.tab='queue';
+    if(v==='e') D.sim.nowarn=true; if(v==='f') D.sim.noinc=true; if(v==='g') D.sim.lk=true; } };
+STEPS.push(
+  ['Mở Bảng điều khiển: tab Việc của tôi, hàng tóm tắt Chờ tôi duyệt 9 · Sắp quá hạn 2 · Tỷ lệ liên kết thất bại 12% · Cảnh báo cấu hình 4 (v25 L1)', ()=>runPreset('DB1','a')],
+  ['Bấm lần lượt Tỷ lệ liên kết thất bại, Cảnh báo cấu hình, Chờ tôi duyệt ở hàng tóm tắt: chuyển tab, cuộn tới thẻ, không mở màn đích (v25 L2)', ()=>runPreset('DB1','a')],
+  ['Đổi lần lượt sáu người: hàng tóm tắt và tab đổi theo vai; anh Tú mở tab Hàng chờ & ca (v25 L3)', ()=>runPreset('DB1','d')],
+  ['Anh Nam ở tab Cảnh báo cấu hình, bấm Chưa khai application AuthOM, quay lại: về đúng tab (v25 L5)', ()=>runPreset('DB6','a')],
+  ['Đổi người đăng nhập rồi đổi lại anh Nam: mở tab Việc của tôi (v25 L6)', ()=>runPreset('DB6','a')],
+  ['Ở tab Liên kết & sự cố đổi Kỳ sang 30 ngày qua: thẻ 32 và hàng tóm tắt đổi cùng nhau (v25 L7)', ()=>runPreset('DB6','b')],
+  ['Giả lập không có sự cố, không có cảnh báo, thẻ 32 lỗi ở tab khác (v25 L8)', ()=>runPreset('DB6','g')]
+);
+CL_ROWS.push(
+ ['VC-110','Hàng tóm tắt 5 số và bốn tab; mở trang vào Việc của tôi','PRD-I Quy tắc 1, B10.8.1, B10.1','Mở file với anh Nam; đổi sáu người','Hàng tóm tắt đúng số theo vai; tab Việc của tôi mở; anh Tú không có tab này, mở Hàng chờ & ca',['DB1','a']],
+ ['VC-111','Bấm số trên hàng tóm tắt','PRD-I quyết định 28, B10.8.2–B10.8.4','Anh Nam bấm Tỷ lệ liên kết thất bại, Cảnh báo cấu hình; anh Tuấn bấm Ca quá hạn','Chuyển đúng tab, thẻ ở đầu khung nhìn, không mở màn đích; bấm thẻ mới mở màn đích',['DB1','a']],
+ ['VC-112','Quay lại giữ tab; đổi người mở tab mặc định','PRD-I quyết định 27, 31, B10.3.17, B10.8.7','Ở tab Cảnh báo cấu hình bấm một thẻ rồi quay lại; đổi người rồi đổi lại','Về đúng tab, Kỳ, Phạm vi; đổi người thì mở Việc của tôi',['DB6','a']],
+ ['VC-113','Đổi Kỳ, Phạm vi khi đang ở tab','PRD-I B10.4, B10.8.5','Tab Liên kết & sự cố, đổi Kỳ sang 30 ngày qua','Thẻ 32 và hàng tóm tắt đổi cùng nhau, vẫn ở tab',['DB6','b']],
+ ['VC-114','Rỗng và lỗi theo tab','PRD-I Quy tắc 8, B10.7.4, B10.7.5, B10.7.8','Bật Giả lập: không có cảnh báo, không có sự cố, lỗi API lượt liên kết','Tab vẫn hiện với B11.12, B11.13; số Cảnh báo cấu hình là 0; số Tỷ lệ "—" kèm dấu lỗi, bấm tới thẻ 32 có Thử lại',['DB6','e']],
+ ['VC-115','Đầu trang, hàng tóm tắt, dải tab cố định khi cuộn','PRD-I B10.8.6, B10.8.10','Cuộn xuống ở tab Hàng chờ & ca','Ba phần ở trên cùng; mỗi tab không quá khoảng 1,3 màn ở 1366 × 768',['DB6','c']]
+);
+function ntV25(){
+  if(!S.nt) return;
+  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
+  all('.side','NT-10'); all('.db-sum-b','NT-4'); all('.db-sum','NT-1'); all('.db-panel','NT-2'); all('.db-tabs','NT-3'); all('.db-card .db-num, .db-part, .db-tri-b','NT-5');
+  all('.db-chip','NT-5'); all('.db-tools','NT-7'); all('.lk-page, .lk-tools, .lk-t','NT-10'); all('.db-err, .db-empty, .lk-err','NT-8'); all('.db-stick','NT-9');
+  all('.db-attn, #dbRotCols, #dbRotSrv, .db-ov','NT-10');
+}
+
+/* v21 (thay bằng ntV22 ở v22, ntV23 ở v23, ntV24 ở v24, ntV25 ở v25): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
 function ntV21(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
   const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
-  ntV24();
+  ntV25();
 }
 { const _r=render; render=function(){ _r.apply(this,arguments); ntV21(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV21(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV21(); }; }
 if(!loadState()) runPreset('DB1');
