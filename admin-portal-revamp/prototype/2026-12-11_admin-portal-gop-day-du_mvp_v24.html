@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v23</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v24</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -902,6 +902,95 @@ body.nt-on .sw{overflow:visible}
 @keyframes ovhl1{0%{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
 tr.ov-hl td{animation:ovhl 2.2s ease-out}
 tr.ov-hl td:first-child{animation:ovhl1 2.2s ease-out}
+
+/* v24 — Bảng điều khiển, Lượt liên kết, AuthOM Tổng quan, Xoay khoá, menu bốn nhóm */
+.nav-grp.proto-grp{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.db-page{max-width:1280px}
+.db-head{position:sticky;top:var(--proto-h);z-index:6;background:var(--bg);padding:8px 0 10px;margin:-8px 0 8px;border-bottom:1px solid var(--border)}
+.db-h1{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.db-at{font-size:13px;color:var(--text-3)}
+.db-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.db-perr{color:var(--err);font-size:13px;flex-basis:100%}
+.db-blk{margin:18px 0 6px}
+.db-card,.db-bar,.db-seg,.db-list,.db-blk{scroll-margin-top:calc(var(--proto-h) + 130px)}
+.db-bh{font-size:15px;font-weight:600;margin:16px 0 8px}
+.db-bh .sub{font-size:12px;color:var(--text-3);font-weight:400;margin-left:6px}
+.db-blk>.db-bh{margin-top:0}
+.db-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.db-card{padding:12px 14px;min-height:92px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.db-t{font-size:13px;font-weight:600;color:var(--text-2);margin:0}
+.db-num{font-size:26px;font-weight:700;line-height:1.2;color:var(--text);background:none;border:0;padding:0;text-align:left;cursor:pointer;align-self:flex-start;border-radius:4px}
+.db-num:hover{color:var(--accent);text-decoration:underline}
+.db-num.red{color:var(--err)}
+.db-num.static{cursor:default}.db-num.static:hover{color:inherit;text-decoration:none}
+.db-sub{font-size:12px;color:var(--text-3)}
+.db-tag{font-size:12px;color:var(--text-3)}
+.db-parts{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:12px}
+.db-part{padding:0;height:auto;min-height:0;text-align:left;white-space:normal}
+.db-dot{color:var(--text-3)}
+.db-err{margin:0;color:var(--err);font-size:13px}
+.db-empty{margin:0;color:var(--text-2)}
+.db-note{margin:4px 0 0;font-size:12px;color:var(--text-3)}
+.db-scope{margin-top:10px}
+.db-ro{margin-bottom:0}
+.db-sk{display:flex;flex-direction:column}
+.db-two{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin:18px 0 6px}
+.db-chart{min-height:220px}
+.db-svg{width:100%;height:auto;max-height:230px}
+.db-bl{font-size:11px;fill:var(--text-3)}
+.db-bn{font-size:12px;font-weight:600;fill:var(--text)}
+.db-bar{cursor:pointer}.db-bar:hover rect{opacity:.8}
+.db-seg{cursor:pointer}.db-seg:hover{opacity:.8}
+.db-leg{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:4px 0 0;font-size:12px;color:var(--text-2)}
+.db-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.db-wf{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-2);margin:10px 0 4px}
+.db-list{margin-top:12px;padding:6px 14px}
+.db-wl{list-style:none;margin:0;padding:0}
+.db-w{display:grid;grid-template-columns:120px minmax(0,1fr) 110px auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
+.db-w:last-child{border-bottom:0}
+.db-wk{font-size:12px;font-weight:600;color:var(--text-2)}
+.db-wn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.db-wd{font-size:13px;color:var(--text-2);white-space:nowrap}
+.db-wd.red{color:var(--err);font-weight:600}
+.db-more{margin:6px 0}
+.db-over{margin:6px 0 0;font-size:13px;color:var(--text-2)}
+.db-tri{display:flex;gap:14px;flex-wrap:wrap}
+.db-tri-b{display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.db-tri-b b{font-size:22px;line-height:1.2}.db-tri-b span{font-size:12px;color:var(--text-3)}
+.db-tri-b:hover b{color:var(--accent);text-decoration:underline}
+.db-nm{list-style:none;margin:2px 0 0;padding:0;font-size:12px;color:var(--text-2)}
+.db-nm .btn.link{padding:0;height:auto;min-height:0}
+.db-top{list-style:none;margin:0;padding:0}
+.db-top li{display:grid;grid-template-columns:minmax(0,1fr) 54px auto;gap:8px;align-items:center;padding:3px 0;font-size:13px}
+.db-top li span{color:var(--text-3);font-size:12px;white-space:nowrap}
+.db-top .btn.link{padding:0;height:auto;min-height:0;text-align:left;white-space:normal}
+.db-fl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.db-chips{margin:0 0 8px}
+.db-chip{margin-bottom:0}
+.lk-page .lz{padding-top:4px}
+.lk-tools{margin-bottom:12px}
+.lk-kpi{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:6px}
+.lk-t{overflow:auto}
+.lk-tbl th.num,.lk-tbl td.num{text-align:right;white-space:nowrap}
+.lk-tbl thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+.lk-tbl tbody th{text-align:left;font-weight:500}
+.lk-tbl tr.sel{background:var(--accent-soft)}
+.lk-tbl .lk-sep{border-left:1px solid var(--border-strong)}
+.lk-cell{background:none;border:0;padding:2px 6px;cursor:pointer;border-radius:4px;color:var(--text)}
+.lk-cell:hover{background:var(--surface-2);color:var(--accent);text-decoration:underline}
+.lk-cell[data-zero]{color:var(--text-3)}
+.lk-cell.on{background:var(--accent);color:#fff}
+.lk-rc{margin-left:8px;font-weight:400}
+.lk-apps{max-height:360px}
+.lk-err{margin-top:12px}
+.lk-empty{margin-top:24px;text-align:center}
+.db-lksk{padding:16px;margin-top:12px}
+.db-attn .pf-tbl td{vertical-align:top}
+@media (max-width:1100px){
+  .db-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lk-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .db-two{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -913,41 +1002,34 @@ tr.ov-hl td:first-child{animation:ovhl1 2.2s ease-out}
 <div class="shell">
   <aside class="side" aria-label="Điều hướng chính">
     <div class="brand"><span class="mark" aria-hidden="true">ID</span><b>OneID Admin</b></div>
-    <div class="nav-grp" role="group" aria-labelledby="ng-0"><h3 id="ng-0">Nguyên mẫu</h3><ul><li><button class="nav" data-act="to-start"><span class="lbl">Bắt đầu</span></button></li><li><button class="nav" data-act="to-checklist"><span class="lbl">Checklist kiểm thử</span></button></li></ul></div>
-    <div class="nav-grp" role="group" aria-labelledby="ng-1">
-      <h3 id="ng-1">Việc cần xử lý</h3>
-      <ul>
+        <div class="nav-grp" role="group" aria-labelledby="ng-5"><h3 id="ng-5">Theo dõi</h3><ul>
+        <li><button class="nav" data-act="db-nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="6" height="7" rx="1.2"/><rect x="11" y="3" width="6" height="4" rx="1.2"/><rect x="3" y="12" width="6" height="5" rx="1.2"/><rect x="11" y="9" width="6" height="8" rx="1.2"/></svg><span class="lbl">Bảng điều khiển</span></button></li>
+        <li><button class="nav" data-act="lk-nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 12l4-4"/><path d="M7 9.5L5.5 11a3 3 0 004.2 4.2L11 14"/><path d="M13 10.5L14.5 9a3 3 0 00-4.2-4.2L9 6"/></svg><span class="lbl">Lượt liên kết</span></button></li>
+        <li><button class="nav" data-act="pf12-go-nl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><span class="lbl">Nhật ký hệ thống</span></button></li>
+        <li><button class="nav" data-act="pf12-go-rc"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/></svg><span class="lbl">Đối soát IDRS</span></button></li>
+      </ul></div>
+    <div class="nav-grp" role="group" aria-labelledby="ng-1"><h3 id="ng-1">Việc cần xử lý</h3><ul>
         <li><button class="nav" data-act="to-queue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l2.2-6.2A1.5 1.5 0 016.6 4h6.8a1.5 1.5 0 011.4.8L17 11v4a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 15v-4z"/><path d="M3 11h4l1 2h4l1-2h4"/></svg><span class="lbl">Yêu cầu phê duyệt</span><span class="count" id="cntReq" aria-label="0 đề nghị chờ duyệt">0</span></button></li>
         <li id="navCaseLi"><button class="nav" data-act="to-cases"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4v8M14 8v8"/><circle cx="6" cy="14.5" r="2"/><circle cx="14" cy="5.5" r="2"/><path d="M6 12c0-2.5 8-1.5 8-4"/></svg><span class="lbl">Ca xung đột</span></button></li>
         <li id="navThLi"><button class="nav" data-act="th-nav"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 5L4 8l3 3"/><path d="M4 8h8a4 4 0 010 8H8"/></svg><span class="lbl">Thu hồi đồng ý</span><span class="count" id="cntTh" aria-label="0 lệnh thu hồi chờ duyệt" hidden>0</span></button></li>
-      </ul>
-    </div>
-    <div class="nav-grp" role="group" aria-labelledby="ng-2">
-      <h3 id="ng-2">Ứng dụng</h3>
-      <ul>
+      </ul></div>
+    <div class="nav-grp" role="group" aria-labelledby="ng-2"><h3 id="ng-2">Ứng dụng</h3><ul>
         <li><button class="nav" data-act="to-list" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/></svg><span class="lbl">Danh sách ứng dụng</span></button></li>
         <li><button class="nav" data-act="to-content"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="1.8"/><path d="M8.5 14.5h3"/></svg><span class="lbl">Nội dung Mini App</span></button></li>
         <li><button class="nav" data-act="to-offers"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10.5V4.5A1.5 1.5 0 014.5 3h6l6.5 6.5a1.5 1.5 0 010 2.1l-5.4 5.4a1.5 1.5 0 01-2.1 0L3 10.5z"/><circle cx="7.2" cy="7.2" r="1.2"/></svg><span class="lbl">Ưu đãi</span></button></li>
-      </ul>
-    </div>
-    <div class="nav-grp" role="group" aria-labelledby="ng-3">
-      <h3 id="ng-3">Cấu hình dùng chung</h3>
-      <ul>
+      </ul></div>
+    <div class="nav-grp" role="group" aria-labelledby="ng-3"><h3 id="ng-3">Cấu hình dùng chung</h3><ul>
         <li><button class="nav" data-act="pf-go-purpose"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2.5l6 2.4v4.6c0 3.6-2.4 6.5-6 8-3.6-1.5-6-4.4-6-8V4.9l6-2.4z"/><path d="M7.5 10l1.8 1.8L12.8 8"/></svg><span class="lbl">Purpose &amp; đồng ý</span></button></li>
         <li><button class="nav" data-act="pf-go-thuthap"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="1.8"/><path d="M7 7h6M7 10h6M7 13h3"/></svg><span class="lbl">Thu thập thông tin</span></button></li>
         <li><button class="nav" data-act="pf13-go-authom"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 16c0-3 3-5 6-5s6 2 6 5"/></svg><span class="lbl">Đăng nhập AuthOM</span></button></li>
         <li><button class="nav" data-act="pf13-go-dnp"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="1.6"/><path d="M7 9V6a3 3 0 016 0v3"/></svg><span class="lbl">Đăng nhập &amp; phiên</span></button></li>
         <li><button class="nav" data-act="pf13-go-rot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 10a5 5 0 11-1.6-3.7M15 4v3h-3"/></svg><span class="lbl">Xoay khoá định danh</span></button></li>
-      </ul>
-    </div>
-    <div class="nav-grp" role="group" aria-labelledby="ng-4">
-      <h3 id="ng-4">Tra cứu &amp; nhật ký</h3>
-      <ul>
         <li><button class="nav" data-act="pf12-go-sys"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/><circle cx="7" cy="6" r="1.4" fill="currentColor"/><circle cx="13" cy="10" r="1.4" fill="currentColor"/><circle cx="9" cy="14" r="1.4" fill="currentColor"/></svg><span class="lbl">Thông số hệ thống</span></button></li>
-        <li><button class="nav" data-act="pf12-go-nl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><span class="lbl">Nhật ký hệ thống</span></button></li>
-        <li><button class="nav" data-act="pf12-go-rc"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="5"/><path d="M13 13l4 4"/></svg><span class="lbl">Đối soát IDRS</span></button></li>
-      </ul>
-    </div>
+      </ul></div>
+    <div class="nav-grp proto-grp" role="group" aria-labelledby="ng-0"><h3 id="ng-0">Nguyên mẫu</h3><ul>
+        <li><button class="nav" data-act="to-start"><span class="lbl">Bắt đầu</span></button></li>
+        <li><button class="nav" data-act="to-checklist"><span class="lbl">Checklist kiểm thử</span></button></li>
+      </ul></div>
   </aside>
   <div class="main">
     <header class="top">
@@ -1310,7 +1392,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v23</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v24</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -1341,7 +1423,7 @@ function setCrumb(parts){
 }
 function render(){
   if(S.bound && (!S.bound.persist || S.screen!=='T')) unbindTenant();   // v5: hộp Kích hoạt / Ngưng sử dụng mở từ danh sách cho tenant khác Cafe Demo
-  if((S.screen==='C' || S.screen==='K') && !isCaseRole()) S.screen='M1';   // không có vai trò ca thì không có menu và trang ca (PRD-D Quy tắc 7)
+  if((S.screen==='C' || S.screen==='K') && !isCaseViewer()) S.screen='M1';   // không có vai trò ca thì không có menu và trang ca (PRD-D Quy tắc 7)
   if(S.screen==='K' && !caseById(S.caseId)) S.screen='C';
   if((S.screen==='NA' || S.screen==='NE') && !ctApp(S.ctApp)) S.screen='N';
   if(S.screen==='NE' && !(S.ctEd && ctVer(S.ctEd.code,S.ctEd.n))) S.screen='NA';
@@ -1349,7 +1431,7 @@ function render(){
   if(S.screen==='HE' && !(S.hEd && dVer('host',S.hEd.code,S.hEd.n))) S.screen='HA';
   document.body.classList.toggle('nt-on', !!S.nt);
   renderProto();
-  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  document.getElementById('navCaseLi').hidden = !isCaseViewer();
   const v=document.getElementById('view');
   if(S.screen==='M1'){ setCrumb([{t:'Ứng dụng'},{t:'Danh sách ứng dụng'}]); v.innerHTML=viewList(); }
   else if(S.screen==='M2'){ setCrumb([{t:'Ứng dụng'},{t:'Danh sách ứng dụng',act:'to-list'},{t:'Tạo tenant'}]); v.innerHTML=viewCreate(); }
@@ -2137,7 +2219,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v23';
+const STORE_KEY='oneid-lab-mvp-v24';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF','TH'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2532,13 +2614,13 @@ const CARDS = {
   blockApp:{grp:'Ca xung đột', type:'Chặn tài khoản ứng dụng', approve:'caseA', acts:['reject','return','approve'], risk:'normal', block:'case', src:'case', exec:false},
   unbind:  {grp:'Ca xung đột', type:'Rút số', approve:'caseA', acts:['reject','return','approve'], risk:'normal', block:'case', src:'case', exec:false},     // khai báo thẻ, chưa có dữ liệu
   unblock: {grp:'Ca xung đột', type:'Gỡ chặn', approve:'caseA', acts:['reject','return','approve'], risk:'normal', block:'case', src:'case', exec:false},   // khai báo thẻ, chưa có dữ liệu
-  sys:     {grp:'Tra cứu & nhật ký', type:'Thông số hệ thống', approve:'cfg', acts:['reject','return','approve'], risk:'normal', scale:true}
+  sys:     {grp:'Cấu hình dùng chung', type:'Thông số hệ thống', approve:'cfg', acts:['reject','return','approve'], risk:'normal', scale:true}
 };
 const ACT_ORDER = ['reject','return','approve'];
 /* v18 (PRD-C quyết định 47, 50): loại hiển thị, ô Loại theo Nhóm, cột Thay đổi; lọc dừng ở Nhóm → Loại */
 const CASE_KEYS = ['split','merge','blockApp','unbind','unblock'];
 const DISP_T = k => /^(content|hostScr)$/.test(k) ? 'Nội dung' : k==='offer' ? 'Ưu đãi' : k==='purpose' ? 'Consent' : (CARDS[k] && CARDS[k].grp==='Ca xung đột') ? CARDS[k].type : 'Cấu hình';
-const typeListFor = (grp, caseU) => { const g=grp||''; const base={'':['Cấu hình','Nội dung','Ưu đãi','Consent'], 'Ứng dụng':['Cấu hình','Nội dung','Ưu đãi'], 'Cấu hình dùng chung':['Cấu hình','Consent'], 'Tra cứu & nhật ký':['Cấu hình'], 'Ca xung đột':CASE_KEYS}[g] || []; return g==='' && caseU ? [...base, ...CASE_KEYS] : base; };
+const typeListFor = (grp, caseU) => { const g=grp||''; const base={'':['Cấu hình','Nội dung','Ưu đãi','Consent'], 'Ứng dụng':['Cấu hình','Nội dung','Ưu đãi'], 'Cấu hình dùng chung':['Cấu hình','Consent'], 'Ca xung đột':CASE_KEYS}[g] || []; return g==='' && caseU ? [...base, ...CASE_KEYS] : base; };
 function normQf(){ const f=S.qf; if(!f) return;
   if(f.type && CARDS[f.type] && CARDS[f.type].grp!=='Ca xung đột') f.type=DISP_T(f.type); }   // khoá thẻ cũ → loại hiển thị
 const thayDoi = r => { const k=r.card;
@@ -2548,7 +2630,7 @@ const thayDoi = r => { const k=r.card;
   return r.items ? `${r.items.length} thay đổi` : ''; };
 
 /* v16 (quyết định 35, B11.39): bốn nhóm theo đúng tên menu trái; thứ tự cố định, thứ tự loại cố định */
-const GRP_ORDER = ['Ứng dụng','Cấu hình dùng chung','Tra cứu & nhật ký','Ca xung đột'];
+const GRP_ORDER = ['Ứng dụng','Cấu hình dùng chung','Ca xung đột'];
 const TYPE_ORDER = ['launch','config','activate','suspend','content','hostScr','offer','purpose','thuthap','dsgt','dnp','cauth:c1','cauth:c2','sauth:c1','sauth:c2','rotKey','oneidAuthom','sys','split','merge','blockApp','unbind','unblock'];
 const TENANT_CARDS = ['launch','config','activate','suspend'];
 const grpLabel = g => g==='Ca xung đột' ? 'Ca xung đột · Phase sau' : g;   // B11.38
@@ -2867,7 +2949,7 @@ function histHtml(r){
 }
 function openReq(id, o={}){
   const r=resolveReq(id); if(!r){ toast('Không có đề nghị đang mở.'); return; }
-  const isC=isCaseCard(r); if(isC && !isCaseRole()) return;   // PRD-C Quy tắc 10: vai trò khác không thấy hộp của ca
+  const isC=isCaseCard(r); if(isC && !isCaseViewer()) return;   // PRD-C Quy tắc 10: vai trò khác không thấy hộp của ca
   const c=CARDS[r.card], stt=eff(r), me=S.user, mine=r.by===me;
   const rm = stt==='pending' ? remain(r.due, clockOf(r)) : null;
   const xfail = execOf(r)==='failed' ? `<div class="banner err" role="alert">${I.bad}<div class="grow">${esc((r.retryN||0)>=3 ? M9.retry3 : execErrTxt(r))}</div></div>` : '';
@@ -3175,7 +3257,7 @@ function viewList(){
     if(f.content==='has' && !ctHasRun(t.code)) return false;
     return true;
   }).sort((a,b)=>pT(b.upd.at)-pT(a.upd.at));
-  const size=S.lSize||10, pages=Math.max(1,Math.ceil(rows.length/size)); if(S.lPage>pages) S.lPage=pages;
+  S.dbLn=rows.length; const size=S.lSize||10, pages=Math.max(1,Math.ceil(rows.length/size)); if(S.lPage>pages) S.lPage=pages;
   const page=rows.slice((S.lPage-1)*size, S.lPage*size);
   const chip=(act,val,on,label,n)=>`<button type="button" class="fchip" data-act="${act}" data-v="${val}" aria-pressed="${on}">${label}<span class="fc-n">${n}</span></button>`;
   const canAct = ROLE[S.user]==='cfg';
@@ -3464,7 +3546,7 @@ function viewCases(){
 
 /* ---------- Trang ca (PRD-D Quy tắc 4, 7, 8) ---------- */
 function openCase(id){
-  if(!isCaseRole() || !caseById(id)) return;
+  if(!isCaseViewer() || !caseById(id)) return;
   closeModal(true); S.caseId=id; S.cTab='detail'; S.cShow={}; S.screen='K';
   logAccess('Mở trang ca', id);          // mỗi lần mở trang ca ghi một dòng (quyết định 7)
   render(); window.scrollTo(0,0);
@@ -3492,7 +3574,7 @@ function infoLabel(c, v){ const [i,k]=String(v).split(':'), a=c.accts[i]; return
 /* Thẻ tài khoản: che như hiện có; chỉ app liên quan tới xung đột. o.box: trong hộp đề nghị, không có "Xem mọi ứng dụng" (PRD-C Quy tắc 10) */
 function acctCard(c, a, i, o={}){
   const all=[...a.apps, ...a.other], shown=!o.box && S.cShow && S.cShow[i];
-  const more = !o.box && a.other.length && !shown ? ` <span class="dl-w"><button type="button" class="btn sm" data-act="k-allapps" data-i="${i}" aria-describedby="aa-${i}">Xem mọi ứng dụng (${all.length})</button><span class="tip dl-tip" role="tooltip" id="aa-${i}">Lượt xem được ghi vào nhật ký truy cập.</span></span>` : '';
+  const more = !o.box && a.other.length && !shown && isCaseRole() ? ` <span class="dl-w"><button type="button" class="btn sm" data-act="k-allapps" data-i="${i}" aria-describedby="aa-${i}">Xem mọi ứng dụng (${all.length})</button><span class="tip dl-tip" role="tooltip" id="aa-${i}">Lượt xem được ghi vào nhật ký truy cập.</span></span>` : '';
   return `<div class="card acct"><div class="acct-h"><b>TK${i+1}</b> <span class="mono">${a.uid}</span> <span class="pill">${a.lvl}</span></div>
     <dl class="metaline"><dt>Tên</dt><dd>${esc(a.name)}</dd>
     ${a.phone?`<dt>Số điện thoại</dt><dd><span class="mono">${maskPhone(a.phone)}</span> <span class="muted small">· ${esc(a.phoneSrc)}</span></dd>`:''}
@@ -4997,8 +5079,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v23-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v23-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v24-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v24-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -6357,7 +6439,7 @@ render = function(){
   pfSweep(); pfLegacyMigrate();
   document.body.classList.toggle('nt-on', !!S.nt);
   renderProto();
-  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  document.getElementById('navCaseLi').hidden = !isCaseViewer();
   const pg=pfPageOf();
   setCrumb([{t:'Cấu hình dùng chung'},{t: pg==='purpose'?'Purpose & đồng ý':'Thu thập thông tin'}]);
   document.getElementById('view').innerHTML = pg==='purpose' ? pfViewPurpose() : pfViewThuthap();
@@ -6919,7 +7001,7 @@ const NL0 = () => [
   ['N8','04/12/2026 13:30','duc','Đề nghị & phê duyệt','Gửi đề nghị (Tách, ca CA-DEMO-07)','Hệ thống','ĐN-DEMO-34','',{t:'case',c:'CA-DEMO-07'},'Thay đổi','Ca xung đột']
 ].map(a=>({id:a[0], at:a[1], user:a[2], group:a[3], act:a[4], scope:a[5], req:a[6], note:a[7], obj:a[8], kind:a[9], reqGrp:a[10]||'', res:'Thành công'}))
  .concat(Array.from({length:14}, (_,i)=>({id:'F'+(i+1), at:`${19-Math.floor(i/3)}/11/2026 ${String(16-i%7).padStart(2,'0')}:${i%2?'30':'00'}`, user:['nam','sys','tu','binh'][i%4], group:i%3?'Đăng nhập & phân quyền':'Cấu hình tham số', act:i%3?(i===4?'Đăng nhập thất bại':'Đăng nhập thành công'):'Thay đổi tham số', scope:'Hệ thống', req:'', note:'', obj:null, kind:i%3?'Phiên đăng nhập':'Thay đổi', reqGrp:'', res:i===4?'Lỗi':'Thành công'})));
-const RC0 = () => [
+let RC0 = () => [
   {id:'LUOT-DEMO-01', at:'04/12/2026 10:30', tn:'Cafe Demo', u:'u1', res:'Điểm dưới ngưỡng X', ver:3},
   {id:'LUOT-DEMO-02', at:'01/12/2026 14:00', tn:'Cafe Demo', u:'u1', res:'Khớp nhờ điểm (R3/R4)', ver:2},
   {id:'LUOT-DEMO-03', at:'30/11/2026 08:00', tn:'Gạo Demo', u:'u2', res:'Khớp định danh mạnh (R1/R2)', ver:1},
@@ -6934,7 +7016,7 @@ pfSeed = function(){
   SYS0.forEach(a=>{ P.eff.sys[a[0]]={key:a[0], group:a[1], name:a[2], env:a[3], min:a[4], max:a[5], unit:a[6], val:clone(a[7]), dir:a[8], runtime:a[9], own:clone(a[10]), last:{at:'20/11/2026 09:00', by:'binh', reason:'Giá trị khởi tạo ban đầu', req:''}}; });
   P.eff.sys.pwd_lock.last={at:'02/12/2026 15:00', by:'nam', reason:'Đối tác yêu cầu khoá lâu hơn.', req:'ĐN-DEMO-30'};
   P.sysChip=''; P.sysQ=''; P.tab.PS='tp'; P.hf.PS={type:'',st:''};
-  dfClear('nl:'); dfClear('rc:'); P.nl=NL0(); P.nlf={user:'', uq:'', grp:'', res:'', scope:'', from:'', to:'', kind:'', req:'', page:1};
+  dfClear('nl:'); dfClear('rc:'); P.nl=NL0().concat(dbNlExtra()); P.nlf={user:'', uq:'', grp:'', res:'', scope:'', from:'', to:'', kind:'', req:'', page:1};
   P.rcf={from:'', to:'', tn:'', res:''}; P.rcErr=''; P.nlFail=false; P.rcFail=false; P.verFail=false; P.reqFail=false; P.accFail=false;
   P.dba=[{at:'20/11/2026 09:00', by:'binh', n:2, reason:'Giá trị khởi tạo ban đầu'}];
   return P;
@@ -7095,7 +7177,7 @@ function nlBody(){
     const lockReq = x.reqGrp==='Ca xung đột' && !isCaseRole(), lockObj = x.obj && x.obj.t==='case' && !isCaseRole();
     const bReq = x.req ? `<button class="btn sm" data-act="pf12-nlreq" data-id="${esc(x.req)}" ${lockReq?`aria-disabled="true" title="${esc(P12.lock)}"`:''}>Mở đề nghị</button>` : '';
     const bObj = x.obj ? `<button class="btn sm" data-act="pf12-nlobj" data-t="${x.obj.t}" data-c="${esc(x.obj.c)}" ${lockObj?`aria-disabled="true" title="${esc(P12.lock)}"`:''}>Mở đối tượng</button>` : '';
-    return `<tr data-nl="${x.id}"><td class="nw">${fT(x.at)}</td><td>${esc(nlWho(x.user))}</td><td>${esc(x.group)} · ${esc(x.act)}</td><td>${x.res==='Lỗi'?'<span class="pill err">Lỗi</span>':'Thành công'}</td><td>${esc(x.scope)}</td><td class="small">${esc(x.note||'')}</td><td class="act">${bReq}${bObj}</td></tr>`; }).join('');
+    return `<tr data-nl="${x.id}"><td class="nw">${fT(x.at)}</td><td>${esc(nlWho(x.user))}</td><td>${esc(x.group)} · ${esc(x.act)}</td><td>${x.res!=='Thành công'?`<span class="pill err">${esc(x.res)}</span>`:'Thành công'}</td><td>${esc(x.scope)}</td><td class="small">${esc(x.note||'')}</td><td class="act">${bReq}${bObj}</td></tr>`; }).join('');
   return {tr: tr || `<tr><td colspan="7" class="pf12-empty">${P12.empty} <button class="btn sm" data-act="pf12-nlreset">Đặt lại bộ lọc</button></td></tr>`, pages, n:all.length, page:f.page};
 }
 const NL_GROUPS=['Cấu hình tham số','Quản trị nội dung','Đề nghị & phê duyệt','Ca xung đột','Đăng nhập & phân quyền'];
@@ -7113,8 +7195,8 @@ function pf12NlFilters(){
   return `${f.req?`<div class="pf12-chip" data-chip-req="1">Đề nghị: ${esc(f.req)}<button data-act="pf12-chipx" aria-label="Bỏ lọc đề nghị">×</button></div>`:''}
   <div class="pf12-flt tb"><label class="fl fs"><span class="fk">Người thao tác:</span><input id="nlUser" data-pf12="nluser" aria-label="Người thao tác" value="${esc(f.uq||'')}" placeholder="Tên hoặc email" autocomplete="off"><div id="nlSug" class="pf12-sug" hidden></div></label>
     <label class="fl"><span class="fk">Nhóm:</span><select data-pf12="grp" aria-label="Nhóm">${opt('','Tất cả',f.grp)}${NL_GROUPS.map(g=>opt(g,g,f.grp)).join('')}</select></label>
-    <label class="fl"><span class="fk">Kết quả:</span><select data-pf12="res" aria-label="Kết quả">${opt('','Tất cả',f.res)}${opt('Thành công','Thành công',f.res)}${opt('Lỗi','Lỗi',f.res)}</select></label>
-    <label class="fl"><span class="fk">Phạm vi / App:</span><select data-pf12="scope" aria-label="Phạm vi / App">${opt('','Tất cả',f.scope)}${['Hệ thống','Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.scope)).join('')}</select></label>
+    <label class="fl"><span class="fk">Kết quả:</span><select data-pf12="res" aria-label="Kết quả">${opt('','Tất cả',f.res)}${opt('Thành công','Thành công',f.res)}${opt('Bị từ chối','Bị từ chối',f.res)}${opt('Lỗi','Lỗi',f.res)}</select></label>
+    <label class="fl"><span class="fk">Phạm vi / App:</span><select data-pf12="scope" aria-label="Phạm vi / App">${opt('','Tất cả',f.scope)}${['Hệ thống',...dbTn().map(ovNameOf)].map(g=>opt(g,g,f.scope)).join('')}</select></label>
     ${dateRange('nl','nl:from','nl:to','Thời gian','Từ ngày','Đến ngày')}
     <label class="fl"><span class="fk">Loại thao tác:</span><select data-pf12="kind" aria-label="Loại thao tác">${opt('','Tất cả',f.kind)}${['Thay đổi','Đọc','Phiên đăng nhập'].map(g=>opt(g,g,f.kind)).join('')}</select></label>
     <button class="btn sm" data-act="pf12-nlreset">Đặt lại</button></div>`;
@@ -7124,12 +7206,11 @@ function pf12ViewRc(){
   const P=PFS(), f=P.rcf, caseU=isCaseRole(), opt=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
   const head=pf12Head('Đối soát IDRS','Chỉ xem',P12.ro,null,'','NT-1','Chờ anh xác nhận · che mã người dùng');
   const flt=`<div class="pf12-flt tb">${dateRange('rc','rc:from','rc:to','Thời gian','Từ','Đến')}
-    <label class="fl"><span class="fk">Tenant:</span><select id="rcTn" aria-label="Tenant">${opt('','Tất cả',f.tn)}${['Cafe Demo','Gạo Demo'].map(g=>opt(g,g,f.tn)).join('')}</select></label>
+    <label class="fl"><span class="fk">Tenant:</span><select id="rcTn" aria-label="Tenant">${opt('','Tất cả',f.tn)}${dbTn().map(ovNameOf).map(g=>opt(g,g,f.tn)).join('')}</select></label>
     <label class="fl"><span class="fk">Kết quả:</span><select id="rcRes" aria-label="Kết quả">${opt('','Tất cả',f.res)}${RC_RES.map(g=>opt(g,g,f.res)).join('')}</select></label>
     <button class="btn sm primary" data-act="pf12-rcfilter">Lọc</button><button class="btn sm" data-act="pf12-rcreset">Đặt lại</button></div>`;
   if(P.rcFail) return `<div class="content">${head}${flt}<div class="banner err" role="alert">${I.bad}<div class="grow">${esc(P12.loadFail.replace(' Thử lại.',''))}</div><button class="btn sm" data-act="pf12-retry">Thử lại</button></div></div>`;
-  let rows=RC0();
-  if(f.tn) rows=rows.filter(x=>x.tn===f.tn); if(f.res) rows=rows.filter(x=>x.res===f.res); if(f.from) rows=rows.filter(x=>dayKey(x.at)>=f.from); if(f.to) rows=rows.filter(x=>dayKey(x.at)<=f.to);
+  let rows=dbRcRows();
   const tr=rows.map(x=>{ const sh=!!RC_SHOWN[x.id];
     return `<tr data-rc="${x.id}"><td class="nw">${fT(x.at)}</td><td>${esc(x.tn)}</td><td><span class="mono" data-rc-code="${x.id}">${sh?esc(RC_SRV(x.u)):'Đã che'}</span> ${caseU?`<button class="btn link sm" data-act="${sh?'pf12-rchide':'pf12-rcshow'}" data-id="${x.id}">${sh?'Che':'Hiện đầy đủ'}</button>`:''}</td><td>${esc(x.res)}</td>
       <td><button class="btn link sm" data-act="pf12-rcver" data-tn="${esc(x.tn)}" data-n="${x.ver}">Phiên bản ${x.ver}</button></td></tr>`; }).join('');
@@ -7153,9 +7234,9 @@ render = function(){
   pfSweep(); if(S.screen!=='PR') RC_SHOWN={};
   document.body.classList.toggle('nt-on', !!S.nt);
   renderProto();
-  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  document.getElementById('navCaseLi').hidden = !isCaseViewer();
   const T={PS:['Thông số hệ thống',pf12ViewSys],PN:['Nhật ký hệ thống',pf12ViewNl],PR:['Đối soát IDRS',pf12ViewRc],PO:['Đối tượng',pf12ViewObj]}[S.screen];
-  setCrumb([{t:'Tra cứu & nhật ký'},{t:T[0]}]);
+  setCrumb([{t:S.screen==='PS'?'Cấu hình dùng chung':'Theo dõi'},{t:T[0]}]);
   document.getElementById('view').innerHTML = T[1]();
   document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
   const nv=document.querySelector(`.side .nav[data-act=pf12-go-${{PS:'sys',PN:'nl',PR:'rc'}[S.screen]}]`); if(nv) nv.setAttribute('aria-current','page');
@@ -7285,7 +7366,7 @@ deepLink = function(){
 const _viewStart12 = viewStart;
 viewStart = function(){
   const h=_viewStart12();
-  return h.replace(/<\/section><\/div><\/div>\s*$/, `</section><section class="card ct-card"><h2>Tra cứu &amp; nhật ký</h2><p class="ct-note">Thông số hệ thống, Nhật ký hệ thống và Đối soát IDRS.</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="pf12-go-sys">Thông số hệ thống</button><button class="btn" data-act="pf12-go-nl">Nhật ký hệ thống</button><button class="btn" data-act="pf12-go-rc">Đối soát IDRS</button></div></section></div></div>`);
+  return h.replace(/<\/section><\/div><\/div>\s*$/, `</section><section class="card ct-card"><h2>Theo dõi, Cấu hình dùng chung</h2><p class="ct-note">Nhật ký hệ thống và Đối soát IDRS (nhóm Theo dõi); Thông số hệ thống (nhóm Cấu hình dùng chung).</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="pf12-go-sys">Thông số hệ thống</button><button class="btn" data-act="pf12-go-nl">Nhật ký hệ thống</button><button class="btn" data-act="pf12-go-rc">Đối soát IDRS</button></div></section></div></div>`);
 };
 
 
@@ -7306,7 +7387,7 @@ W1: ['Menu, nhãn ba trang (NT-1)', [
   ['b','L1 10.1.2 · Anh Tú mở Đối soát IDRS: nhãn "Chỉ xem"', ()=>vBase('tu','PR')],
   ['c','L2 10.1.1 · Anh Nam mở Thông số hệ thống: nhãn "Qua duyệt hai người", không còn câu DBA', ()=>vBase('nam','PS')],
   ['d','L2 10.1.3 · Anh Tú mở Thông số hệ thống: không có Sửa, không có giỏ', ()=>vBase('tu','PS')],
-  ['e','Trang Bắt đầu: dòng nút vào nhóm Tra cứu & nhật ký', ()=>{ vBase('nam','PS'); S.screen='BD'; }]]],
+  ['e','Trang Bắt đầu: dòng nút vào Nhật ký, Đối soát, Thông số hệ thống', ()=>{ vBase('nam','PS'); S.screen='BD'; }]]],
 W2: ['L1 Nhật ký hệ thống (NT-2)', [
   ['a','10.2.1 · Anh Nam mở Nhật ký: cột Người thao tác theo tên', ()=>vBase('nam','PN')],
   ['b','10.2.2 · Ô lọc Người thao tác: gõ "Lan" thấy gợi ý', ()=>vBase('nam','PN'), ()=>{ const e=document.getElementById('nlUser'); e.value='Lan'; e.dispatchEvent(new Event('input',{bubbles:true})); }],
@@ -7401,7 +7482,7 @@ STEPS.push(
   ['Anh Tú xem tab Lịch sử của Thông số hệ thống: dòng Đã duyệt và dòng DBA cũ', ()=>{ setUser('tu'); S.screen='PS'; PFS().tab.PS='hist'; render(); }]
 );
 CL_ROWS.push(
- ['VC-52','Menu và nhãn nhóm Tra cứu & nhật ký','PRD-G lát 1 Quy tắc 1; lát 2 Quy tắc 1','Đăng nhập anh Tú, mở ba trang của nhóm Tra cứu & nhật ký; rê chuột lên nhãn','Nhật ký, Đối soát "Chỉ xem"; Thông số hệ thống "Qua duyệt hai người"; Tú không thấy nút sửa',['W1','a']],
+ ['VC-52','Menu và nhãn ba trang Nhật ký, Đối soát, Thông số hệ thống','PRD-G lát 1 Quy tắc 1; lát 2 Quy tắc 1','Đăng nhập anh Tú, mở Nhật ký, Đối soát (nhóm Theo dõi) và Thông số hệ thống (nhóm Cấu hình dùng chung); rê chuột lên nhãn','Nhật ký, Đối soát "Chỉ xem"; Thông số hệ thống "Qua duyệt hai người"; Tú không thấy nút sửa',['W1','a']],
  ['VC-53','Nhật ký: người hiện bằng tên, lọc Người thao tác','PRD-G lát 1 Quy tắc 2','Mở Nhật ký, gõ "Lan" ở ô Người thao tác, chọn gợi ý','Cột hiện tên và vai trò; "Hệ thống"; "(không còn hoạt động)"; email khi không tra được tên',['W2','b']],
  ['VC-54','Nhật ký: Mở đề nghị, Mở đối tượng, nhóm Ca xung đột','PRD-G lát 1 Quy tắc 3','Bấm Mở đề nghị ở N1; đăng nhập anh Tú xem dòng N3, N8','Hộp chỉ xem có "Mở trong Yêu cầu phê duyệt"; vai trò khác Xử lý ca, Duyệt ca thấy nút tắt',['W2','d']],
  ['VC-55','Liên kết ngược từ hộp đề nghị, lọc Loại thao tác','PRD-G lát 1 Quy tắc 4, 5','Ở hàng chờ mở hộp ĐN-DEMO-28, bấm Xem trong Nhật ký hệ thống; lọc Loại thao tác','Tab mới có chip "Đề nghị: ĐN-DEMO-28", bỏ được; lọc Đọc, Thay đổi đúng dòng',['W3','a']],
@@ -7760,7 +7841,7 @@ render = function(){
   if(!PF13_SCREENS[S.screen]){ _render13(); return; }
   if(S.bound) unbindTenant();
   pfSweep(); RC_SHOWN={}; document.body.classList.toggle('nt-on', !!S.nt); renderProto();
-  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  document.getElementById('navCaseLi').hidden = !isCaseViewer();
   const T=PF13_SCREENS[S.screen]; setCrumb([{t:'Cấu hình dùng chung'},{t:T[0]}]);
   document.getElementById('view').innerHTML=T[1]();
   document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
@@ -7915,7 +7996,7 @@ CL_ROWS.push(
  ['VC-69','Xoay khoá định danh: nhãn Chưa làm','PRD-F lát 3','Menu Cấu hình dùng chung, Xoay khoá định danh','Trang chỉ có nhãn "Chưa làm ở lát này: PRD-F lát 3 hoãn…"',['X1','a']]
 );
 CL_ROWS.push(
- ['VC-70','Nhóm theo menu, ô Loại theo Nhóm; lọc dừng ở Loại','PRD-C v0.23 quyết định 47, 50; B10.2.6, 10.2.10','Chị Lan, Yêu cầu phê duyệt, tab Tất cả: mở ô Nhóm; chọn Ứng dụng rồi mở ô Loại; chọn Cấu hình, nhìn thanh công cụ','Ô Nhóm có Ứng dụng, Cấu hình dùng chung, Tra cứu & nhật ký (Ca xung đột chỉ với vai ca); Ứng dụng có Cấu hình, Nội dung, Ưu đãi; chọn Loại = Cấu hình không hiện thêm ô nào, bảng ra mọi đề nghị Loại Cấu hình của nhóm (kể cả Kích hoạt, Ngưng sử dụng)',['C4','a']],
+ ['VC-70','Nhóm theo menu, ô Loại theo Nhóm; lọc dừng ở Loại','PRD-C v0.23 quyết định 47, 50; B10.2.6, 10.2.10','Chị Lan, Yêu cầu phê duyệt, tab Tất cả: mở ô Nhóm; chọn Ứng dụng rồi mở ô Loại; chọn Cấu hình, nhìn thanh công cụ','Ô Nhóm có Ứng dụng, Cấu hình dùng chung (Ca xung đột chỉ với vai ca); Ứng dụng có Cấu hình, Nội dung, Ưu đãi; chọn Loại = Cấu hình không hiện thêm ô nào, bảng ra mọi đề nghị Loại Cấu hình của nhóm (kể cả Kích hoạt, Ngưng sử dụng)',['C4','a']],
  ['VC-71','Ô tìm đứng đầu thanh công cụ','PRD-C v0.17 quyết định 38','Mở lần lượt Yêu cầu phê duyệt, Ca xung đột, Danh sách ứng dụng, Nội dung Mini App, Ưu đãi, Nhật ký hệ thống, Đối soát, Thông số hệ thống; nhìn thanh công cụ ở 1440 và 1366','Ô tìm là ô đầu tiên bên trái; ở 1366 các ô cuối hàng xuống hàng hai, ô tìm không xuống',['C1']],
  ['VC-72','Tô đỏ Hạn theo ngày làm việc','PRD-C v0.17 quyết định 39; B10.2.4d','Mở biến thể thứ Sáu 04/12/2026 10:00, chị Lan, tab Chờ duyệt: xem cột Hạn của Trà Demo và Thông số hệ thống; rê chuột; đổi sang chị Mai, mở Ca xung đột','Hạn thứ Hai 09:00 ghi "Còn 2 ngày" chữ đỏ; hạn thứ Ba 11:00 ghi "Còn 4 ngày" không đỏ; sổ Ca xung đột cùng luật (ca 1024 đỏ)',['C3','d']],
  ['VC-73','Bộ nút theo loại','PRD-C v0.17 quyết định 33, 37; Quy tắc 1','Chị Lan, chị Thu, chị Mai, tab Chờ duyệt: với mỗi loại có dữ liệu mẫu xem nút trên dòng, bấm Xem rồi xem chân hộp','Khớp bảng thẻ: Kích hoạt, Ngưng sử dụng, Secret client AuthOM không có Trả lại; ba loại phát hành nội dung chỉ có Xem và Từ chối trên dòng',['C1']],
@@ -7991,7 +8072,7 @@ function deepLink(){
   if(q.get('view')==='content'){ if(ctApp(q.get('app'))) ctOpenApp(q.get('app')); return; }
   if(q.get('view')==='host'){ if(S.HS && S.HS[q.get('app')]){ S.ctMain='host'; hsOpenApp(q.get('app')); } return; }
   if(q.get('view')==='offers'){ ofGo(); return; }
-  if(q.get('view')==='case'){ if(isCaseRole() && caseById(q.get('ca'))) openCase(q.get('ca')); return; }   // v6: trang ca mở ở tab mới
+  if(q.get('view')==='case'){ if(isCaseViewer() && caseById(q.get('ca'))) openCase(q.get('ca')); return; }   // v6: trang ca mở ở tab mới
   if(!tab) return;
   const OLD={login:['experience','login'], idrs:['launch','idrs'], tech:['launch','host'], form:['experience','form']};
   const [tb, sec] = OLD[tab] || [tab, q.get('muc')];
@@ -8486,7 +8567,7 @@ render = function(){
   if(S.bound) unbindTenant();
   document.body.classList.toggle('nt-on', !!S.nt);
   renderProto();
-  document.getElementById('navCaseLi').hidden = !isCaseRole();
+  document.getElementById('navCaseLi').hidden = !isCaseViewer();
   thNav();
   setCrumb([{t:'Việc cần xử lý'},{t:TH_T.menu}]);
   document.getElementById('view').innerHTML = thView();
@@ -8880,15 +8961,806 @@ CL_ROWS.push(
  ['VC-97','Thu hồi đồng ý: lịch sử khách trống và ba giả lập','PRD-H B11.41, B11.35, B11.36','Anh Tuấn mở chị Lan; tick "Gợi ý đồ uống", giả lập chị Vy, Gửi duyệt; mở lệnh Đang thu hồi, giả lập hết 72 giờ; giả lập quá 7 ngày','"Khách hàng này chưa có lệnh thu hồi nào."; lệnh anh Tuấn ra B11.20; hộp vẽ lại có B11.35, B11.36; lệnh cũ nhất Hết hạn',['TH1','b']]
 );
 
-/* v21 (thay bằng ntV22 ở v22, ntV23 ở v23): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
+/* =========================================================
+   v24 — PRD-I Bảng điều khiển, màn Lượt liên kết, menu bốn nhóm (hợp đồng v24 + Bổ sung 1, 2; gói PRD-I v0.3)
+   Tên trong module: tiền tố db / lk / DB_ / LK_ (assert ở patch_v24.py: không trùng v23).
+   Một nguồn dữ liệu: số trên thẻ = số dòng màn đích. Mỗi chỉ số có một "mô tả màn đích" (dbDest); bấm số thì áp mô tả đó vào màn thật
+   (dbApply), đếm số thì áp tạm cùng mô tả rồi gọi chính qRows / caseRows / thRows / nlRows / viewList (dbCount) và khôi phục.
+   ========================================================= */
+let DB_PUSH = 0;                                       // số lần Bảng điều khiển đã đẩy lịch sử trình duyệt (để Quay lại về Bảng điều khiển)
+const DB_TODAY = dmyToIso(NOW.slice(0,10));            // 2026-12-01: mốc "bây giờ" của nguyên mẫu (01/12/2026 10:00)
+const dbP2 = n => String(n).padStart(2,'0');
+function dbAddIso(iso, n){ const d=new Date(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10)+n); return `${d.getFullYear()}-${dbP2(d.getMonth()+1)}-${dbP2(d.getDate())}`; }
+const dbNum = n => Number(n).toLocaleString('vi-VN');
+const dbPct = r => (Math.round(r*1000)/10).toLocaleString('vi-VN')+'%';
+const DB_PERS = [['hom','Hôm nay'],['7','7 ngày qua'],['30','30 ngày qua'],['90','90 ngày qua'],['tuy','Tuỳ chọn']];
+const DB_MSG = {
+  none:'Không có việc nào đang chờ bạn.', noneChart:'Không có đề nghị chờ duyệt.',
+  roVai:'Vai trò của bạn không có việc cần duyệt hay xử lý. Các số bên dưới để theo dõi.',
+  blocks:['Việc cần làm','Số hiện tại','Sự cố liên kết & tích hợp','Cảnh báo cấu hình'],
+  at:s=>`Tính đến ${s}`, sys:'Toàn hệ thống', err:'Chưa tải được số này.', perOrder:'Đến ngày phải sau Từ ngày.',
+  noInc:'Không có lượt liên kết thất bại, ca thi hành lỗi hay lệnh thu hồi treo trong kỳ này.', noWarn:'Không có cảnh báo cấu hình.',
+  scopeInc:'Theo lượt liên kết, ca và lệnh thu hồi. Tình trạng kết nối các hệ thống xem ở công cụ giám sát của kỹ thuật.',
+  lkNone:'Không có lượt liên kết nào trong kỳ này.', lkKpi:['Lượt kết thúc','Thành công','Thất bại','Tỷ lệ thất bại','Khách bỏ dở'],
+  steps:['Xác minh số điện thoại','Đồng ý điều khoản (ECMP)','Đối khớp IDRS','Khách xác nhận','Ghi liên kết'],
+  causes:['Lỗi hệ thống hoặc bên thứ ba','Bị chặn theo luật','Không tìm được tài khoản phù hợp','Khách bỏ dở'],
+  thr:'Chỉ tính ứng dụng có từ 20 lượt kết thúc.', over50:n=>`Còn ${n} việc nữa. Mở từng mục ở menu để xem hết.`,
+  noThr:'Chưa có ứng dụng nào đủ 20 lượt kết thúc trong kỳ này.', perFar:'Chỉ xem được trong 90 ngày gần nhất.', perFut:'Đến ngày không được sau hôm nay.',
+  lkErr:'Chưa tải được số liệu lượt liên kết.'
+};
+const DB_CHIP = 'Từ Bảng điều khiển: ';
+/* tenant: Cafe Demo rồi 11 tenant còn lại (cùng nguồn với ovTenants của v23) */
+const dbTn = () => ovTenants();
+const dbName = code => { const t=dbTn().find(x=>x.code===code); return t ? ovNameOf(t) : code; };
+const dbCodeOfName = n => { const t=dbTn().find(x=>ovNameOf(x)===n); return t ? t.code : ''; };
+
+/* ---------- kỳ ---------- */
+function dbRangeOf(o){   // o={per,from,to} → {from,to} hoặc {err}
+  const t=DB_TODAY;
+  if(o.per==='hom') return {from:t, to:t};
+  if(o.per==='tuy'){
+    if(!o.from || !o.to) return {err:''};
+    if(o.to<o.from) return {err:DB_MSG.perOrder};
+    if(o.from<dbAddIso(t,-89)) return {err:DB_MSG.perFar};
+    if(o.to>t) return {err:DB_MSG.perFut};
+    return {from:o.from, to:o.to};
+  }
+  return {from:dbAddIso(t,-({'7':6,'30':29,'90':89}[o.per]||6)), to:t};
+}
+/* kỳ đang áp: Tuỳ chọn sai thì giữ kỳ hợp lệ gần nhất, không áp (Quy tắc 5) */
+function dbRngApplied(o){ const r=dbRangeOf(o); if(!r.err && r.from) return r; return o.last || dbRangeOf({per:'7'}); }
+const dbPerLabel = o => o.per==='tuy' ? `${isoToDmy(dbRngApplied(o).from)} – ${isoToDmy(dbRngApplied(o).to)}` : (DB_PERS.find(x=>x[0]===o.per)||DB_PERS[1])[1];
+
+/* ---------- dữ liệu lượt liên kết giả (cố định, không ngẫu nhiên mỗi lần mở) ---------- */
+/* code, kết thúc 6 ngày 25–30/11, thất bại, bỏ dở, kết thúc/ngày các ngày cũ, tỷ lệ thất bại các ngày cũ, hồ sơ nguyên nhân */
+const LK_TEN = [
+  ['cafe-demo',300,24,28,46,0.08,'g'], ['banh-demo',190,13,17,30,0.07,'g'], ['gao-demo',110,9,10,18,0.08,'g'], ['shop-demo',100,9,9,16,0.09,'g'],
+  ['xe-demo',150,45,15,24,0.30,'xe'], ['sach-demo',60,5,6,10,0.08,'g'], ['pho-demo',50,4,5,8,0.08,'g'], ['travel-demo',18,3,2,3,0.15,'g'],
+  ['tra-demo',12,6,4,2,0.12,'g'], ['hoa-demo',10,2,4,2,0.08,'g']
+];
+/* ô bước × nhóm (3 nhóm thất bại): trọng số theo hồ sơ */
+const LK_PROF = {
+  g:[[6,3,0],[10,8,0],[8,6,25],[0,3,0],[7,0,0]],
+  xe:[[3,1,0],[50,20,0],[4,3,8],[0,2,0],[3,0,0]]
+};
+const LK_DROP_W = [30,25,20,25,0];      // bỏ dở theo bước
+const LK_DOW = [0.15,1,1,1,1,1,0.2];     // trọng số theo thứ (CN..T7) cho các ngày cũ
+function lkRand(seed){ let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15), t|1); t^=t+Math.imul(t^(t>>>7), t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+function lkSplit(total, w){   // chia số nguyên theo trọng số, phần dư theo số dư lớn nhất (cố định)
+  const s=w.reduce((a,b)=>a+b,0); if(!s||!total) return w.map(()=>0);
+  const raw=w.map(x=>total*x/s), base=raw.map(Math.floor); let rest=total-base.reduce((a,b)=>a+b,0);
+  raw.map((x,i)=>[x-base[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([,i])=>{ if(rest>0 && w[i]>0){ base[i]++; rest--; } });
+  return base;
+}
+let LK_CACHE=null;
+function lkData(){
+  if(LK_CACHE) return LK_CACHE;
+  const rows=[], days7=[]; for(let i=6;i>=1;i--) days7.push(dbAddIso(DB_TODAY,-i));     // 25/11…30/11; 01/12 chưa có lượt (mới 10:00)
+  const W7=days7.map(d=>LK_DOW[new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)).getDay()]);
+  LK_TEN.forEach(([code,fin7,fail7,drop7,finOld,rateOld,prof],ti)=>{
+    const P=LK_PROF[prof], rnd=lkRand(9100+ti*37);
+    for(let k=89;k>=0;k--){
+      const d=dbAddIso(DB_TODAY,-k); if(k===0) continue;        // hôm nay: chưa có lượt
+      let fin, fail, drop;
+      if(k<=6){ const i=days7.indexOf(d); fin=lkSplit(fin7,W7)[i]; fail=lkSplit(fail7,days7.map((x,j)=>lkSplit(fin7,W7)[j]))[i]; drop=lkSplit(drop7,W7)[i]; }
+      else { const dow=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)).getDay(); fin=Math.round(finOld*LK_DOW[dow]*(0.75+0.5*rnd())); fail=Math.round(fin*rateOld*(0.7+0.6*rnd())); drop=Math.round(fin*0.09*(0.7+0.6*rnd())); }
+      fail=Math.min(fail,fin);
+      const flat=P.flat(), cells=lkSplit(fail,flat);                // 15 ô: bước×3 nhóm
+      const dr=lkSplit(drop,LK_DROP_W);
+      rows.push({d, t:code, fin, ok:fin-fail, fail, drop, f:cells, dr});
+    }
+  });
+  return (LK_CACHE=rows);
+}
+/* gộp theo bộ lọc: kỳ, phạm vi, bước (-1 tất cả), nhóm (-1 tất cả, 0..2 thất bại, 3 bỏ dở) */
+function lkAgg(o){
+  const R=lkData().filter(r=>r.d>=o.from && r.d<=o.to && (!o.scope || r.t===o.scope));
+  const st=o.step===undefined?-1:o.step, gr=o.grp===undefined?-1:o.grp;
+  const mat=[0,1,2,3,4].map(()=>[0,0,0,0]), byT={}, byD={};
+  let fin=0, ok=0, fail=0, drop=0;
+  R.forEach(r=>{
+    fin+=r.fin; ok+=r.ok;
+    const T=byT[r.t]||(byT[r.t]={t:r.t, fin:0, fail:0, drop:0, causes:[0,0,0,0]}); T.fin+=r.fin;
+    const D=byD[r.d]||(byD[r.d]=[0,0,0,0,0]);
+    for(let s=0;s<5;s++){ for(let g=0;g<3;g++){ const v=r.f[s*3+g]; mat[s][g]+=v; D[s]+=v; } mat[s][3]+=r.dr[s]; }
+    for(let s=0;s<5;s++){ for(let g=0;g<3;g++){ const v=r.f[s*3+g]; if((st<0||st===s)&&(gr<0||gr===g)){ T.fail+=v; T.causes[g]+=v; } } if((st<0||st===s)&&(gr<0||gr===3)){ T.drop+=r.dr[s]; } }
+  });
+  for(let s=0;s<5;s++){ for(let g=0;g<4;g++){ if((st<0||st===s)&&(gr<0||gr===g||false)){ if(g<3) fail+=mat[s][g]; else drop+=mat[s][g]; } } }
+  if(gr===3){ fail=0; }                                              // lọc nhóm Khách bỏ dở: thất bại không áp
+  const tot=r=>r.reduce((a,b)=>a+b,0);
+  const allFail=tot(mat.map(m=>m[0]+m[1]+m[2])), allDrop=tot(mat.map(m=>m[3]));
+  return {mat, fin, ok, fail, drop, rate:fin?fail/fin:null, allFail, allDrop, rateAll:fin?allFail/fin:null, attempts:fin+allDrop, byT, byD, n:R.length};
+}
+/* tenant theo tỷ lệ giảm dần; bằng tỷ lệ thì nhiều lượt thất bại hơn trước (Quy tắc 2, 6) */
+function lkTenants(agg, minFin){
+  return Object.values(agg.byT).filter(x=>x.fin>=(minFin||0)).map(x=>({...x, rate:x.fin?x.fail/x.fin:0, top:x.causes.indexOf(Math.max(...x.causes.slice(0,3)))}))
+    .sort((a,b)=>b.rate-a.rate || b.fail-a.fail || (a.t<b.t?-1:1));
+}
+
+/* ---------- dữ liệu mẫu thêm: hàng chờ, Nhật ký, Đối soát, AuthOM ---------- */
+const dbReqAt = (d, h='09:00') => `${isoToDmy(d)} ${h}`;
+const _seedQDb = seedQ;
+seedQ = function(){
+  const mk=(id,card,tgt,by,at,due,status,items,reason,extra)=>Object.assign({id, card, tgt, by, at, due, status, items, reason, hist:[H('Gửi đề nghị',by,at)]}, extra||{});
+  const L=[];
+  /* 9 việc cho anh Nam (cùng q3, q7): 2 sắp quá hạn (hạn trong 1 ngày làm việc tính từ mốc 01/12 10:00), huy hiệu Rủi ro cao */
+  const SY={name:'Thông số hệ thống', code:''};
+  L.push(mk('dbq1','sys',SY,'lan','25/11/2026 09:00','02/12/2026 09:00','pending',[{label:'Hiệu lực mã OTP', old:'60 giây', new:'90 giây', grp:'Thông số hệ thống'}],'Giảm lỗi hết giờ khi mạng chậm.'));
+  L.push(mk('dbq2','sys',SY,'binh','25/11/2026 10:00','02/12/2026 10:00','pending',[{label:'Số lần nhập sai tối đa', old:'5 lần', new:'3 lần', grp:'Thông số hệ thống'}],'Siết giới hạn nhập sai theo khuyến nghị.'));
+  L.push(mk('dbq3','config',{name:'Book Demo',code:'book-demo'},'binh','30/11/2026 11:00','07/12/2026 11:00','pending',[{key:'miniDesc', old:'Hiệu sách', new:'Hiệu sách và quà tặng'}],'Cập nhật mô tả theo chiến dịch.'));
+  L.push(mk('dbq4','sys',SY,'lan','30/11/2026 15:00','07/12/2026 15:00','pending',[{label:'Thời gian tạm khoá', old:'15 phút', new:'30 phút', grp:'Thông số hệ thống'}],'Đối tác yêu cầu khoá lâu hơn.'));
+  L.push(mk('dbq9','config',{name:'Trà Demo',code:'tra-demo'},'lan','30/11/2026 16:00','07/12/2026 16:00','pending',[{key:'miniDesc', old:'Trà sữa', new:'Trà sữa giao tận nơi'}],'Cập nhật mô tả theo chiến dịch.'));
+  /* đã hết hạn: một cái hạn 30/11 (7 ngày qua), một cái gửi 28/10, hết hạn 04/11 (trong 30 ngày, gửi trước kỳ) */
+  L.push(mk('dbq5','config',{name:'Gạo Demo',code:'gao-demo'},'nam','23/11/2026 09:00','30/11/2026 09:00','expired',[{key:'tp', old:'TP-GAO-DEMO', new:'TP-GAO-DEMO-2'}],'Đổi mã touchpoint theo hợp đồng mới.',{hist:[H('Gửi đề nghị','nam','23/11/2026 09:00'), H('Hết hạn','sys','30/11/2026 09:00')]}));
+  L.push(mk('dbq6','config',{name:'Hoa Demo',code:'hoa-demo'},'lan','28/10/2026 10:00','04/11/2026 10:00','expired',[{key:'mini', old:'https://mini.hoademo.example', new:'https://mini2.hoademo.example'}],'Đối tác chuyển Mini App sang tên miền mới.',{hist:[H('Gửi đề nghị','lan','28/10/2026 10:00'), H('Hết hạn','sys','04/11/2026 10:00')]}));
+  /* bị trả lại do anh Nam gửi (1 cái) */
+  L.push(mk('dbq7','config',{name:'Trà Demo',code:'tra-demo'},'nam','27/11/2026 09:00','04/12/2026 09:00','returned',[{key:'mini', old:'https://mini.trademo.example', new:'https://mini3.trademo.example'}],'Đối tác đổi địa chỉ Mini App.',{ret:{by:'lan', at:'28/11/2026 10:00', reason:'Địa chỉ mới chưa qua kiểm tra bảo mật.'}, hist:[H('Gửi đề nghị','nam','27/11/2026 09:00'), H('Trả lại','lan','28/11/2026 10:00','Địa chỉ mới chưa qua kiểm tra bảo mật.')]}));
+  /* xoay khoá định danh: đề nghị mẫu (không có bước thi hành) */
+  L.push(mk('dbq8','rotKey',{name:'Xoay khoá định danh',code:''},'lan','29/11/2026 09:00','06/12/2026 09:00','pending',[{label:'Khoá HMAC định danh', old:'Version 1', new:'Version 2', grp:'Xoay khoá định danh'}],'Xoay khoá theo lịch quý.'));
+  return _seedQDb().concat(L);       // đề nghị Nội dung của v23 đều do chị Hoa gửi, chị Thu duyệt: giữ nguyên để các màn dựng sẵn của v23 không đổi
+};
+/* đề nghị dựng bằng khung PRD-F (Secret client AuthOM, 3 đề nghị Consent) cần S.PF: dựng sau reset */
+const _resetDb = reset;
+reset = function(){
+  _resetDb();
+  const P=PFS(), mk=(card,by,rows,reason,at,due)=>{ const r=pfNewReq(card, by, rows, reason, {at, due}); return r; };
+  const r1=mk('sauth:c1','binh',[{k:'x', conn:'c1', cur:connOf('c1').secret}],'Xoay secret theo lịch quý.','29/11/2026 10:00','06/12/2026 10:00'); r1.oldSec=connOf('c1').secret; r1.items=[{label:'Xoay secret', old:'', new:'', grp:'Secret client AuthOM'}];
+  S.DB=dbBlank(); S.dbx=null; S.LK=lkBlank(); S.dbPaf='';
+};
+/* tenant đã khai application AuthOM: 2/12 (Trà Demo, Phở Demo) để bảng "Ứng dụng" của tab Tổng quan có cả hai giá trị */
+const _seedTenantsDb = seedTenants;
+seedTenants = function(){ const a=_seedTenantsDb(); a.forEach(t=>{ if(t.code==='tra-demo' || t.code==='pho-demo') t.authom=true; }); return a; };
+/* Nhật ký hệ thống: dòng Bị từ chối / Lỗi (4 trong 7 ngày qua, thêm 1 trong 30 ngày) */
+function dbNlExtra(){
+  const R=[
+    ['D1','26/11/2026 09:10','tu','Đăng nhập & phân quyền','Đăng nhập thất bại','Hệ thống','','Sai mật khẩu quá số lần cho phép.',null,'Phiên đăng nhập','','Bị từ chối'],
+    ['D2','27/11/2026 14:20','binh','Cấu hình tham số','Thay đổi tham số','Xe Demo','','Giá trị ngoài khoảng cho phép.',null,'Thay đổi','','Bị từ chối'],
+    ['D3','29/11/2026 08:45','tuan','Ca xung đột','Tra đối tượng ca','Hệ thống','','Không có quyền xem đối tượng này.',null,'Đọc','Ca xung đột','Bị từ chối'],
+    ['D4','30/11/2026 16:05','nam','Đề nghị & phê duyệt','Phê duyệt','Cafe Demo','','Hệ thống không phản hồi khi áp dụng thay đổi.',null,'Thay đổi','','Lỗi'],
+    ['D5','12/11/2026 10:30','lan','Cấu hình tham số','Thay đổi tham số','Gạo Demo','','Mất kết nối khi ghi cấu hình.',null,'Thay đổi','','Lỗi']
+  ];
+  return R.map(a=>({id:a[0], at:a[1], user:a[2], group:a[3], act:a[4], scope:a[5], req:a[6], note:a[7], obj:a[8], kind:a[9], reqGrp:a[10], res:a[11]}));
+}
+/* Đối soát IDRS: thêm bản ghi để mọi nhóm kết quả từ màn Lượt liên kết ra danh sách không rỗng */
+const _RC0Db = RC0;
+RC0 = () => _RC0Db().concat([
+  {id:'LUOT-DEMO-05', at:'30/11/2026 09:10', tn:'Xe Demo', u:'u1', res:'Không khớp tài khoản nào', ver:1},
+  {id:'LUOT-DEMO-06', at:'29/11/2026 15:40', tn:'Cafe Demo', u:'u2', res:'Nhiều tài khoản khớp', ver:3},
+  {id:'LUOT-DEMO-07', at:'27/11/2026 11:25', tn:'Xe Demo', u:'u1', res:'Điểm dưới ngưỡng X', ver:1},
+  {id:'LUOT-DEMO-08', at:'28/11/2026 09:00', tn:'Bánh Demo', u:'u2', res:'Khách đang bị đóng băng', ver:1},
+  {id:'LUOT-DEMO-09', at:'26/11/2026 17:30', tn:'Xe Demo', u:'u1', res:'Thiếu thông tin đối khớp', ver:1},
+  {id:'LUOT-DEMO-10', at:'30/11/2026 13:15', tn:'Trà Demo', u:'u2', res:'Hộp IDRS không phản hồi', ver:1},
+  {id:'LUOT-DEMO-11', at:'25/11/2026 10:05', tn:'Gạo Demo', u:'u1', res:'Hết thời gian chờ', ver:1}
+]);
+/* nhóm kết quả Đối soát tương ứng nhóm nguyên nhân lượt liên kết (giả định của Dum-E, ghi báo cáo) */
+const LK_RC = [['Hộp IDRS không phản hồi','Hết thời gian chờ'], ['Khách đang bị đóng băng','Thiếu thông tin đối khớp'], ['Không khớp tài khoản nào','Nhiều tài khoản khớp','Điểm dưới ngưỡng X']];
+const LK_RC_ORDER = [2,1,0];   // nhóm 0 = lỗi hệ thống … ; bảng trên đã đặt theo thứ tự nhóm 0,1,2 (xem LK_RC)
+
+/* ---------- trạng thái ---------- */
+const dbBlank = () => ({per:'7', from:'', to:'', last:null, scope:'', snap:null, tick:0, loading:false, wAll:false, wf:'', sim:{c10:false, hang:false, lk:false, none:false}, perErr:''});
+const lkBlank = () => ({per:'7', from:'', to:'', last:null, scope:'', step:-1, grp:-1, perErr:'', err:false, loading:false});
+const dbOf = () => S.DB || (S.DB=dbBlank());
+const lkOf = () => S.LK || (S.LK=lkBlank());
+function dbPerCheck(o){   // kiểm kỳ Tuỳ chọn khi gõ hoặc chọn ngày; đủ hai ngày mà sai thì hiện câu dưới ô, không áp
+  if(o.from && o.to){ const r=dbRangeOf(o); if(r.err){ o.perErr=r.err; } else { o.perErr=''; o.last={from:r.from, to:r.to}; } } else o.perErr='';
+}
+DF['db:from']={live:true, get:()=>dbOf().from, set:v=>{ dbOf().from=v; dbPerCheck(dbOf()); dbAfterPer(); }};
+DF['db:to']={live:true, get:()=>dbOf().to, set:v=>{ dbOf().to=v; dbPerCheck(dbOf()); dbAfterPer(); }};
+DF['lk:from']={live:true, get:()=>lkOf().from, set:v=>{ lkOf().from=v; dbPerCheck(lkOf()); }};
+DF['lk:to']={live:true, get:()=>lkOf().to, set:v=>{ lkOf().to=v; dbPerCheck(lkOf()); }};
+let dbRefreshAfter = null;
+function dbAfterPer(){ const D=dbOf(); if(D.perErr || !(D.from && D.to)) return; dbRefreshAfter=true; }
+
+/* ---------- vai ---------- */
+const dbRole = u => ROLE[u] || (u==='hung' ? 'cfg' : 'ro');
+const dbVis = {
+  c1a:u=>['cfg','content'].includes(dbRole(u)), c1b:u=>dbRole(u)==='caseA', c1c:u=>thChecker(u),
+  c3:u=>['cfg','content'].includes(dbRole(u)), c4:u=>dbRole(u)==='caseH',
+  case:u=>['caseH','caseA','ro'].includes(dbRole(u)),     // thẻ 10–12: Chỉ đọc thấy theo PRD-D v1.4 (Bổ sung 3)
+  th:u=>thAccess(u)
+};
+/* Chỉ đọc xem được sổ ca và trang ca (PRD-D v1.4); thao tác vẫn theo vai Xử lý ca, Duyệt ca */
+function isCaseViewer(u=S.user){ return isCaseRole(u) || dbRole(u)==='ro'; }
+const dbHasWork = u => dbVis.c1a(u) || dbVis.c1b(u) || dbVis.c1c(u) || dbVis.c3(u) || dbVis.c4(u);
+const dbReqCode = r => r.tgt.code || (r.tgt.caseId && caseById(r.tgt.caseId) ? dbCodeOfName(caseById(r.tgt.caseId).app) : '');
+
+/* ---------- mô tả màn đích: một nguồn cho đếm số và cho bấm ---------- */
+function dbDest(key){
+  const [k,a,b]=key.split('|'), D=dbOf(), sn=D.snap, rg=DB_RNG || (sn ? sn.rng : dbRngApplied(D)), sc=D.scope, nm=sc ? dbName(sc) : '', per={from:rg.from, to:rg.to};
+  switch(k){
+    case 'c1a': return {scr:'Q', tab:'pending', chips:[{k:'mine'}], scope:sc};
+    case 'c1b': return {scr:'C', cf:{step:'review', app:nm}};
+    case 'c1c': return {scr:'TH', f:{st:'wait', app:sc}, chips:[{k:'mine'}]};
+    case 'c3': return {scr:'Q', tab:'mine', qf:{status:'returned'}, scope:sc};
+    case 'c4': return {scr:'C', cf:{step:'open', mine:true, app:nm}};
+    case 'c5': return {scr:'Q', tab:'pending', qf:{type:a}, scope:sc};
+    case 'c6': return {scr:'Q', tab:'pending', chips:[{k:'risk'}], scope:sc};
+    case 'c7': return {scr:'Q', tab:'all', qf:{status:'expired'}, chips:[{k:'exp', from:per.from, to:per.to}], scope:sc};
+    case 'c10': return {scr:'C', cf:{step:a||'open', app:nm}};
+    case 'c11': return {scr:'C', cf:{step:'open', late:true, sort:'due', app:nm}};
+    case 'c12': return a ? {scr:'C', cf:{step:a, app:nm}} : {scr:'C', cf:{step:'open', app:nm}, chips:[{k:'st2'}]};   // số tổng: Thi hành lỗi + Chờ thi hành
+    case 'c15': return {scr:'TH', f:{st:a||'doing', app:sc, sort:a==='manual'?'old':'new'}};   // Cần gửi tay: bật nút nhanh của Danh sách lệnh (Cần gửi tay + cũ nhất trước)
+    case 'c16': return {scr:'M1', lf:{status:a, q:nm}};
+    case 'c17': return {scr:'M1', lf:{status:'new', need:'miss', q:nm}};
+    case 'c19': return {scr:'Q', tab:'pending', qf:{type:'Nội dung'}, scope:sc};
+    case 'c21': return {scr:'PA', paf:'Chưa khai application'};
+    case 'c22': return {scr:'PA', focus:'attn'};
+    case 'c24': return {scr:'PX'};
+    case 'c28': return {scr:'PN', nlf:{from:per.from, to:per.to, scope:nm}, chips:[{k:'res2'}]};
+    case 'c31': return {scr:'LK', lk:{per:D.per, from:per.from, to:per.to, scope:a}};
+    case 'c32': return {scr:'LK', lk:{per:D.per, from:per.from, to:per.to, scope:sc}};
+    case 'cb': return {scr:'LK', lk:{per:'tuy', from:a, to:a, scope:sc, step:Number(b)}};     // cột ngày × bước ở biểu đồ hai
+    default: return null;
+  }
+}
+const DB_NLF = () => ({user:'', uq:'', grp:'', res:'', scope:'', from:'', to:'', kind:'', req:'', page:1});
+const DB_THF = () => ({q:'', qa:'', who:'', st:'', app:'', sort:'new'});
+const dbBlankQf = () => ({grp:'', type:'', status:'', from:'', to:'', q:''});
+/* áp mô tả vào trạng thái các màn. real=false: dùng tạm để đếm (không động tới kho ô ngày); real=true: mở thật */
+function dbApply(d, real){
+  const P=PFS(), chips=(d.chips||[]).map(x=>({...x}));
+  if(d.scr==='Q'){ S.qf = real ? blankQf() : dbBlankQf(); Object.assign(S.qf, d.qf||{}); S.qTab=d.tab||'pending'; S.qPage=1; if(d.scope) chips.push({k:'scope', code:d.scope}); }
+  else if(d.scr==='C'){ S.cf=Object.assign(blankCf(), d.cf||{}); S.cPage=1; S.cBook='cases'; if(real) S.caseId=null; }
+  else if(d.scr==='TH'){ const u=thUi(); u.f=Object.assign(DB_THF(), d.f||{}); u.tab='list'; u.page=1; if(real){ u.res=null; u.cv=null; u.pb=null; } }
+  else if(d.scr==='M1'){ S.lf=Object.assign(blankLf(), d.lf||{}); S.lPage=1; S.lMode=''; }
+  else if(d.scr==='PN'){ if(real) dfClear('nl:'); P.nlf=Object.assign(DB_NLF(), d.nlf||{}); }
+  else if(d.scr==='PR'){ if(real) dfClear('rc:'); P.rcf=Object.assign({from:'', to:'', tn:'', res:''}, d.rcf||{}); P.rcErr=''; if(real){ ['from','to'].forEach(x=>{ if(P.rcf[x]) dfStore()['rc:'+x]={t:isoToDmy(P.rcf[x]), iso:P.rcf[x], bad:false}; }); } }
+  else if(d.scr==='PA'){ P.tab.PA='ov'; S.dbPaf=d.paf||''; S.dbFocus=d.focus||''; }
+  else if(d.scr==='LK'){ S.LK=Object.assign(lkBlank(), d.lk||{}); if(S.LK.per==='tuy'){ S.LK.last={from:S.LK.from, to:S.LK.to}; } }
+  S.dbx = chips.length ? {scr:d.scr, chips} : null;
+}
+function dbCountOf(d){
+  switch(d.scr){
+    case 'Q': return qRows().length;
+    case 'C': return caseRows().length;
+    case 'TH': return thRows().length;
+    case 'M1': viewList(); return S.dbLn;
+    case 'PN': return nlRows().length;
+    case 'PA': return d.focus==='attn' ? dbAttnRows().length : dbAuthRows(d.paf).length;
+    case 'PX': return dbRotOld();
+    case 'LK': { const o=lkOf(), r=dbRngApplied(o); return lkAgg({from:r.from, to:r.to, scope:o.scope, step:o.step, grp:o.grp}); }
+  }
+  return 0;
+}
+/* đếm bằng chính hàm của màn đích: áp tạm, đọc, khôi phục */
+function dbCount(key){
+  const d=dbDest(key); if(!d) return 0;
+  const P=PFS(), u=thUi(), keep={qf:S.qf, qTab:S.qTab, qPage:S.qPage, cf:S.cf, cPage:S.cPage, cBook:S.cBook, f:u.f, tab:u.tab, tpage:u.page, lf:S.lf, lPage:S.lPage, lMode:S.lMode, nlf:P.nlf, rcf:P.rcf, paf:S.dbPaf, focus:S.dbFocus, dbx:S.dbx, LK:S.LK, tabPA:P.tab.PA};
+  try{ dbApply(d,false); return dbCountOf(d); }
+  finally { S.qf=keep.qf; S.qTab=keep.qTab; S.qPage=keep.qPage; S.cf=keep.cf; S.cPage=keep.cPage; S.cBook=keep.cBook; u.f=keep.f; u.tab=keep.tab; u.page=keep.tpage; S.lf=keep.lf; S.lPage=keep.lPage; S.lMode=keep.lMode; P.nlf=keep.nlf; P.rcf=keep.rcf; S.dbPaf=keep.paf; S.dbFocus=keep.focus; S.dbx=keep.dbx; S.LK=keep.LK; P.tab.PA=keep.tabPA; }
+}
+/* bấm số: áp mô tả thật, đánh dấu nơi đến từ Bảng điều khiển, mở màn */
+function dbGo(key){
+  const d=dbDest(key); if(!d) return;
+  if(d.scr==='TH' && !thAccess()){ toast('Vai trò này chưa mở được Thu hồi đồng ý.'); return; }
+  closeModal(true); if(S.bound) unbindTenant();
+  dbApply(d,true); if(S.dbx) S.dbx.from='DB'; else S.dbx=null;
+  S.dbFrom={key}; S.screen=d.scr;
+  if(d.scr==='TH'){ thSnap(); }
+  try{ history.pushState({db:1}, '', '#'+d.scr.toLowerCase()); DB_PUSH++; }catch(e){}
+  render(); window.scrollTo(0,0);
+  if(d.focus==='attn'){ const el=document.getElementById('dbAttn'); if(el) el.scrollIntoView({block:'center'}); }
+}
+/* chip "Từ Bảng điều khiển: {điều kiện}" (B11.8) */
+function dbChipTxt(c){
+  switch(c.k){
+    case 'mine': return 'Tôi duyệt được';
+    case 'risk': return 'Rủi ro cao';
+    case 'exp': return `Hết hạn từ ${isoToDmy(c.from)} đến ${isoToDmy(c.to)}`;
+    case 'res2': return 'Bị từ chối, Lỗi';
+    case 'st2': return 'Thi hành lỗi, Chờ thi hành';
+    case 'scope': return `Phạm vi: ${dbName(c.code)}`;
+    case 'rcg': return `Kết quả: ${c.label}`;
+  }
+  return '';
+}
+function dbPred(scr, c, row){
+  switch(c.k){
+    case 'mine': return scr==='TH' ? (row.st==='wait' && row.by!==S.user && thChecker()) : (canDecide(row) && !isCaseCard(row));
+    case 'risk': return isRisk(row);
+    case 'exp': return eff(row)==='expired' && dayKey(row.due)>=c.from && dayKey(row.due)<=c.to;
+    case 'scope': return dbReqCode(row)===c.code;
+    case 'res2': return row.res==='Bị từ chối' || row.res==='Lỗi';
+    case 'st2': return ['failed','exec'].includes(caseStep(row));
+    case 'rcg': return c.vals.includes(row.res);
+  }
+  return true;
+}
+const _qRowsDb = qRows;
+qRows = function(){ let r=_qRowsDb(); const x=S.dbx; if(x && x.scr==='Q') r=r.filter(row=>x.chips.every(c=>dbPred('Q',c,row))); return r; };
+const _caseRowsDb = caseRows;
+caseRows = function(){ let r=_caseRowsDb(); const x=S.dbx; if(x && x.scr==='C') r=r.filter(c=>x.chips.every(ch=>dbPred('C',ch,c))); return r; };
+const _thRowsDb = thRows;
+thRows = function(){ let r=_thRowsDb(); const x=S.dbx; if(x && x.scr==='TH') r=r.filter(o=>x.chips.every(c=>dbPred('TH',c,o))); return r; };
+const _nlRowsDb = nlRows;
+nlRows = function(){ let r=_nlRowsDb(); const x=S.dbx; if(x && x.scr==='PN') r=r.filter(o=>x.chips.every(c=>dbPred('PN',c,o))); return r; };
+function dbRcRows(){
+  const f=PFS().rcf; let rows=RC0();
+  if(f.tn) rows=rows.filter(x=>x.tn===f.tn); if(f.res) rows=rows.filter(x=>x.res===f.res); if(f.from) rows=rows.filter(x=>dayKey(x.at)>=f.from); if(f.to) rows=rows.filter(x=>dayKey(x.at)<=f.to);
+  const x=S.dbx; if(x && x.scr==='PR') rows=rows.filter(o=>x.chips.every(c=>dbPred('PR',c,o)));
+  return rows;
+}
+
+/* ---------- dữ liệu màn AuthOM, Xoay khoá (theo màn đọc của bản gốc, quét QC 28/11 mục 3.3, 3.5) ---------- */
+const DB_AUTH_V = ['Đã khai application','Chưa khai application','Ngưng sử dụng'];
+function dbAuthVal(t){ return t.authom ? (t.status==='off' ? 'Ngưng sử dụng' : 'Đã khai application') : 'Chưa khai application'; }
+function dbAuthAll(){
+  const conns=PFS().eff.conn;
+  return dbTn().map(t=>{ const nm=ovNameOf(t), c=conns.find(x=>x.apps.includes(nm)); return {name:nm, code:t.code, conn:c?c.name:'', val:dbAuthVal(t)}; });
+}
+function dbAuthRows(f){ return dbAuthAll().filter(r=>!f || r.val===f); }
+function dbAttnRows(){   // khối "Cần chú ý": chỉ connection đang có ứng dụng gắn vào (Dum-E suy từ bản gốc, ghi báo cáo)
+  const out=[];
+  PFS().eff.conn.forEach(c=>{
+    if(!c.apps.length) return;
+    const miss=c.apps.filter(a=>{ const t=dbTn().find(x=>ovNameOf(x)===a); return t && !t.authom; });
+    if(miss.length) out.push({type:'Application gắn connection', who:c.name, text:`${miss.join(', ')} gắn với connection nhưng chưa khai application trên AuthOM.`});
+    if(!c.note) out.push({type:'Connection chưa có thông tin chung', who:c.name, text:'Chưa có ghi chú vận hành cho connection này.'});
+  });
+  return out;
+}
+let DB_ROTAT = '01/12/2026 09:30';
+const DB_ROT = {
+  keys:[['Master key','Mã hoá SĐT, CCCD trong DB · job REWRAP / REENCRYPT','Version 2','Version 1, Version 2','Version 1, Version 2','Version 1'],
+        ['Khoá HMAC','Tra cứu, chống trùng SĐT, CCCD · job REHASH','Version 2','Version 1, Version 2','Version 1, Version 2','Version 1']],
+  srv:[['oneid-core-01','Version 2','Version 2',true,'01/12/2026 09:58'],['oneid-core-02','Version 2','Version 1',false,'01/12/2026 09:57'],['oneid-core-03','Version 2','Version 2',true,'01/12/2026 09:58']],
+  cols:[['users.phone_enc','Bản mã',{'Version 1':0,'Version 2':41200}],['users.id_no_enc','Bản mã',{'Version 1':0,'Version 2':38950}],['users.phone_hash','Hash HMAC',{'Version 1':1200,'Version 2':40000}],['users.id_no_hash','Hash HMAC',{'Version 1':0,'Version 2':38950}]],
+  cur:'Version 2',
+  hist:[['30/11/2026 22:00','REHASH · Khoá HMAC','Đang chạy','Hệ thống'],['20/11/2026 03:20','REENCRYPT · Master key','Hoàn thành','Hệ thống'],['20/11/2026 03:00','REWRAP · Master key','Hoàn thành','Hệ thống']]
+};
+const dbRotOld = () => DB_ROT.cols.reduce((s,c)=>s+Object.entries(c[2]).filter(([v])=>v!==DB_ROT.cur).reduce((a,[,n])=>a+n,0),0);
+const dbRotSrv = () => DB_ROT.srv.filter(s=>!s[3]).length;
+
+/* ---------- việc cần làm ---------- */
+const dbSoon = due => { const d=pT(due), c=pT(NOW); if(d==null) return false; const ms=d-c; return ms<=0 || isRedLeft(ms, d, c); };
+const dbOver = due => { const d=pT(due); return d!=null && d-pT(NOW)<=0; };
+const dbDueTxt = (due, req) => { if(dbOver(due)) return 'Quá hạn'; const m=req ? remain(due) : dueInfo(due); return m ? m.txt : ''; };
+const dbReqName = r => CARDS[r.card].type===r.tgt.name ? r.tgt.name : `${CARDS[r.card].type} · ${r.tgt.name}`;
+function dbWorkItems(){
+  const u=S.user, L=[], seen={}, add=x=>{ const k=x.kind+x.id; if(!seen[k]){ seen[k]=1; L.push(x); } };
+  if(dbVis.c1a(u)) pendingFor(u).filter(r=>!isCaseCard(r)).forEach(r=>add({kind:'Đề nghị', id:r.id, name:dbReqName(r), due:r.due, req:true, c1:true}));
+  if(dbVis.c1b(u)) S.CS.filter(c=>caseStep(c)==='review').forEach(c=>{ const d=caseDue(c); add({kind:'Ca', id:c.id, name:c.id, due:d.due, c1:true}); });
+  if(dbVis.c1c(u)) thS().ord.filter(o=>o.st==='wait' && o.by!==u).forEach(o=>add({kind:'Lệnh thu hồi', id:o.id, name:o.id, due:o.due, c1:true}));
+  if(dbVis.c4(u)) S.CS.filter(c=>c.owner===u && caseStep(c)!=='closed').forEach(c=>{ const d=caseDue(c); add({kind:'Ca', id:c.id, name:c.id, due:d.due, c4:true}); });
+  L.forEach(x=>{ x.soon=dbSoon(x.due); x.over=dbOver(x.due); x.txt=dbDueTxt(x.due, x.req); });
+  return L.sort((a,b)=>(b.over-a.over) || pT(a.due)-pT(b.due) || (a.id<b.id?-1:1));
+}
+
+/* Xoay khoá định danh: nay có đề nghị mẫu trong hàng chờ nên có đủ bộ nút duyệt; Phê duyệt chỉ ghi trạng thái (màn Xoay khoá chỉ đọc, không có bước thi hành) */
+CARDS.rotKey.acts=['reject','return','approve'];
+const _applyApproveDb = applyApprove;
+applyApprove = function(id){
+  const r=resolveReq(id);
+  if(r && r.card==='rotKey'){
+    if(eff(r)!=='pending' || !canDecide(r)) return showConflict(id,'');
+    r.status='approved'; r.hist.push(H('Phê duyệt', S.user, NOW)); closeModal(true); rerenderKeepScroll(); toast(MSG_APPROVED); return;
+  }
+  return _applyApproveDb(id);
+};
+
+/* ---------- tính toàn bộ số (một lần khi mở trang, Làm mới, đổi vai, kỳ, phạm vi) ---------- */
+const dbAtTxt = () => thPlus(NOW, dbOf().tick);
+let DB_RNG=null;                                    // khoảng ngày đang tính: dbDest dùng kỳ mới, không dùng kỳ của snapshot cũ
+function dbCompute(){ DB_RNG=dbRngApplied(dbOf()); try{ return dbComputeIn(); } finally { DB_RNG=null; } }
+function dbComputeIn(){
+  const D=dbOf(), u=S.user, rg=dbRngApplied(D), sc=D.scope, c={}, sim=D.sim||{};
+  const g=(id,fn)=>{ if(sim.c10 && id==='c10') return {err:true}; if(sim.hang && id==='c10') return {hang:true, t0:Date.now()}; try{ return {v:fn()}; }catch(e){ return {err:true, msg:String(e&&e.message||e)}; } };
+  const snap={u, per:D.per, rng:rg, scope:sc, at:dbAtTxt(), c};
+  snap.items = sim.none ? [] : dbWorkItems();
+  c.c1 = g('c1', ()=>{ const a=dbVis.c1a(u)?dbCount('c1a'):null, b=dbVis.c1b(u)?dbCount('c1b'):null, t=dbVis.c1c(u)?dbCount('c1c'):null; return {a,b,c:t,n:(a||0)+(b||0)+(t||0)}; });
+  c.c2 = g('c2', ()=>snap.items.filter(x=>x.soon && (x.c1||x.c4)).length);
+  c.c3 = g('c3', ()=>dbCount('c3'));
+  c.c4 = g('c4', ()=>dbCount('c4'));
+  if(sim.none){ ['c1','c2','c3','c4'].forEach(k=>{ c[k]={v: k==='c1' ? {a:dbVis.c1a(u)?0:null, b:dbVis.c1b(u)?0:null, c:dbVis.c1c(u)?0:null, n:0} : 0}; }); }
+  c.c5 = g('c5', ()=>{ const caseU=isCaseRole(); return typeListFor('', caseU).map(t=>({t, label:CARDS[t]?CARDS[t].type:t, n:dbCount('c5|'+t)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n); });
+  c.c6 = g('c6', ()=>dbCount('c6'));
+  c.c7 = g('c7', ()=>dbCount('c7'));
+  c.c10 = g('c10', ()=>({n:dbCount('c10|open'), s:['new','work','review','exec','failed'].map(k=>[k, dbCount('c10|'+k)])}));
+  c.c11 = g('c11', ()=>{ const n=dbCount('c11'); let mx=0; S.CS.forEach(x=>{ const d=caseDue(x); if(d && dbOver(d.due) && (!sc || dbCodeOfName(x.app)===sc)) mx=Math.max(mx, Math.floor((pT(NOW)-pT(d.due))/86400000)); }); return {n, mx}; });
+  c.c12 = g('c12', ()=>({failed:dbCount('c12|failed'), exec:dbCount('c12|exec')}));
+  c.c15 = g('c15', ()=>({n:dbCount('c15|doing'), man:dbCount('c15|manual')}));
+  c.c16 = g('c16', ()=>({active:dbCount('c16|active'), new:dbCount('c16|new'), off:dbCount('c16|off')}));
+  c.c17 = g('c17', ()=>{ const n=dbCount('c17'); const names=listTenants().map(listRowData).filter(d=>d.t.status==='new' && d.rd && d.rd.n>0 && (!sc || d.t.code===sc)).slice(0,3).map(d=>({code:d.t.code, name:d.t.cfg.name, n:d.rd.n})); return {n, names}; });
+  c.c19 = g('c19', ()=>dbCount('c19'));
+  c.c21 = g('c21', ()=>{ const all=dbAuthAll(); return {n:dbCount('c21'), khai:all.filter(r=>r.val!=='Chưa khai application').length, tot:all.length}; });
+  c.c22 = g('c22', ()=>dbCount('c22'));
+  c.c24 = g('c24', ()=>({n:dbRotOld(), srv:dbRotSrv()}));
+  c.c28 = g('c28', ()=>dbCount('c28'));
+  const lkx = () => { if(sim.lk) throw new Error('lk'); };
+  c.c32 = g('c32', ()=>{ lkx(); const a=lkAgg({from:rg.from, to:rg.to, scope:sc}); return {fin:a.fin, fail:a.allFail, drop:a.allDrop, rate:a.rateAll, none:a.attempts===0}; });
+  c.c31 = g('c31', ()=>{ lkx(); const a=lkAgg({from:rg.from, to:rg.to, scope:''}); return {rows:lkTenants(a,20).slice(0,5), any:a.attempts>0}; });
+  c.cb = g('cb', ()=>{ lkx(); const a=lkAgg({from:rg.from, to:rg.to, scope:sc}), days=[]; for(let d=rg.from; d<=rg.to; d=dbAddIso(d,1)) days.push(d); return {days, byD:a.byD, tot:a.allFail}; });
+  return snap;
+}
+function dbEnsure(){ const D=dbOf(); if(!D.snap || D.snap.u!==S.user) D.snap=dbCompute(); return D.snap; }
+function dbRefresh(){
+  const D=dbOf(); if(D.loading) return; D.loading=true; D.sim.c10 = D.sim.c10;   // giữ cờ giả lập
+  if(S.screen==='DB') render();
+  setTimeout(()=>{ D.tick++; D.snap=dbCompute(); D.loading=false; if(S.screen==='DB') render(); }, 300);
+}
+
+/* =========================================================
+   Giao diện: Bảng điều khiển (DB), Lượt liên kết (LK), AuthOM Tổng quan, Xoay khoá chỉ đọc
+   ========================================================= */
+const DB_STEP_COL = ['var(--accent)','var(--ok)','var(--wait)','var(--err)','var(--text-3)'];
+const dbSkel = () => `<div class="db-sk" aria-busy="true"><span class="skb" style="width:42%;height:26px"></span><span class="skb" style="width:72%;margin-top:10px"></span></div>`;
+let dbHangTimerOn = false;
+function dbCardHtml(id, title, fn, o={}){
+  const D=dbOf(), s=D.snap, st=s.c[id]||{err:true}; let body;
+  if(D.loading) body=dbSkel();
+  else if(st.hang){ const left=10000-(Date.now()-st.t0);
+    if(left<=0) body=`<p class="db-err" role="alert">${DB_MSG.err}</p><button type="button" class="btn sm" data-act="db-retry" data-id="${id}">Thử lại</button>`;
+    else { body=dbSkel(); if(!dbHangTimerOn){ dbHangTimerOn=true; setTimeout(()=>{ dbHangTimerOn=false; if(S.screen==='DB') render(); }, left+30); } } }
+  else if(st.err) body=`<p class="db-err" role="alert">${DB_MSG.err}</p><button type="button" class="btn sm" data-act="db-retry" data-id="${id}">Thử lại</button>`;
+  else body=fn(st.v);
+  return `<section class="card db-card ${o.cls||''}" data-card="${id}" aria-label="${esc(title)}"><h3 class="db-t">${esc(title)}</h3>${body}</section>`;
+}
+const dbNumBtn = (n, key, txt) => `<button type="button" class="db-num" data-act="db-go" data-k="${key}" aria-label="${esc(txt||'')} ${n}">${dbNum(n)}</button>`;
+const dbPartBtn = (txt, n, key, act) => `<button type="button" class="btn link sm db-part" data-act="${act||'db-go'}" data-k="${key}">${esc(txt)} ${dbNum(n)}</button>`;
+const dbSysTag = () => dbOf().scope ? `<div class="db-tag">${DB_MSG.sys}</div>` : '';
+
+function dbWorkBlock(s){
+  const u=S.user, D=dbOf(), c=s.c;
+  if(!dbHasWork(u)) return `<div class="banner info db-ro" role="note">${I.info}<div class="grow">${DB_MSG.roVai}</div></div>`;
+  const cards=[];
+  if(dbVis.c1a(u)||dbVis.c1b(u)||dbVis.c1c(u)) cards.push(dbCardHtml('c1','Chờ tôi duyệt', v=>{
+    const parts=[]; if(v.a!==null) parts.push(dbPartBtn('Đề nghị', v.a, 'c1a')); if(v.b!==null) parts.push(dbPartBtn('Ca', v.b, 'c1b')); if(v.c!==null) parts.push(dbPartBtn('Lệnh thu hồi', v.c, 'c1c'));
+    return `<button type="button" class="db-num" data-act="db-work" data-wf="c1" aria-label="Chờ tôi duyệt ${v.n}">${dbNum(v.n)}</button><div class="db-parts">${parts.join('<span class="db-dot">·</span>')}</div>`; }));
+  if(dbVis.c1a(u)||dbVis.c1b(u)||dbVis.c1c(u)||dbVis.c4(u)) cards.push(dbCardHtml('c2','Sắp quá hạn', v=>`<button type="button" class="db-num ${v>0?'red':''}" data-act="db-work" data-wf="soon" aria-label="Sắp quá hạn ${v}">${dbNum(v)}</button>`));
+  if(dbVis.c3(u)) cards.push(dbCardHtml('c3','Bị trả lại', v=>dbNumBtn(v,'c3','Bị trả lại')));
+  if(dbVis.c4(u)) cards.push(dbCardHtml('c4','Ca của tôi', v=>dbNumBtn(v,'c4','Ca của tôi')));
+  let items=s.items; if(D.wf==='c1') items=items.filter(x=>x.c1); else if(D.wf==='soon') items=items.filter(x=>x.soon && (x.c1||x.c4));
+  const N=items.length, show = D.wAll ? items.slice(0,50) : items.slice(0,7);
+  const rows = show.map(x=>`<li class="db-w"><span class="db-wk">${esc(x.kind)}</span><span class="db-wn">${esc(x.name)}</span><span class="db-wd ${x.soon?'red':''}">${esc(x.txt)}</span><button type="button" class="btn sm" data-act="db-open-w" data-kind="${esc(x.kind)}" data-id="${esc(x.id)}">Mở</button></li>`).join('');
+  const more = N>7 ? `<button type="button" class="btn link sm db-more" data-act="db-expand" aria-expanded="${!!D.wAll}">${D.wAll?'Thu gọn':`Xem tất cả (${N})`}</button>` : '';
+  const over = D.wAll && N>50 ? `<p class="db-over">${DB_MSG.over50(N-50)}</p>` : '';
+  const wf = D.wf ? `<div class="db-wf"><span>Đang lọc: ${D.wf==='c1'?'Chờ tôi duyệt':'Sắp quá hạn'}</span><button type="button" class="btn link sm" data-act="db-work" data-wf="" aria-label="Bỏ lọc danh sách việc">Bỏ lọc</button></div>` : '';
+  return `<div class="db-cards">${cards.join('')}</div>${wf}<div class="db-list card" id="dbWork">${N ? `<ul class="db-wl">${rows}</ul>${over}${more}` : `<p class="db-empty">${DB_MSG.none}</p>`}</div>`;
+}
+function dbChartA(s){
+  const st=s.c.c5;
+  const inner = v => {
+    if(!v.length) return `<p class="db-empty">${DB_MSG.noneChart}</p>`;
+    const mx=Math.max(...v.map(x=>x.n)), W=420, rowH=30, H=v.length*rowH+6;
+    return `<svg viewBox="0 0 ${W} ${H}" class="db-svg" role="img" aria-label="Đề nghị chờ duyệt theo loại">${v.map((x,i)=>{ const y=i*rowH+4, w=Math.max(3, Math.round((W-170)*x.n/mx));
+      return `<g class="db-bar" role="button" tabindex="0" data-act="db-go" data-k="c5|${esc(x.t)}" aria-label="${esc(x.label)}: ${x.n} đề nghị"><title>${esc(x.label)}: ${x.n} đề nghị chờ duyệt</title><rect x="0" y="${y-3}" width="${W}" height="${rowH-2}" style="fill:transparent;pointer-events:all"/><text x="0" y="${y+16}" class="db-bl">${esc(x.label)}</text><rect x="140" y="${y}" width="${w}" height="20" rx="3" style="fill:var(--accent)"/><text x="${140+w+6}" y="${y+15}" class="db-bn">${x.n}</text></g>`; }).join('')}</svg>`;
+  };
+  return dbCardHtml('c5','Đề nghị chờ duyệt theo loại', inner, {cls:'db-chart'});
+}
+function dbChartB(s){
+  const inner = v => {
+    if(!v.tot) return `<p class="db-empty">${DB_MSG.lkNone}</p>`;
+    const W=520, H=190, padL=34, padB=28, n=v.days.length, bw=Math.max(4,Math.floor((W-padL-8)/n)-(n>30?1:6)), step=(W-padL-8)/n;
+    const tot=d=>(v.byD[d]||[0,0,0,0,0]).reduce((a,b)=>a+b,0), mx=Math.max(1,...v.days.map(tot)), ph=H-padB-8;
+    const cols=v.days.map((d,i)=>{ const a=v.byD[d]||[0,0,0,0,0]; let y=H-padB; const x=padL+i*step+(step-bw)/2;
+      const segs=a.map((q,si)=>{ if(!q) return ''; const h=Math.max(2,Math.round(ph*q/mx)); y-=h;
+        return `<rect class="db-seg" role="button" tabindex="0" data-act="db-go" data-k="cb|${d}|${si}" x="${x.toFixed(1)}" y="${y}" width="${bw}" height="${h}" style="fill:${DB_STEP_COL[si]}" aria-label="${isoToDmy(d)} · ${esc(DB_MSG.steps[si])}: ${q} lượt thất bại"><title>${isoToDmy(d)} · ${esc(DB_MSG.steps[si])}: ${q} lượt thất bại</title></rect>`; }).join('');
+      const lab = n<=14 || i===0 || i===n-1 || i%Math.ceil(n/6)===0 ? `<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" class="db-bl" text-anchor="middle">${d.slice(8)}/${d.slice(5,7)}</text>` : '';
+      return segs+lab; }).join('');
+    const axis=`<line x1="${padL}" y1="${H-padB}" x2="${W-4}" y2="${H-padB}" style="stroke:var(--border-strong)"/><text x="${padL-4}" y="14" class="db-bl" text-anchor="end">${mx}</text><text x="${padL-4}" y="${H-padB}" class="db-bl" text-anchor="end">0</text>`;
+    const leg=`<ul class="db-leg">${DB_MSG.steps.map((t,i)=>`<li><span class="db-sw" style="background:${DB_STEP_COL[i]}"></span>${esc(t)}</li>`).join('')}</ul>`;
+    return `<svg viewBox="0 0 ${W} ${H}" class="db-svg" role="img" aria-label="Lượt liên kết thất bại theo bước, theo ngày">${axis}${cols}</svg>${leg}`;
+  };
+  return dbCardHtml('cb','Lượt liên kết thất bại theo bước', inner, {cls:'db-chart'});
+}
+function dbNowBlock(s){
+  const u=S.user, c=s.c, rows=[];
+  rows.push(dbCardHtml('c6','Rủi ro cao đang chờ', v=>dbNumBtn(v,'c6','Rủi ro cao đang chờ')));
+  rows.push(dbCardHtml('c7','Hết hạn trong kỳ', v=>`${dbNumBtn(v,'c7','Hết hạn trong kỳ')}<div class="db-sub">${esc(dbPerLabel(dbOf()))}</div>`));
+  if(dbVis.case(u)){
+    rows.push(dbCardHtml('c10','Ca chưa đóng', v=>`${dbNumBtn(v.n,'c10|open','Ca chưa đóng')}<div class="db-parts">${v.s.map(([k,n])=>dbPartBtn(STEP_L[k], n, 'c10|'+k)).join('<span class="db-dot">·</span>')}</div>`));
+    rows.push(dbCardHtml('c11','Ca quá hạn', v=>`${dbNumBtn(v.n,'c11','Ca quá hạn')}${v.n?`<div class="db-sub">Quá hạn lớn nhất ${v.mx} ngày</div>`:''}`));
+  }
+  if(dbVis.th(u)) rows.push(dbCardHtml('c15','Lệnh thu hồi đang treo', v=>`${dbNumBtn(v.n,'c15|doing','Lệnh thu hồi đang treo')}<div class="db-parts">${dbPartBtn('Cần gửi tay', v.man, 'c15|manual')}</div>`));
+  rows.push(dbCardHtml('c16','Ứng dụng', v=>`<div class="db-tri">${[['active','Hoạt động'],['new','Mới tạo'],['off','Ngưng sử dụng']].map(([k,l])=>`<button type="button" class="db-tri-b" data-act="db-go" data-k="c16|${k}"><b>${dbNum(v[k])}</b><span>${l}</span></button>`).join('')}</div>`));
+  rows.push(dbCardHtml('c17','Kẹt kích hoạt', v=>`${dbNumBtn(v.n,'c17','Kẹt kích hoạt')}${v.names.length?`<ul class="db-nm">${v.names.map(x=>`<li><button type="button" class="btn link sm" data-act="db-tenant" data-code="${x.code}">${esc(x.name)}</button> · còn ${x.n} điều kiện</li>`).join('')}</ul>`:''}`));
+  rows.push(dbCardHtml('c19','Nội dung chờ phát hành', v=>dbNumBtn(v,'c19','Nội dung chờ phát hành')));
+  return `<div class="db-cards">${rows.join('')}</div>`;
+}
+function dbIncBlock(s){
+  const u=S.user, c=s.c, D=dbOf(), cards=[]; let shown=0;
+  const z=k=>c[k] && c[k].v;
+  /* thẻ 32 và 31 luôn hiện (Bổ sung 3); 12, 15 chỉ khi > 0 */
+  cards.push(dbCardHtml('c32','Lượt liên kết thất bại', v=>{
+    if(v.none) return `<p class="db-empty">${DB_MSG.lkNone}</p>`;
+    const num = v.fin ? `<button type="button" class="db-num ${v.fail?'red':''}" data-act="db-go" data-k="c32" aria-label="Lượt liên kết thất bại ${dbPct(v.rate)}">${dbPct(v.rate)}</button>` : `<button type="button" class="db-num" data-act="db-go" data-k="c32" aria-label="Lượt liên kết thất bại: không có lượt kết thúc">—</button>`;
+    return `${num}<div class="db-sub">${dbNum(v.fail)} lượt thất bại · ${dbNum(v.drop)} lượt bỏ dở</div><div class="db-sub">${esc(dbPerLabel(D))}</div>`; }));
+  if(!D.scope) cards.push(dbCardHtml('c31','Ứng dụng liên kết thất bại cao nhất', v=>{
+    if(!v.rows.length) return `<p class="db-empty">${DB_MSG.noThr}</p>`;
+    return `<ul class="db-top">${v.rows.map(r=>`<li><button type="button" class="btn link sm" data-act="db-go" data-k="c31|${r.t}">${esc(dbName(r.t))}</button><b>${dbPct(r.rate)}</b><span>${dbNum(r.fin)} lượt kết thúc</span></li>`).join('')}</ul><p class="db-note">${DB_MSG.thr}</p>`; }));
+  const f12=z('c12'), f15=z('c15');
+  if(dbVis.case(u) && f12 && f12.failed+f12.exec>0) { shown++; cards.push(dbCardHtml('c12','Ca thi hành lỗi', v=>`${dbNumBtn(v.failed+v.exec,'c12','Ca thi hành lỗi')}<div class="db-parts">${dbPartBtn('Thi hành lỗi', v.failed, 'c12|failed')}<span class="db-dot">·</span>${dbPartBtn('Chờ thi hành', v.exec, 'c12|exec')}</div>`)); }
+  else if(dbVis.case(u) && c.c12 && c.c12.err) { cards.push(dbCardHtml('c12','Ca thi hành lỗi', ()=>'')); }
+  if(dbVis.th(u) && f15 && f15.n>0){ shown++; cards.push(dbCardHtml('c15','Lệnh thu hồi đang treo', v=>`${dbNumBtn(v.n,'c15|doing','Lệnh thu hồi đang treo')}<div class="db-parts">${dbPartBtn('Cần gửi tay', v.man, 'c15|manual')}</div>`, {cls:'db-echo'})); }
+  const v32=z('c32'), none = v32 && !v32.none && v32.fail===0 && !shown;
+  return `<div class="db-cards">${cards.join('')}</div>${none?`<p class="db-empty">${DB_MSG.noInc}</p>`:''}<p class="db-note db-scope">${DB_MSG.scopeInc}</p>`;
+}
+function dbWarnBlock(s){
+  const c=s.c, cards=[];
+  const pos = k => c[k] && (c[k].err || c[k].hang || (c[k].v && (typeof c[k].v==='number' ? c[k].v>0 : c[k].v.n>0)));
+  if(pos('c21')) cards.push(dbCardHtml('c21','Chưa khai application AuthOM', v=>`${dbNumBtn(v.n,'c21','Chưa khai application AuthOM')}<div class="db-sub">Ứng dụng đã khai application ${v.khai}/${v.tot}</div>${dbSysTag()}`));
+  if(pos('c22')) cards.push(dbCardHtml('c22','AuthOM cần chú ý', v=>`${dbNumBtn(v,'c22','AuthOM cần chú ý')}${dbSysTag()}`));
+  if(pos('c24')) cards.push(dbCardHtml('c24','Xoay khoá đang dở', v=>`${dbNumBtn(v.n,'c24','Xoay khoá đang dở')}<div class="db-sub">Máy chủ chưa Sẵn sàng ${v.srv}</div>${dbSysTag()}`));
+  if(pos('c28')) cards.push(dbCardHtml('c28','Thao tác bị từ chối / lỗi', v=>`${dbNumBtn(v,'c28','Thao tác bị từ chối / lỗi')}<div class="db-sub">${esc(dbPerLabel(dbOf()))}</div>`));
+  return cards.length ? `<div class="db-cards">${cards.join('')}</div>` : `<p class="db-empty">${DB_MSG.noWarn}</p>`;
+}
+function dbHead(o, id, perErr){
+  const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
+  const fl=(lab,inner)=>`<label class="fl"><span class="fk">${lab}:</span>${inner}</label>`;
+  const key=id==='db' ? 'db' : 'lk';
+  const per=fl('Kỳ', `<select data-${key}="per" aria-label="Kỳ">${DB_PERS.map(([v,l])=>opt(v,l,o.per)).join('')}</select>`);
+  const dr = o.per==='tuy' ? dateRange(key,`${key}:from`,`${key}:to`,'Thời gian','Từ ngày','Đến ngày') : '';
+  const sc=fl('Phạm vi', `<select data-${key}="scope" aria-label="Phạm vi">${opt('','Tất cả ứng dụng',o.scope)}${dbTn().map(t=>opt(t.code, ovNameOf(t), o.scope)).join('')}</select>`);
+  return `${sc}${per}${dr}${perErr?`<span class="db-perr" role="alert">${esc(perErr)}</span>`:''}`;
+}
+function viewDash(){
+  const D=dbOf(), s=dbEnsure(), u=S.user;
+  const head=`<div class="db-head"><div class="db-h1"><h1>Bảng điều khiển</h1><span class="db-at">${DB_MSG.at(s.at)}</span></div>
+    <div class="db-tools tb" role="group" aria-label="Kỳ và phạm vi">${dbHead(D,'db',D.perErr)}<button type="button" class="btn sm" data-act="db-refresh" ${D.loading?'aria-disabled="true"':''}>Làm mới</button></div></div>`;
+  const blk=(t,inner,id)=>`<section class="db-blk" aria-labelledby="dbh-${id}"><h2 id="dbh-${id}" class="db-bh">${t}</h2>${inner}</section>`;
+  return `<div class="content db-page">${head}
+    ${blk(DB_MSG.blocks[0], dbWorkBlock(s), 'w')}
+    ${blk(DB_MSG.blocks[1], dbNowBlock(s), 'n')}
+    <div class="db-two">${dbChartA(s)}${dbChartB(s)}</div>
+    ${blk(DB_MSG.blocks[2], dbIncBlock(s), 'i')}
+    ${blk(DB_MSG.blocks[3], dbWarnBlock(s), 'c')}</div>`;
+}
+
+/* ---------- Lượt liên kết ---------- */
+function lkRcLink(g){ return `<button type="button" class="btn link sm" data-act="lk-rc" data-g="${g}">Xem trong Đối soát IDRS</button>`; }
+function viewLk(){
+  const L=lkOf(), D=dbOf(), rg=dbRngApplied(L), opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(l)}</option>`;
+  const fl=(lab,inner)=>`<label class="fl"><span class="fk">${lab}:</span>${inner}</label>`;
+  const filtering = L.per!=='7' || L.scope || L.step>=0 || L.grp>=0;
+  const bar=`<div class="qbar tb lk-tools" role="search" aria-label="Lọc lượt liên kết">${dbHead(L,'lk',L.perErr)}
+    ${fl('Bước dừng',`<select data-lk="step" aria-label="Bước dừng">${opt('-1','Tất cả',String(L.step))}${DB_MSG.steps.map((t,i)=>opt(String(i),t,String(L.step))).join('')}</select>`)}
+    ${fl('Nhóm nguyên nhân',`<select data-lk="grp" aria-label="Nhóm nguyên nhân">${opt('-1','Tất cả',String(L.grp))}${DB_MSG.causes.map((t,i)=>opt(String(i),t,String(L.grp))).join('')}</select>`)}
+    ${filtering?`<button type="button" class="btn sm" data-act="lk-reset">Đặt lại</button>`:''}</div>`;
+  const hd=`<div class="ct-head" data-nt="NT-7"><div><h1>Lượt liên kết</h1></div></div>`;
+  if(D.sim.lk) return `<div class="content lf">${hd}${bar}<div class="banner err lk-err" role="alert">${I.bad}<div class="grow">${DB_MSG.lkErr}</div><button type="button" class="btn sm" data-act="lk-retry">Thử lại</button></div></div>`;
+  if(L.loading) return `<div class="content lf">${hd}${bar}<div class="card db-lksk" aria-busy="true"><span class="skb" style="width:60%;height:24px"></span><span class="skb" style="width:90%;margin-top:12px"></span><span class="skb" style="width:80%;margin-top:12px"></span></div></div>`;
+  const a=lkAgg({from:rg.from, to:rg.to, scope:L.scope, step:L.step, grp:L.grp});
+  if(a.attempts===0) return `<div class="content lf">${hd}${bar}<p class="db-empty lk-empty">${DB_MSG.lkNone}</p></div>`;
+  const kp=[['Lượt kết thúc',a.fin,''],['Thành công',a.ok,''],['Thất bại',a.fail,a.fail?'red':''],['Tỷ lệ thất bại',a.fin?dbPct(a.rate):'—',''],['Khách bỏ dở',a.drop,'']];
+  const kpi=`<div class="db-cards lk-kpi">${kp.map(([t,v,cl],i)=>`<section class="card db-card"><h3 class="db-t">${t}</h3><span class="db-num static ${cl}" data-kpi="${i}">${typeof v==='number'?dbNum(v):v}</span></section>`).join('')}</div>`;
+  const colHead=DB_MSG.causes.map((t,g)=>`<th class="num${g===3?' lk-sep':''}">${esc(t)}</th>`).join('');
+  const tot=[0,0,0,0];
+  const rowsH=DB_MSG.steps.map((t,s)=>{ a.mat[s].forEach((v,g)=>tot[g]+=v);
+    return `<tr data-step="${s}" class="${L.step===s?'sel':''}"><th scope="row">${esc(t)}${s===2?` <span class="lk-rc">${lkRcLink(L.grp>=0&&L.grp<3?L.grp:-1)}</span>`:''}</th>${a.mat[s].map((v,g)=>`<td class="num${g===3?' lk-sep':''}"><button type="button" class="lk-cell${L.step===s&&L.grp===g?' on':''}" data-act="lk-cell" data-s="${s}" data-g="${g}" aria-label="${esc(t)} · ${esc(DB_MSG.causes[g])}: ${v}" ${v?'':'data-zero="1"'}>${dbNum(v)}</button></td>`).join('')}</tr>`; }).join('');
+  const t1=`<div class="card lk-t"><table class="pf-tbl lk-tbl"><caption class="sr">Bước × nguyên nhân</caption><thead><tr><th>Bước</th>${colHead}</tr></thead><tbody>${rowsH}</tbody><tfoot><tr><th scope="row">Tổng</th>${tot.map((v,g)=>`<td class="num${g===3?' lk-sep':''}"><b>${dbNum(v)}</b></td>`).join('')}</tr></tfoot></table></div>`;
+  const apps=lkTenants(a,0).filter(x=>x.fin>0 || x.drop>0);
+  const t2=`<div class="card lk-t lk-apps"><table class="pf-tbl lk-tbl"><thead><tr><th>Ứng dụng</th><th class="num">Lượt kết thúc</th><th class="num">Thất bại</th><th class="num">Tỷ lệ</th><th>Nguyên nhân nhiều nhất</th></tr></thead><tbody>${apps.map(x=>`<tr data-app="${x.t}" class="${L.scope===x.t?'sel':''}"><td><button type="button" class="btn link sm" data-act="lk-app" data-code="${x.t}">${esc(dbName(x.t))}</button></td><td class="num">${dbNum(x.fin)}</td><td class="num">${dbNum(x.fail)}</td><td class="num">${x.fin?dbPct(x.rate):'—'}</td><td>${x.fail?esc(DB_MSG.causes[x.top]):'—'}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="content lf lk-page">${hd}${bar}<div class="lz">${kpi}<h2 class="db-bh">Bước × nguyên nhân</h2>${t1}<h2 class="db-bh">Theo ứng dụng</h2>${t2}</div></div>`;
+}
+
+/* ---------- Đăng nhập AuthOM · Tổng quan (theo màn đọc của bản gốc, quét QC 28/11 mục 3.3) ---------- */
+const _pf13ViewAuthomDb = pf13ViewAuthom;
+function dbAuthomView(){
+  const P=PFS(); if(P.tab.PA!=='ov') return _pf13ViewAuthomDb();
+  const a=P.eff.dnp.acc_ttl, w=P.eff.dnp.wait_ttl, conns=P.eff.conn, all=dbAuthAll(), khai=all.filter(r=>r.val!=='Chưa khai application').length, hoat=conns.filter(c=>c.status==='Hoạt động').length;
+  const f=S.dbPaf||'', rows=dbAuthRows(f), attn=dbAttnRows();
+  const lnk=`<button class="btn link sm" data-act="pf13-go-dnp" data-tab="Token &amp; phiên">Xem ở Đăng nhập &amp; phiên</button>`;
+  const kv=`<div class="card" style="padding:4px 16px" data-nt="NT-12"><div class="kv"><div class="k">Application OneID trên AuthOM</div><div class="v">Đã có application</div>
+    <div class="k">Connection hoạt động</div><div class="v">${hoat}/${conns.length}</div>
+    <div class="k">Ứng dụng đã khai application</div><div class="v">${khai}/${all.length}</div>
+    <div class="k">Chế độ token</div><div class="v">Theo biến môi trường</div>
+    <div class="k">${esc(a.name)}</div><div class="v">${a.val} phút · ${lnk}</div>
+    <div class="k">${esc(w.name)}</div><div class="v">${w.val} phút · ${lnk}</div></div></div>`;
+  const att=`<div class="card db-attn" id="dbAttn" style="padding:4px 16px">${attn.length?`<table class="pf-tbl"><thead><tr><th>Loại</th><th>Connection</th><th>Nội dung</th></tr></thead><tbody>${attn.map(r=>`<tr><td>${esc(r.type)}</td><td>${esc(r.who)}</td><td>${esc(r.text)}</td></tr>`).join('')}</tbody></table>`:'<p class="db-empty">Không có mục nào cần chú ý.</p>'}</div>`;
+  const opt=(v,l)=>`<option value="${esc(v)}" ${v===f?'selected':''}>${esc(l)}</option>`;
+  const tbl=`<div class="db-fl tb"><label class="fl"><span class="fk">Đăng nhập OneID:</span><select data-db="paf" aria-label="Đăng nhập OneID">${opt('','Tất cả')}${DB_AUTH_V.map(v=>opt(v,v)).join('')}</select></label></div>
+    <div class="card"><table class="pf-tbl" id="dbAuthTbl"><thead><tr><th>Ứng dụng</th><th>Connection</th><th>Đăng nhập OneID</th></tr></thead><tbody>${rows.map(r=>`<tr><td><button type="button" class="btn link sm" data-act="db-tenant" data-code="${r.code}">${esc(r.name)}</button></td><td>${r.conn?esc(r.conn):'<span class="muted">—</span>'}</td><td>${esc(r.val)}</td></tr>`).join('')||'<tr><td colspan="3" class="pf12-empty">Không có ứng dụng nào khớp.</td></tr>'}</tbody></table><div class="qpage"><span class="muted">${rows.length} ứng dụng</span></div></div>`;
+  const carts=CONN_IDS.map(id=>'cauth:'+id);
+  return `<div class="content" data-nt="NT-4">${pf12Head('Đăng nhập AuthOM','Qua duyệt hai người',PFM.mech,[['ov','Tổng quan'],['conn','Connection OIDC'],['hist','Lịch sử']],P.tab.PA,'NT-1','')}${pfNotes()}${pfOpenBlock('PA')}${pfCartBars(carts)}
+    <h2 class="db-bh">Đang áp dụng</h2>${kv}<h2 class="db-bh">Cần chú ý <span class="sub">${attn.length}</span></h2>${att}<h2 class="db-bh">Ứng dụng</h2>${tbl}</div>`;
+}
+PF13_SCREENS.PA[1] = dbAuthomView;
+
+/* ---------- Xoay khoá định danh: chỉ đọc (quét QC 28/11 mục 3.5) ---------- */
+function dbRotView(){
+  const R=DB_ROT, fm=n=>dbNum(n), old=dbRotOld();
+  const keys=`<div class="card"><table class="pf-tbl"><thead><tr><th>Khoá</th><th>Job dùng</th><th>Version hiện hành</th><th>Các version đang cấu hình</th><th>Triển khai trên máy chủ</th><th>Version gỡ được</th></tr></thead><tbody>${R.keys.map(k=>`<tr><td><b>${esc(k[0])}</b></td><td>${esc(k[1])}</td><td>${esc(k[2])}</td><td>${esc(k[3])}</td><td>${esc(k[4])}</td><td>${esc(k[5])}</td></tr>`).join('')}</tbody></table></div>`;
+  const srv=`<div class="card"><table class="pf-tbl" id="dbRotSrv"><thead><tr><th>Máy chủ</th><th>Master key</th><th>HMAC định danh</th><th>Thấy lần cuối</th></tr></thead><tbody>${R.srv.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])} · ${s[3]?'Sẵn sàng':'<span class="pill err">Chưa sẵn sàng</span>'}</td><td class="nw">${esc(s[4])}</td></tr>`).join('')}</tbody></table></div>`;
+  const cols=`<div class="card"><table class="pf-tbl" id="dbRotCols"><thead><tr><th>Cột</th><th>Loại</th><th>Số dòng theo version</th><th>Đếm lúc</th></tr></thead><tbody>${R.cols.map(c=>`<tr><td class="mono">${esc(c[0])}</td><td>${esc(c[1])}</td><td>${Object.entries(c[2]).map(([v,n])=>`${esc(v)}: ${fm(n)}${v!==R.cur&&n>0?' <span class="pill err">Version cũ</span>':''}`).join(' · ')}</td><td class="nw">${esc(DB_ROTAT)}</td></tr>`).join('')}</tbody></table>
+    <div class="qpage"><span id="dbRotOld"><b>Còn ở version cũ: ${fm(old)} dòng</b></span><div class="qpg"><button type="button" class="btn sm" data-act="db-rot-count">Đếm lại</button></div></div></div>`;
+  const hist=`<div class="card"><table class="pf-tbl"><thead><tr><th>Thời điểm</th><th>Job</th><th>Trạng thái</th><th>Người chạy</th></tr></thead><tbody>${R.hist.map(h=>`<tr><td class="nw">${h[0]}</td><td>${esc(h[1])}</td><td>${esc(h[2])}</td><td>${esc(h[3])}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="content" data-nt="NT-12">${pf12Head('Xoay khoá định danh','Chỉ xem',P12.ro,null,'','NT-1','')}
+    <h2 class="db-bh">Khoá đang dùng</h2>${keys}<h2 class="db-bh">Máy chủ đang chạy</h2>${srv}<h2 class="db-bh">Số dòng theo version</h2>${cols}<h2 class="db-bh">Lịch sử job</h2>${hist}</div>`;
+}
+PF13_SCREENS.PX[1] = dbRotView;
+
+/* =========================================================
+   Điều hướng, render, hành động, màn dựng sẵn, nhãn NT, Bắt đầu, Chạy trọn luồng, Checklist
+   ========================================================= */
+SAVE_KEYS.push('DB','LK','dbx','dbPaf','dbFocus');
+const dbIsoToday = () => DB_TODAY;
+function lkSyncFromDb(){ const D=dbOf(); S.LK=Object.assign(lkBlank(), {per:D.per, from:D.from, to:D.to, last:D.last, scope:D.scope}); }
+function lkLoad(){ const L=lkOf(); L.loading=true; setTimeout(()=>{ L.loading=false; if(S.screen==='LK') render(); }, 300); }
+function dbThNav(){ try{ thNav(); }catch(e){} }
+
+/* ---------- render ---------- */
+const _renderDb = render;
+render = function(){
+  if(S.dbx && S.dbx.scr!==S.screen) S.dbx=null;
+  if(S.screen!=='DB' && S.screen!=='LK'){ _renderDb.apply(this, arguments); dbChips(); return; }
+  if(S.bound) unbindTenant();
+  if(dbRefreshAfter){ dbRefreshAfter=false; dbOf().snap=null; }
+  document.body.classList.toggle('nt-on', !!S.nt); renderProto();
+  document.getElementById('navCaseLi').hidden = !isCaseViewer();
+  setCrumb([{t:'Theo dõi'},{t:S.screen==='DB'?'Bảng điều khiển':'Lượt liên kết'}]);
+  document.getElementById('view').innerHTML = S.screen==='DB' ? viewDash() : viewLk();
+  document.querySelectorAll('.side .nav').forEach(b=>b.removeAttribute('aria-current'));
+  const nv=document.querySelector(`.side .nav[data-act=${S.screen==='DB'?'db-nav':'lk-nav'}]`); if(nv) nv.setAttribute('aria-current','page');
+  dbThNav(); lfFrame(); saveState(); renderRunner();
+};
+/* chip "Từ Bảng điều khiển: {điều kiện}" ở đầu vùng công cụ của màn đích (quyết định 12, B11.8) */
+function dbChips(){
+  document.querySelectorAll('.db-chips').forEach(n=>n.remove());
+  const x=S.dbx; if(!x || !x.chips || !x.chips.length || x.scr!==S.screen) return;
+  const c=document.querySelector('#view .content'); if(!c) return;
+  const html=`<div class="db-chips" role="group" aria-label="Điều kiện từ Bảng điều khiển">${x.chips.map((ch,i)=>`<span class="pf12-chip db-chip" data-i="${i}">${DB_CHIP}${esc(dbChipTxt(ch))}<button type="button" data-act="db-chipx" data-i="${i}" aria-label="Bỏ điều kiện ${esc(dbChipTxt(ch))}">×</button></span>`).join('')}</div>`;
+  const tb=c.querySelector('.qbar, .lbar, .pf12-flt'); if(tb) tb.insertAdjacentHTML('beforebegin', html); else c.insertAdjacentHTML('afterbegin', html);
+}
+/* ---------- menu: bốn nhóm, nhóm Nguyên mẫu ở cuối ---------- */
+/* mục bấm: Bảng điều khiển, Lượt liên kết */
+document.addEventListener('click', e=>{
+  const t=e.target.closest && e.target.closest('[data-act]'); if(!t || !/^(db|lk)-/.test(String(t.dataset.act))) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if(S.simOpen && !e.target.closest('.psim')){ S.simOpen=false; renderProto(); }
+  const a=t.dataset.act, d=t.dataset, D=dbOf(), L=lkOf();
+  switch(a){
+    case 'db-nav': leaveTenantTo(()=>{ closeModal(true); S.dbx=null; S.screen='DB'; render(); window.scrollTo(0,0); }); break;
+    case 'lk-nav': leaveTenantTo(()=>{ closeModal(true); S.dbx=null; lkSyncFromDb(); lkLoad(); S.screen='LK'; render(); window.scrollTo(0,0); }); break;
+    case 'db-go': { const dest=dbDest(d.k); dbGo(d.k); if(dest && dest.scr==='LK'){ lkLoad(); render(); } break; }
+    case 'db-work': D.wf=d.wf||''; D.wAll=!!D.wf; render(); if(D.wf){ const el=document.getElementById('dbWork'); if(el) el.scrollIntoView({block:'nearest'}); } break;
+    case 'db-expand': D.wAll=!D.wAll; render(); break;
+    case 'db-refresh': dbRefresh(); break;
+    case 'db-retry': { const id=d.id; if(id==='c10'){ D.sim.c10=false; D.sim.hang=false; } if(['c31','c32','cb'].includes(id)) D.sim.lk=false;
+      const ns=dbCompute(); const ids=['c31','c32','cb'].includes(id) ? ['c31','c32','cb'] : [id]; ids.forEach(k=>{ D.snap.c[k]=ns.c[k]; }); render(); break; }
+    case 'db-tenant': try{ history.pushState({db:1},'','#tenant'); DB_PUSH++; }catch(err){} t13Open(d.code); break;
+    case 'db-open-w': dbOpenWork(d.kind, d.id); break;
+    case 'db-chipx': if(S.dbx){ S.dbx.chips.splice(Number(d.i),1); } render(); break;
+    case 'db-rot-count': DB_ROTAT=thPlus(DB_ROTAT,1); render(); break;
+    case 'lk-cell': { const s=Number(d.s), g=Number(d.g); if(L.step===s && L.grp===g){ L.step=-1; L.grp=-1; } else { L.step=s; L.grp=g; } render(); break; }
+    case 'lk-app': L.scope = L.scope===d.code ? '' : d.code; render(); break;
+    case 'lk-reset': S.LK=lkBlank(); render(); break;
+    case 'lk-retry': D.sim.lk=false; if(D.snap){ const ns=dbCompute(); ['c31','c32','cb'].forEach(k=>D.snap.c[k]=ns.c[k]); } render(); break;
+    case 'lk-rc': {
+      const g=Number(d.g), rg=dbRngApplied(L), chips=(g>=0&&g<3) ? [{k:'rcg', label:DB_MSG.causes[g], vals:LK_RC[g]}] : [];
+      closeModal(true); dbApply({scr:'PR', rcf:{from:rg.from, to:rg.to, tn:L.scope?dbName(L.scope):''}, chips}, true); S.dbx=S.dbx||null; if(S.dbx) S.dbx.from='LK';
+      S.screen='PR'; S.preset='W1'; S.variant='b'; try{ history.pushState({db:1},'','#pr'); DB_PUSH++; }catch(err){} render(); window.scrollTo(0,0); break; }
+  }
+});
+window.addEventListener('popstate', ()=>{
+  if(DB_PUSH>0){ DB_PUSH--; if(S.screen!=='DB'){ closeModal(true); S.dbx=null; S.screen='DB'; render(); window.scrollTo(0,0); } }
+});
+function dbOpenWork(kind, id){
+  closeModal(true);
+  try{ history.pushState({db:1},'','#open'); DB_PUSH++; }catch(err){}
+  if(kind==='Đề nghị'){ dbApply({scr:'Q', tab:'pending'}, true); S.dbx=null; S.screen='Q'; render(); window.scrollTo(0,0); openReq(id); }
+  else if(kind==='Ca'){ openCase(id); }
+  else { dbApply({scr:'TH', f:{}}, true); S.dbx=null; S.screen='TH'; thSnap(); render(); window.scrollTo(0,0); thOpen(id); }
+}
+/* chọn trong ô: Kỳ, Phạm vi, Bước dừng, Nhóm nguyên nhân, lọc bảng AuthOM */
+document.addEventListener('change', e=>{
+  const t=e.target; if(!t.dataset) return;
+  if(t.dataset.db){
+    const D=dbOf(), k=t.dataset.db;
+    if(k==='paf'){ S.dbPaf=t.value; render(); return; }
+    if(k==='per'){ D.per=t.value; if(D.per==='tuy'){ dfClear('db:'); D.from=dbAddIso(DB_TODAY,-6); D.to=DB_TODAY; D.perErr=''; D.last={from:D.from, to:D.to}; } else { D.perErr=''; } dbRefresh(); }
+    else if(k==='scope'){ D.scope=t.value; dbRefresh(); }
+    return;
+  }
+  if(t.dataset.lk){
+    const L=lkOf(), k=t.dataset.lk;
+    if(k==='per'){ L.per=t.value; if(L.per==='tuy'){ dfClear('lk:'); L.from=dbAddIso(DB_TODAY,-6); L.to=DB_TODAY; L.perErr=''; L.last={from:L.from, to:L.to}; } else L.perErr=''; }
+    else if(k==='scope') L.scope=t.value;
+    else if(k==='step') L.step=Number(t.value);
+    else if(k==='grp') L.grp=Number(t.value);
+    render(); return;
+  }
+  const m={dbSimC10:'c10', dbSimHang:'hang', dbSimLk:'lk', dbSimNone:'none'}[t.id];
+  if(m){ const D=dbOf(); D.sim[m]=t.checked; if(D.snap) D.snap=dbCompute(); S.simOpen=true; render(); }
+});
+document.addEventListener('keydown', e=>{
+  if((e.key==='Enter' || e.key===' ') && e.target && e.target.getAttribute && e.target.getAttribute('role')==='button' && e.target.dataset.act && /^db-/.test(e.target.dataset.act)){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); }
+});
+/* mở lần đầu mà chưa có lưu: về Bảng điều khiển; người dùng đổi thì vẽ lại (dbEnsure so sánh vai) */
+const _loadStateDb = loadState;
+loadState = function(){ const ok=_loadStateDb(); if(ok && S.DB){ S.DB.loading=false; } return ok; };
+
+/* ---------- bảng thử nguyên mẫu: giả lập ---------- */
+const _renderProtoDb = renderProto;
+renderProto = function(){
+  _renderProtoDb();
+  const n=document.getElementById('simMenu') && document.querySelector('#simMenu .psim-n'), D=dbOf();
+  if(n) n.insertAdjacentHTML('beforebegin', `<hr class="pf-hr">
+    <label><input type="checkbox" id="dbSimC10" ${D.sim.c10?'checked':''}> Giả lập lỗi tải thẻ Ca chưa đóng</label>
+    <label><input type="checkbox" id="dbSimHang" ${D.sim.hang?'checked':''}> Giả lập thẻ Ca chưa đóng không phản hồi (quá 10 giây là lỗi)</label>
+    <label><input type="checkbox" id="dbSimLk" ${D.sim.lk?'checked':''}> Giả lập lỗi API lượt liên kết</label>
+    <label><input type="checkbox" id="dbSimNone" ${D.sim.none?'checked':''}> Giả lập không có việc</label>`);
+  const b=document.getElementById('simBtn'); if(b && (D.sim.c10||D.sim.hang||D.sim.lk||D.sim.none)) b.classList.add('on');
+};
+
+/* ---------- màn dựng sẵn ---------- */
+const DB_USERS = {a:'nam', b:'tuan', c:'mai', d:'tu', e:'khoa', f:'hoa'};
+function dbBase(u){ reset(); S.user=u||'nam'; S.screen='DB'; S.DB.snap=null; }
+function dbAt(code){ const d=dbDest(code); dbApply(d,true); if(S.dbx) S.dbx.from='DB'; S.screen=d.scr; if(d.scr==='TH') thSnap(); }
+const DB_PRESETS = {
+  DB1:{g:'DB', t:'Bảng điều khiển theo vai (L1, L2)', vars:[['a','(a) Anh Nam (Cấu hình hệ thống)'],['b','(b) Anh Tuấn (Xử lý ca)'],['c','(c) Chị Mai (Duyệt ca)'],['d','(d) Anh Tú (Chỉ đọc)'],['e','(e) Anh Khoa (Xử lý ca và duyệt thu hồi)'],['f','(f) Chị Hoa (Quản trị nội dung)']],
+    run(v){ dbBase(DB_USERS[v]); } },
+  DB2:{g:'DB', t:'Kỳ và phạm vi (L8)', vars:[['a','(a) Kỳ 30 ngày qua'],['b','(b) Phạm vi Cafe Demo'],['c','(c) Tuỳ chọn, Đến ngày trước Từ ngày'],['d','(d) Tuỳ chọn, Từ ngày 120 ngày trước'],['e','(e) Tuỳ chọn, Đến ngày là ngày mai']],
+    run(v){ dbBase('nam'); const D=S.DB;
+      if(v==='a') D.per='30';
+      if(v==='b') D.scope='cafe-demo';
+      if(v==='c'){ D.per='tuy'; D.from='2026-11-20'; D.to='2026-11-10'; dbPerCheck(D); D.last={from:'2026-11-25', to:'2026-12-01'}; }
+      if(v==='d'){ D.per='tuy'; D.from=dbAddIso(DB_TODAY,-120); D.to=DB_TODAY; dbPerCheck(D); D.last={from:'2026-11-25', to:'2026-12-01'}; }
+      if(v==='e'){ D.per='tuy'; D.from=dbAddIso(DB_TODAY,-6); D.to=dbAddIso(DB_TODAY,1); dbPerCheck(D); D.last={from:'2026-11-25', to:'2026-12-01'}; } } },
+  DB3:{g:'DB', t:'Lỗi tải, rỗng (L11)', vars:[['a','(a) Anh Tuấn, thẻ Ca chưa đóng lỗi tải'],['b','(b) Anh Nam, API lượt liên kết lỗi'],['c','(c) Anh Nam, kỳ Hôm nay chưa có lượt'],['d','(d) Anh Nam, không có việc'],['e','(e) Anh Tuấn, thẻ Ca chưa đóng không phản hồi'],['f','(f) Anh Nam, Tuỳ chọn một ngày cuối tuần: chưa tenant nào đủ 20 lượt']],
+    run(v){ dbBase(v==='a'||v==='e'?'tuan':'nam'); const D=S.DB;
+      if(v==='a') D.sim.c10=true; if(v==='b') D.sim.lk=true; if(v==='c') D.per='hom'; if(v==='d') D.sim.none=true; if(v==='e') D.sim.hang=true;
+      if(v==='f'){ D.per='tuy'; D.from='2026-11-28'; D.to='2026-11-28'; dbPerCheck(D); } } },
+  DB4:{g:'DB', t:'Lượt liên kết (L9, L10)', vars:[['a','(a) Màn Lượt liên kết, 7 ngày qua'],['b','(b) Ô Đối khớp IDRS × Không tìm được tài khoản phù hợp'],['c','(c) Lọc ứng dụng Xe Demo'],['d','(d) Màn Lượt liên kết, API lỗi']],
+    run(v){ dbBase('nam'); S.screen='LK'; S.LK=lkBlank(); if(v==='b'){ S.LK.step=2; S.LK.grp=2; } if(v==='c') S.LK.scope='xe-demo'; if(v==='d') S.DB.sim.lk=true; } },
+  DB5:{g:'DB', t:'Màn đích: Nhật ký, AuthOM, Xoay khoá, hàng chờ (NT-12)', vars:[['a','(a) Nhật ký hệ thống: Bị từ chối, Lỗi, 7 ngày qua'],['b','(b) Đăng nhập AuthOM, tab Tổng quan'],['c','(c) Xoay khoá định danh (chỉ đọc)'],['d','(d) Yêu cầu phê duyệt: Tôi duyệt được, anh Nam']],
+    run(v){ dbBase('nam'); if(v==='a') dbAt('c28'); if(v==='b'){ S.screen='PA'; PFS().tab.PA='ov'; } if(v==='c') S.screen='PX'; if(v==='d') dbAt('c1a'); } }
+};
+Object.keys(DB_PRESETS).forEach(k=>{ if(PRESETS[k]) throw new Error('Id màn dựng sẵn trùng: '+k); });
+if(PROTO_GROUPS.some(x=>x[0]==='DB')) throw new Error('Nhóm DB đã có');
+Object.assign(PRESETS, DB_PRESETS);
+PROTO_GROUPS.splice(PROTO_GROUPS.length-1, 0, ['DB','PRD-I Bảng điều khiển']);
+STEPS.push(
+  ['Mở file: Bảng điều khiển là trang mở đầu, mục đầu nhóm Theo dõi; menu bốn nhóm, Nguyên mẫu ở cuối (L1)', ()=>runPreset('DB1','a')],
+  ['Đổi lần lượt anh Tuấn, chị Mai, anh Tú, anh Khoa, chị Hoa: khối và thẻ đổi theo vai (L2)', ()=>runPreset('DB1','c')],
+  ['Anh Nam mở một đề nghị ở danh sách việc, Phê duyệt, quay về, Làm mới: Chờ tôi duyệt giảm 1 (L3)', ()=>{ runPreset('DB1','a'); }],
+  ['Chị Mai bấm dòng lệnh thu hồi, rồi dòng phụ Cần gửi tay: bộ lọc Cần gửi tay bật (L4)', ()=>runPreset('DB1','c')],
+  ['Anh Tuấn bấm Ca của tôi, bỏ chip, Ca quá hạn, Thi hành lỗi: số dòng bằng số trên thẻ (L5)', ()=>runPreset('DB1','b')],
+  ['Anh Nam bấm thanh Cấu hình, Rủi ro cao, Hết hạn trong kỳ, Bị trả lại: màn đích lọc đúng (L6)', ()=>runPreset('DB1','a')],
+  ['Anh Nam bấm Mới tạo, tên tenant ở Kẹt kích hoạt, Chưa khai application, AuthOM cần chú ý, Xoay khoá đang dở, Thao tác bị từ chối / lỗi (L7)', ()=>runPreset('DB1','a')],
+  ['Đổi Kỳ 7 → 30 ngày qua, chọn Phạm vi Cafe Demo, Tuỳ chọn sai thứ tự: Đến ngày phải sau Từ ngày (L8)', ()=>runPreset('DB2','c')],
+  ['Bấm Lượt liên kết thất bại, ô Đối khớp IDRS × Không tìm được tài khoản phù hợp, Xem trong Đối soát IDRS (L9)', ()=>runPreset('DB4','b')],
+  ['Bấm phần Đồng ý điều khoản (ECMP) của một cột ngày, rồi Xe Demo ở chỉ số 31 (L10)', ()=>runPreset('DB4','a')],
+  ['Giả lập lỗi tải thẻ Ca chưa đóng, API lượt liên kết, kỳ Hôm nay, không có việc (L11)', ()=>runPreset('DB3','a')],
+  ['Thông số hệ thống mở từ Cấu hình dùng chung; ô Nhóm ở Yêu cầu phê duyệt không còn Tra cứu & nhật ký (L12)', ()=>runPreset('DB1','a')]
+);
+CL_ROWS.push(
+ ['VC-98','Mở file vào Bảng điều khiển; menu bốn nhóm','PRD-I B4, Quy tắc 7, B10.1.1, B10.6.1','Mở file; nhìn menu','Bảng điều khiển được chọn, đứng đầu nhóm Theo dõi; nhóm Nguyên mẫu ở cuối, có vạch ngăn',['DB1','a']],
+ ['VC-99','Bảng điều khiển theo vai','PRD-I Quy tắc 4, B6.4, B10.1','Đổi lần lượt sáu người','Khối, thẻ đúng bảng quyền; không thẻ nào hiện số 0 thay cho khối bị ẩn',['DB1','b']],
+ ['VC-100','Danh sách việc: Mở, Xem tất cả, Sắp quá hạn','PRD-I Quy tắc 1, B10.2','Anh Nam: bấm Mở, Xem tất cả, Sắp quá hạn','Dòng chỉ có loại việc, tên, hạn; danh sách mở rộng tại chỗ; Sắp quá hạn chỉ còn việc sắp quá hạn',['DB1','a']],
+ ['VC-101','Mỗi số mở màn đích đã lọc; số khớp số dòng','PRD-I Quy tắc 2, 3, B10.3','Bấm lần lượt từng thẻ, đếm dòng ở màn đích','Số trên thẻ bằng số dòng màn đích; chip có nút ×; quay lại giữ Kỳ, Phạm vi',['DB1','a']],
+ ['VC-102','Kỳ và phạm vi','PRD-I Quy tắc 5, B10.4','Đổi Kỳ, Phạm vi, Tuỳ chọn sai','Chỉ số theo kỳ đổi, số hiện tại không đổi; ngày sai hiện câu dưới ô, không áp',['DB2','a']],
+ ['VC-103','Màn Lượt liên kết','PRD-I Quy tắc 6, B10.5','Bấm chỉ số 32, ô Đối khớp IDRS, Xem trong Đối soát IDRS, Xe Demo','Kỳ, phạm vi nhận từ Bảng điều khiển; Đối soát lọc sẵn; không dữ liệu cá nhân',['DB4','a']],
+ ['VC-104','Biểu đồ','PRD-I quyết định 6, B10.3.1, B10.5.2','Bấm thanh Cấu hình; bấm phần một bước của một cột ngày','Màn đích lọc đúng; chú giải và nhãn số khi rê chuột',['DB1','a']],
+ ['VC-105','Lỗi tải, rỗng, quá 10 giây','PRD-I Quy tắc 8, B10.7','Bật các ô giả lập ở Giả lập','Thẻ lỗi hiện B11.10 và Thử lại; thẻ khác vẫn có số; rỗng hiện câu B11',['DB3','a']],
+ ['VC-106','Thông số hệ thống, nhóm Thông số trong hàng chờ','PRD-I Quy tắc 7, B10.6','Mở Thông số hệ thống; Yêu cầu phê duyệt, ô Nhóm','Không còn Tra cứu & nhật ký; Thông số hệ thống ở Cấu hình dùng chung',['DB5','d']],
+ ['VC-107','Nhật ký hệ thống: Bị từ chối','PRD-I quyết định 16, chỉ số 28','Từ Bảng điều khiển bấm Thao tác bị từ chối / lỗi','Ô Kết quả có Bị từ chối; chip "Bị từ chối, Lỗi"',['DB5','a']],
+ ['VC-108','Đăng nhập AuthOM, Tổng quan','PRD-I quyết định 16, chỉ số 21, 22','Bấm Chưa khai application AuthOM, AuthOM cần chú ý','Khối Đang áp dụng, Cần chú ý, bảng Ứng dụng có lọc',['DB5','b']],
+ ['VC-109','Xoay khoá định danh (chỉ đọc)','PRD-I quyết định 16, chỉ số 24','Bấm Xoay khoá đang dở','Bốn khối đọc theo bản gốc; nút duy nhất là Đếm lại',['DB5','c']]
+);
+const _viewStartDb = viewStart;
+viewStart = function(){
+  const h=_viewStartDb();
+  const card=`<section class="card ct-card"><h2>Bảng điều khiển</h2><p class="ct-note">Trang mở đầu của portal: việc cần làm, số hiện tại, hai biểu đồ, sự cố liên kết, cảnh báo cấu hình; mọi số bấm được và mở màn đích đã lọc. Có thêm màn Lượt liên kết.</p><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="db-nav">Mở Bảng điều khiển</button><button class="btn" data-act="lk-nav">Mở Lượt liên kết</button></div></section>`;
+  return h.replace(/<\/div><\/div>$/, card+'</div></div>');
+};
+/* ---------- nhãn NT-1…NT-12 của hợp đồng v24 ---------- */
+function ntV24(){
+  if(!S.nt) return;
+  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
+  all('.side','NT-1'); all('.db-blk, .db-head','NT-2'); all('.db-cards .db-card:not(.db-chart)','NT-3'); all('.db-num, .db-part, .db-tri-b','NT-4'); all('.db-chip','NT-5');
+  all('.db-tools','NT-6'); all('.lk-page, .lk-tools, .lk-t','NT-7'); all('.db-chart','NT-8'); all('.db-err, .db-empty, .lk-err','NT-9');
+  all('.side [data-act=pf12-go-sys]','NT-10'); all('.db-two','NT-8'); all('.db-attn, #dbRotCols, #dbRotSrv, .db-ov','NT-12');
+}
+
+/* v21 (thay bằng ntV22 ở v22, ntV23 ở v23, ntV24 ở v24): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
 function ntV21(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
   const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
-  ntV23();
+  ntV24();
 }
 { const _r=render; render=function(){ _r.apply(this,arguments); ntV21(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV21(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV21(); }; }
-if(!loadState()) runPreset('S0');
+if(!loadState()) runPreset('DB1');
 deepLink();
 </script>
 </body>
