@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-A Tạo mới tenant (Epic liên quan theo ảnh chụp: US-070, US-116)"
-phien_ban: v1.5
-ngay: 2026-12-10
+phien_ban: v1.6
+ngay: 2026-12-12
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 11:00 và 12:18 (phiếu Jarvis 01, 12; nháp v0.22), chờ anh final check MVP v20"
-anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); enhancement tạo mới tenant v1 (27/11/2026); Hướng dẫn onboarding tenant OneID (cập nhật 26/11/2026); quyết định anh Hải 27/11–02/12/2026; gói đã chốt ở Lab PRD-B v1.0, PRD-C v1.2, PRD-E1 v1.0, PRD-E2 v1.0; feedback DS ứng dụng v13 (08/12/2026, so portal QC 08/12/2026); lời anh 10/12/2026"
+trang_thai: "Đã chốt ở Lab theo uỷ quyền của anh 12/12/2026 (phiếu Jarvis 01: \"Anh trao quyền cho anh tự quyết, anh sẽ kiểm tra lại sau\"; nháp v0.26); quyết định 52–60 Tạm thời, chờ anh final check MVP v26"
+anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); enhancement tạo mới tenant v1 (27/11/2026); Hướng dẫn onboarding tenant OneID (cập nhật 26/11/2026); quyết định anh Hải 27/11–02/12/2026; gói đã chốt ở Lab PRD-B v1.0, PRD-C v1.2, PRD-E1 v1.0, PRD-E2 v1.0; feedback DS ứng dụng v13 (08/12/2026, so portal QC 08/12/2026); lời anh 10/12/2026; lời anh 12/12/2026 (phiếu Jarvis 01, nút Kiểm tra mã ECMP)"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026); 2026-11-27_vong-doi-tenant_mvp_v2.html (anh duyệt 27/11/2026); bản trước: 2026-11-27_tao-moi-tenant_v1.html, 2026-11-27_vong-doi-tenant_mvp_v1.html"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-12_admin-portal-gop-day-du_mvp_v26.html (nút Kiểm tra mã touchpoint ECMP, Quy tắc 13; nghiệm thu Đạt 12/12/2026 vòng 1; chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026); 2026-11-27_vong-doi-tenant_mvp_v2.html (anh duyệt 27/11/2026); bản trước: 2026-11-27_tao-moi-tenant_v1.html, 2026-11-27_vong-doi-tenant_mvp_v1.html"
 ---
 
 # Gói đề xuất — Tạo mới tenant (PRD-A)
@@ -24,6 +24,7 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
   - **Avatar thành tuỳ chọn ở cả hai chặng**.
 - **Mỗi tenant tối đa 1 đề nghị cấu hình hoặc Kích hoạt đang mở** (Chờ duyệt hoặc Bị trả lại); Ngưng sử dụng luôn gửi được; khi được duyệt thì đề nghị Kích hoạt đang mở tự huỷ, đề nghị cấu hình và phát hành nội dung giữ nguyên (quyết định 50, 51). Kiểu "Dùng danh tính OneID" chỉ có chặng "đủ để kích hoạt".
 - **Gom luật theo PRD-C (01/12/2026):** hộp đề nghị theo khung chung của PRD-C, thao tác người duyệt theo bảng thẻ loại, Phê duyệt Ngưng sử dụng qua hộp xác nhận Rủi ro cao, câu sau quyết định dùng chung. Kích hoạt khi có đề nghị mở vẫn mở hộp, có nút "Xem đề nghị", nút Gửi tắt; Ngưng sử dụng khi đã có đề nghị Ngưng sử dụng chờ duyệt hiện thông báo nổi (quyết định 39–44).
+- **Nút Kiểm tra mã ECMP (12/12/2026, Tạm thời, quyết định 52–60):** cạnh ô Mã touchpoint ECMP có nút "Kiểm tra mã"; portal tra ECMP theo mã và tự điền 4 trường (Mã điều khoản ECMP, Consent SSO, Consent gộp — app, Consent gộp — OneID), điền xong thì chỉ đọc. Không bắt buộc kiểm trước khi Tạo. Anh yêu cầu thẳng việc gọi ECMP lúc nhập; Jarvis xếp là ngoại lệ phase 1, chờ anh xác nhận. Cần API tra theo touchpoint ở công ty.
 - **KPI chính:** số đề nghị trên mỗi tenant từ lúc tạo tới lúc kích hoạt. Target là 2 (một cấu hình, một kích hoạt).
 - **Điều cần đối chiếu lớn nhất ở công ty:** luật kiểm điều kiện kích hoạt và Mức sẵn sàng nhận liên kết hiện đang cố định 8 điều kiện cho mọi tenant và có tính avatar. Gói này đổi cả hai, nên cần đội backend xác nhận.
 
@@ -71,10 +72,10 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | Mục | Kết quả | Ghi chú |
 |---|---|---|
 | Dữ liệu cá nhân | Đạt | Chỉ cấu hình kỹ thuật của app (địa chỉ, khoá công khai, mã ECMP). Không có dữ liệu khách |
-| Consent ở đâu, theo mục đích nào | Đạt | Chỉ lưu mã tham chiếu ECMP. Portal kiểm mã có trên ECMP lúc gửi (theo tài liệu onboarding) |
+| Consent ở đâu, theo mục đích nào | Đạt | Chỉ lưu mã tham chiếu ECMP. Portal kiểm mã có trên ECMP lúc gửi (theo tài liệu onboarding). Từ 12/12/2026 portal còn đọc điều khoản và consent theo touchpoint khi bấm Kiểm tra mã; chỉ đọc, không tạo hay sửa consent (Quy tắc 13) |
 | Khách rút lại thế nào | Không áp dụng | Không chạm consent của khách |
 | Chuyển giữa các pháp nhân | Đạt | Cấu hình do vận hành OneID nhập; không chuyển dữ liệu khách |
-| Phụ thuộc hệ thống và khi lỗi | Có điều kiện | ECMP (kiểm mã), endpoint JWKS của Host Backend, hộp IDRS. Không phản hồi lúc bấm Tạo: vẫn tạo tenant, cấu hình giữ lại để gửi lại (Quy tắc 3 ngoại lệ 2, quyết định 11). Trả lời "không hợp lệ": không tạo, chỉ ô sai (Quy tắc 3 ngoại lệ 1) |
+| Phụ thuộc hệ thống và khi lỗi | Có điều kiện | ECMP (kiểm mã), endpoint JWKS của Host Backend, hộp IDRS. Không phản hồi lúc bấm Tạo: vẫn tạo tenant, cấu hình giữ lại để gửi lại (Quy tắc 3 ngoại lệ 2, quyết định 11). Trả lời "không hợp lệ": không tạo, chỉ ô sai (Quy tắc 3 ngoại lệ 1). Kiểm tra mã lúc nhập (Quy tắc 13): ECMP lỗi thì nhập tay, không chặn tạo; cần API tra theo touchpoint `[ĐỐI CHIẾU]` |
 | Lộ việc khách có tài khoản ở app khác | Đạt | Không liên quan |
 | Có KPI chính, guardrail, cách đo | Có điều kiện | Đo được từ Nhật ký thay đổi và hàng chờ đề nghị; baseline chưa có |
 
@@ -145,6 +146,15 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | 49 | 10/12/2026 | **Thay phần thông báo nổi của quyết định 44:** khi đã có đề nghị Ngưng sử dụng chờ duyệt, bấm Ngưng sử dụng vẫn mở hộp Ngưng sử dụng; hộp hiện câu B11.19 và nút "Xem đề nghị", nút Gửi tắt, không có ô lý do. Cùng kiểu hộp chặn với Kích hoạt (quyết định 43) | Ảnh hưởng chéo từ PRD-E1 quyết định 16 (feedback dòng 12). Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi" |
 | 50 | 10/12/2026 | Ngưng sử dụng được duyệt **không** huỷ đề nghị phát hành nội dung Mini App (theo bản gốc). Đề nghị Kích hoạt đang mở vẫn tự huỷ; đề nghị cấu hình xem quyết định 51. Bỏ ảnh hưởng chéo C1 dòng 12 | Bản gốc không có luật này (PRD-E2 A1). Ngưng không còn là trạng thái cuối (quyết định 46). Jarvis chốt 10/12/2026 (phiếu Vision 02, dòng 3) |
 | 51 | 10/12/2026 | **Thay phần đề nghị cấu hình của quyết định 15 và 22:** Ngưng sử dụng được duyệt không huỷ đề nghị cấu hình (Cấu hình khởi chạy, đề nghị cấu hình từ giỏ) đang Chờ duyệt hoặc Bị trả lại; đề nghị giữ trạng thái và duyệt tiếp được như đề nghị phát hành nội dung (quyết định 50); duyệt thì giá trị có hiệu lực, tenant vẫn Ngưng sử dụng. Chỉ đề nghị Kích hoạt đang mở tự huỷ. Hộp gửi, hộp duyệt Ngưng sử dụng và câu tác động chỉ nhắc đề nghị Kích hoạt (B11.11, PRD-C B11.8, 11.21) | Lời anh 10/12/2026 12:18 (phiếu Jarvis 12): "Giữ Chờ duyệt như nội dung. ... -> Chốt theo phương án này. App đang ngừng sử dụng vẫn có thể thay đổi thông tin để chuẩn bị cho việc kích hoạt lại. context này sẽ có trong thực tế". Đề nghị Kích hoạt vẫn tự huỷ: Jarvis quyết 10/12/2026 (phiếu Jarvis 12; Kích hoạt trái với Ngưng, muốn chạy lại thì dùng Kích hoạt lại) |
+| 52 | 12/12/2026 | **Tạm thời** (Vision tự quyết theo uỷ quyền của anh, phiếu Jarvis 01). Section 3 có nút "Kiểm tra mã" cạnh ô Mã touchpoint ECMP, cùng kiểu nút "Kiểm tra JWKS". Bấm nút hoặc nhấn Enter trong ô thì portal tra ECMP theo mã và tự điền 4 trường. Ô trống thì báo câu B11.44, không gọi ECMP | Lời anh 12/12/2026: "bên cạnh field Mã touch point ECMP có button kiểm tra để user khi input xong mã thì client gọi sang ECMP để lấy thông tin và auto fill khi có kết quả" |
+| 53 | 12/12/2026 | **Tạm thời.** Bỏ khối thu gọn "Tuỳ chọn ECMP". Ngay dưới ô Mã touchpoint là nhóm "Thông tin từ ECMP" luôn hiện, gồm 4 trường: Mã điều khoản ECMP (điều khoản liên kết tài khoản; chỉ kiểu Liên kết tài khoản; Cần để kích hoạt), Consent SSO, Consent gộp — app, Consent gộp — OneID (ba trường sau tuỳ chọn). Trường "Liên kết tài khoản" trong lời anh được hiểu là Mã điều khoản ECMP | 4 trường anh nêu trùng 4 trường ECMP đang có trên màn; giữ tên trường cũ để checklist, đề nghị và Nhật ký không đổi chữ |
+| 54 | 12/12/2026 | **Tạm thời.** Kết quả của nút có 4 trạng thái: **Đang kiểm** (nút đổi chữ "Đang kiểm…" và tắt, ô mã và 4 trường tạm khoá) · **Thành công** (điền 4 trường, dòng xanh B11.45) · **Không tìm thấy** (ô mã báo câu B11.6, section 3 Lỗi) · **Không kết nối được** (gồm ECMP trả lỗi khác: dòng vàng, bấm lại nút để thử lại). Kết quả khi 4 trường đang giữ giá trị từ lần kiểm trước, khi mất kết nối tới portal hoặc hết phiên: xem bảng Quy tắc 13 | Cùng mẫu dòng kết quả dưới ô của Kiểm tra JWKS và Kiểm tra kết nối hộp IDRS |
+| 55 | 12/12/2026 | **Tạm thời — anh xác nhận riêng ở final check (chạm mã consent).** Kiểm thành công thì 4 trường **chỉ đọc**, có nhãn "Từ ECMP"; giá trị nhập tay trước đó bị thay bằng giá trị ECMP, kể cả thay bằng trống. Trường ECMP không trả giá trị thì để trống, chỉ đọc, dòng phụ B11.47; riêng Mã điều khoản trống ở kiểu Liên kết tài khoản thì dòng phụ B11.48 và section 3 Còn thiếu. **Chỉ đọc là tiện ích chống gõ nhầm, không phải ràng buộc:** vẫn nhập tay được khi không kiểm hoặc sau khi sửa mã, lúc Tạo không so 4 trường với touchpoint, trang tenant vẫn sửa tay; rủi ro mã lệch ghi ở B15 rủi ro 5 | Lời anh chỉ nói tự điền; khoá trường để tránh gõ nhầm sau khi đã có giá trị đúng từ ECMP |
+| 56 | 12/12/2026 | **Tạm thời.** Sửa ô Mã touchpoint khi 4 trường đang giữ giá trị **từ ECMP** thì kết quả hết hiệu lực ngay: 4 trường xoá giá trị và mở lại cho nhập tay, dưới ô mã hiện câu B11.49. Sửa ô mã sau lần kiểm không thành công thì giá trị nhập tay giữ nguyên; lỗi B11.6 (và trạng thái Lỗi của section 3 do lỗi này) hoặc dòng vàng mất ngay khi ô mã đổi | Giá trị từ ECMP thuộc mã cũ; giá trị nhập tay là của người dùng |
+| 57 | 12/12/2026 | **Tạm thời.** Tạo tenant **không bắt buộc** đã bấm Kiểm tra mã (giữ quyết định 11, 27 và Quy tắc 10 dòng thanh đáy: nút Tạo luôn bấm được). Bấm Tạo vẫn kiểm mã touchpoint và mã điều khoản trên ECMP như Quy tắc 3; lúc Tạo không tự điền. Bấm Tạo khi đang kiểm: lần kiểm bị bỏ, Tạo chạy theo Quy tắc 3 với giá trị đang có trên form | ECMP lỗi vẫn tạo được tenant; không đổi luồng tạo đã duyệt |
+| 58 | 12/12/2026 | **Tạm thời.** Kiểu "Dùng danh tính OneID": ô Mã điều khoản ẩn; giá trị ECMP trả về được giữ trên form nhưng không vào đề nghị (cùng luật trường ẩn của quyết định 30); đổi kiểu không phải kiểm lại | Cùng luật trường ẩn |
+| 59 | 12/12/2026 | **Tạm thời.** Lời anh chỉ nói "client gọi sang ECMP để lấy thông tin và auto fill"; Jarvis xếp việc này là ngoại lệ của giới hạn "phase 1 chỉ cải thiện UI/UX" (giới hạn ghi ở PRD-I v1.1 quyết định 9), chờ anh xác nhận ở final check. Cần API tra theo touchpoint `[ĐỐI CHIẾU]` (C1 dòng 17). Đề xuất portal gọi qua backend của portal, không gọi thẳng từ trình duyệt (câu hỏi kiến trúc, C3 câu 5). Lần bấm Kiểm tra mã không ghi Nhật ký vì chỉ đọc | Cách gọi là việc của kiến trúc sư |
+| 60 | 12/12/2026 | **Tạm thời.** Chỉ áp cho trang Tạo tenant. Sửa Mã touchpoint ở trang tenant (PRD-B, tab Khởi chạy & kết nối) giữ nhập tay như cũ; anh quyết ở final check có áp tiếp không | Lời anh chỉ nói màn tạo Tenant |
 
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
@@ -154,10 +164,23 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 
 ### A5. Nguyên mẫu đã chứng minh gì
 
-**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; chờ anh final check) chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
+**MVP v26** (`2026-12-12_admin-portal-gop-day-du_mvp_v26.html`; dựng tiếp v25; nghiệm thu độc lập Đạt vòng 1, 12/12/2026, biên bản `04-ui-ux/2026-12-12_admin-portal-gop-day-du_mvp_v26_nghiem-thu.md`, 62/62 ca ở 1366 và 1440; chờ anh final check) chứng minh Quy tắc 13 (quyết định 52–60):
+- Bố cục: ô Mã touchpoint ECMP và nút "Kiểm tra mã" cùng hàng. Dưới ô là ghi chú B11.50, rồi dòng kết quả, rồi nhóm "Thông tin từ ECMP" có viền nhạt gồm Mã điều khoản ECMP (chỉ Liên kết tài khoản), Consent SSO, Consent gộp — app, Consent gộp — OneID. Khối thu gọn "Tuỳ chọn ECMP" không còn.
+- Trạng thái:
+  - Đang kiểm khoảng 1 giây: nút "Đang kiểm…" tắt, ô mã và 4 trường tạm khoá.
+  - Thành công: 4 trường được điền, nền xám chỉ đọc, nhãn "Từ ECMP", dòng xanh B11.45.
+  - Không tìm thấy: B11.6, đầu section 3 báo lỗi.
+  - Không kết nối được ECMP: B11.46 khi 4 trường nhập tay hoặc trống; B11.51 khi 4 trường đang từ ECMP, giữ giá trị chỉ đọc.
+  - Mất kết nối tới portal: B11.52. Hết phiên: B11.37.
+- Luật sửa mã: khi 4 trường đang từ ECMP thì xoá 4 trường, mở lại, hiện B11.49; khi 4 trường đang nhập tay thì giữ nguyên, lỗi và dòng vàng mất.
+- Trường ECMP không trả: trống, chỉ đọc, B11.47 (Mã điều khoản: B11.48, section 3 Còn thiếu). Thanh đáy giảm sau khi kiểm thành công, tăng lại khi sửa mã.
+- Đổi Kiểu danh tính giữ giá trị và trạng thái chỉ đọc. Bấm Tạo khi đang kiểm: tenant được tạo với giá trị đang có. Đề nghị Cấu hình khởi chạy nhận giá trị tự điền và giá trị nhập tay như nhau.
+- Chưa chứng minh: API ECMP thật (nguyên mẫu dùng bảng ECMP giả ở đầu B10); trình đọc màn hình thật; màn 375.
+
+**MVP v20** (`2026-12-10_admin-portal-gop-day-du_mvp_v20.html`; dựng tiếp v19; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20_nghiem-thu.md`; anh duyệt 10/12/2026 16:15: "Đạt, đóng việc") chứng minh quyết định Ngưng không huỷ đề nghị cấu hình:
 - Quyết định 51: Trà Demo duyệt Ngưng xong, đề nghị cấu hình giữ Bị trả lại, gửi lại và Phê duyệt được, giá trị có hiệu lực, tenant vẫn Ngưng; Kích hoạt lại bị chặn bằng câu B11.10 khi đề nghị còn mở. Shop Demo: hộp gửi và hộp duyệt Ngưng có câu B11.11 mới; duyệt từ hàng chờ hay từ trang tenant đều huỷ đề nghị Kích hoạt (Hệ thống, Nhật ký "Huỷ", băng huỷ cho người gửi).
 
-**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; chờ anh final check) chứng minh phần feedback DS ứng dụng v13:
+**MVP v19** (`2026-12-10_admin-portal-gop-day-du_mvp_v19.html`; dựng tiếp v18; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19_nghiem-thu.md`; anh duyệt 10/12/2026 16:15 cùng MVP v20) chứng minh phần feedback DS ứng dụng v13:
 - **Kích hoạt lại** (quyết định 46): nút "Kích hoạt lại" ở đầu trang tenant Ngưng sử dụng (mọi tab) và menu ⋯ của danh sách; hộp Kích hoạt tiêu đề "Kích hoạt lại tenant <tên>", cùng checklist chặng 1, cùng chặn khi thiếu; đề nghị Kích hoạt ghi Trạng thái Ngưng sử dụng → Hoạt động; Phê duyệt về Hoạt động.
 - **Mã host** (quyết định 47): ô Mã host trên trang tạo và hộp sửa không còn nhãn "Cần để kích hoạt"; Mã host trống, JWKS đủ thì "JWKS Host Backend" và "Chính sách tích hợp" Đạt, section Kết nối kỹ thuật "Đủ"; số Còn thiếu của 12 tenant mẫu không đổi.
 - **Tooltip** (quyết định 48): hai câu B11.16 mới hiện khi rê chuột và khi dùng phím Tab.
@@ -228,6 +251,7 @@ Quan hệ với phần đã có (theo ảnh chụp 27/11, [ĐỐI CHIẾU]):
 | Số đề nghị trên mỗi tenant từ tạo tới Hoạt động | Chính | Tổng đề nghị cấu hình + kích hoạt của các tenant kích hoạt trong kỳ / số tenant kích hoạt trong kỳ | [CHƯA CÓ] (em ước ≥ 4) | ≤ 3 | 2 | 1 tháng sau phát hành | Hàng chờ đề nghị, lọc theo tenant | Chưa |
 | Tỉ lệ đề nghị Kích hoạt bị từ chối vì thiếu điều kiện | Chính | Đề nghị Kích hoạt bị từ chối do thiếu điều kiện / tổng đề nghị Kích hoạt | [CHƯA CÓ] | ≤ 10% | 0% | 1 tháng | Hàng chờ đề nghị | Chưa |
 | Thời gian từ tạo tới Hoạt động (trung vị, ngày) | Bảo vệ | Trung vị (thời điểm Hoạt động − thời điểm tạo) | [CHƯA CÓ] | Không tăng so với baseline | Giảm 30% | 1 quý | Nhật ký thay đổi | Chưa |
+| Tỉ lệ đề nghị Cấu hình khởi chạy bị Trả lại / Từ chối vì sai mã ECMP (Quy tắc 13) | Bảo vệ | Đề nghị Cấu hình khởi chạy bị Trả lại hoặc Từ chối có lý do nêu mã ECMP / tổng đề nghị Cấu hình khởi chạy | [CHƯA CÓ] | Không tăng | Giảm | 1 quý | Hàng chờ đề nghị (lý do) | Chưa; xem B15.2 dòng 4 |
 | Tỉ lệ tenant Hoạt động mà liên kết thử lần đầu lỗi | Bảo vệ | Tenant có lỗi ở bước dò IDRS lần đầu / tenant Hoạt động | [CHƯA CÓ] | Không tăng | — | 1 quý | Log liên kết | Chưa |
 
 ### B4. Business & Process Flows
@@ -282,6 +306,7 @@ flowchart LR
 | 12 | Điều hướng giữa các section: Tiếp tục (không chặn khi còn thiếu), mở bất kỳ section; lỗi lúc bấm Tạo mở mọi section có lỗi, thu các section khác | Must | Cấu hình hệ thống | B10.1.10–10.1.15 |
 | 13 | Tooltip mô tả ở tiêu đề section; tooltip đủ câu cho dòng tóm tắt bị cắt | Should | Cấu hình hệ thống | B10.1.16, 10.1.17 |
 | 14 | Ngưng sử dụng: luôn gửi được; Phê duyệt qua hộp xác nhận Rủi ro cao; đã có một đề nghị Ngưng sử dụng chờ duyệt thì bấm nút hiện thông báo nổi, không mở hộp (quyết định 41, 44) | Must | Cấu hình hệ thống, người duyệt | B10.3.7, 10.3.12, 10.3.13 |
+| 15 | Nút "Kiểm tra mã" cạnh ô Mã touchpoint ECMP: tra ECMP, tự điền 4 trường (Mã điều khoản ECMP, Consent SSO, Consent gộp — app, Consent gộp — OneID), điền xong chỉ đọc; ECMP lỗi thì nhập tay (Quy tắc 13, Tạm thời) | Should | Cấu hình hệ thống | B10.1.27–10.1.45 |
 
 **Ngoài phạm vi**
 
@@ -377,7 +402,7 @@ flowchart LR
 
 **Quy tắc 10 — Section trên trang tạo**
 - Phát biểu:
-  - Trang tạo có 4 section dạng toggle, theo thứ tự: (1) Thông tin tổng quan: Mã tenant, Tên hiển thị, Mô tả, Avatar, Lý do nghiệp vụ · (2) Khởi chạy Mini App: Địa chỉ Mini App, Mô tả ngắn · (3) Kết nối kỹ thuật: Deeplink iOS / Android, Mã host (không là điều kiện kích hoạt, quyết định 47), JWKS, Mã touchpoint ECMP, Mã điều khoản ECMP (chỉ Liên kết tài khoản), Tuỳ chọn ECMP · (4) Liên kết & IDRS: Khoá công khai hộp IDRS, Địa chỉ hộp IDRS. Section 4 chỉ hiện khi Kiểu danh tính là "Liên kết tài khoản".
+  - Trang tạo có 4 section dạng toggle, theo thứ tự: (1) Thông tin tổng quan: Mã tenant, Tên hiển thị, Mô tả, Avatar, Lý do nghiệp vụ · (2) Khởi chạy Mini App: Địa chỉ Mini App, Mô tả ngắn · (3) Kết nối kỹ thuật: Deeplink iOS / Android, Mã host (không là điều kiện kích hoạt, quyết định 47), JWKS, Mã touchpoint ECMP kèm nút "Kiểm tra mã", nhóm "Thông tin từ ECMP" gồm Mã điều khoản ECMP (chỉ Liên kết tài khoản), Consent SSO, Consent gộp — app, Consent gộp — OneID (Quy tắc 13; thay khối "Tuỳ chọn ECMP", quyết định 53) · (4) Liên kết & IDRS: Khoá công khai hộp IDRS, Địa chỉ hộp IDRS. Section 4 chỉ hiện khi Kiểu danh tính là "Liên kết tài khoản".
   - **Khối Kiểu danh tính** (quyết định 33, 34) đứng trên section 1: tiêu đề "Kiểu danh tính *", hai thẻ chọn, mặc định "Liên kết tài khoản", mỗi thẻ có câu B11.18. Khối luôn hiện, không thu gọn, không có trạng thái. Đổi kiểu thì section và ô bên dưới ẩn hoặc hiện ngay, không có dòng báo riêng.
   - Trạng thái ở đầu section, có cả biểu tượng và chữ: **Đủ** · **Còn thiếu** · **Lỗi**. Section 1 Đủ khi đủ Mã tenant, Tên hiển thị, Lý do nghiệp vụ (Kiểu danh tính ở khối đầu trang luôn có giá trị, Quy tắc 2). Section 2–4 Đủ khi mọi điều kiện kích hoạt (Quy tắc 4) nằm trong section đã nhập đúng định dạng. Lỗi khi có ô sai định dạng hoặc bị kiểm ngoài từ chối; Lỗi đứng trên Còn thiếu. Section 2–4 chưa nhập ô nào hiện "Chưa nhập" (mức thứ tư: đầu vào nguyên mẫu `04-ui-ux/2026-11-27_tao-moi-tenant_dau-vao-nguyen-mau_NHAP.md` mục 6.14, dựng ở MVP v3 và nghiệm thu Đạt 30/11/2026; câu B11.14 duyệt 02/12/2026).
   - "Đủ" trên trang tạo chỉ nghĩa là đã nhập đủ và đúng định dạng; điều kiện chỉ tính Đạt khi đề nghị chứa nó đã được duyệt (Quy tắc 4).
@@ -409,7 +434,37 @@ flowchart LR
   - Hai người cùng gửi Kích hoạt cho một tenant: người gửi sau bị chặn theo Quy tắc 9, câu B11.10. Hai người cùng gửi Ngưng sử dụng: người gửi sau thấy thông báo nổi B11.19.
   - Quyết định của người duyệt không ghi được: theo PRD-C Quy tắc 9b.
 - Nguồn gốc: Vision đề xuất sau chấm Happy Hogan PRD-C 03/12 (loại lỗi "thiếu ca lỗi và câu chữ", "thiếu cơ chế chặn"); không đổi quyết định của anh.
-- Kịch bản: B10.1.19–B10.1.21, B10.4.4, B10.4.5.
+  - Nút "Kiểm tra mã" (Quy tắc 13): mất kết nối tới portal hiện B11.52, hết phiên hiện B11.37; form giữ nguyên.
+- Kịch bản: B10.1.19–B10.1.21, B10.4.4, B10.4.5, B10.1.43, B10.1.44.
+
+**Quy tắc 13 — Kiểm tra mã touchpoint ECMP và tự điền (Tạm thời, quyết định 52–60)**
+- Phát biểu:
+  - Ô Mã touchpoint ECMP (section 3) có nút "Kiểm tra mã" bên phải. Bấm nút hoặc nhấn Enter trong ô thì portal tra ECMP theo mã. Ô trống: câu B11.44, không gọi ECMP.
+  - Ngay dưới ô là nhóm "Thông tin từ ECMP", luôn hiện, gồm: Mã điều khoản ECMP (chỉ kiểu Liên kết tài khoản, Cần để kích hoạt), Consent SSO, Consent gộp — app, Consent gộp — OneID (tuỳ chọn).
+  - Kết quả. "Trước khi bấm" là tình trạng của 4 trường: **nhập tay / trống** (chưa kiểm, hoặc lần kiểm trước không thành công) hay **từ ECMP** (lần kiểm trước thành công, cùng mã):
+
+    | Kết quả | Trước khi bấm | Dòng dưới ô mã | 4 trường | Section 3 |
+    |---|---|---|---|---|
+    | Đang kiểm | Bất kỳ | Nút "Đang kiểm…", tắt; ô mã tạm khoá | Tạm khoá | Không đổi |
+    | Có mã | Bất kỳ | Dòng xanh B11.45 | Thay toàn bộ bằng giá trị ECMP (kể cả thay bằng trống), chỉ đọc, nhãn "Từ ECMP"; trường không có giá trị: dòng phụ B11.47 (Mã điều khoản: B11.48) | Theo Quy tắc 10; Mã điều khoản trống ở kiểu Liên kết tài khoản thì Còn thiếu |
+    | Không có mã | Nhập tay / trống | Ô mã báo câu B11.6 | Giữ nguyên, nhập tay được | Lỗi |
+    | Không có mã | Từ ECMP (mã đã bị gỡ trên ECMP) | Ô mã báo câu B11.6 | Xoá giá trị, mở lại cho nhập tay | Lỗi |
+    | Không phản hồi, hoặc ECMP trả lỗi khác (lỗi máy chủ, từ chối quyền gọi) | Nhập tay / trống | Dòng vàng B11.46; bấm lại nút để thử lại | Giữ nguyên, nhập tay được | Không đổi |
+    | Như trên | Từ ECMP | Dòng vàng B11.51; bấm lại nút để thử lại | Giữ giá trị lần trước, vẫn chỉ đọc, giữ nhãn "Từ ECMP"; dòng xanh cũ mất | Không đổi |
+    | Mất kết nối tới portal | Bất kỳ | Dòng vàng B11.52 | Giữ nguyên | Không đổi |
+    | Hết phiên đăng nhập | Bất kỳ | Câu B11.37 (Quy tắc 12) | Giữ nguyên, form giữ mọi giá trị | Không đổi |
+
+  - Sửa ô mã (gõ thêm, xoá hay dán):
+    - 4 trường đang **từ ECMP**: kết quả hết hiệu lực, 4 trường xoá giá trị và mở lại cho nhập tay, câu B11.49 dưới ô mã. Gõ lại đúng mã cũ cũng phải kiểm lại.
+    - 4 trường **nhập tay / trống**: giữ nguyên; lỗi B11.6 (và trạng thái Lỗi của section 3 do lỗi này) hoặc dòng vàng mất ngay khi ô mã đổi.
+  - **Chỉ đọc là tiện ích chống gõ nhầm, không phải ràng buộc** (quyết định 55): lúc Tạo không so 4 trường với touchpoint; trang tenant vẫn sửa tay (quyết định 60). Rủi ro mã lệch: B15 rủi ro 5.
+  - Không bắt buộc kiểm trước khi Tạo. Bấm Tạo vẫn kiểm mã như Quy tắc 3 (ngoại lệ 1, 2); lúc Tạo không tự điền. Bấm Tạo khi đang kiểm: lần kiểm bị bỏ, Tạo chạy với giá trị đang có trên form. Giá trị trong 4 trường (tự điền hoặc nhập tay) vào đề nghị gộp như các ô khác.
+  - Kiểu "Dùng danh tính OneID": Mã điều khoản ẩn, giá trị giữ trên form nhưng không vào đề nghị.
+  - Lần bấm Kiểm tra mã không tạo đề nghị và không ghi Nhật ký.
+  - Chỉ áp cho trang Tạo tenant; tab sửa ở trang tenant (PRD-B) giữ nhập tay (quyết định 60).
+- Nguồn gốc: lời anh 12/12/2026 (phiếu Jarvis 01): "bên cạnh field Mã touch point ECMP có button kiểm tra … auto fill khi có kết quả". Các điểm cụ thể Vision tự quyết theo uỷ quyền, nhãn Tạm thời, chờ anh soát ở final check.
+- Phụ thuộc: API ECMP tra theo touchpoint trả về điều khoản liên kết và 3 consent `[ĐỐI CHIẾU]` (B8, C1 dòng 17, C3 câu 5–6).
+- Kịch bản: B10.1.27–10.1.45.
 
 **Quy tắc hiện có bị ảnh hưởng:** xem B16.
 
@@ -508,6 +563,7 @@ stateDiagram-v2
 | Hệ thống | Vai trò | Hướng | Realtime | Khi lỗi người vận hành thấy gì | Rủi ro nếu thiếu |
 |---|---|---|---|---|---|
 | ECMP | Kiểm mã touchpoint, mã điều khoản lúc gửi | Portal → ECMP | Realtime | Không hợp lệ: ô báo câu B11.6, không tạo (Quy tắc 3 ngoại lệ 1). Không phản hồi lúc tạo: tạo tenant, cấu hình giữ lại, câu B11.9 (ngoại lệ 2) | Mã sai lọt vào đề nghị |
+| ECMP (tra theo touchpoint) | Trả điều khoản liên kết và 3 consent của một mã touchpoint khi bấm Kiểm tra mã (Quy tắc 13; Jarvis xếp là ngoại lệ phase 1, chờ anh xác nhận) | Portal → ECMP (đề xuất qua backend portal, C3 câu 5) | Realtime | Không có mã: câu B11.6. Không phản hồi hoặc lỗi: câu B11.46 (4 trường đang từ ECMP: B11.51), nhập tay được khi 4 trường không từ ECMP, không chặn tạo | Phải nhập tay như trước; API chưa có thì bỏ Quy tắc 13 `[ĐỐI CHIẾU]` |
 | Host Backend (JWKS) | Kiểm JWKS trước khi gửi; nguồn khoá cho chính sách tích hợp | Portal → Host Backend | Realtime | Không phản hồi lúc tạo: như ECMP, câu B11.9b. Trả lời không hợp lệ: tạm xử lý như ngoại lệ 1 (chặn tạo, ô JWKS báo câu B11.40) `[ĐỐI CHIẾU]` (B15.3 câu 4) | Không sinh được chính sách tích hợp |
 | Hộp IDRS | Kiểm kết nối khi nhập địa chỉ riêng (chỉ cảnh báo) | Portal → hộp | Realtime | Cảnh báo, vẫn gửi được (tài liệu onboarding) | Liên kết thử lỗi sau kích hoạt |
 | Vault / CI-CD | Khoá HMAC, chứng chỉ mTLS | — | — | Checklist hiện cảnh báo "chưa nạp", không chặn | Liên kết thử lỗi |
@@ -524,6 +580,7 @@ NFR đã duyệt áp dụng: [ĐỐI CHIẾU] trong `docs/architecture/nfr.md`.
 |---|---|---|
 | Trạng thái section, thanh đáy và checklist cập nhật sau khi nhập | ≤ 1 giây, chạy phía trình duyệt cho kiểm định dạng | Em đề xuất |
 | Kiểm ECMP, JWKS lúc gửi | Timeout [CHƯA CÓ] | Hỏi kỹ thuật |
+| Kiểm tra mã ECMP (tra theo touchpoint) | Trạng thái Đang kiểm hiện ngay khi bấm; timeout [CHƯA CÓ], hết hạn thì xử như không phản hồi (B11.46; 4 trường đang từ ECMP: B11.51) | Em đề xuất; số timeout hỏi kỹ thuật |
 | Lên danh mục Mini App sau khi đủ chặng 2 | ≤ 60 giây | Tài liệu onboarding 26/11 |
 | Dữ liệu cá nhân | Không có | Chỉ cấu hình kỹ thuật |
 
@@ -533,6 +590,14 @@ Dữ liệu mẫu (giả):
 - Người vận hành: anh Nam gửi, chị Lan duyệt (cùng vai trò Cấu hình hệ thống).
 - Tenant mẫu: mã `cafe-demo`, tên "Cafe Demo".
 - Tenant khác đã có: mã `shop_demo`, deeplink iOS `cafedemo://open`.
+- ECMP giả (Quy tắc 13): mã bắt đầu `TP-` là có trên ECMP, mã khác không có.
+
+  | Mã touchpoint | Mã điều khoản ECMP | Consent SSO | Consent gộp — app | Consent gộp — OneID |
+  |---|---|---|---|---|
+  | `TP-CAFE-DEMO` | `TERM-CAFE-DEMO` | `CS-SSO-CAFE-DEMO` | `CG-APP-CAFE-DEMO` | `CG-ONEID-CAFE-DEMO` |
+  | `TP-SHOP-DEMO` | `TERM-SHOP-DEMO` | (trống) | `CG-APP-SHOP-DEMO` | `CG-ONEID-SHOP-DEMO` |
+  | `TP-TRA-DEMO` | (trống) | `CS-SSO-TRA-DEMO` | `CG-APP-TRA-DEMO` | `CG-ONEID-TRA-DEMO` |
+  | Mã khác dạng `TP-<X>` | `TERM-<X>` | `CS-SSO-<X>` | `CG-APP-<X>` | `CG-ONEID-<X>` |
 
 **B10.1 Trang Tạo tenant**
 
@@ -569,6 +634,29 @@ Dữ liệu mẫu (giả):
 | 10.1.24 | Alt | Section 4 có địa chỉ hộp IDRS không kết nối được | Bấm "Kiểm tra kết nối" | Cảnh báo B11.42; không chặn tạo (tài liệu onboarding 26/11) |
 | 10.1.25 | Error | Dán khoá IDRS không phải JSON có mảng "keys" | Rời ô | Ô báo câu B11.23; section 4 Lỗi |
 | 10.1.26 | Happy | Section 3 đang mở | Xem cuối section | Ô lưu ý B11.29 liệt kê khoá HMAC, chứng chỉ mTLS "Do DevOps đặt", "Chưa nạp" |
+| 10.1.27 | Happy | Section 3, kiểu Liên kết tài khoản; anh Nam nhập `TP-CAFE-DEMO` | Bấm "Kiểm tra mã" | Nút "Đang kiểm…" rồi dòng xanh B11.45; Mã điều khoản ECMP `TERM-CAFE-DEMO`, Consent SSO `CS-SSO-CAFE-DEMO`, Consent gộp — app `CG-APP-CAFE-DEMO`, Consent gộp — OneID `CG-ONEID-CAFE-DEMO`, cả 4 chỉ đọc, nhãn "Từ ECMP"; section 3 không còn thiếu mục ECMP |
+| 10.1.28 | Error | Nhập `CAFE-DEMO` (không có trên ECMP); 4 trường trống | Bấm "Kiểm tra mã" | Ô mã báo câu B11.6; section 3 Lỗi; 4 trường trống, nhập tay được |
+| 10.1.29 | Error | ECMP không phản hồi; nhập `TP-CAFE-DEMO`; 4 trường trống | Bấm "Kiểm tra mã" | Dòng vàng B11.46; 4 trường trống, nhập tay được; section 3 không đổi |
+| 10.1.29b | Happy | Sau 10.1.29, ECMP có lại | Bấm "Kiểm tra mã" | Như kết quả 10.1.27 |
+| 10.1.30 | Edge | Sau 10.1.27 | Sửa ô mã thành `TP-CAFE-DEMO-2` | 4 trường trống, mở lại cho nhập tay; câu B11.49 dưới ô mã; không còn dòng xanh |
+| 10.1.31 | Alt | Nhập `TP-SHOP-DEMO` (ECMP không có Consent SSO) | Bấm "Kiểm tra mã" | Mã điều khoản `TERM-SHOP-DEMO`, Consent gộp — app `CG-APP-SHOP-DEMO`, Consent gộp — OneID `CG-ONEID-SHOP-DEMO`, chỉ đọc; Consent SSO trống, chỉ đọc, dòng phụ B11.47; section 3 không tính thiếu vì Consent SSO tuỳ chọn |
+| 10.1.32 | Edge | Kiểu Liên kết tài khoản; nhập `TP-TRA-DEMO` (ECMP không có điều khoản liên kết) | Bấm "Kiểm tra mã" | Mã điều khoản trống, chỉ đọc, dòng phụ B11.48; Consent SSO `CS-SSO-TRA-DEMO`, Consent gộp — app `CG-APP-TRA-DEMO`, Consent gộp — OneID `CG-ONEID-TRA-DEMO`, chỉ đọc; section 3 Còn thiếu "Mã điều khoản ECMP" |
+| 10.1.32b | Edge | Sau 10.1.32; section 1 đủ | Bấm Tạo tenant | Tạo được tenant Mới tạo; đề nghị Cấu hình khởi chạy có 3 consent, không có Mã điều khoản; checklist dòng "Mã điều khoản ECMP" Thiếu |
+| 10.1.33 | Alt | Sau 10.1.27 | Đổi Kiểu danh tính sang "Dùng danh tính OneID" | Ô Mã điều khoản ẩn; 3 consent giữ giá trị, chỉ đọc |
+| 10.1.33b | Alt | Sau 10.1.33 | Đổi lại "Liên kết tài khoản" | Mã điều khoản hiện lại `TERM-CAFE-DEMO`, chỉ đọc, nhãn "Từ ECMP" |
+| 10.1.33c | Alt | Sau 10.1.33; section 1 đủ | Bấm Tạo tenant | Đề nghị Cấu hình khởi chạy có mã touchpoint và 3 consent, không có Mã điều khoản |
+| 10.1.34 | Happy | Sau 10.1.27; section 1 đủ | Bấm Tạo tenant | Đề nghị "Cấu hình khởi chạy" chứa `TP-CAFE-DEMO`, `TERM-CAFE-DEMO`, `CS-SSO-CAFE-DEMO`, `CG-APP-CAFE-DEMO`, `CG-ONEID-CAFE-DEMO`; câu B11.2 |
+| 10.1.35 | Alt | Nhập `TP-CAFE-DEMO`, không bấm Kiểm tra mã; nhập tay Mã điều khoản `TERM-CAFE-DEMO`, Consent SSO `CS-SSO-TAY`; section 1 đủ | Bấm Tạo tenant | Tạo như Quy tắc 3; đề nghị chứa `TP-CAFE-DEMO`, `TERM-CAFE-DEMO`, `CS-SSO-TAY`; không tự điền Consent gộp |
+| 10.1.36 | Error | Ô Mã touchpoint trống | Bấm "Kiểm tra mã" | Câu B11.44 dưới ô; không gọi ECMP |
+| 10.1.37 | Happy | Con trỏ trong ô Mã touchpoint, đã nhập `TP-CAFE-DEMO` | Nhấn Enter | Như kết quả 10.1.27; form không gửi, không tạo tenant |
+| 10.1.38 | Alt | Đã nhập tay Consent SSO `CS-SSO-TAY`; nhập `TP-SHOP-DEMO` | Bấm "Kiểm tra mã" | Consent SSO thành trống, chỉ đọc, dòng phụ B11.47 (giá trị nhập tay bị thay); 3 trường kia như 10.1.31 |
+| 10.1.39 | Edge | Sau 10.1.32; anh Nam đã bổ sung điều khoản trên ECMP (ECMP giả nay trả `TERM-TRA-DEMO`) | Bấm "Kiểm tra mã" | Mã điều khoản `TERM-TRA-DEMO`, chỉ đọc; dòng B11.48 mất; section 3 hết Còn thiếu mục ECMP |
+| 10.1.40 | Error | Sau 10.1.27; ECMP không phản hồi | Bấm "Kiểm tra mã" | Dòng vàng B11.51; 4 trường giữ giá trị 10.1.27, chỉ đọc, nhãn "Từ ECMP"; dòng xanh mất |
+| 10.1.41 | Error | Sau 10.1.27; mã đã bị gỡ trên ECMP (giả lập "ECMP báo không có mã") | Bấm "Kiểm tra mã" | Ô mã báo câu B11.6; 4 trường trống, mở lại cho nhập tay; section 3 Lỗi |
+| 10.1.42 | Edge | Sau 10.1.28; anh Nam đã nhập tay Consent SSO `CS-SSO-TAY` | Sửa ô mã thành `TP-CAFE-DEMO` | Lỗi B11.6 mất, section 3 hết Lỗi; Consent SSO giữ `CS-SSO-TAY`; không có câu B11.49 |
+| 10.1.43 | Error | Mất kết nối tới portal; nhập `TP-CAFE-DEMO` | Bấm "Kiểm tra mã" | Dòng vàng B11.52; form giữ nguyên |
+| 10.1.44 | Error | Phiên đăng nhập đã hết; nhập `TP-CAFE-DEMO` | Bấm "Kiểm tra mã" | Câu B11.37; form giữ nguyên |
+| 10.1.45 | Edge | Nút đang "Đang kiểm…"; section 1 đủ | Bấm Tạo tenant | Tenant được tạo theo Quy tắc 3; đề nghị Cấu hình khởi chạy chứa giá trị 4 trường như trước khi bấm Kiểm tra mã; không có dòng kết quả kiểm nào hiện sau đó |
 
 **B10.2 Checklist sẵn sàng**
 
@@ -629,7 +717,7 @@ Dữ liệu mẫu (giả):
 | 11.3 | Mã trùng | "Mã này trùng với tenant đã có. Gạch nối và gạch dưới được coi là như nhau." | 10.1.4 |
 | 11.4 | Thiếu trường bắt buộc | "Nhập lý do nghiệp vụ." | 10.1.5 |
 | 11.5 | Deeplink trùng | "Deeplink này đang thuộc tenant khác." | 10.1.6 |
-| 11.6 | Mã ECMP không có | "Không tìm thấy mã này trên ECMP. Kiểm tra lại mã." | 10.1.7 |
+| 11.6 | Mã ECMP không có | "Không tìm thấy mã này trên ECMP. Kiểm tra lại mã." | 10.1.7, 10.1.28, 10.1.41 |
 | 11.7 | Mã sai định dạng | "Mã gồm 2–64 ký tự: chữ thường, số, gạch nối." | 10.1.8 |
 | 11.8 | Hộp Kích hoạt còn thiếu | "Chưa kích hoạt được. Còn thiếu N điều kiện:" | 10.4.2 |
 | 11.8b | Hộp Kích hoạt — lý do | Nhãn "Lý do" · bộ đếm "N/300", bắt buộc | 10.4.1 |
@@ -660,13 +748,22 @@ Dữ liệu mẫu (giả):
 | 11.33 | Hộp gửi Ngưng sử dụng, câu tác động | "Khi được duyệt, khách không mở được Mini App <tên>." | 10.3.7 |
 | 11.34 | Đã gửi Ngưng sử dụng | "Đã gửi đề nghị ngưng sử dụng. Tenant chuyển sang Ngưng sử dụng sau khi được duyệt." | 10.3.7 |
 | 11.36 | Thao tác không ghi được | "Chưa lưu được. Kiểm tra kết nối rồi thử lại." | 10.1.19, 10.4.4 |
-| 11.37 | Hết phiên đăng nhập | "Phiên đăng nhập đã hết. Anh đăng nhập lại rồi làm lại thao tác." (như PRD-C B11.31) | 10.1.20 |
+| 11.37 | Hết phiên đăng nhập | "Phiên đăng nhập đã hết. Anh đăng nhập lại rồi làm lại thao tác." (như PRD-C B11.31) | 10.1.20, 10.1.44 |
 | 11.38 | Hộp duyệt Kích hoạt khi điều kiện không còn đủ | "Không kích hoạt được: điều kiện kích hoạt không còn đủ (<tên điều kiện>). Đề nghị đã chuyển sang Bị từ chối." | 10.4.3 |
 | 11.39 | Người gửi, Kích hoạt bị hệ thống từ chối | "Đề nghị kích hoạt bị từ chối vì điều kiện không còn đủ: <tên điều kiện>. Bổ sung điều kiện rồi gửi đề nghị kích hoạt mới." | 10.4.3b |
 | 11.40 | JWKS không đọc được | "Không đọc được JWKS ở địa chỉ này. Kiểm tra lại địa chỉ." | 10.1.9c, 10.1.23 |
 | 11.41 | Kiểm tra JWKS đạt | "Đọc được JWKS." | 10.1.22 |
 | 11.42 | Kiểm tra kết nối hộp IDRS không đạt | "Chưa kết nối được hộp IDRS. Vẫn tạo được tenant. Kiểm tra lại trước khi gửi kích hoạt." | 10.1.24 |
 | 11.43 | Kích hoạt lại (dùng chung PRD-E1 B11.18) | Nút "Kích hoạt lại" · tiêu đề hộp "Kích hoạt lại tenant <tên>" · nút "Gửi đề nghị kích hoạt" · sau khi gửi: "Đã gửi đề nghị kích hoạt lại. Tenant chuyển sang Hoạt động sau khi được duyệt." (quyết định 46) | 10.4.6 |
+| 11.44 | Kiểm tra mã khi ô trống | "Nhập mã touchpoint trước khi kiểm tra." | 10.1.36 |
+| 11.45 | Kiểm tra mã thành công | "Đã lấy thông tin từ ECMP. Các trường bên dưới được điền tự động." | 10.1.27 |
+| 11.46 | Kiểm tra mã, không kết nối được ECMP hoặc ECMP trả lỗi (4 trường nhập tay / trống) | "Chưa kết nối được ECMP. Thử lại, hoặc nhập tay các trường bên dưới." | 10.1.29 |
+| 11.47 | Trường ECMP không trả giá trị | "ECMP chưa có giá trị này cho mã touchpoint." | 10.1.31 |
+| 11.48 | ECMP không có điều khoản liên kết | "ECMP chưa có điều khoản liên kết cho mã này. Bổ sung trên ECMP rồi kiểm tra lại." | 10.1.32 |
+| 11.51 | Kiểm tra lại, không kết nối được ECMP, 4 trường đang từ ECMP | "Chưa kết nối được ECMP. Đang giữ thông tin của lần kiểm trước." | 10.1.40 |
+| 11.52 | Kiểm tra mã, mất kết nối tới portal | "Chưa kiểm tra được. Kiểm tra kết nối rồi thử lại." | 10.1.43 |
+| 11.49 | Sửa mã sau khi đã kiểm | "Mã đã đổi. Bấm Kiểm tra mã để lấy lại thông tin." | 10.1.30 |
+| 11.50 | Nhãn quanh nút Kiểm tra mã | Nút "Kiểm tra mã" · khi đang kiểm "Đang kiểm…" · tiêu đề nhóm "Thông tin từ ECMP" · nhãn trường "Từ ECMP" · ghi chú ô Mã touchpoint "Bấm Kiểm tra mã để lấy điều khoản và consent từ ECMP. Mã được kiểm lại khi bấm Tạo tenant." · ghi chú nhóm "Tự điền khi kiểm tra mã. Chưa kiểm tra được thì nhập tay." | 10.1.27 |
 | 11.35 | Băng huỷ cho người gửi | Câu B11.11 · dòng phụ "<Loại> gửi lúc <thời điểm> · N thay đổi · Trạng thái: Đã huỷ" · nút "Đã hiểu" | 10.3.7 |
 
 Câu 11.6: nguyên văn hiện tại trên portal [ĐỐI CHIẾU]. Câu 11.3 nói gạch nối và gạch dưới như nhau vì mã cũ có thể có gạch dưới (B6.2); mã mới chỉ nhận gạch nối (11.7).
@@ -713,14 +810,17 @@ Câu chữ đã duyệt 02/12/2026 (rà câu chữ chung A, B, C, E1; `04-ui-ux/
 | 1 | Backend không đổi được luật kiểm theo Kiểu danh tính trong phạm vi sprint | Quy tắc 4 không thực hiện được | Cao | Tách Must 6 thành hạng mục riêng; giữ 7 điều kiện chung nếu chưa đổi được | Mở |
 | 2 | Bỏ avatar ở chặng 2 làm danh mục Mini App phía khách có nhiều avatar chữ | Trải nghiệm khách | TB | Xác nhận với Product / chủ danh mục | Mở |
 | 3 | Đề nghị gộp lớn, một ô sai làm cả đề nghị bị từ chối | Thêm vòng | TB | Kiểm định dạng và kiểm ngoài (ECMP, deeplink) ngay trên form trước khi tạo | Mở |
+| 4 | ECMP không có API tra theo touchpoint, hoặc một touchpoint có nhiều điều khoản liên kết | Quy tắc 13 không làm được hoặc phải thêm bước chọn | TB | Hỏi ECMP ở công ty trước khi viết brief (C1 dòng 17; nhiều điều khoản: C3 câu 6); chưa có API thì giữ nhập tay | Mở |
+| 5 | Mã consent lệch với touchpoint: nhập tay khi không kiểm hoặc sau khi sửa mã; lúc Tạo không so 4 trường với touchpoint (Quy tắc 13, chỉ đọc chỉ là tiện ích) | Consent gắn sai mục đích | TB | Người duyệt đề nghị gộp đối chiếu; đề xuất Backlog: lúc Tạo so 4 trường với kết quả ECMP của touchpoint, hoặc hộp đề nghị ghi nguồn "Từ ECMP" / "Nhập tay". Anh xác nhận ở final check (quyết định 55) | Mở |
 
 **B15.2 Open Risks (chưa có số)**
 
 | # | Cái gì còn thiếu | Vì sao quan trọng | Ai xác nhận | Trạng thái |
 |---|---|---|---|---|
 | 1 | Baseline 4 KPI ở B3 | Test, đánh giá | PO OneID lấy số nền từ hàng chờ và Nhật ký (tenant tạo 3 tháng trước revamp) trước khi chốt brief ở công ty; không có dữ liệu thì đo 1 tháng sau phát hành | Mở |
-| 2 | Timeout kiểm ECMP, JWKS | Architecture | Tech lead | Mở |
+| 2 | Timeout kiểm ECMP, JWKS; timeout của Kiểm tra mã ECMP (Quy tắc 13) | Architecture | Tech lead | Mở |
 | 3 | Hạn chờ duyệt của đề nghị | Vòng đời | Tech lead | Mở |
+| 4 | Baseline tỉ lệ đề nghị Cấu hình khởi chạy bị Trả lại / Từ chối vì sai mã ECMP (B3) | Đo tác dụng nút Kiểm tra mã | PO OneID, lấy từ lý do Trả lại / Từ chối trong hàng chờ | Mở |
 
 **B15.3 Câu hỏi mở**
 
@@ -738,12 +838,13 @@ Câu chữ đã duyệt 02/12/2026 (rà câu chữ chung A, B, C, E1; `04-ui-ux/
 | 10 | Cấu hình chưa gửi được (Quy tắc 3, ngoại lệ 2) được giữ ở đâu, bao lâu? | Kỹ thuật | TB | Hoãn tới khi viết brief |
 | 11 | Khi Ngưng sử dụng được duyệt, đề nghị đang mở xử lý thế nào? | Anh Hải | — | **Đã đóng 27/11:** tự huỷ |
 | 12 | Đề nghị Kích hoạt có nút Trả lại không? | Anh Hải | — | **Đã đóng 27/11:** không; chỉ Phê duyệt hoặc Từ chối |
+| 13 | Nút Kiểm tra mã có áp cho tab sửa ở trang tenant (PRD-B) không? | Anh Hải | Thấp | Anh quyết ở final check (quyết định 60) |
 
 ### B16. Mã hiện có bị chạm (theo ảnh chụp 27/11 — kiểm lại toàn bộ ở công ty)
 
 | Mã | Thao tác dự kiến | Sửa gì |
 |---|---|---|
-| US-070 | Sửa | Tạo tenant chuyển từ hộp sang trang riêng; thêm trường cấu hình; đề nghị gộp |
+| US-070 | Sửa | Tạo tenant chuyển từ hộp sang trang riêng; thêm trường cấu hình; đề nghị gộp; nút Kiểm tra mã ECMP tự điền điều khoản và consent (Quy tắc 13) |
 | SCREEN-062 | Sửa | Danh sách ứng dụng: nút Tạo tenant mở trang mới |
 | SCREEN-063 | Sửa | Trang tenant: checklist ở Tổng quan |
 | AC-970 | Sửa | Băng điều kiện kích hoạt được thay bằng checklist |
@@ -781,6 +882,7 @@ Phạm vi đã đối chiếu pack DRAFT: chưa (Lab không truy cập repo).
 | 14 | Kiểm lại luật không trùng deeplink lúc Phê duyệt đề nghị gộp; trùng thì hệ thống chuyển Bị từ chối (Jarvis quyết theo uỷ quyền POC) | — | Repo, QC | Quy tắc 3, 11 |
 | 15 | **Ảnh hưởng chéo lên PRD-C v1.2 (J4):** đề nghị cấu hình (gồm Cấu hình khởi chạy) có thêm chuyển Chờ duyệt → Bị từ chối do "Hệ thống" khi lúc Phê duyệt deeplink đã thuộc tenant khác; PRD-C Quy tắc 2 (vòng đời), Quy tắc 1 (thẻ) và Quy tắc 7, 9 cần ghi nhận người thực hiện "Hệ thống" cho Bị từ chối | Lab 03/12 | Gói PRD-C v1.2 | PRD-C Quy tắc 1, 2 |
 | 16 | Luật kiểm điều kiện kích hoạt hiện tại có đòi mã host (host_id) không; đăng ký Trust Host Backend có bắt buộc mã host không | 26/11 (tài liệu onboarding: 8 điều kiện, không có mã host) | Code luật kiểm, AC của US-070 | Quy tắc 4, quyết định 47 |
+| 17 | ECMP có API tra theo mã touchpoint, trả về điều khoản liên kết và 3 consent (SSO, gộp — app, gộp — OneID); portal được gọi API này lúc người vận hành đang nhập (anh yêu cầu 12/12/2026; Jarvis xếp là ngoại lệ phase 1, chờ anh xác nhận) | — (lời anh 12/12/2026: "hệ thống có thể trả về đủ 4 trường") | Tài liệu tích hợp ECMP, tech lead, đội ECMP | Quy tắc 13, B8, B11.44–11.52; không có API thì bỏ Quy tắc 13 |
 
 ### C2. Ký hiệu cần thay bằng định danh thật
 
@@ -794,6 +896,8 @@ Không dùng ký hiệu thay định danh. Dữ liệu mẫu ở B10 (`cafe-demo
 | 2 | Đề nghị gộp dùng lại cơ chế đề nghị theo lô được không? | Tech lead | Must 4 |
 | 3 | Kiểu "Dùng danh tính OneID" có cần mã điều khoản ECMP cho mục đích nào khác ngoài liên kết không? | ECMP, Legal | Quy tắc 4 |
 | 4 | Bỏ avatar ở danh mục Mini App phía khách có ảnh hưởng gì tới chủ danh mục / host app? | Product chủ danh mục | Quy tắc 5 |
+| 5 | Portal gọi ECMP lúc nhập qua backend của portal hay thẳng từ trình duyệt; xác thực với ECMP thế nào? | Kiến trúc sư | Quy tắc 13 |
+| 6 | Một touchpoint có thể có nhiều điều khoản liên kết hay nhiều consent cùng loại không? Có thì cần bước chọn | Đội ECMP | Quy tắc 13 |
 
 ### C4. Bước tiếp theo ở công ty
 
@@ -826,6 +930,10 @@ Không dùng ký hiệu thay định danh. Dữ liệu mẫu ở B10 (`cafe-demo
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
+| 12/12/2026 | v0.26 | A5 MVP v26 (nghiệm thu Đạt vòng 1, 62/62); front matter nguyen_mau. Bản chốt v1.6 tạo từ nháp này, chờ anh final check |
+| 12/12/2026 | v0.25 | Happy Hogan vòng 2 ĐẠT CÓ ĐIỀU KIỆN 100/100 (phiếu 08); sửa ghi chú chữ: C1 dòng 17 (B11.44–11.52), B8, B9 nêu B11.51, cột kịch bản B11.6, B11.37, kết quả 10.1.45 nhìn thấy được. Điều kiện D1 (quyết định 55) vào lô final check của anh |
+| 12/12/2026 | v0.24 | Sửa theo chấm Happy Hogan vòng 1 (70/100, phiếu 05): Quy tắc 13 bảng kết quả theo tình trạng 4 trường trước khi bấm (L1), luật sửa mã chỉ xoá giá trị từ ECMP (L2), chỉ đọc là tiện ích + B15 rủi ro 5, quyết định 55 cho anh xác nhận riêng (L3), lời anh và phần Jarvis xếp ngoại lệ phase 1 tách rõ (L4: tóm tắt, quyết định 59, B8, C1 dòng 17), mất kết nối, hết phiên, ECMP trả lỗi, bấm Tạo khi đang kiểm (L5; Quy tắc 12; B11.51, 11.52), tách kịch bản và thêm 10.1.29b, 10.1.32b, 10.1.33b–c, 10.1.37–10.1.45 (L6, L7), giá trị cụ thể và bảng ECMP giả ở đầu B10 (L8); dẫn chiếu quyết định 57, 58, B15 rủi ro 4; KPI bảo vệ ở B3, B15.2 dòng 4 |
+| 12/12/2026 | v0.23 | Lời anh 12/12/2026 (phiếu Jarvis 01, anh cho đội tự quyết): nút "Kiểm tra mã" cạnh ô Mã touchpoint ECMP, tự điền 4 trường. Quyết định 52–60 (Tạm thời); tóm tắt; A3; Quy tắc 10 (section 3), Quy tắc 13 mới; B5 dòng 15; B8, B9; B10.1.27–10.1.36; B11.44–11.50; B15 rủi ro 4, câu 13; B16 US-070; C1 dòng 17; C3 câu 5, 6 |
 | 10/12/2026 | v0.22 | Lời anh 10/12 12:18 (phiếu Jarvis 12): quyết định 51 (Ngưng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt); tóm tắt; quyết định 15, 50; Quy tắc 9; B6.5; B10.3.7, 10.3.7b sửa, 10.3.7c thêm; B11.11; A5 MVP v20 (nghiệm thu Đạt vòng 2) |
 | 10/12/2026 | v0.21 | Feedback DS ứng dụng v13, Bảng 1 và Bảng 2 câu 1 (lời anh 10/12 11:00, phiếu Jarvis 01): quyết định 46 (Kích hoạt lại, Ngưng không phải trạng thái cuối; B6.5 sơ đồ và bảng), 47 (Mã host không là điều kiện kích hoạt, theo tài liệu onboarding), 48 (tooltip B11.16 ghi rõ bắt buộc, tuỳ chọn), 49 (hộp chặn Ngưng sử dụng có "Xem đề nghị", thay phần thông báo nổi của 44), 50 (không tự huỷ đề nghị phát hành nội dung); Quy tắc 4, 9, 10; B10.3.12, 10.4.6–10.4.8; B11.16, 11.19 sửa, 11.43 thêm; C1 dòng 11, 12, 16; A5 MVP v19 (nghiệm thu Đạt vòng 3) |
 | 03/12/2026 | v0.20 | Câu chữ rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối): sửa B11.38, 11.39, 11.42 |

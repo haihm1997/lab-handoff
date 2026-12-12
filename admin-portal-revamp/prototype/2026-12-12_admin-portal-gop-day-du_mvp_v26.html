@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v25</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v26</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -1023,6 +1023,22 @@ tr.ov-hl td:first-child{animation:ovhl1 2.2s ease-out}
 @keyframes dbflash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
 .db-card.db-flash{animation:dbflash 1.4s ease-out}
 @media (prefers-reduced-motion:reduce){.db-card.db-flash{animation:none;box-shadow:0 0 0 3px var(--accent)}}
+/* v26 — Kiểm tra mã touchpoint ECMP (section 3 trang Tạo tenant) */
+.ec-row .btn{white-space:nowrap}
+#ecBtn:disabled{opacity:.65;cursor:default}
+.spin{width:14px;height:14px;border:2px solid var(--border-strong);border-top-color:var(--accent);border-radius:50%;display:inline-block;animation:ecspin .8s linear infinite}
+@keyframes ecspin{to{transform:rotate(360deg)}}
+.res.note{color:var(--text-3)}
+.ecg{border:1px solid var(--border);border-left:3px solid var(--border-strong);border-radius:var(--r);margin:0 0 16px 12px;padding:4px 14px 12px;min-width:0;background:var(--surface)}
+.ecg legend{font-weight:600;font-size:13px;padding:0 6px}
+.ecg-n{margin:0 0 10px}
+.ecg .field:last-child{margin-bottom:0}
+.ec-tag{font-size:11px;font-weight:500;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:0 6px;margin-left:4px}
+.ec-sub{display:block;margin-top:2px;color:var(--text-2)}
+.inp[readonly]{background:var(--surface-2);color:var(--text-2);cursor:default}
+.inp[readonly]:hover{border-color:var(--border-strong)}
+.inp:disabled{background:var(--surface-2);color:var(--text-3)}
+@media (max-width:1100px){.ecg{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1398,7 +1414,7 @@ function runPreset(id, v){
   const p=PRESETS[id];
   closeModal(true); document.getElementById('toasts').innerHTML='';   // Lần sửa 01/12: không mang thông báo của màn trước sang
   S.preset=id; S.variant = v ?? (p.vars ? p.vars[0][0] : null);
-  S.netOff=false; S.sessOff=false; S.jwksDown=false; S.jwksBad=false; S.oidcFail=false; S.catDown=false; S.hostDown=false;
+  S.netOff=false; S.sessOff=false; S.jwksDown=false; S.jwksBad=false; S.oidcFail=false; S.catDown=false; S.hostDown=false; S.ecmpGone=false; S.ecmpTerm=false;
   p.run(S.variant);
   if(p.g==='C') S.screen='Q';
   else if(p.g==='D') S.screen='M1';
@@ -1422,15 +1438,15 @@ function renderProto(){
   const opts = PROTO_GROUPS.map(([g,l])=>`<optgroup label="${l}">${Object.entries(PRESETS).filter(([,x])=>x.g===g).map(([id,x])=>`<option value="${id}" ${id===S.preset?'selected':''}>${id} · ${esc(x.t)}</option>`).join('')}</optgroup>`).join('');
   const vars = p.vars ? `<span class="pvars" role="group" aria-label="Biến thể">${p.vars.map(([k,t])=>`<button data-act="variant" data-v="${k}" aria-current="${S.variant===k}" title="${esc(t)}" aria-label="${esc(t)}">${k}</button>`).join('')}</span>` : '';
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
-  const simOn = S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
+  const simOn = S.ecmpGone || S.ecmpTerm || S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v25</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v26</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
     ${race}${simX}${ctSimBtns()}${simBtns9()}
     <button data-act="preset" data-id="${S.preset}" data-v="${S.variant||''}" title="Đặt lại dữ liệu của màn này">Đặt lại</button>
-    <span class="pright"><button id="ntBtn" data-act="nt-toggle" class="${S.nt?'on-nt':''}" aria-pressed="${!!S.nt}" title="Hiện nhãn NT-1…NT-6 để đối chiếu hợp đồng">Chú thích NT</button><button data-act="run-start" title="Tự đi từng bước trọn vòng đời tenant">Chạy trọn luồng</button>
+    <span class="pright"><button id="ntBtn" data-act="nt-toggle" class="${S.nt?'on-nt':''}" aria-pressed="${!!S.nt}" title="Hiện nhãn NT để đối chiếu hợp đồng">Chú thích NT</button><button data-act="run-start" title="Tự đi từng bước trọn vòng đời tenant">Chạy trọn luồng</button>
       <span class="psim"><button id="simBtn" class="${simOn?'on':''}" data-act="sim-toggle" aria-haspopup="true" aria-expanded="${!!S.simOpen}" aria-controls="simMenu">Giả lập ▾</button>
       <div class="psim-m" id="simMenu" ${S.simOpen?'':'hidden'}>
         <label><input type="checkbox" id="ecmpDown" ${S.ecmpDown?'checked':''}> Giả lập ECMP không phản hồi</label>
@@ -1442,6 +1458,8 @@ function renderProto(){
         <label><input type="checkbox" id="oidcFail" ${S.oidcFail?'checked':''}> Giả lập Cấp Client ID không thành</label>
         <label><input type="checkbox" id="catDown" ${S.catDown?'checked':''}> Giả lập danh mục ưu đãi không tải được</label>
         <label><input type="checkbox" id="hostDown" ${S.hostDown?'checked':''}> Giả lập danh sách host app không tải được</label>
+        <label><input type="checkbox" id="ecmpGone" ${S.ecmpGone?'checked':''}> Giả lập ECMP báo không có mã</label>
+        <label><input type="checkbox" id="ecmpTerm" ${S.ecmpTerm?'checked':''}> Giả lập đã bổ sung điều khoản trên ECMP</label>
         <button data-act="clear-saved" title="Xoá trạng thái nguyên mẫu đã lưu trong trình duyệt">Xoá dữ liệu lưu</button>
         <div class="psim-n">Trạng thái và giỏ lưu trong trình duyệt (chỉ cho nguyên mẫu)</div></div></span></span>`;
   document.documentElement.style.setProperty('--proto-h', document.querySelector('.proto').offsetHeight+'px');
@@ -1598,10 +1616,10 @@ function fld(o){
   const cnt = o.max? `<span id="cnt-${o.k}">${(f[o.k]||'').length}/${o.max}</span>`:'';
   const inp = o.area
     ? `<textarea id="f-${o.k}" class="inp ${o.mono?'mono':''} ${e?'has-err':''}" data-k="${o.k}" ${o.max?`maxlength="${o.max}"`:''} rows="${o.rows||3}" aria-describedby="h-${o.k}" ${e?'aria-invalid="true"':''}>${esc(f[o.k])}</textarea>`
-    : `<input id="f-${o.k}" class="inp ${o.mono?'mono':''} ${e?'has-err':''}" data-k="${o.k}" value="${esc(f[o.k])}" ${o.max?`maxlength="${o.max}"`:''} aria-describedby="h-${o.k}" ${e?'aria-invalid="true"':''} placeholder="${esc(o.ph||'')}" autocomplete="off" spellcheck="false">`;
-  const label = `<label class="lbl" for="f-${o.k}">${o.t}${o.req?' <span class="req" aria-label="bắt buộc">*</span>':''}${o.need?' <span class="need">Cần để kích hoạt</span>':''}</label>`;
+    : `<input id="f-${o.k}" class="inp ${o.mono?'mono':''} ${e?'has-err':''}" data-k="${o.k}" value="${esc(f[o.k])}" ${o.max?`maxlength="${o.max}"`:''} aria-describedby="h-${o.k}" ${e?'aria-invalid="true"':''} placeholder="${esc(o.ph||'')}" autocomplete="off" spellcheck="false"${o.ro?' readonly aria-readonly="true"':''}${o.dis?' disabled':''}>`;
+  const label = `<label class="lbl" for="f-${o.k}">${o.t}${o.req?' <span class="req" aria-label="bắt buộc">*</span>':''}${o.need?' <span class="need">Cần để kích hoạt</span>':''}${o.badge?' <span class="ec-tag">Từ ECMP</span>':''}</label>`;
   const body = o.btn ? `<div class="inline">${inp}<button type="button" class="btn" data-act="${o.btn.act}">${o.btn.t}</button></div>` : inp;
-  return `<div class="field">${label}${body}<div class="help" id="h-${o.k}"><span>${o.help||''}</span>${cnt}</div>
+  return `<div class="field">${label}${body}<div class="help" id="h-${o.k}"><span>${o.help||''}${o.sub?`<span class="ec-sub">${o.sub}</span>`:''}</span>${cnt}</div>
     <div id="err-${o.k}" aria-live="polite">${e?`<div class="err">${I.bad}<span>${esc(e)}</span></div>`:''}</div>${o.after||''}</div>`;
 }
 const jwksResHtml = () => S.jwksRes==='ok'?`<div class="res ok">${I.ok}Đọc được JWKS.</div>`:S.jwksRes==='bad'?`<div class="res bad">${I.bad}Không đọc được JWKS ở địa chỉ này. Kiểm tra lại địa chỉ.</div>`:'';
@@ -1625,9 +1643,7 @@ function sxBody(s){
     <div class="row2">${fld({k:'ios',t:'Deeplink iOS',need:1,mono:1,help:'Cần ít nhất một deeplink.'})}${fld({k:'android',t:'Deeplink Android',need:1,mono:1})}</div>
     ${fld({k:'host',t:'Mã host',mono:1})}
     ${fld({k:'jwks',t:'Địa chỉ JWKS',need:1,mono:1,ph:'https://',help:'Chính sách tích hợp được tạo tự động khi JWKS được duyệt.',btn:{act:'check-jwks',t:'Kiểm tra JWKS'},after:`<div id="jwksRes">${jwksResHtml()}</div>`})}
-    ${fld({k:'tp',t:'Mã touchpoint ECMP',need:1,mono:1,help:'Kiểm trên ECMP khi bấm Tạo tenant.'})}
-    ${link?fld({k:'term',t:'Mã điều khoản ECMP',need:1,mono:1,help:'Kiểm trên ECMP khi bấm Tạo tenant.'}):''}
-    <details class="opt"><summary>Tuỳ chọn ECMP</summary>${fld({k:'cSSO',t:'Consent SSO',mono:1})}${fld({k:'cApp',t:'Consent gộp — app',mono:1})}${fld({k:'cOneid',t:'Consent gộp — OneID',mono:1})}</details>
+    ${ecBoxHtml()}
     <div class="note-sx"><div class="note-sx-h">Lưu ý · Không cần để kích hoạt</div>
       <div class="ln"><span>Khoá HMAC <span class="muted">· Do DevOps đặt</span></span><span class="st neutral">${I.miss}Chưa nạp</span></div>
       <div class="ln"><span>Chứng chỉ mTLS <span class="muted">· Do DevOps đặt</span></span><span class="st neutral">${I.miss}Chưa nạp</span></div></div>`;
@@ -1642,6 +1658,149 @@ function sxBody(s){
     : `<div class="sx-f"><span></span><div class="btns"><button type="button" class="btn accent-o" data-act="sx-next" data-sx="${s.id}">Tiếp tục</button></div></div>`;
   return h + foot;
 }
+/* v26 — Kiểm tra mã touchpoint ECMP ở trang Tạo tenant (hợp đồng v26 + Bổ sung 1; gói PRD-A v0.25, Quy tắc 13, B10.1.27–10.1.45, B11.44–11.52) */
+const EC_M = {
+  empty:'Nhập mã touchpoint trước khi kiểm tra.',
+  ok:'Đã lấy thông tin từ ECMP. Các trường bên dưới được điền tự động.',
+  warn:'Chưa kết nối được ECMP. Thử lại, hoặc nhập tay các trường bên dưới.',
+  noVal:'ECMP chưa có giá trị này cho mã touchpoint.',
+  noTerm:'ECMP chưa có điều khoản liên kết cho mã này. Bổ sung trên ECMP rồi kiểm tra lại.',
+  changed:'Mã đã đổi. Bấm Kiểm tra mã để lấy lại thông tin.',
+  keep:'Chưa kết nối được ECMP. Đang giữ thông tin của lần kiểm trước.',
+  net:'Chưa kiểm tra được. Kiểm tra kết nối rồi thử lại.',
+  btn:'Kiểm tra mã', busy:'Đang kiểm…',
+  grp:'Thông tin từ ECMP', grpNote:'Tự điền khi kiểm tra mã. Chưa kiểm tra được thì nhập tay.',
+  help:'Bấm Kiểm tra mã để lấy điều khoản và consent từ ECMP. Mã được kiểm lại khi bấm Tạo tenant.'
+};
+const EC_KEYS = ['term','cSSO','cApp','cOneid'];
+/* ECMP giả (hợp đồng, mục Dữ liệu mẫu dùng chung): mã bắt đầu TP- có trên ECMP, mã khác không có */
+const EC_BASE = {
+  'TP-CAFE-DEMO':{term:'TERM-CAFE-DEMO', cSSO:'CS-SSO-CAFE-DEMO', cApp:'CG-APP-CAFE-DEMO', cOneid:'CG-ONEID-CAFE-DEMO'},
+  'TP-SHOP-DEMO':{term:'TERM-SHOP-DEMO', cSSO:'', cApp:'CG-APP-SHOP-DEMO', cOneid:'CG-ONEID-SHOP-DEMO'},
+  'TP-TRA-DEMO':{term:'', cSSO:'CS-SSO-TRA-DEMO', cApp:'CG-APP-TRA-DEMO', cOneid:'CG-ONEID-TRA-DEMO'}
+};
+/* Trạng thái kiểm của form: from = 4 trường đang giữ giá trị từ ECMP; res = dòng kết quả dưới ô mã; miss = trường ECMP không trả giá trị */
+function ecs(){ if(!S.EC) S.EC={from:false, res:null, busy:false, tok:0, miss:[], back:'f-tp'}; return S.EC; }
+function ecSimOn(){ return !!(S.ecmpDown||S.cartFail||S.netOff||S.sessOff||S.jwksDown||S.jwksBad||S.oidcFail||S.catDown||S.hostDown||S.ecmpGone||S.ecmpTerm); }
+function ecLookup(code){
+  if(S.ecmpGone || !/^TP-.+/.test(code)) return null;
+  const b=EC_BASE[code];
+  if(b){ const r=Object.assign({}, b); if(code==='TP-TRA-DEMO' && S.ecmpTerm) r.term='TERM-TRA-DEMO'; return r; }
+  const x=code.slice(3);
+  return {term:'TERM-'+x, cSSO:'CS-SSO-'+x, cApp:'CG-APP-'+x, cOneid:'CG-ONEID-'+x};
+}
+function ecBtnInner(){ return ecs().busy ? `<span class="spin" aria-hidden="true"></span>${EC_M.busy}` : EC_M.btn; }
+function ecResHtml(){
+  const EC=ecs(), r=EC.res;
+  if(EC.busy) return `<span class="sr">${EC_M.busy}</span>`;
+  if(!r) return '';
+  switch(r.k){
+    case 'ok': return `<div class="res ok">${I.ok}${EC_M.ok}</div>`;
+    case 'empty': return `<div class="err">${I.bad}<span>${EC_M.empty}</span></div>`;
+    case 'warn': return `<div class="res warn">${I.bad}${EC_M.warn}</div>`;
+    case 'keep': return `<div class="res warn">${I.bad}${EC_M.keep}</div>`;
+    case 'net': return `<div class="res warn">${I.bad}${EC_M.net}</div>`;
+    case 'sess': return `<div class="res bad">${I.bad}${esc(SESS_MSG)}</div>`;
+    case 'changed': return `<div class="res note">${EC_M.changed}</div>`;
+  }
+  return '';
+}
+function ecGrpInner(){
+  const EC=ecs(), link=isLinkF(), o=(k,t,x)=>fld(Object.assign({k, t, mono:1, ro:EC.from, dis:EC.busy, badge:EC.from,
+    sub: EC.from && EC.miss.includes(k) ? (k==='term' ? EC_M.noTerm : EC_M.noVal) : ''}, x||{}));
+  return (link ? o('term','Mã điều khoản ECMP',{need:1}) : '') + o('cSSO','Consent SSO') + o('cApp','Consent gộp — app') + o('cOneid','Consent gộp — OneID');
+}
+function ecBoxHtml(){
+  const EC=ecs(), e=S.E.tp;
+  return `<div id="ecBox" aria-busy="${EC.busy}">
+    <div class="field" style="margin-bottom:8px"><label class="lbl" for="f-tp">Mã touchpoint ECMP <span class="need">Cần để kích hoạt</span></label>
+      <div class="inline ec-row"><input id="f-tp" class="inp mono ${e?'has-err':''}" data-k="tp" value="${esc(S.F.tp)}" aria-describedby="h-tp ecRes" ${e?'aria-invalid="true"':''} autocomplete="off" spellcheck="false" ${EC.busy?'disabled':''}>
+        <button type="button" class="btn" id="ecBtn" data-act="check-ecmp" ${EC.busy?'disabled':''}>${ecBtnInner()}</button></div>
+      <div class="help" id="h-tp"><span>${EC_M.help}</span></div>
+      <div id="err-tp" aria-live="polite">${e?`<div class="err">${I.bad}<span>${esc(e)}</span></div>`:''}</div>
+      <div id="ecRes" aria-live="polite" role="status">${ecResHtml()}</div></div>
+    <fieldset class="ecg" aria-describedby="ecgN"><legend>${EC_M.grp}</legend><div class="help ecg-n" id="ecgN"><span>${EC_M.grpNote}</span></div><div id="ecGrp">${ecGrpInner()}</div></fieldset>
+  </div>`;
+}
+/* Cập nhật nút, ô mã, dòng kết quả và nhóm 4 trường mà không vẽ lại ô mã (giữ con trỏ khi gõ) */
+function ecSync(){
+  const EC=ecs(), box=document.getElementById('ecBox'); if(!box) return;
+  box.setAttribute('aria-busy', EC.busy?'true':'false');
+  const b=document.getElementById('ecBtn'), i=document.getElementById('f-tp');
+  b.disabled=EC.busy; b.innerHTML=ecBtnInner(); i.disabled=EC.busy;
+  document.getElementById('ecRes').innerHTML=ecResHtml();
+  document.getElementById('ecGrp').innerHTML=ecGrpInner();
+  ntV21();
+}
+/* Kết quả của một lần kiểm (bảng Quy tắc 13). Thứ tự: hết phiên, mất kết nối tới portal, ECMP không phản hồi, không có mã, có mã */
+function ecApply(EC, code){
+  const f=S.F; EC.busy=false;
+  if(S.sessOff) EC.res={k:'sess'};
+  else if(S.netOff) EC.res={k:'net'};
+  else if(S.ecmpDown) EC.res={k: EC.from?'keep':'warn'};
+  else {
+    const d=ecLookup(code);
+    if(!d){
+      EC.res=null; setSrvErr('tp', MSG.ecmp);
+      if(EC.from){ EC_KEYS.forEach(k=>{ f[k]=''; }); EC.from=false; EC.miss=[]; }   // B10.1.41
+    } else {
+      setErr('tp','');
+      EC_KEYS.forEach(k=>{ f[k]=d[k]; });   // thay toàn bộ, kể cả thay bằng trống (B10.1.38)
+      EC.from=true; EC.miss=EC_KEYS.filter(k=>!d[k]); EC.res={k:'ok'};
+    }
+  }
+  ecSync(); refreshCreate();
+}
+function ecRun(){
+  const EC=ecs(); if(EC.busy || S.screen!=='M2') return;
+  const code=String(S.F.tp||'').trim();
+  if(!code){ EC.res={k:'empty'}; ecSync(); refreshCreate(); const i=document.getElementById('f-tp'); if(i) i.focus(); return; }   // B10.1.36: không gọi ECMP
+  EC.back = document.activeElement && document.activeElement.id==='ecBtn' ? 'ecBtn' : 'f-tp';
+  setErr('tp',''); EC.res=null; EC.busy=true; const tok=++EC.tok;
+  ecSync(); refreshCreate();
+  setTimeout(()=>{
+    if(S.EC!==EC || !EC.busy || EC.tok!==tok || S.screen!=='M2') return;   // lần kiểm bị bỏ (bấm Tạo, đổi màn)
+    ecApply(EC, code);
+    const el=document.getElementById(EC.back); if(el) el.focus({preventScroll:true});
+  }, 1000);
+}
+/* Sửa ô mã: chỉ xoá giá trị khi 4 trường đang từ ECMP (B10.1.30); không thì giữ giá trị nhập tay, lỗi và dòng vàng mất ngay (B10.1.42) */
+function ecOnCodeEdit(){
+  const EC=ecs(); if(EC.busy) return;
+  if(EC.from){ EC_KEYS.forEach(k=>{ S.F[k]=''; }); EC.from=false; EC.miss=[]; EC.res={k:'changed'}; }
+  else if(EC.res && EC.res.k!=='changed') EC.res=null;
+  ecSync();
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.isComposing && e.target && e.target.id==='f-tp' && S.screen==='M2'){ e.preventDefault(); ecRun(); }   // B10.1.37
+});
+/* Màn dựng sẵn cho từng trạng thái (cách bật ngoài nút và menu Giả lập) */
+function ecPreset(v){
+  const f=S.F, EC=ecs();
+  Object.assign(f, M2D.s1, {tp:'TP-CAFE-DEMO'}); S.open=['s3'];
+  const chk=c=>{ f.tp=c; ecApply(EC,c); };
+  switch(v){
+    case 'b': chk('TP-CAFE-DEMO'); break;
+    case 'c': chk('CAFE-DEMO'); break;
+    case 'd': S.ecmpDown=true; chk('TP-CAFE-DEMO'); break;
+    case 'e': chk('TP-SHOP-DEMO'); break;
+    case 'f': chk('TP-TRA-DEMO'); break;
+    case 'g': chk('TP-CAFE-DEMO'); S.ecmpDown=true; ecApply(EC,'TP-CAFE-DEMO'); break;
+    case 'h': chk('TP-CAFE-DEMO'); S.ecmpGone=true; ecApply(EC,'TP-CAFE-DEMO'); break;
+    case 'i': S.netOff=true; chk('TP-CAFE-DEMO'); break;
+    case 'j': S.sessOff=true; chk('TP-CAFE-DEMO'); break;
+    case 'k': chk('TP-CAFE-DEMO'); f.tp='TP-CAFE-DEMO-2'; ecOnCodeEdit(); break;
+    case 'l': f.cSSO='CS-SSO-TAY'; chk('TP-SHOP-DEMO'); break;
+    case 'm': chk('TP-TRA-DEMO'); S.ecmpTerm=true; ecApply(EC,'TP-TRA-DEMO'); break;
+  }
+}
+PRESETS.EC1 = {g:'I', t:'Tạo tenant: nút Kiểm tra mã ECMP (v26: L1–L7, Bổ sung 1)',
+  vars:[['a','(a) Đã nhập TP-CAFE-DEMO, chưa kiểm (10.1.27 trước khi bấm)'],['b','(b) Kiểm thành công (10.1.27)'],['c','(c) Không tìm thấy CAFE-DEMO (10.1.28)'],
+    ['d','(d) ECMP không phản hồi, 4 trường trống (10.1.29)'],['e','(e) TP-SHOP-DEMO thiếu Consent SSO (10.1.31)'],['f','(f) TP-TRA-DEMO thiếu Mã điều khoản (10.1.32)'],
+    ['g','(g) Kiểm lại khi từ ECMP, ECMP không phản hồi (10.1.40)'],['h','(h) Kiểm lại, ECMP báo không có mã (10.1.41)'],['i','(i) Mất kết nối tới portal (10.1.43)'],
+    ['j','(j) Hết phiên đăng nhập (10.1.44)'],['k','(k) Sửa mã sau khi kiểm (10.1.30)'],['l','(l) Ghi đè Consent SSO nhập tay (10.1.38)'],['m','(m) Đã bổ sung điều khoản trên ECMP (10.1.39)']],
+  run(v){ reset(); S.screen='M2'; S.ecmpDown=false; setupForm('a'); ecPreset(v); }};
+
 /* Khối Kiểu danh tính: luôn hiện, không đánh số, không thu gọn, không trạng thái (PRD-A quyết định 33, 34) */
 function idtBlock(){
   const link=isLinkF();
@@ -1712,6 +1871,7 @@ function validateFormField(k){
   setErr(k,m);
 }
 function doCreate(){
+  { const EC0=S.EC; if(EC0 && EC0.busy){ EC0.busy=false; EC0.tok++; ecSync(); } }   // v26: lần kiểm đang chạy bị bỏ, Tạo chạy với giá trị đang có
   const f=S.F, link=isLinkF(); S.createAttempt=true;
   ['code','name','reason','mini','jwks'].concat(link?['idrsKey']:[]).forEach(validateFormField);
   if(!S.E.code && [...EXISTING_CODES, ...(S.takenCodes||[]), ...(S.TN||[]).map(t=>t.code)].map(norm).includes(norm(f.code))) setSrvErr('code', MSG.dupCode);
@@ -1752,7 +1912,7 @@ const M2D = {
 };
 const M2HINT = {e:'Đã bấm Tạo tenant khi đang mở section 1', f:'Đã bấm Tạo tenant khi section 3 đang thu, section 4 đang mở', g:'Đã bấm Tạo tenant khi đang mở section 3', j:'Đã bấm Tạo tenant khi đang mở section 2'};
 function setupForm(v){
-  S.E={}; S.EV={}; S.jwksRes=null; S.idrsConn=null; S.createAttempt=false; S.open=['s1'];
+  S.EC=null; S.E={}; S.EV={}; S.jwksRes=null; S.idrsConn=null; S.createAttempt=false; S.open=['s1'];
   const f=blankForm(), D=M2D;
   switch(v){
     case 'b': Object.assign(f,D.s1); S.open=['s2']; break;
@@ -2251,8 +2411,8 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v25';
-const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF','TH'];
+const STORE_KEY='oneid-lab-mvp-v26';
+const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','ecmpGone','ecmpTerm','EC','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF','TH'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
   try{
@@ -2262,6 +2422,7 @@ function loadState(){
     if(S.DB){ const sim=S.DB.sim; S.DB=dbBlank(); if(sim) S.DB.sim=sim; }
     if(S.screen==='T' && !S.T) return false;
     if(S.screen==='M2' && !S.F) return false;
+    if(S.EC) S.EC.busy=false;
     if(!S.Q || !S.qSort || !S.qf || !S.TN || !S.lf || !S.CS || !S.cf || !S.CT || !S.ctf || !S.hid || !S.HS || !S.OF || !S.cat) return false;
     if((S.screen==='NA' || S.screen==='NE') && !S.ctApp) return false;
     if((S.screen==='HA' || S.screen==='HE') && !S.hApp) return false;
@@ -2471,6 +2632,7 @@ document.addEventListener('click', e=>{
     case 'sx-next': { const vis=sxVisible().map(s=>s.id), i=vis.indexOf(t.dataset.sx), nx=vis[i+1]; sxSetOpen(nx?[nx]:[]); if(nx) sxFocusFirst(nx); break; }
     case 'sx-close': sxSetOpen(S.open.filter(x=>x!==t.dataset.sx)); document.getElementById('sxh-'+t.dataset.sx).focus(); break;
     case 'check-jwks': S.jwksRes = reHttps.test(S.F.jwks)&&/\.json$/.test(S.F.jwks)?'ok':'bad'; document.getElementById('jwksRes').innerHTML=jwksResHtml(); break;
+    case 'check-ecmp': ecRun(); break;
     case 'check-idrs': S.idrsConn = S.F.idrsUrl&&reHttps.test(S.F.idrsUrl)?'ok':'warn'; document.getElementById('idrsConn').innerHTML=idrsConnRes(); break;
     case 'create': doCreate(); break;
     // tenant
@@ -2580,6 +2742,7 @@ document.addEventListener('input', e=>{
   const k=t.dataset&&t.dataset.k; if(!k||!S.F||S.screen!=='M2') return;
   S.F[k]=t.value;
   const c=document.getElementById('cnt-'+k); if(c) c.textContent=`${t.value.length}/${t.maxLength}`;
+  if(k==='tp') ecOnCodeEdit();
   if(k==='jwks'){ S.jwksRes=null; document.getElementById('jwksRes').innerHTML=''; }
   if(k==='idrsKey'){ document.getElementById('idrsRes').innerHTML=idrsKeyRes(); }
   if(k==='idrsUrl'){ S.idrsConn=null; document.getElementById('idrsConn').innerHTML=''; }
@@ -2592,6 +2755,7 @@ document.addEventListener('change', e=>{
   if(t.name==='ftype'){ S.F.type=t.value; S.open=S.open.filter(id=>id!=='s4'||t.value==='link'); rerenderKeepScroll(); document.getElementById('f-type-'+t.value).focus({preventScroll:true}); }  // giá trị ẩn được giữ (quyết định 30)
   if(t.name==='etype'){ document.querySelectorAll('input[name="etype"]').forEach(r=>r.closest('label').classList.toggle('on',r.checked)); }
   if(t.id==='protoSel'){ runPreset(t.value); const s=document.getElementById('protoSel'); if(s) s.focus(); }
+  if(t.id==='ecmpGone' || t.id==='ecmpTerm'){ S[t.id]=t.checked; saveState(); document.getElementById('simBtn').classList.toggle('on', ecSimOn()); }
   if(t.id==='ecmpDown'){ S.ecmpDown=t.checked; saveState(); document.getElementById('simBtn').classList.toggle('on', S.ecmpDown||S.cartFail); }
   if(['sessOff','jwksDown','jwksBad'].includes(t.id)){ S[t.id]=t.checked; saveState(); document.getElementById('simBtn').classList.toggle('on', S.ecmpDown||S.cartFail||S.netOff||S.sessOff||S.jwksDown||S.jwksBad); }
   if(t.id==='netOff'){ S.netOff=t.checked; saveState(); document.getElementById('simBtn').classList.toggle('on', S.ecmpDown||S.cartFail||S.netOff); }
@@ -5112,8 +5276,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v25-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v25-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v26-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v26-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -9777,6 +9941,7 @@ function ntV24(){
 
 
 /* =========================================================
+   v26: nút Kiểm tra mã touchpoint ECMP ở section 3 trang Tạo tenant (hợp đồng v26, Bổ sung 1; gói PRD-A v0.25, Quy tắc 13)
    v25: Bảng điều khiển chia tab, hàng tóm tắt 5 số cố định (hợp đồng v25; gói PRD-I v0.7, Quy tắc 1)
    Chỉ đổi bố cục trang. Chỉ số, màn đích, quyền, dữ liệu giữ như v24.
    ========================================================= */
@@ -9934,12 +10099,20 @@ function ntV25(){
   all('.db-attn, #dbRotCols, #dbRotSrv, .db-ov','NT-10');
 }
 
+function ntV26(){
+  if(!S.nt) return;
+  ntV25();
+  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
+  all('#ecBox .ec-row','NT-1'); all('#ecGrp','NT-1');
+  all('#ecRes .res.ok','NT-2'); all('#ecRes .res.warn, #ecRes .res.bad, #ecRes .err, #err-tp .err','NT-3'); all('#ecRes .res.note','NT-4'); all('.ec-sub','NT-5');
+  all('#sumLine','NT-8');
+}
 /* v21 (thay bằng ntV22 ở v22, ntV23 ở v23, ntV24 ở v24, ntV25 ở v25): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
 function ntV21(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
   const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
-  ntV25();
+  ntV26();
 }
 { const _r=render; render=function(){ _r.apply(this,arguments); ntV21(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV21(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV21(); }; }
 if(!loadState()) runPreset('DB1');
