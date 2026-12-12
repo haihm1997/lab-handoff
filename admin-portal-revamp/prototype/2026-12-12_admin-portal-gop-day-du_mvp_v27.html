@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Portal — Gộp đủ tính năng — MVP v26</title>
+<title>Admin Portal — Gộp đủ tính năng — MVP v27</title>
 <style>
 :root{
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F6;
@@ -1440,7 +1440,7 @@ function renderProto(){
   const race = S.preset==='C13' ? `<button data-act="race" title="Chỉ có trong bảng màn dựng sẵn">Giả lập: Anh Bình phê duyệt trước</button>` : '';
   const simOn = S.ecmpGone || S.ecmpTerm || S.ecmpDown || S.cartFail || S.netOff || S.sessOff || S.jwksDown || S.jwksBad || S.oidcFail || S.catDown || S.hostDown;
   const sx = simTarget(), simX = sx ? `<button id="simExecOk" data-act="sim-exec" data-id="${sx}" data-ok="1">Giả lập: thi hành xong</button><button id="simExecFail" data-act="sim-exec" data-id="${sx}" data-ok="">Giả lập: thi hành lỗi</button>` : '';
-  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v26</span>
+  document.getElementById('protoBar').innerHTML = `<span class="tag">Nguyên mẫu MVP v27</span>
     <label class="psel" title="${esc(shown)}"><span class="psel-t" aria-hidden="true">${esc(shown)}</span><select id="protoSel" aria-label="Màn dựng sẵn">${opts}</select></label>
     ${vars}
     <span class="pnav"><button data-act="proto-step" data-d="-1" aria-label="Màn trước" title="Màn trước" ${idx<=0?'disabled':''}>‹</button><button data-act="proto-step" data-d="1" aria-label="Màn sau" title="Màn sau" ${idx>=order.length-1?'disabled':''}>›</button></span>
@@ -1689,9 +1689,9 @@ function ecLookup(code){
   const x=code.slice(3);
   return {term:'TERM-'+x, cSSO:'CS-SSO-'+x, cApp:'CG-APP-'+x, cOneid:'CG-ONEID-'+x};
 }
-function ecBtnInner(){ return ecs().busy ? `<span class="spin" aria-hidden="true"></span>${EC_M.busy}` : EC_M.btn; }
-function ecResHtml(){
-  const EC=ecs(), r=EC.res;
+function ecBtnInner(EC){ EC=EC||ecs(); return EC.busy ? `<span class="spin" aria-hidden="true"></span>${EC_M.busy}` : EC_M.btn; }
+function ecResHtml(EC){
+  EC=EC||ecs(); const r=EC.res;
   if(EC.busy) return `<span class="sr">${EC_M.busy}</span>`;
   if(!r) return '';
   switch(r.k){
@@ -1732,22 +1732,25 @@ function ecSync(){
   document.getElementById('ecGrp').innerHTML=ecGrpInner();
   ntV21();
 }
-/* Kết quả của một lần kiểm (bảng Quy tắc 13). Thứ tự: hết phiên, mất kết nối tới portal, ECMP không phản hồi, không có mã, có mã */
+/* Kết quả của một lần kiểm (bảng Quy tắc 13), dùng chung trang Tạo tenant (ecApply) và hộp Sửa ecmp (emApply). Thứ tự: hết phiên, mất kết nối tới portal, ECMP không phản hồi, không có mã, có mã */
+function ecDecide(EC, code){
+  if(S.sessOff) return {res:{k:'sess'}};
+  if(S.netOff) return {res:{k:'net'}};
+  if(S.ecmpDown) return {res:{k: EC.from?'keep':'warn'}};
+  const d=ecLookup(code);
+  if(!d) return {res:null, notFound:true, clear:EC.from};
+  return {res:{k:'ok'}, vals:d};
+}
 function ecApply(EC, code){
   const f=S.F; EC.busy=false;
-  if(S.sessOff) EC.res={k:'sess'};
-  else if(S.netOff) EC.res={k:'net'};
-  else if(S.ecmpDown) EC.res={k: EC.from?'keep':'warn'};
-  else {
-    const d=ecLookup(code);
-    if(!d){
-      EC.res=null; setSrvErr('tp', MSG.ecmp);
-      if(EC.from){ EC_KEYS.forEach(k=>{ f[k]=''; }); EC.from=false; EC.miss=[]; }   // B10.1.41
-    } else {
-      setErr('tp','');
-      EC_KEYS.forEach(k=>{ f[k]=d[k]; });   // thay toàn bộ, kể cả thay bằng trống (B10.1.38)
-      EC.from=true; EC.miss=EC_KEYS.filter(k=>!d[k]); EC.res={k:'ok'};
-    }
+  const d=ecDecide(EC, code); EC.res=d.res;
+  if(d.notFound){
+    setSrvErr('tp', MSG.ecmp);
+    if(d.clear){ EC_KEYS.forEach(k=>{ f[k]=''; }); EC.from=false; EC.miss=[]; }   // B10.1.41
+  } else if(d.vals){
+    setErr('tp','');
+    EC_KEYS.forEach(k=>{ f[k]=d.vals[k]; });   // thay toàn bộ, kể cả thay bằng trống (B10.1.38)
+    EC.from=true; EC.miss=EC_KEYS.filter(k=>!d.vals[k]);
   }
   ecSync(); refreshCreate();
 }
@@ -1774,6 +1777,124 @@ function ecOnCodeEdit(){
 document.addEventListener('keydown', e=>{
   if(e.key==='Enter' && !e.isComposing && e.target && e.target.id==='f-tp' && S.screen==='M2'){ e.preventDefault(); ecRun(); }   // B10.1.37
 });
+/* v27 — Hộp "Sửa ecmp" ở trang tenant có nút Kiểm tra mã (hợp đồng v27; gói PRD-B v0.25, Quy tắc 19, B10.7.1–10.7.12, B11.48; luật gốc PRD-A Quy tắc 13).
+   Dùng lại mã v26: ecLookup, ecDecide (một bộ luật cho cả hai nơi), ecResHtml, ecBtnInner, EC_M, EC_BASE, các ô giả lập. */
+const EM_NOTE = 'Bấm Kiểm tra mã để lấy điều khoản và consent từ ECMP. Mã được kiểm lại khi gửi đề nghị.';   // câu Vision tự đặt (hợp đồng v27, nhãn Tạm thời)
+const EM_LBL = {tp:'Mã touchpoint ECMP', term:'Mã điều khoản ECMP', cSSO:'Consent SSO', cApp:'Consent gộp — app', cOneid:'Consent gộp — OneID'};
+function emKeys(){ return secById('ecmp').f.filter(k=>!(F[k].linkOnly && !linkType())); }
+/* Chữ đang có trong ô → EM.cur (để vẽ lại nhóm mà không mất chữ đang gõ) */
+function emStore(){ const EM=S.EM; if(!EM) return; emKeys().forEach(k=>{ const e=document.getElementById('e-'+k); if(e) EM.cur[k]=e.value; }); }
+function emEff(k){ return esc(fmt(k, S.T.cfg[k]) || 'Chưa có'); }
+function emField(k){
+  const EM=S.EM, v=EM.cur[k]==null ? '' : EM.cur[k], ro=EM.from && !EM.miss.includes(k), sub = EM.from && EM.miss.includes(k) ? (k==='term' ? EC_M.noTerm : EC_M.noVal) : '';
+  return `<div class="field"><label class="lbl" for="e-${k}">${EM_LBL[k]}${ro?' <span class="ec-tag">Từ ECMP</span>':''}</label>
+    <input class="inp mono" id="e-${k}" value="${esc(v)}" autocomplete="off" spellcheck="false" aria-describedby="eh-${k}" ${ro?'readonly aria-readonly="true"':''} ${EM.busy?'disabled':''}>
+    <div class="help" id="eh-${k}"><span>Đang hiệu lực: ${emEff(k)}${sub?`<span class="ec-sub">${sub}</span>`:''}</span></div><div id="ee-${k}"></div></div>`;
+}
+function emGrpInner(){ return emKeys().filter(k=>k!=='tp').map(emField).join(''); }
+function emBoxHtml(){
+  const EM=S.EM;
+  return `<div id="emBox" aria-busy="${EM.busy}">
+    <div class="field" style="margin-bottom:8px"><label class="lbl" for="e-tp">${EM_LBL.tp}</label>
+      <div class="inline ec-row"><input class="inp mono" id="e-tp" value="${esc(EM.cur.tp||'')}" autocomplete="off" spellcheck="false" aria-describedby="eh-tp emRes" ${EM.busy?'disabled':''}>
+        <button type="button" class="btn" id="emBtn" data-act="check-ecmp-m" ${EM.busy?'disabled':''}>${ecBtnInner(EM)}</button></div>
+      <div class="help" id="eh-tp"><span>Đang hiệu lực: ${emEff('tp')}</span></div>
+      <div class="help"><span>${EM_NOTE}</span></div>
+      <div id="ee-tp" aria-live="polite"></div>
+      <div id="emRes" aria-live="polite" role="status">${ecResHtml(EM)}</div></div>
+    <fieldset class="ecg" aria-describedby="emgN"><legend>${EC_M.grp}</legend><div class="help ecg-n" id="emgN"><span>${EC_M.grpNote}</span></div><div id="emGrp">${emGrpInner()}</div></fieldset>
+  </div>`;
+}
+function openEcmpEdit(){
+  const sec=secById('ecmp'), cur=k=>{ const it=inCart(k); return it ? it.val : S.T.cfg[k]; };
+  S.EM={from:false, res:null, busy:false, tok:0, miss:[], back:'e-tp', cur:{}, open:{}};   // hộp không nhớ nguồn "Từ ECMP" giữa các lần mở (quyết định 36)
+  emKeys().forEach(k=>{ const v=cur(k); S.EM.cur[k]= v==null ? '' : String(v); });
+  S.EM.open=Object.assign({}, S.EM.cur);   // giá trị lúc mở hộp (trong giỏ nếu có, không thì đang hiệu lực): chỗ quay về, không bao giờ về trống (quyết định 37, 40)
+  const blkNote = sendBlocked() ? `<div class="note-box">${I.info} Tenant đang có đề nghị chờ xử lý. Anh vẫn thêm vào thay đổi được; chỉ chưa gửi được.</div>` : '';
+  openModal(`${mHead('Sửa '+sec.l.toLowerCase(), 'Thay đổi vào danh sách chưa gửi. Chưa có gì được gửi duyệt.')}
+    <div class="m-b"><div id="editErr"></div>${blkNote}${emBoxHtml()}</div>
+    <div class="m-f"><div class="btns"><button class="btn" data-act="close">Huỷ</button><button class="btn primary" data-act="edit-ok" data-sec="ecmp">Thêm vào thay đổi</button></div></div>`);
+}
+function emClearErr(){
+  const eb=document.getElementById('ee-tp'), i=document.getElementById('e-tp');
+  if(eb) eb.innerHTML=''; if(i){ i.classList.remove('has-err'); i.removeAttribute('aria-invalid'); }
+}
+function emSync(){
+  const EM=S.EM, box=document.getElementById('emBox'); if(!EM || !box) return;
+  box.setAttribute('aria-busy', EM.busy?'true':'false');
+  const b=document.getElementById('emBtn'), i=document.getElementById('e-tp');
+  b.disabled=EM.busy; b.innerHTML=ecBtnInner(EM); i.disabled=EM.busy; i.value=EM.cur.tp||'';
+  document.getElementById('emRes').innerHTML=ecResHtml(EM);
+  document.getElementById('emGrp').innerHTML=emGrpInner();
+  ntV21();
+}
+/* Kết quả một lần kiểm: cùng ecDecide với trang tạo; khác: không có trạng thái section, lỗi chỉ dưới ô mã */
+function emApply(EM, code){
+  emStore(); EM.busy=false;
+  const d=ecDecide(EM, code), ks=emKeys().filter(k=>k!=='tp'); EM.res=d.res;
+  if(d.notFound){
+    const eb=document.getElementById('ee-tp'), i=document.getElementById('e-tp');
+    if(eb) eb.innerHTML=`<div class="err">${I.bad}<span>${esc(MSG.ecmp)}</span></div>`;
+    if(i){ i.classList.add('has-err'); i.setAttribute('aria-invalid','true'); }
+    if(d.clear){ ks.forEach(k=>{ EM.cur[k]=EM.open[k]; }); EM.from=false; EM.miss=[]; }   // B10.7.18: về giá trị lúc mở hộp, không về trống
+  } else if(d.vals){
+    emClearErr();
+    EM.miss=ks.filter(k=>!d.vals[k]);   // trường ECMP không trả giá trị: giữ giá trị lúc mở hộp, nhập được, có dòng phụ (B10.7.13, 10.7.14); Mã điều khoản bị bỏ ở kiểu OneID vì không có trong ks
+    ks.forEach(k=>{ EM.cur[k]= d.vals[k] ? d.vals[k] : EM.open[k]; });
+    EM.from=true;
+  }
+  emSync();
+}
+function emRun(){
+  const EM=S.EM; if(!EM || EM.busy || !document.getElementById('emBox')) return;
+  emStore(); const code=String(EM.cur.tp||'').trim();
+  if(!code){ EM.res={k:'empty'}; emClearErr(); emSync(); const i=document.getElementById('e-tp'); if(i) i.focus(); return; }   // không gọi ECMP
+  EM.back = document.activeElement && document.activeElement.id==='emBtn' ? 'emBtn' : 'e-tp';
+  emClearErr(); EM.res=null; EM.busy=true; const tok=++EM.tok;
+  emSync();
+  setTimeout(()=>{
+    if(S.EM!==EM || !EM.busy || EM.tok!==tok || !document.getElementById('emBox')) return;   // lần kiểm bị bỏ (Thêm vào thay đổi, Huỷ)
+    emApply(EM, code);
+    const el=document.getElementById(EM.back); if(el) el.focus({preventScroll:true});
+  }, 1000);
+}
+/* Sửa ô mã: chỉ đưa 4 trường về giá trị lúc mở hộp khi đang từ ECMP; không thì giữ giá trị đang có, lỗi và dòng vàng mất ngay */
+function emOnCodeEdit(){
+  const EM=S.EM; if(!EM || EM.busy) return;
+  emStore();
+  if(EM.from){ emKeys().filter(k=>k!=='tp').forEach(k=>{ EM.cur[k]=EM.open[k]; }); EM.from=false; EM.miss=[]; EM.res={k:'changed'}; }   // B10.7.7, 10.7.7b: về giá trị lúc mở hộp, không về trống
+  else if(EM.res && EM.res.k!=='changed') EM.res=null;
+  emSync();
+}
+document.addEventListener('input', e=>{ if(e.target && e.target.id==='e-tp' && S.EM) emOnCodeEdit(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.isComposing && e.target && e.target.id==='e-tp' && S.EM){ e.preventDefault(); emRun(); }   // không gửi, không thêm vào giỏ
+});
+/* Màn dựng sẵn: mở hộp ở từng trạng thái */
+PRESETS.EC2 = {g:'J', t:'Trang tenant: hộp Sửa ecmp, nút Kiểm tra mã (v27: L1–L6, Bổ sung 1)',
+  vars:[['a','(a) Mở hộp (10.7.1)'],['b','(b) Kiểm thành công (10.7.2)'],['c','(c) Mã CAFE-DEMO không có (10.7.5)'],['d','(d) ECMP không phản hồi (10.7.8)'],
+    ['e','(e) Sửa mã sau khi kiểm (10.7.7)'],['f','(f) Mở lại sau khi đã thêm vào thay đổi (10.7.10)'],['g','(g) Tenant có đề nghị Chờ duyệt (10.7.11)'],['h','(h) Tenant Dùng danh tính OneID, mở hộp (10.7.15)'],
+    ['i','(i) Tenant Dùng danh tính OneID, sau khi kiểm'],['j','(j) TP-TRA-DEMO không có điều khoản, giữ Mã điều khoản (10.7.13)'],['k','(k) Giỏ có Consent SSO nhập tay, kiểm TP-SHOP-DEMO (10.7.14)'],
+    ['l','(l) Hết phiên (10.7.16)'],['m','(m) Mất kết nối tới portal (10.7.17)'],['n','(n) Sau khi kiểm, ECMP báo không còn mã (10.7.18)'],['o','(o) Sau khi kiểm, ECMP không phản hồi (10.7.19)']],
+  run(v){
+    if(v==='g') PRESETS.B5.run(); else if(v==='h' || v==='i') PRESETS.B6.run('oneid'); else PRESETS.B1.run();
+    S.screen='T'; S.tab='launch';
+    S.ecmpDown = v==='d'; S.sessOff = v==='l'; S.netOff = v==='m'; S.ecmpGone=false; S.ecmpTerm=false;
+    if(v==='f') S.carts.nam=[ci('cSSO','CS-SSO-CAFE-DEMO'), ci('cApp','CG-APP-CAFE-DEMO'), ci('cOneid','CG-ONEID-CAFE-DEMO')];
+    if(v==='k') S.carts.nam=[ci('cSSO','CS-SSO-TAY')];
+  },
+  after(){
+    const v=S.variant; openEdit('ecmp'); const EM=S.EM; if(!EM) return;
+    const go=c=>{ document.getElementById('e-tp').value=c; emStore(); emApply(EM, c); };
+    if(['b','i','d','l','m'].includes(v)) go('TP-CAFE-DEMO');
+    if(v==='c') go('CAFE-DEMO');
+    if(v==='j') go('TP-TRA-DEMO');
+    if(v==='k') go('TP-SHOP-DEMO');
+    if(v==='e'){ go('TP-CAFE-DEMO'); const i=document.getElementById('e-tp'); i.value='TP-SHOP-DEMO'; i.dispatchEvent(new Event('input',{bubbles:true})); }
+    if(v==='n'){ go('TP-CAFE-DEMO'); S.ecmpGone=true; renderProto(); go('TP-CAFE-DEMO'); }
+    if(v==='o'){ go('TP-CAFE-DEMO'); S.ecmpDown=true; renderProto(); go('TP-CAFE-DEMO'); }
+  }};
+
 /* Màn dựng sẵn cho từng trạng thái (cách bật ngoài nút và menu Giả lập) */
 function ecPreset(v){
   const f=S.F, EC=ecs();
@@ -2181,7 +2302,7 @@ function openModal(html, wide){
   document.getElementById('modalRoot').innerHTML=`<div class="scrim" data-act="scrim"><div class="modal ${wide?'wide':''}" role="dialog" aria-modal="true" aria-labelledby="mTitle">${html}</div></div>`;
   const f=document.querySelector('.modal [autofocus]')||document.querySelector('.modal .m-b input, .modal .m-b textarea, .modal .m-b select, .modal button'); f&&f.focus();
 }
-function closeModal(silent){ const r=document.getElementById('modalRoot'); if(S.bound && !S.bindHold && !S.bound.persist) unbindTenant(); if(!r.innerHTML) return; r.innerHTML=''; if(document.getElementById('simExecOk')) renderProto(); if(!silent&&lastFocus&&document.body.contains(lastFocus)) lastFocus.focus(); }
+function closeModal(silent){ S.EM=null; const r=document.getElementById('modalRoot'); if(S.bound && !S.bindHold && !S.bound.persist) unbindTenant(); if(!r.innerHTML) return; r.innerHTML=''; if(document.getElementById('simExecOk')) renderProto(); if(!silent&&lastFocus&&document.body.contains(lastFocus)) lastFocus.focus(); }
 const mHead=(t,sub)=>`<div class="m-h"><div><h2 id="mTitle" style="font-size:16px">${t}</h2>${sub?`<div class="muted small">${sub}</div>`:''}</div><button class="x" data-act="close" aria-label="Đóng">${I.x}</button></div>`;
 
 /* Hai luật lý do: gửi đề nghị (bắt buộc, ≤300) · Trả lại/Từ chối/Rút (10–1000) */
@@ -2237,6 +2358,7 @@ function validateEdit(k, v){
 }
 function openEdit(secId){
   if(secId==='score') return openScoreEdit();
+  if(secId==='ecmp') return openEcmpEdit();   // v27
   const sec=secById(secId), keys=sec.f.filter(k=>!(F[k].linkOnly && !linkType()));
   const cur = k => { const it=inCart(k); return it?it.val:S.T.cfg[k]; };
   const fields = keys.map(k=>F[k].k==='bool'||F[k].k==='type'||F[k].k==='form'
@@ -2248,6 +2370,7 @@ function openEdit(secId){
     <div class="m-f"><div class="btns"><button class="btn" data-act="close">Huỷ</button><button class="btn primary" data-act="edit-ok" data-sec="${secId}">Thêm vào thay đổi</button></div></div>`, sec.id==='form');
 }
 function applyEdit(secId){
+  if(S.EM && S.EM.busy){ S.EM.busy=false; S.EM.tok++; }   // v27: lần kiểm đang chạy bị bỏ
   const sec=secById(secId), keys=sec.f.filter(k=>!(F[k].linkOnly && !linkType()));
   let bad=false; const vals={};
   keys.forEach(k=>{ const v=readInput(k), e=validateEdit(k,v); vals[k]=v;
@@ -2411,7 +2534,7 @@ function noticeHtml(){
 /* =========================================================
    v2 — Lưu trạng thái trong trình duyệt (chỉ cho nguyên mẫu)
    ========================================================= */
-const STORE_KEY='oneid-lab-mvp-v26';
+const STORE_KEY='oneid-lab-mvp-v27';
 const SAVE_KEYS=['preset','variant','screen','user','tab','ecmpDown','ecmpGone','ecmpTerm','EC','cartFail','T','P','SP','carts','log','notices','F','E','EV','open','createAttempt','Q','arch','archN','clock','qTab','qSort','qf','qPage','qErr','TN','lf','lPage','lMode','lSize','qN','menuOpen','CS','cf','cPage','cBook','cTab','caseId','cShow','alog','seq','cN','cErr','CT','ctN','ctNotices','ctApp','ctTab','ctEd','ctf','ctPage','ctv','ctClock','hid','snotes','takenCodes','HS','HSL','OF','cat','hApp','hEd','ctMain','hErr','ofTab','ofView','catLoad','PF','TH'];
 function saveState(){ try{ const o={}; SAVE_KEYS.forEach(k=>o[k]=S[k]); localStorage.setItem(STORE_KEY, JSON.stringify(o)); }catch(err){} }
 function loadState(){
@@ -2633,6 +2756,7 @@ document.addEventListener('click', e=>{
     case 'sx-close': sxSetOpen(S.open.filter(x=>x!==t.dataset.sx)); document.getElementById('sxh-'+t.dataset.sx).focus(); break;
     case 'check-jwks': S.jwksRes = reHttps.test(S.F.jwks)&&/\.json$/.test(S.F.jwks)?'ok':'bad'; document.getElementById('jwksRes').innerHTML=jwksResHtml(); break;
     case 'check-ecmp': ecRun(); break;
+    case 'check-ecmp-m': emRun(); break;
     case 'check-idrs': S.idrsConn = S.F.idrsUrl&&reHttps.test(S.F.idrsUrl)?'ok':'warn'; document.getElementById('idrsConn').innerHTML=idrsConnRes(); break;
     case 'create': doCreate(); break;
     // tenant
@@ -5276,8 +5400,8 @@ const _approveCore = approveCore;
 approveCore = function(by, at){ const p=S.P; const r=_approveCore(by, at); if(p && (p.items||[]).some(i=>i.key==='oidcReg')) S.T.oidc=true; return r; };
 
 /* ---- Bắt đầu, Checklist kiểm thử ---- */
-function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v26-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
-function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v26-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
+function clDone(){ try{ return JSON.parse(localStorage.getItem('oneid-lab-mvp-v27-cl')||'{}'); }catch(e){ return S.clMem||{}; } }
+function clSave(o){ S.clMem=o; try{ localStorage.setItem('oneid-lab-mvp-v27-cl', JSON.stringify(o)); }catch(e){ /* lỗi lưu: vẫn hiện, không chặn */ } }
 function viewStart(){
   return `<div class="content"><div class="ct-head"><div><h1>Nguyên mẫu Admin Portal: Việc cần xử lý và Ứng dụng</h1>
     <p class="ct-sub">Nguyên mẫu chạy được với dữ liệu giả, dùng để anh kiểm các chức năng của hai section trước khi chuyển sang thiết kế chính thức. Mọi tên người, tenant, số liệu là dữ liệu giả. Thanh đen phía trên là công cụ của nguyên mẫu: chọn màn dựng sẵn, bật giả lập lỗi, chạy trọn luồng.</p></div></div>
@@ -9941,6 +10065,7 @@ function ntV24(){
 
 
 /* =========================================================
+   v27: nút Kiểm tra mã ở hộp Sửa ecmp trang tenant (hợp đồng v27; gói PRD-B v0.25, Quy tắc 19)
    v26: nút Kiểm tra mã touchpoint ECMP ở section 3 trang Tạo tenant (hợp đồng v26, Bổ sung 1; gói PRD-A v0.25, Quy tắc 13)
    v25: Bảng điều khiển chia tab, hàng tóm tắt 5 số cố định (hợp đồng v25; gói PRD-I v0.7, Quy tắc 1)
    Chỉ đổi bố cục trang. Chỉ số, màn đích, quyền, dữ liệu giữ như v24.
@@ -10107,12 +10232,20 @@ function ntV26(){
   all('#ecRes .res.ok','NT-2'); all('#ecRes .res.warn, #ecRes .res.bad, #ecRes .err, #err-tp .err','NT-3'); all('#ecRes .res.note','NT-4'); all('.ec-sub','NT-5');
   all('#sumLine','NT-8');
 }
+function ntV27(){
+  if(!S.nt) return;
+  ntV26();
+  const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
+  all('#emBox .ec-row','NT-1'); all('#emGrp','NT-1');
+  all('#emRes .res.ok','NT-2'); all('#emRes .res.warn, #emRes .res.bad, #emRes .err, #ee-tp .err','NT-3'); all('#emRes .res.note','NT-4');
+  all('#emBox ~ .m-f, .modal:has(#emBox) .m-f','NT-5'); all('.modal:has(#emBox) .note-box','NT-6');
+}
 /* v21 (thay bằng ntV22 ở v22, ntV23 ở v23, ntV24 ở v24, ntV25 ở v25): nhãn NT-1…NT-5 theo hợp đồng v21; khi bật "Chú thích NT" thì thay các nhãn của hợp đồng cũ. NT-3 (không còn menu một mục) và NT-5 (hồi quy) không có thành phần riêng trên màn. */
 function ntV21(){
   if(!S.nt) return;
   document.querySelectorAll('[data-nt]').forEach(e=>e.removeAttribute('data-nt'));
   const all=(q,n)=>document.querySelectorAll(q).forEach(e=>e.setAttribute('data-nt',n));
-  ntV26();
+  ntV27();
 }
 { const _r=render; render=function(){ _r.apply(this,arguments); ntV21(); }; const _rp=renderProto; renderProto=function(){ _rp.apply(this,arguments); ntV21(); }; const _om=openModal; openModal=function(){ _om.apply(this,arguments); ntV21(); }; }
 if(!loadState()) runPreset('DB1');

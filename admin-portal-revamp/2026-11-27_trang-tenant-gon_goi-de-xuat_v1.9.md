@@ -2,13 +2,13 @@
 doc_type: goi-de-xuat-lab
 template_version: v0.1 (27/11/2026)
 chu_de: "Admin portal revamp — PRD-B Trang tenant gọn (mã liên quan theo ảnh chụp: SCREEN-063, US-112, US-116)"
-phien_ban: v1.8
-ngay: 2026-12-10
+phien_ban: v1.9
+ngay: 2026-12-12
 nguoi_chot: Hoàng Hải
-trang_thai: "Đã chốt ở Lab theo lời anh 10/12/2026 (phiếu Jarvis 32: \"Thêm vào trang chi tiết app\") và phương án một nguồn dữ liệu Jarvis quyết 22:25 theo uỷ quyền POC (nháp v0.23); loại B và câu nháp B11.45–11.47 chờ anh final check MVP v23"
+trang_thai: "Đã chốt ở Lab theo uỷ quyền của anh 12/12/2026 (phiếu Jarvis 01, 11; nháp v0.28); quyết định 34 anh chốt, 35–40 Tạm thời, chờ anh final check MVP v27"
 anh_chup_nguon: "feature-inventory v1 (UI QC ngày 27/11/2026); enhancement tạo mới tenant v1 (27/11/2026); quyết định anh Hải 27/11–02/12/2026; gói đã chốt ở Lab PRD-A v1.0, PRD-C v1.2, PRD-E1 v1.0, PRD-E2 v1.0; feedback DS ứng dụng v13 (08/12/2026, so portal QC 08/12/2026); lời anh 10/12/2026"
 dich_o_cong_ty: "OneID-phase0/<thư mục Epic admin portal>/ → Discovery summary (phần A) + solution brief v0.2 (phần B)"
-nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23.html (thẻ Tham số đặt riêng, một nguồn dữ liệu token; nghiệm thu Đạt 10/12/2026 vòng 2, chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026, quyết định 13–21); bản đã duyệt trước: 2026-11-27_vong-doi-tenant_mvp_v2.html (27/11/2026)"
+nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-12_admin-portal-gop-day-du_mvp_v27.html (nút Kiểm tra mã ở hộp sửa thẻ ECMP, Quy tắc 19; nghiệm thu Đạt 12/12/2026 vòng 1; chờ anh final check); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23.html (thẻ Tham số đặt riêng, một nguồn dữ liệu token; nghiệm thu Đạt 10/12/2026 vòng 2, anh duyệt 10/12/2026 23:40); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v20.html (Ngưng sử dụng không huỷ đề nghị cấu hình, chỉ huỷ Kích hoạt; nghiệm thu Đạt 10/12/2026 vòng 2, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v19.html (feedback DS ứng dụng v13: Kích hoạt lại, hộp chặn Ngưng sử dụng, lọc Chưa phát hành / Đã phát hành, đang tải, chưa có tenant, Mã host; nghiệm thu Đạt 10/12/2026 vòng 3, anh duyệt 10/12/2026 16:15); admin-portal-revamp/04-ui-ux/2026-12-01_tenant-va-phe-duyet_mvp_v5.html (anh duyệt 01/12/2026; hộp khung chung và xác nhận Rủi ro cao theo PRD-C); 2026-11-30_vong-doi-tenant_mvp_v3.html (nghiệm thu Đạt 30/11/2026, quyết định 13–21); bản đã duyệt trước: 2026-11-27_vong-doi-tenant_mvp_v2.html (27/11/2026)"
 ---
 
 # Gói đề xuất — Trang tenant gọn (PRD-B)
@@ -27,6 +27,7 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
   - **Tổng quan đổi theo trạng thái tenant**, không có chỉ số vận hành.
   - **Tab Khởi chạy & kết nối dùng cùng tên nhóm với trang Tạo tenant** (PRD-A). Tenant Mới tạo có trạng thái từng nhóm trên mục lục; tiêu đề nhóm có tooltip mô tả (quyết định 13–16).
   - **Gom luật theo PRD-C (01/12/2026):** hộp đề nghị theo khung chung của PRD-C, thao tác người duyệt theo bảng thẻ loại, Phê duyệt Ngưng sử dụng qua hộp xác nhận Rủi ro cao, câu sau quyết định dùng chung; nút Ngưng sử dụng không tắt khi đã có đề nghị Ngưng sử dụng chờ duyệt mà hiện thông báo nổi (quyết định 22–26).
+- **Nút Kiểm tra mã ECMP ở hộp sửa thẻ ECMP (12/12/2026, quyết định 34–40):** cùng luật trang Tạo tenant (PRD-A Quy tắc 13); thay đổi vào giỏ như thẻ khác; ECMP trả trống không ghi đè giá trị hiện tại (Quy tắc 19).
 - **KPI chính:**
   - Tỉ lệ đề nghị cấu hình bị Trả lại hoặc Từ chối.
   - Thời gian từ lần Sửa đầu tiên tới lúc gửi đề nghị.
@@ -108,10 +109,10 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | Mục | Kết quả | Ghi chú |
 |---|---|---|
 | Dữ liệu cá nhân | Đạt | Trang chỉ chứa cấu hình kỹ thuật của app. Form thu thập cấu hình loại dữ liệu app hỏi khách nhưng gói này không đổi nội dung form, chỉ đổi vị trí |
-| Consent ở đâu, theo mục đích nào | Đạt | Chỉ lưu mã tham chiếu ECMP, không đổi luật |
+| Consent ở đâu, theo mục đích nào | Đạt | Chỉ lưu mã tham chiếu ECMP, không đổi luật. Từ 12/12/2026 portal còn đọc điều khoản và consent theo touchpoint khi bấm Kiểm tra mã ở hộp sửa thẻ ECMP; chỉ đọc, không tạo hay sửa consent (Quy tắc 19) |
 | Khách rút lại thế nào | Không áp dụng | Không chạm consent của khách |
 | Chuyển giữa các pháp nhân | Đạt | Không chuyển dữ liệu khách |
-| Phụ thuộc hệ thống và khi lỗi | Có điều kiện | OneID Core lưu giỏ thay đổi; ECMP, Host Backend kiểm lúc gửi (như PRD-A). Hành vi khi lưu giỏ lỗi: B6.3 Quy tắc 5 |
+| Phụ thuộc hệ thống và khi lỗi | Có điều kiện | OneID Core lưu giỏ thay đổi; ECMP, Host Backend kiểm lúc gửi (như PRD-A). Hành vi khi lưu giỏ lỗi: B6.3 Quy tắc 5. Kiểm tra mã ở hộp sửa thẻ ECMP gọi ECMP lúc sửa (Quy tắc 19): ECMP lỗi thì nhập tay, không chặn thêm vào giỏ; cần API tra theo touchpoint `[ĐỐI CHIẾU]` (C1 dòng 15) |
 | Lộ việc khách có tài khoản ở app khác | Đạt | Không liên quan |
 | Có KPI chính, guardrail, cách đo | Có điều kiện | Tỉ lệ Trả lại / Từ chối đo được từ hàng chờ; thời gian thao tác cần sự kiện phân tích trên portal, chưa có |
 
@@ -165,7 +166,14 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | 30 | 10/12/2026 | **Thay phần thông báo nổi của quyết định 26:** bấm Ngưng sử dụng khi đã có đề nghị Ngưng sử dụng chờ duyệt thì mở hộp Ngưng sử dụng với câu B11.19 và nút "Xem đề nghị", nút Gửi tắt; cùng kiểu hộp chặn với Kích hoạt | Ảnh hưởng chéo từ PRD-E1 quyết định 16, PRD-A quyết định 49. Lời anh 10/12/2026 11:00 (phiếu Jarvis 01): "Bảng 1 -> anh duyệt, em sửa đi" |
 | 31 | 10/12/2026 | Ô Mã host ở tab Khởi chạy & kết nối không có nhãn "Cần để kích hoạt" và không tính vào "Còn thiếu" của nhóm Kết nối kỹ thuật | Ảnh hưởng chéo từ PRD-A quyết định 47 (theo bản gốc) |
 | 32 | 10/12/2026 | Tenant Ngưng sử dụng giữ đề nghị cấu hình đang Chờ duyệt hoặc Bị trả lại: Ngưng sử dụng được duyệt không huỷ đề nghị cấu hình; người duyệt xử lý tiếp như tenant Hoạt động; Nhật ký không có dòng "Huỷ" cho đề nghị cấu hình. Kế thừa PRD-A quyết định 51 | Lời anh 10/12/2026 12:18 (phiếu Jarvis 12): "Giữ Chờ duyệt như nội dung. ... -> Chốt theo phương án này. App đang ngừng sử dụng vẫn có thể thay đổi thông tin để chuẩn bị cho việc kích hoạt lại. context này sẽ có trong thực tế" |
-| 33 | 10/12/2026 | **Thẻ "Tham số đặt riêng" ở tab Tổng quan** (dưới thẻ Kiểu danh tính, mọi vai trò, mọi trạng thái, chỉ xem): liệt kê thông số app đang đặt giá trị riêng, kèm giá trị chung để so; không đặt riêng thì ghi "Theo cấu hình chung". Một nguồn dữ liệu với ô token ở tab Trải nghiệm khách và cột "Ứng dụng đặt riêng" của Đăng nhập & phiên, Thông số hệ thống. Không thêm tab mới (giữ quyết định 1); Danh sách ứng dụng không đưa lại cột | Feedback DS ứng dụng v13 Bảng 3 dòng 2: bản gốc có cột "N giá trị riêng" / "Theo cấu hình chung" trên danh sách. Lời anh 10/12/2026 (phiếu Jarvis 32): "Thêm vào trang chi tiết app". Một nguồn dữ liệu: Jarvis quyết 10/12/2026 22:25 theo uỷ quyền POC (phiếu Vision 35, phương án a). Vị trí thẻ, cột, cách hiện: Vision quyết loại B, chờ anh xác nhận ở final check |
+| 33 | 10/12/2026 | **Thẻ "Tham số đặt riêng" ở tab Tổng quan** (dưới thẻ Kiểu danh tính, mọi vai trò, mọi trạng thái, chỉ xem): liệt kê thông số app đang đặt giá trị riêng, kèm giá trị chung để so; không đặt riêng thì ghi "Theo cấu hình chung". Một nguồn dữ liệu với ô token ở tab Trải nghiệm khách và cột "Ứng dụng đặt riêng" của Đăng nhập & phiên, Thông số hệ thống. Không thêm tab mới (giữ quyết định 1); Danh sách ứng dụng không đưa lại cột | Feedback DS ứng dụng v13 Bảng 3 dòng 2: bản gốc có cột "N giá trị riêng" / "Theo cấu hình chung" trên danh sách. Lời anh 10/12/2026 (phiếu Jarvis 32): "Thêm vào trang chi tiết app". Một nguồn dữ liệu: Jarvis quyết 10/12/2026 22:25 theo uỷ quyền POC (phiếu Vision 35, phương án a). Vị trí thẻ, cột, cách hiện: Vision quyết loại B, anh xác nhận ở final check 10/12/2026 23:40 ("Đạt, đóng việc", phiếu Jarvis 43) |
+| 34 | 12/12/2026 | **Nút "Kiểm tra mã" ở hộp sửa thẻ ECMP** (tab Khởi chạy & kết nối), cùng luật với trang Tạo tenant (PRD-A Quy tắc 13). Anh chốt 12/12/2026 19:19: "Thêm luôn, dựng thêm MVP v27" (PRD-A quyết định 60) | Đồng nhất hai nơi nhập mã touchpoint |
+| 35 | 12/12/2026 | **Tạm thời** (Vision tự quyết theo uỷ quyền của anh: phiếu Jarvis 01 "Anh trao quyền cho anh tự quyết, anh sẽ kiểm tra lại sau", phiếu Jarvis 11 giữ quyền này). Hộp "Sửa ecmp": ô Mã touchpoint và nút "Kiểm tra mã" cùng hàng; dưới là nhóm "Thông tin từ ECMP" gồm Mã điều khoản ECMP (chỉ Liên kết tài khoản), Consent SSO, Consent gộp — app, Consent gộp — OneID. Mỗi trường giữ dòng phụ "Đang hiệu lực: …" như các hộp sửa khác | Cùng bố cục trang tạo; giữ mẫu hộp sửa của trang tenant |
+| 36 | 12/12/2026 | **Tạm thời.** Mở hộp: 4 trường hiện giá trị hiện tại (trong giỏ nếu có, không thì giá trị đang hiệu lực) và **nhập được**, coi như "nhập tay" theo PRD-A Quy tắc 13. Hộp không nhớ nguồn "Từ ECMP" giữa các lần mở: mở lại sau khi đã thêm vào thay đổi thì 4 trường nhập được; muốn khoá lại thì bấm Kiểm tra mã lần nữa | Hệ thống không lưu nguồn của giá trị (PRD-A quyết định 55 chấp nhận ở phase 1) |
+| 37 | 12/12/2026 | **Tạm thời.** Trạng thái của nút và luật chỉ đọc như PRD-A Quy tắc 13. Khác trang tạo: hộp không có trạng thái section, lỗi chỉ hiện dưới ô mã; mã không có trên ECMP **vẫn thêm vào thay đổi được** (lúc gửi giỏ, ECMP kiểm lại và chặn theo Quy tắc 4). **Sửa ô mã khi 4 trường đang từ ECMP, hoặc ECMP báo không còn mã:** 4 trường **về giá trị lúc mở hộp** (trong giỏ nếu có, không thì đang hiệu lực) và nhập được, không về trống | Không đổi luật giỏ; tránh dòng đổi sang trống mà người dùng không gõ (chấm Happy Hogan phiếu 14, P1) |
+| 38 | 12/12/2026 | **Tạm thời.** Bấm "Thêm vào thay đổi": chỉ trường có giá trị khác giá trị đang hiệu lực mới vào giỏ (luật giỏ hiện có). Bấm khi đang kiểm: lần kiểm bị bỏ, giỏ nhận giá trị đang có trong hộp | Luật giỏ hiện có; cùng mẫu PRD-A quyết định 57 |
+| 39 | 12/12/2026 | **Tạm thời.** Bấm Huỷ hoặc đóng hộp thì bỏ kết quả kiểm, giỏ không đổi. Bấm Kiểm tra mã không vào giỏ, không tạo đề nghị, không ghi Nhật ký; tenant đang có đề nghị mở vẫn kiểm được (Quy tắc 3 chỉ chặn Gửi) | Kiểm tra mã chỉ đọc |
+| 40 | 12/12/2026 | **Tạm thời — anh xác nhận riêng ở final check (chạm điều kiện kích hoạt và consent).** Ở hộp sửa, trường ECMP **không trả giá trị** thì **giữ giá trị lúc mở hộp**, nhập được (không nhãn "Từ ECMP"), dòng phụ "ECMP chưa có giá trị này cho mã touchpoint." (Mã điều khoản: "ECMP chưa có điều khoản liên kết cho mã này. Bổ sung trên ECMP rồi kiểm tra lại."). Kết quả ECMP không bao giờ tự tạo dòng gỡ giá trị trong giỏ; muốn gỡ thì người dùng tự xoá ô | Mã điều khoản là điều kiện kích hoạt (PRD-A Quy tắc 4); tenant Hoạt động không bị gỡ điều kiện do hệ thống điền trống. Chọn phương án (a) của Happy Hogan (phiếu 14, P2), Vision tự quyết theo uỷ quyền |
 
 **Jarvis quyết theo uỷ quyền POC của anh** (anh nói 03/12/2026: "những câu hỏi mà em có thông tin có thể tự quyết được thì anh cho phép em quyết"), chờ anh xác nhận:
 
@@ -174,6 +182,13 @@ nguyen_mau: "admin-portal-revamp/04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp
 | J4 | Deeplink trùng giữa hai đề nghị đang chờ | Kiểm lại luật không trùng lúc Phê duyệt; trùng thì không áp, hệ thống chuyển đề nghị Bị từ chối (PRD-A Quy tắc 3, 11; PRD-B Quy tắc 4) | Chấm Happy Hogan PRD-B 03/12 lỗi B3; cùng mẫu PRD-A Quy tắc 8; không chặn oan người gửi sau |
 
 ### A5. Nguyên mẫu đã chứng minh gì
+
+**MVP v27** (`2026-12-12_admin-portal-gop-day-du_mvp_v27.html`; dựng tiếp v26; nghiệm thu độc lập Đạt vòng 1, 12/12/2026, biên bản `04-ui-ux/2026-12-12_admin-portal-gop-day-du_mvp_v27_nghiem-thu.md`, 58/58 ca ở 1366 và 1440, trang Tạo tenant hồi quy 62/62; chờ anh final check) chứng minh Quy tắc 19 (quyết định 34–40):
+- Hộp "Sửa ecmp" ở tab Khởi chạy & kết nối: ô Mã touchpoint ECMP và nút "Kiểm tra mã" cùng hàng; dòng "Đang hiệu lực", ghi chú "Bấm Kiểm tra mã để lấy điều khoản và consent từ ECMP. Mã được kiểm lại khi gửi đề nghị.", dòng kết quả; nhóm "Thông tin từ ECMP" có viền với 4 trường, mỗi trường có dòng "Đang hiệu lực". Thân hộp cuộn, chân hộp (Huỷ, Thêm vào thay đổi) cố định.
+- Cùng trạng thái và câu chữ với trang tạo (B11.48). Trường ECMP không trả giá trị giữ giá trị lúc mở hộp, nhập được, có dòng phụ; sửa mã hoặc mã bị gỡ trên ECMP thì 4 trường về giá trị lúc mở hộp. Không có trường hợp nào kết quả ECMP tự tạo dòng gỡ giá trị trong giỏ.
+- Giỏ chỉ nhận trường khác giá trị đang hiệu lực: kiểm `TP-CAFE-DEMO` cho Cafe Demo thì giỏ có 3 dòng consent; mã sai vẫn vào giỏ; Huỷ không đổi giỏ; mở lại hộp thì 4 trường nhập được.
+- Tenant có đề nghị mở vẫn kiểm và thêm được, nút Gửi bị chặn. Tenant Dùng danh tính OneID không có ô Mã điều khoản.
+- Lệch nhỏ chờ anh: nhãn trong hộp ("Mã touchpoint ECMP", "Mã điều khoản ECMP") khác nhãn ở thẻ, giỏ, hộp gửi ("Mã touchpoint", "Mã điều khoản liên kết").
 
 **MVP v23** (`2026-12-10_admin-portal-gop-day-du_mvp_v23.html`; dựng tiếp v22; nghiệm thu độc lập Đạt vòng 2, 10/12/2026, biên bản `04-ui-ux/2026-12-10_admin-portal-gop-day-du_mvp_v23_nghiem-thu.md`; chờ anh final check). Bản này chứng minh quyết định 33 và Quy tắc 18:
 - **Thẻ "Tham số đặt riêng"** nằm ở tab Tổng quan, cột trái, dưới thẻ Kiểu danh tính, trên thẻ Thay đổi gần nhất. Thẻ có ở cả ba trạng thái tenant và với mọi vai trò.
@@ -362,6 +377,7 @@ stateDiagram-v2
 | 19 | Hộp chi tiết / duyệt đề nghị theo khung chung PRD-C Quy tắc 5; thao tác theo bảng thẻ loại PRD-C Quy tắc 1; Phê duyệt Ngưng sử dụng qua hộp xác nhận Rủi ro cao (Quy tắc 14) | Must | Người duyệt | B10.3.8, B10.3.12 |
 | 20 | Chấm điểm IDRS trong đề nghị cấu hình: kiểm X1 khi sửa, khối Chấm điểm IDRS trong hộp gửi và hộp chi tiết, phiên bản tạo khi Phê duyệt, bảng Các phiên bản (Quy tắc 16) | Must | Cấu hình hệ thống, người duyệt | B10.6 |
 | 21 | Thẻ "Tham số đặt riêng" ở Tổng quan: thông số app đặt riêng, giá trị chung để so, đường dẫn tới nơi sửa và trang thông số chung (Quy tắc 18) | Should | Mọi vai trò xem | B10.4.19–B10.4.23 |
+| 22 | Nút "Kiểm tra mã" ở hộp sửa thẻ ECMP: tra ECMP, tự điền 4 trường, điền xong chỉ đọc; thay đổi vào giỏ như các thẻ khác (Quy tắc 19) | Should | Cấu hình hệ thống | B10.7 |
 
 **Ngoài phạm vi**
 
@@ -614,6 +630,23 @@ stateDiagram-v2
 - Nguồn gốc: quyết định 33. Bản gốc có cột "Tham số đặt riêng" ("N giá trị riêng" / "Theo cấu hình chung"); bấm vào thì mở tab Tham số (feedback DS ứng dụng v13 dòng 2). Định nghĩa "khác giá trị chung" là em suy luận, `[ĐỐI CHIẾU]` C1 dòng 14.
 - Kịch bản: B10.4.19–B10.4.23.
 
+**Quy tắc 19 — Kiểm tra mã touchpoint ECMP ở hộp sửa thẻ ECMP (quyết định 34–40)**
+- Phát biểu:
+  - Hộp "Sửa ecmp" (tab Khởi chạy & kết nối, thẻ ECMP) có nút "Kiểm tra mã" cạnh ô Mã touchpoint ECMP và nhóm "Thông tin từ ECMP" (4 trường), cùng bố cục trang Tạo tenant. Mỗi trường giữ dòng phụ "Đang hiệu lực: …".
+  - **Giá trị lúc mở hộp:** 4 trường hiện giá trị trong giỏ (nếu có) hoặc giá trị đang hiệu lực, nhập được.
+  - Kết quả của nút, luật chỉ đọc, Enter trong ô, mất kết nối: như PRD-A Quy tắc 13 (bảng kết quả), câu chữ B11.48; hết phiên dùng câu B11.31. Khác trang tạo:
+    - Hộp không có trạng thái section; lỗi hiện dưới ô mã.
+    - Trường ECMP **không trả giá trị**: giữ giá trị lúc mở hộp, nhập được, có dòng phụ (quyết định 40). Kết quả ECMP không tự tạo dòng gỡ giá trị trong giỏ.
+    - **Sửa ô mã khi 4 trường đang từ ECMP**, hoặc **ECMP báo không còn mã** khi 4 trường đang từ ECMP: 4 trường về giá trị lúc mở hộp, nhập được (quyết định 37).
+  - Mã không có trên ECMP vẫn thêm vào thay đổi được; lúc gửi giỏ, ECMP kiểm lại theo Quy tắc 4.
+  - "Thêm vào thay đổi": chỉ trường khác giá trị đang hiệu lực vào giỏ. Bấm khi đang kiểm: lần kiểm bị bỏ, giỏ nhận giá trị đang có trong hộp.
+  - Huỷ hoặc đóng hộp: bỏ kết quả kiểm, giỏ không đổi. Kiểm tra mã không vào giỏ, không tạo đề nghị, không ghi Nhật ký; vẫn kiểm được khi tenant có đề nghị mở.
+  - Tenant "Dùng danh tính OneID": hộp không có ô Mã điều khoản (như hiện có); kết quả ECMP cho trường này bị bỏ.
+  - Hộp không nhớ nguồn "Từ ECMP" giữa các lần mở; rủi ro mã lệch như PRD-A B15 rủi ro 5 (anh chấp nhận ở phase 1, bước so vào Product Backlog).
+- Nguồn gốc: anh chốt 12/12/2026 19:19 (quyết định 34); điểm cụ thể Vision tự quyết theo uỷ quyền, nhãn Tạm thời (35–40).
+- Phụ thuộc: API ECMP tra theo touchpoint (C1 dòng 15) `[ĐỐI CHIẾU]`.
+- Kịch bản: B10.7.1–B10.7.20.
+
 **Quy tắc hiện có bị ảnh hưởng:** xem B16.
 
 **B6.4 Quyền theo vai trò × hành động** (vai trò theo ảnh chụp 27/11)
@@ -660,6 +693,7 @@ stateDiagram-v2
 |---|---|---|---|---|---|
 | OneID Core | Lưu giỏ, tạo đề nghị cấu hình, áp giá trị khi duyệt | Portal ↔ Core | Realtime | Câu B11.7 khi lưu giỏ lỗi | Mất thay đổi người dùng đã nhập |
 | ECMP | Kiểm mã lúc gửi giỏ | Portal → ECMP | Realtime | Câu B11.6, giỏ giữ nguyên | Mã sai lọt vào đề nghị |
+| ECMP (tra theo touchpoint) | Trả điều khoản liên kết và 3 consent khi bấm Kiểm tra mã ở hộp sửa thẻ ECMP (Quy tắc 19; ngoại lệ phase 1 anh xác nhận) | Portal → ECMP | Realtime | Như PRD-A Quy tắc 13, câu B11.48 (không có mã; không kết nối được); trường không trả giá trị giữ giá trị lúc mở hộp | Nhập tay như trước |
 | Host Backend (JWKS) | Kiểm tra JWKS (nút trên thẻ) và kiểm lúc gửi | Portal → Host Backend | Realtime | Không phản hồi: câu B11.6b, giỏ giữ nguyên. Không hợp lệ: câu B11.33, giỏ giữ nguyên (tạm, `[ĐỐI CHIẾU]`) | — |
 | AuthOM | Chỉ liên kết sang trang quản lý application | — | — | Không đổi | — |
 | Nhật ký thay đổi | Ghi sự kiện gửi, duyệt; nguồn cho 5 thay đổi gần nhất | Core → Nhật ký | Gần realtime | Khối "Thay đổi gần nhất" báo không tải được, phần còn lại vẫn hiện | — |
@@ -677,6 +711,7 @@ NFR đã duyệt áp dụng: [ĐỐI CHIẾU] trong `docs/architecture/nfr.md`.
 | Thêm một dòng vào giỏ | ≤ 1 giây từ lúc bấm tới lúc thẻ hiện "Chưa gửi" | Em đề xuất |
 | Mở trang tenant, chuyển tab | ≤ 2 giây p95 | Em đề xuất; [ĐỐI CHIẾU] NFR portal |
 | Kiểm ECMP, JWKS lúc gửi | Timeout [CHƯA CÓ] | Hỏi kỹ thuật (chung với PRD-A) |
+| Kiểm tra mã ở hộp sửa thẻ ECMP | Trạng thái Đang kiểm hiện ngay; timeout [CHƯA CÓ], chung với PRD-A B9; hết hạn thì xử như không phản hồi | Em đề xuất; số timeout hỏi kỹ thuật |
 | Truy cập | Chip, nhãn "Chưa gửi", trạng thái checklist có chữ, không chỉ màu; mục lục và thanh giỏ dùng được bằng bàn phím | Hướng thiết kế đã chốt 27/11 |
 | Dữ liệu cá nhân | Không có | Chỉ cấu hình kỹ thuật |
 
@@ -801,6 +836,44 @@ Dữ liệu: Cafe Demo, phiên bản tham số 3 đang hiệu lực, Ngưỡng X
 | 10.6.10 | Alt | Như 10.6.9 | Chị Lan Từ chối với lý do | Thẻ giữ "Chưa đăng ký"; nút "Đăng ký" bấm lại được |
 | 10.6.11 | Error | Đề nghị có dòng Đăng ký client Chờ duyệt; hệ thống cấp Client ID không thành | Chị Lan Phê duyệt | Không áp; đề nghị vẫn Chờ duyệt; câu B11.43; Phê duyệt lại được |
 
+**B10.7 Kiểm tra mã ECMP ở hộp sửa thẻ ECMP (Quy tắc 19)**
+
+Dữ liệu: Cafe Demo (Hoạt động, Liên kết tài khoản) đang hiệu lực Mã touchpoint `TP-CAFE-DEMO`, Mã điều khoản `TERM-CAFE-DEMO`, 3 consent trống. ECMP giả như PRD-A B10:
+- `TP-CAFE-DEMO` trả `TERM-CAFE-DEMO`, `CS-SSO-CAFE-DEMO`, `CG-APP-CAFE-DEMO`, `CG-ONEID-CAFE-DEMO`.
+- `TP-SHOP-DEMO` trả `TERM-SHOP-DEMO`, Consent SSO trống, `CG-APP-SHOP-DEMO`, `CG-ONEID-SHOP-DEMO`.
+- `TP-TRA-DEMO` trả Mã điều khoản trống, `CS-SSO-TRA-DEMO`, `CG-APP-TRA-DEMO`, `CG-ONEID-TRA-DEMO`.
+- Mã không bắt đầu `TP-` không có trên ECMP.
+
+| # | Nhãn | Bối cảnh | Hành động | Kết quả nhìn thấy được |
+|---|---|---|---|---|
+| 10.7.1 | Happy | Anh Nam, Cafe Demo, tab Khởi chạy & kết nối | Bấm Sửa ở thẻ ECMP | Hộp "Sửa ecmp": ô Mã touchpoint `TP-CAFE-DEMO` cạnh nút "Kiểm tra mã"; nhóm "Thông tin từ ECMP" 4 trường nhập được, Mã điều khoản `TERM-CAFE-DEMO`, 3 consent trống; mỗi trường có dòng "Đang hiệu lực: …" |
+| 10.7.2 | Happy | Sau 10.7.1 | Bấm "Kiểm tra mã" | "Đang kiểm…" rồi dòng xanh "Đã lấy thông tin từ ECMP. Các trường bên dưới được điền tự động."; 4 trường chỉ đọc, nhãn "Từ ECMP": `TERM-CAFE-DEMO`, `CS-SSO-CAFE-DEMO`, `CG-APP-CAFE-DEMO`, `CG-ONEID-CAFE-DEMO` |
+| 10.7.3 | Happy | Sau 10.7.2 | Bấm "Thêm vào thay đổi" | Hộp đóng; thanh giỏ "3 thay đổi chưa gửi"; thẻ ECMP hiện 3 consent mới kèm "Chưa gửi"; Mã điều khoản không vào giỏ vì không đổi |
+| 10.7.4 | Happy | Sau 10.7.3 | Bấm Gửi đề nghị, nhập lý do, gửi | Một đề nghị cấu hình có 3 dòng consent (Hiện tại "Chưa có" · Mới `CS-SSO-CAFE-DEMO`, `CG-APP-CAFE-DEMO`, `CG-ONEID-CAFE-DEMO`); giỏ trống |
+| 10.7.5 | Error | Hộp Sửa ecmp; sửa ô mã thành `CAFE-DEMO` | Bấm "Kiểm tra mã" | Ô mã báo "Không tìm thấy mã này trên ECMP. Kiểm tra lại mã."; 4 trường giữ nguyên, nhập được |
+| 10.7.6 | Alt | Sau 10.7.5 | Bấm "Thêm vào thay đổi" | Hộp đóng; giỏ có dòng Mã touchpoint `TP-CAFE-DEMO` → `CAFE-DEMO` kèm "Chưa gửi" |
+| 10.7.6b | Error | Sau 10.7.6 | Bấm Gửi đề nghị, nhập lý do, gửi | Không tạo đề nghị; hộp gửi chỉ dòng Mã touchpoint với câu lỗi "Không tìm thấy mã này trên ECMP. Kiểm tra lại mã." và nút Sửa (Quy tắc 4); giỏ giữ nguyên |
+| 10.7.7 | Edge | Sau 10.7.2 | Sửa ô mã thành `TP-SHOP-DEMO` | 4 trường về giá trị lúc mở hộp: `TERM-CAFE-DEMO`, 3 consent trống; nhập được; câu "Mã đã đổi. Bấm Kiểm tra mã để lấy lại thông tin." |
+| 10.7.7b | Edge | Sau 10.7.7 | Bấm "Thêm vào thay đổi" | Giỏ có đúng một dòng: Mã touchpoint `TP-CAFE-DEMO` → `TP-SHOP-DEMO`; không có dòng Mã điều khoản đổi sang trống |
+| 10.7.8 | Error | Hộp Sửa ecmp; ECMP không phản hồi | Bấm "Kiểm tra mã" | Dòng vàng "Chưa kết nối được ECMP. Thử lại, hoặc nhập tay các trường bên dưới."; 4 trường nhập được |
+| 10.7.9 | Edge | Sau 10.7.2 | Bấm Huỷ | Hộp đóng; giỏ không đổi |
+| 10.7.9b | Edge | Sau 10.7.9 | Bấm Sửa ở thẻ ECMP | Hộp mở với giá trị đang hiệu lực, 4 trường nhập được, không có dòng xanh |
+| 10.7.10 | Edge | Sau 10.7.3 | Bấm Sửa ở thẻ ECMP | Hộp hiện giá trị trong giỏ (`CS-SSO-CAFE-DEMO`…), 4 trường nhập được (không nhớ nguồn "Từ ECMP") |
+| 10.7.11 | Alt | Tenant có đề nghị Chờ duyệt; hộp Sửa ecmp | Bấm "Kiểm tra mã" | Kiểm và điền như 10.7.2 |
+| 10.7.11b | Alt | Sau 10.7.11 | Bấm "Thêm vào thay đổi" | Vào giỏ; thanh giỏ có câu B11.10, nút Gửi đề nghị bị chặn |
+| 10.7.12 | Edge | Hộp Sửa ecmp mở từ 10.7.1; nút đang "Đang kiểm…" | Bấm "Thêm vào thay đổi" | Lần kiểm bị bỏ; hộp đóng; giỏ không đổi vì giá trị trong hộp bằng giá trị đang hiệu lực; thông báo "Chưa có thay đổi nào để gửi."; không có dòng kết quả nào hiện sau đó |
+| 10.7.13 | Edge | Hộp Sửa ecmp; sửa ô mã thành `TP-TRA-DEMO` | Bấm "Kiểm tra mã" | Mã điều khoản giữ `TERM-CAFE-DEMO`, nhập được, không nhãn "Từ ECMP", dòng phụ "ECMP chưa có điều khoản liên kết cho mã này. Bổ sung trên ECMP rồi kiểm tra lại."; 3 consent `CS-SSO-TRA-DEMO`, `CG-APP-TRA-DEMO`, `CG-ONEID-TRA-DEMO` chỉ đọc |
+| 10.7.13b | Edge | Sau 10.7.13 | Bấm "Thêm vào thay đổi" | Giỏ có 4 dòng: Mã touchpoint và 3 consent; không có dòng Mã điều khoản |
+| 10.7.14 | Alt | Giỏ đang có Consent SSO `CS-SSO-TAY`; hộp Sửa ecmp; sửa ô mã thành `TP-SHOP-DEMO` | Bấm "Kiểm tra mã" | Consent SSO giữ `CS-SSO-TAY` (giá trị lúc mở hộp), nhập được, dòng phụ "ECMP chưa có giá trị này cho mã touchpoint."; 3 trường kia chỉ đọc theo ECMP |
+| 10.7.15 | Alt | Tenant Dùng danh tính OneID, đang hiệu lực Mã touchpoint `TP-CAFE-DEMO`, 3 consent trống | Bấm Sửa ở thẻ ECMP | Hộp không có ô Mã điều khoản; ô Mã touchpoint `TP-CAFE-DEMO`, 3 consent trống, nhập được |
+| 10.7.15b | Alt | Sau 10.7.15 | Bấm "Kiểm tra mã" | 3 consent chỉ đọc: `CS-SSO-CAFE-DEMO`, `CG-APP-CAFE-DEMO`, `CG-ONEID-CAFE-DEMO`; không có Mã điều khoản |
+| 10.7.15c | Alt | Sau 10.7.15b | Bấm "Thêm vào thay đổi" | Giỏ có 3 dòng consent, không có dòng Mã điều khoản |
+| 10.7.16 | Error | Hộp Sửa ecmp; phiên đăng nhập đã hết | Bấm "Kiểm tra mã" | Câu B11.31; hộp giữ nguyên giá trị |
+| 10.7.17 | Error | Hộp Sửa ecmp; mất kết nối tới portal | Bấm "Kiểm tra mã" | Câu "Chưa kiểm tra được. Kiểm tra kết nối rồi thử lại."; hộp giữ nguyên |
+| 10.7.18 | Error | Sau 10.7.2; ECMP báo không còn mã `TP-CAFE-DEMO` | Bấm "Kiểm tra mã" | Ô mã báo câu không tìm thấy; 4 trường về giá trị lúc mở hộp, nhập được |
+| 10.7.19 | Error | Sau 10.7.2; ECMP không phản hồi | Bấm "Kiểm tra mã" | Dòng vàng "Chưa kết nối được ECMP. Đang giữ thông tin của lần kiểm trước."; 4 trường giữ giá trị 10.7.2, chỉ đọc |
+| 10.7.20 | Happy | Hộp Sửa ecmp, con trỏ trong ô mã | Nhấn Enter | Như 10.7.2; hộp không đóng, giỏ không đổi |
+
 ### B11. Câu chữ hiển thị (đã duyệt 02/12/2026)
 
 | # | Màn / tình huống | Câu nguyên văn | Kịch bản |
@@ -850,9 +923,10 @@ Dữ liệu: Cafe Demo, phiên bản tham số 3 đang hiệu lực, Ngưỡng X
 | 11.27 | Dòng gọn ở các tab khác | "Có đề nghị đang chờ duyệt · <Loại> · Xem" · "Có đề nghị bị trả lại · <Loại> · Xem" | 10.4.4 |
 | 11.28 | Nhật ký: nhóm cho trường không thuộc nhóm nào | "Khác" | 10.5.1 |
 | 11.29 | Nhật ký: cột Sự kiện | "Tạo tenant" · "Gửi đề nghị" · "Rút" · "Trả lại" · "Phê duyệt" · "Từ chối" · "Huỷ" · "Hết hạn" | 10.5.1, 10.5.2 |
-| 11.45 | Thẻ Tham số đặt riêng (nháp 10/12/2026, Vision đặt, chờ anh xác nhận) | Tiêu đề "Tham số đặt riêng" · số "N giá trị riêng" (theo bản gốc) · cột "Thông số" · "Giá trị đặt riêng" · "Giá trị chung" · đường dẫn "Sửa ở Trải nghiệm khách" | 10.4.19, 10.4.21 |
-| 11.46 | Thẻ trống (nháp 10/12/2026) | "Theo cấu hình chung. Ứng dụng này không đặt riêng thông số nào." | 10.4.20 |
-| 11.47 | Ô token ở Trải nghiệm khách (nháp 10/12/2026) | Dòng phụ "Giá trị chung: <giá trị>" · nhãn "Đặt riêng" | 10.4.20, 10.4.22 |
+| 11.45 | Thẻ Tham số đặt riêng (anh duyệt 10/12/2026 23:40) | Tiêu đề "Tham số đặt riêng" · số "N giá trị riêng" (theo bản gốc) · cột "Thông số" · "Giá trị đặt riêng" · "Giá trị chung" · đường dẫn "Sửa ở Trải nghiệm khách" | 10.4.19, 10.4.21 |
+| 11.46 | Thẻ trống (anh duyệt 10/12/2026 23:40) | "Theo cấu hình chung. Ứng dụng này không đặt riêng thông số nào." | 10.4.20 |
+| 11.47 | Ô token ở Trải nghiệm khách (anh duyệt 10/12/2026 23:40) | Dòng phụ "Giá trị chung: <giá trị>" · nhãn "Đặt riêng" | 10.4.20, 10.4.22 |
+| 11.48 | Hộp Sửa ecmp, nút Kiểm tra mã (dùng chung PRD-A B11.44–11.52, Quy tắc 19) | Ô trống: "Nhập mã touchpoint trước khi kiểm tra." · Không có mã: "Không tìm thấy mã này trên ECMP. Kiểm tra lại mã." · Thành công: "Đã lấy thông tin từ ECMP. Các trường bên dưới được điền tự động." · ECMP không phản hồi (4 trường nhập tay / trống): "Chưa kết nối được ECMP. Thử lại, hoặc nhập tay các trường bên dưới." · (4 trường từ ECMP): "Chưa kết nối được ECMP. Đang giữ thông tin của lần kiểm trước." · Mất kết nối: "Chưa kiểm tra được. Kiểm tra kết nối rồi thử lại." · Hết phiên: câu B11.31 · Trường không có giá trị: "ECMP chưa có giá trị này cho mã touchpoint." · Không có điều khoản: "ECMP chưa có điều khoản liên kết cho mã này. Bổ sung trên ECMP rồi kiểm tra lại." · Sửa mã: "Mã đã đổi. Bấm Kiểm tra mã để lấy lại thông tin." · Nút "Kiểm tra mã" / "Đang kiểm…" · nhóm "Thông tin từ ECMP" · nhãn "Từ ECMP" · ghi chú ô mã: "Bấm Kiểm tra mã để lấy điều khoản và consent từ ECMP. Mã được kiểm lại khi gửi đề nghị." · ghi chú nhóm: "Tự điền khi kiểm tra mã. Chưa kiểm tra được thì nhập tay." | 10.7.1–10.7.20 |
 
 Câu chữ đã duyệt 02/12/2026 (rà câu chữ chung A, B, C, E1; `04-ui-ux/2026-12-02_ra-cau-chu_ket-qua.md`). Xưng hô "anh" theo quy ước portal [ĐỐI CHIẾU]. B11.6b, B11.30–B11.41 thêm 03/12: rà câu chữ đợt 2 (`04-ui-ux/2026-12-03_ra-cau-chu_ket-qua.md`, Vision theo uỷ quyền POC; chờ anh duyệt ở review cuối).
 
@@ -956,6 +1030,7 @@ Phạm vi đã đối chiếu pack DRAFT: chưa (Lab không truy cập repo).
 | 12 | **Ảnh hưởng chéo lên PRD-C v1.2 (J4):** đề nghị cấu hình (gồm Cấu hình khởi chạy) có thêm chuyển Chờ duyệt → Bị từ chối do "Hệ thống" khi lúc Phê duyệt deeplink đã thuộc tenant khác; PRD-C Quy tắc 2 (vòng đời), Quy tắc 1 (thẻ) và Quy tắc 7, 9 cần ghi nhận người thực hiện "Hệ thống" cho Bị từ chối | Lab 03/12 | Gói PRD-C v1.2 | PRD-C Quy tắc 1, 2 |
 | 13 | Công thức X1 (X > 100 × p lớn nhất) và việc chặn thêm vào giỏ khi không đạt; phiên bản tạo khi Phê duyệt đề nghị có dòng chấm điểm | 27/11 (QC: câu X1 trên hộp duyệt, bảng Các phiên bản) | Repo US-080, SCREEN-064 | Quy tắc 16 |
 | 14 | Giá trị riêng của app lưu thế nào: cờ "đặt riêng" hay so với giá trị chung; ô "Số lần làm mới token" ứng với thông số nào ở Đăng nhập & phiên; app đặt riêng được những thông số nào của Thông số hệ thống và sửa ở đâu | 10/12/2026 (nguyên mẫu v22, feedback DS ứng dụng v13 dòng 2) | Repo UD-09; API cấu hình app | Quy tắc 18 |
+| 15 | ECMP có API tra theo mã touchpoint trả điều khoản liên kết và 3 consent (dùng chung PRD-A C1 dòng 17) | — (anh chốt 12/12/2026) | Tài liệu tích hợp ECMP, tech lead | Quy tắc 19; không có API thì bỏ nút |
 
 ### C2. Ký hiệu cần thay bằng định danh thật
 
@@ -999,6 +1074,11 @@ Không dùng ký hiệu thay định danh. Dữ liệu mẫu ở B10 (`cafe-demo
 
 | Ngày | Phiên bản | Thay đổi |
 |---|---|---|
+| 12/12/2026 | v0.28 | A5 MVP v27 (nghiệm thu Đạt vòng 1, 58/58); front matter nguyen_mau. Bản chốt v1.9 tạo từ nháp này, chờ anh final check |
+| 12/12/2026 | v0.27 | Happy Hogan vòng 2 ĐẠT CÓ ĐIỀU KIỆN 96,25/100 (phiếu 20); sửa Q1: tách 10.7.15 thành 10.7.15, 10.7.15b, 10.7.15c. Điều kiện D2 (quyết định 40) vào lô final check v27 |
+| 12/12/2026 | v0.26 | Sửa theo chấm Happy Hogan vòng 1 (73,75/100, phiếu 14): quyết định 40 mới (ECMP trả trống giữ giá trị lúc mở hộp, phương án (a), anh xác nhận riêng ở final check), quyết định 37 (sửa mã về giá trị lúc mở hộp), 38 bỏ phần dòng đổi sang trống; Quy tắc 19 viết lại; A3 hai dòng; tóm tắt; B8; B9 dòng mới; B10.7 tách và thêm (10.7.6b, 7b, 9b, 11b, 13–20); B11.48 dẫn B11.31; quyết định 35 dẫn uỷ quyền phiếu Jarvis 01 |
+| 12/12/2026 | v0.25 | Anh chốt 12/12/2026 19:19 (phiếu Jarvis 11, PRD-A quyết định 60): nút Kiểm tra mã ở hộp sửa thẻ ECMP. Quyết định 34; 35–39 Tạm thời (Vision tự quyết theo uỷ quyền); Quy tắc 19; B5 dòng 22; B8; B10.7.1–10.7.12; B11.48; C1 dòng 15 |
+| 10/12/2026 | v0.24 | Anh final check MVP v23 lúc 23:40 ("Đạt, đóng việc", phiếu Jarvis 43): duyệt B11.45–11.47, quyết định 33 và loại B |
 | 10/12/2026 | v0.23 | MVP v23 nghiệm thu Đạt vòng 2: A5 ghi điều v23 chứng minh cho quyết định 33, Quy tắc 18 |
 | 10/12/2026 | v0.22 | Phiếu Jarvis 32 (lời anh 10/12: "Thêm vào trang chi tiết app"), phiếu Vision 35 (Jarvis quyết phương án a 22:25): quyết định 33, Quy tắc 18 thẻ Tham số đặt riêng, Must/Should 21, B10.4.19–10.4.23, B11.45–11.47 (nháp), C1 dòng 14 |
 | 10/12/2026 | v0.21 | Lời anh 10/12 12:18 (phiếu Jarvis 12): quyết định 32 (giữ đề nghị cấu hình khi Ngưng, theo PRD-A quyết định 51); vòng đời đề nghị cấu hình; A5 MVP v20 (nghiệm thu Đạt vòng 2) |
