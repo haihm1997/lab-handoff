@@ -1188,8 +1188,8 @@ const F = {
   miniDesc:{l:'Mô tả ngắn trên Mini App', k:'text', max:80},
   host:{l:'Mã host', k:'text', mono:1},
   jwks:{l:'Địa chỉ JWKS', k:'url', mono:1},
-  tp:{l:'Mã touchpoint', k:'text', mono:1, ecmp:1},
-  term:{l:'Mã điều khoản liên kết', k:'text', mono:1, ecmp:1, linkOnly:1},
+  tp:{l:'Mã touchpoint ECMP', k:'text', mono:1, ecmp:1},
+  term:{l:'Mã điều khoản ECMP', k:'text', mono:1, ecmp:1, linkOnly:1},
   cSSO:{l:'Consent SSO', k:'text', mono:1, ecmp:1},
   cApp:{l:'Consent gộp — app', k:'text', mono:1, ecmp:1},
   cOneid:{l:'Consent gộp — OneID', k:'text', mono:1, ecmp:1},
@@ -1732,7 +1732,7 @@ function ecSync(){
   document.getElementById('ecGrp').innerHTML=ecGrpInner();
   ntV21();
 }
-/* Kết quả của một lần kiểm (bảng Quy tắc 13), dùng chung trang Tạo tenant (ecApply) và hộp Sửa ecmp (emApply). Thứ tự: hết phiên, mất kết nối tới portal, ECMP không phản hồi, không có mã, có mã */
+/* Kết quả của một lần kiểm (bảng Quy tắc 13), dùng chung trang Tạo tenant (ecApply) và hộp Sửa ECMP (emApply). Thứ tự: hết phiên, mất kết nối tới portal, ECMP không phản hồi, không có mã, có mã */
 function ecDecide(EC, code){
   if(S.sessOff) return {res:{k:'sess'}};
   if(S.netOff) return {res:{k:'net'}};
@@ -1777,7 +1777,7 @@ function ecOnCodeEdit(){
 document.addEventListener('keydown', e=>{
   if(e.key==='Enter' && !e.isComposing && e.target && e.target.id==='f-tp' && S.screen==='M2'){ e.preventDefault(); ecRun(); }   // B10.1.37
 });
-/* v27 — Hộp "Sửa ecmp" ở trang tenant có nút Kiểm tra mã (hợp đồng v27; gói PRD-B v0.25, Quy tắc 19, B10.7.1–10.7.12, B11.48; luật gốc PRD-A Quy tắc 13).
+/* v27 — Hộp "Sửa ECMP" ở trang tenant có nút Kiểm tra mã (hợp đồng v27; gói PRD-B v0.25, Quy tắc 19, B10.7.1–10.7.12, B11.48; luật gốc PRD-A Quy tắc 13).
    Dùng lại mã v26: ecLookup, ecDecide (một bộ luật cho cả hai nơi), ecResHtml, ecBtnInner, EC_M, EC_BASE, các ô giả lập. */
 const EM_NOTE = 'Bấm Kiểm tra mã để lấy điều khoản và consent từ ECMP. Mã được kiểm lại khi gửi đề nghị.';   // câu Vision tự đặt (hợp đồng v27, nhãn Tạm thời)
 const EM_LBL = {tp:'Mã touchpoint ECMP', term:'Mã điều khoản ECMP', cSSO:'Consent SSO', cApp:'Consent gộp — app', cOneid:'Consent gộp — OneID'};
@@ -1811,7 +1811,7 @@ function openEcmpEdit(){
   emKeys().forEach(k=>{ const v=cur(k); S.EM.cur[k]= v==null ? '' : String(v); });
   S.EM.open=Object.assign({}, S.EM.cur);   // giá trị lúc mở hộp (trong giỏ nếu có, không thì đang hiệu lực): chỗ quay về, không bao giờ về trống (quyết định 37, 40)
   const blkNote = sendBlocked() ? `<div class="note-box">${I.info} Tenant đang có đề nghị chờ xử lý. Anh vẫn thêm vào thay đổi được; chỉ chưa gửi được.</div>` : '';
-  openModal(`${mHead('Sửa '+sec.l.toLowerCase(), 'Thay đổi vào danh sách chưa gửi. Chưa có gì được gửi duyệt.')}
+  openModal(`${mHead('Sửa ECMP', 'Thay đổi vào danh sách chưa gửi. Chưa có gì được gửi duyệt.')}
     <div class="m-b"><div id="editErr"></div>${blkNote}${emBoxHtml()}</div>
     <div class="m-f"><div class="btns"><button class="btn" data-act="close">Huỷ</button><button class="btn primary" data-act="edit-ok" data-sec="ecmp">Thêm vào thay đổi</button></div></div>`);
 }
@@ -1871,7 +1871,7 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Enter' && !e.isComposing && e.target && e.target.id==='e-tp' && S.EM){ e.preventDefault(); emRun(); }   // không gửi, không thêm vào giỏ
 });
 /* Màn dựng sẵn: mở hộp ở từng trạng thái */
-PRESETS.EC2 = {g:'J', t:'Trang tenant: hộp Sửa ecmp, nút Kiểm tra mã (v27: L1–L6, Bổ sung 1)',
+PRESETS.EC2 = {g:'J', t:'Trang tenant: hộp Sửa ECMP, nút Kiểm tra mã (v27: L1–L6, Bổ sung 1)',
   vars:[['a','(a) Mở hộp (10.7.1)'],['b','(b) Kiểm thành công (10.7.2)'],['c','(c) Mã CAFE-DEMO không có (10.7.5)'],['d','(d) ECMP không phản hồi (10.7.8)'],
     ['e','(e) Sửa mã sau khi kiểm (10.7.7)'],['f','(f) Mở lại sau khi đã thêm vào thay đổi (10.7.10)'],['g','(g) Tenant có đề nghị Chờ duyệt (10.7.11)'],['h','(h) Tenant Dùng danh tính OneID, mở hộp (10.7.15)'],
     ['i','(i) Tenant Dùng danh tính OneID, sau khi kiểm'],['j','(j) TP-TRA-DEMO không có điều khoản, giữ Mã điều khoản (10.7.13)'],['k','(k) Giỏ có Consent SSO nhập tay, kiểm TP-SHOP-DEMO (10.7.14)'],
@@ -2997,7 +2997,7 @@ function seedQ(){ return [
   {id:'q5', card:'suspend', tgt:{name:'Trà Demo', code:'tra-demo'}, by:'nam', at:'30/11/2026 14:00', due:'07/12/2026 14:00', status:'pending', items:null, prevTxt:'Hoạt động', reason:'Đối tác dừng hợp tác từ tháng 12.', hist:[H('Gửi đề nghị','nam','30/11/2026 14:00')]},
   {id:'q6', card:'config', tgt:{name:'Trà Demo', code:'tra-demo'}, by:'lan', at:'28/11/2026 10:00', due:'05/12/2026 10:00', status:'returned', items:[{key:'mini', old:'https://mini.trademo.example', new:'https://mini2.trademo.example'}], reason:'Đối tác chuyển Mini App sang tên miền mới.', ret:{by:'binh', at:'29/11/2026 09:00', reason:'Tên miền mới chưa được kiểm tra bảo mật.'}, hist:[H('Gửi đề nghị','lan','28/11/2026 10:00'), H('Trả lại','binh','29/11/2026 09:00','Tên miền mới chưa được kiểm tra bảo mật.')]},
   {id:'q7', card:'sys', tgt:{name:'Thông số hệ thống', code:''}, by:'binh', at:'30/11/2026 15:00', due:'07/12/2026 15:00', status:'pending', items:[{label:'Thời gian chờ xác thực', old:'60 giây', new:'90 giây', grp:'Thông số hệ thống'}], reason:'Giảm lỗi hết giờ khi mạng chậm.', hist:[H('Gửi đề nghị','binh','30/11/2026 15:00')]},
-  {id:'q8', card:'config', tgt:{name:'Shop Demo', code:'shop-demo'}, by:'nam', at:'20/11/2026 09:00', due:'27/11/2026 09:00', status:'expired', items:[{key:'tp', old:'TP-SHOP-DEMO', new:'TP-SHOP-DEMO-2'}], reason:'Đổi mã touchpoint theo hợp đồng mới.', hist:[H('Gửi đề nghị','nam','20/11/2026 09:00'), H('Hết hạn','sys','27/11/2026 09:00')]},
+  {id:'q8', card:'config', tgt:{name:'Shop Demo', code:'shop-demo'}, by:'nam', at:'20/11/2026 09:00', due:'27/11/2026 09:00', status:'expired', items:[{key:'tp', old:'TP-SHOP-DEMO', new:'TP-SHOP-DEMO-2'}], reason:'Đổi mã touchpoint ECMP theo hợp đồng mới.', hist:[H('Gửi đề nghị','nam','20/11/2026 09:00'), H('Hết hạn','sys','27/11/2026 09:00')]},
   {id:'q9', card:'activate', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'binh', at:'26/11/2026 10:00', due:'03/12/2026 10:00', status:'approved', items:[{key:'status', old:'Mới tạo', new:'Hoạt động'}], reason:'Đủ điều kiện kích hoạt.', hist:[H('Gửi đề nghị','binh','26/11/2026 10:00'), H('Phê duyệt','lan','26/11/2026 15:00')]},
   {id:'q10', card:'config', tgt:{name:'Bánh Demo', code:'banh-demo'}, by:'nam', at:'24/11/2026 09:00', due:'01/12/2026 09:00', status:'rejected', items:[{key:'atTtl', old:10, new:60}], reason:'Đối tác muốn phiên dài hơn.', hist:[H('Gửi đề nghị','nam','24/11/2026 09:00'), H('Từ chối','lan','24/11/2026 14:00','Hạn 60 phút vượt mức an toàn đã thống nhất.')]},
   {id:'q11', card:'config', tgt:{name:'Phở Demo', code:'pho-demo'}, by:'lan', at:'27/11/2026 13:00', due:'04/12/2026 13:00', status:'withdrawn', items:[{key:'miniDesc', old:'Phở nóng mỗi ngày', new:'Phở nóng giao tận nơi'}], reason:'Cập nhật mô tả theo chiến dịch.', hist:[H('Gửi đề nghị','lan','27/11/2026 13:00'), H('Rút','lan','27/11/2026 16:00','Chiến dịch lùi sang tháng sau.')]},
@@ -5580,7 +5580,7 @@ const M_PRESETS = {
       run(v){ dBase('nam'); S.screen='M1';
         if(v==='a'){ const t=tenantByCode('sach-demo'); t.cfg.mini=''; t.cfg.tp=''; S.Q=S.Q.filter(r=>!(r.tgt.code==='sach-demo')); S.Q.unshift({id:'v-sach', card:'launch', tgt:{name:'Sách Demo', code:'sach-demo'}, by:'nam', at:NOW, due:DUE7, status:'pending', items:[{key:'mini', old:'', new:FULLF.mini},{key:'tp', old:'', new:'TP-SACH-DEMO'}], reason:'Bổ sung cấu hình.', hist:[H('Gửi đề nghị','nam',NOW)]}); }
         if(v==='b'||v==='c'){ const t=tenantByCode('gao-demo'); t.cfg.nhanLienKet=false; if(v==='b') t.cfg.idrsKey=''; S.Q.unshift({id:'v-gao', card:'config', tgt:{name:'Gạo Demo', code:'gao-demo'}, by:'nam', at:NOW, due:DUE7, status:'pending', items: v==='b'?[{key:'idrsKey', old:'', new:KEY1}]:[{key:'nhanLienKet', old:false, new:true}], reason:'Cập nhật cấu hình.', hist:[H('Gửi đề nghị','nam',NOW)]}); }
-        if(v==='e'||v==='f'){ reset(); S.T=newTenant(); S.P=launchProp('nam',M4KEYS); S.log=[logSend(S.P), ...LOG_CREATED()]; S.user='nam'; S.screen='M1'; if(v==='f'){ S.user='lan'; applyApprove('q1'); document.getElementById('toasts').innerHTML=''; const c2=fullCfg(); S.user='nam'; S.P={kind:'config', status:'pending', by:'nam', at:NOW, due:DUE7, left:'còn 7 ngày', reason:'Bổ sung khoá IDRS, mã touchpoint và mã điều khoản ECMP.', items:['idrsKey','tp','term'].map(k=>({key:k, old:'', new:c2[k]}))}; S.log.unshift(logSend(S.P)); S.user='lan'; applyApprove('q1'); document.getElementById('toasts').innerHTML=''; S.user='nam'; } } } },
+        if(v==='e'||v==='f'){ reset(); S.T=newTenant(); S.P=launchProp('nam',M4KEYS); S.log=[logSend(S.P), ...LOG_CREATED()]; S.user='nam'; S.screen='M1'; if(v==='f'){ S.user='lan'; applyApprove('q1'); document.getElementById('toasts').innerHTML=''; const c2=fullCfg(); S.user='nam'; S.P={kind:'config', status:'pending', by:'nam', at:NOW, due:DUE7, left:'còn 7 ngày', reason:'Bổ sung khoá IDRS, mã touchpoint ECMP và mã điều khoản ECMP.', items:['idrsKey','tp','term'].map(k=>({key:k, old:'', new:c2[k]}))}; S.log.unshift(logSend(S.P)); S.user='lan'; applyApprove('q1'); document.getElementById('toasts').innerHTML=''; S.user='nam'; } } } },
   P3:{g:'M', t:'Danh sách: sắp xếp, số đếm, phân trang, Nhật ký (PRD-E1 10.4.9–10.4.12, 10.3.10)', vars:[['a','(a) Mặc định: sắp theo Cập nhật lần cuối (10.4.9)'],['b','(b) Lọc Mới tạo: số trong Kiểu danh tính không đổi (10.4.10)'],['c','(c) Trang sau: trang 2/2 (10.4.11)'],['d','(d) Số dòng mỗi trang 15: một trang (10.4.12)'],['e','(e) Gửi Kích hoạt từ danh sách, xem Nhật ký (10.3.10)']],
       run(v){ dBase('nam'); S.screen='M1'; if(v==='b') S.lf.status='new'; if(v==='c') S.lPage=2; if(v==='d'){ S.lPage=2; S.lSize=15; S.lPage=1; } if(v==='e'){ reset(); S.T=tenantBase('new'); S.T.oidc=false; S.log=LOG_CREATED(); S.user='nam'; S.screen='M1'; } },
       after(){ if(S.variant==='e'){ listAction('cafe-demo','activate'); fillReason(R20); sendActivate(); S.screen='T'; S.tab='history'; render(); } } }
@@ -7349,7 +7349,7 @@ function pf12Seed(){
   const mk=(id,over)=>{ const r=Object.assign(clone(base), over); r.id=id; r.nl=true; r.hist=over.hist; S.hid.push(r); return r; };
   S.hid.forEach(r=>{ if(r.id==='sv-r2') r.nl=true; });
   mk('ĐN-DEMO-28',{at:'03/12/2026 15:00', due:'10/12/2026 15:00', reason:'Nâng ngưỡng IDRS sau tuần chạy thử.', status:'approved', hist:[H('Gửi đề nghị','nam','03/12/2026 15:00'), H('Phê duyệt','lan','04/12/2026 10:20')]});
-  mk('ĐN-DEMO-25',{at:'27/11/2026 12:00', due:'04/12/2026 12:00', reason:'Đổi mã touchpoint theo hợp đồng mới.', status:'expired', hist:[H('Gửi đề nghị','nam','27/11/2026 12:00'), H('Hết hạn','sys','04/12/2026 12:00')]});
+  mk('ĐN-DEMO-25',{at:'27/11/2026 12:00', due:'04/12/2026 12:00', reason:'Đổi mã touchpoint ECMP theo hợp đồng mới.', status:'expired', hist:[H('Gửi đề nghị','nam','27/11/2026 12:00'), H('Hết hạn','sys','04/12/2026 12:00')]});
   mk('ĐN-DEMO-12',{at:'10/11/2026 09:00', due:'17/11/2026 09:00', reason:'Đề nghị trước ngày ra mắt Nhật ký.', status:'approved', hist:[H('Gửi đề nghị','lan','10/11/2026 09:00'), H('Phê duyệt','nam','11/11/2026 09:00')]});
   const q31=pfNewReq('purpose','nam',[{k:'p',p:'SHARE_EMAIL',add:['Họ tên'],rm:[],base:['Email']}],'Đối tác cần họ tên khi chia sẻ email.',{at:'04/12/2026 10:00', hid:true}); q31.id='ĐN-DEMO-31'; q31.nl=true;
   const q33=pfNewReq('sys','nam',[{k:'s',key:'otp_resend',new:90,base:60,cur:60}],'Giảm gửi lại quá dày.',{at:'04/12/2026 13:00', hid:true}); q33.id='ĐN-DEMO-33'; q33.nl=true; q33.status='approved'; q33.hist.push(H('Phê duyệt','lan','04/12/2026 13:20'));
@@ -9412,7 +9412,7 @@ seedQ = function(){
   L.push(mk('dbq4','sys',SY,'lan','30/11/2026 15:00','07/12/2026 15:00','pending',[{label:'Thời gian tạm khoá', old:'15 phút', new:'30 phút', grp:'Thông số hệ thống'}],'Đối tác yêu cầu khoá lâu hơn.'));
   L.push(mk('dbq9','config',{name:'Trà Demo',code:'tra-demo'},'lan','30/11/2026 16:00','07/12/2026 16:00','pending',[{key:'miniDesc', old:'Trà sữa', new:'Trà sữa giao tận nơi'}],'Cập nhật mô tả theo chiến dịch.'));
   /* đã hết hạn: một cái hạn 30/11 (7 ngày qua), một cái gửi 28/10, hết hạn 04/11 (trong 30 ngày, gửi trước kỳ) */
-  L.push(mk('dbq5','config',{name:'Gạo Demo',code:'gao-demo'},'nam','23/11/2026 09:00','30/11/2026 09:00','expired',[{key:'tp', old:'TP-GAO-DEMO', new:'TP-GAO-DEMO-2'}],'Đổi mã touchpoint theo hợp đồng mới.',{hist:[H('Gửi đề nghị','nam','23/11/2026 09:00'), H('Hết hạn','sys','30/11/2026 09:00')]}));
+  L.push(mk('dbq5','config',{name:'Gạo Demo',code:'gao-demo'},'nam','23/11/2026 09:00','30/11/2026 09:00','expired',[{key:'tp', old:'TP-GAO-DEMO', new:'TP-GAO-DEMO-2'}],'Đổi mã touchpoint ECMP theo hợp đồng mới.',{hist:[H('Gửi đề nghị','nam','23/11/2026 09:00'), H('Hết hạn','sys','30/11/2026 09:00')]}));
   L.push(mk('dbq6','config',{name:'Hoa Demo',code:'hoa-demo'},'lan','28/10/2026 10:00','04/11/2026 10:00','expired',[{key:'mini', old:'https://mini.hoademo.example', new:'https://mini2.hoademo.example'}],'Đối tác chuyển Mini App sang tên miền mới.',{hist:[H('Gửi đề nghị','lan','28/10/2026 10:00'), H('Hết hạn','sys','04/11/2026 10:00')]}));
   /* bị trả lại do anh Nam gửi (1 cái) */
   L.push(mk('dbq7','config',{name:'Trà Demo',code:'tra-demo'},'nam','27/11/2026 09:00','04/12/2026 09:00','returned',[{key:'mini', old:'https://mini.trademo.example', new:'https://mini3.trademo.example'}],'Đối tác đổi địa chỉ Mini App.',{ret:{by:'lan', at:'28/11/2026 10:00', reason:'Địa chỉ mới chưa qua kiểm tra bảo mật.'}, hist:[H('Gửi đề nghị','nam','27/11/2026 09:00'), H('Trả lại','lan','28/11/2026 10:00','Địa chỉ mới chưa qua kiểm tra bảo mật.')]}));
@@ -10065,7 +10065,7 @@ function ntV24(){
 
 
 /* =========================================================
-   v27: nút Kiểm tra mã ở hộp Sửa ecmp trang tenant (hợp đồng v27; gói PRD-B v0.25, Quy tắc 19)
+   v27: nút Kiểm tra mã ở hộp Sửa ECMP trang tenant (hợp đồng v27; gói PRD-B v0.25, Quy tắc 19)
    v26: nút Kiểm tra mã touchpoint ECMP ở section 3 trang Tạo tenant (hợp đồng v26, Bổ sung 1; gói PRD-A v0.25, Quy tắc 13)
    v25: Bảng điều khiển chia tab, hàng tóm tắt 5 số cố định (hợp đồng v25; gói PRD-I v0.7, Quy tắc 1)
    Chỉ đổi bố cục trang. Chỉ số, màn đích, quyền, dữ liệu giữ như v24.
